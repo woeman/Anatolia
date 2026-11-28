@@ -39,9 +39,9 @@ async function startCampaign(map = 'tur', extra = {}) {
     if (JSON.stringify(r.cards.sort()) !== JSON.stringify(want) || !r.house) throw Error(JSON.stringify(r)); return r.cards.join(', ');
     await page.screenshot({ path: OUT + '/02-setup.png' });
   });
-  await test('Other campaigns show no Ottoman scenes, and every portrait shown is that person\'s own', async () => {
+  await test('Each campaign shows only its own scenes, and every portrait shown is that person\'s own', async () => {
     const bad = await ev(() => { const out = []; for (const id of Object.keys(MAPS)) { opt.map = id; opt.fid = id + '0'; preview(); renderSetup(); renderTitle();
-      for (const im of document.querySelectorAll('#setup img, #title img')) { const k = im.dataset.artKey || ''; if (k.startsWith('character:')) { const who = im.closest('[data-char]'); if (!who || !k.startsWith('character:' + who.dataset.char + ':')) out.push(id + ' wrong portrait ' + k); } else if (id !== 'tur') out.push(id + ' scene ' + k); } }
+      for (const im of document.querySelectorAll('#setup img, #title img')) { const k = im.dataset.artKey || ''; if (k.startsWith('character:')) { const who = im.closest('[data-char]'); if (!who || !k.startsWith('character:' + who.dataset.char + ':')) out.push(id + ' wrong portrait ' + k); } else if (!k.startsWith('campaign:' + id + ':') && !new RegExp('^house:' + id + '\\d+:').test(k)) out.push(id + ' foreign scene ' + k); } }
       opt.map = 'tur'; opt.fid = 'tur0'; preview(); renderSetup(); renderTitle(); return out; });
     if (bad.length) throw Error(bad.join('; '));
   });
