@@ -254,7 +254,28 @@ function renderTabs() {
   document.querySelectorAll('#drawer .page').forEach(p => { p.hidden = p.dataset.page !== sideTab; });
   const dr = $('#drawer'); dr.hidden = !sideTab; dr.setAttribute('aria-label', sideTab ? (TABS.find(t => t[0] === sideTab) || [, ''])[1] : '');
   document.body.classList.toggle('drawer-open', !!sideTab);
+  fitDock();
 }
+// ---------- bottom dock: keep the map controls clear of the council strip, an open drawer and the turn control ----------
+// On a laptop (or at 125–150% zoom) the centred controls ran under those panels. Try the normal layout first; if it does not fit,
+// hide the council strip (the House panel shows the same council), then the Find box; if there is still no room, lift the
+// controls into a row above the turn control (the minimap, chronicle and map key move up with them).
+function fitDock() {
+  const mc = $('.mapctl'), tc = $('.turnctl'), cs = $('#councilStrip'), dr = $('#drawer'), bd = document.body;
+  bd.classList.remove('dock-nostrip', 'dock-lift'); mc.classList.remove('nofind', 'tight'); mc.style.left = mc.style.transform = mc.style.bottom = ''; bd.style.removeProperty('--dockb');
+  if (innerWidth <= 860) return; // the narrow layout places these itself
+  const tr = tc.getBoundingClientRect(), right = tr.left - 10, base = (dr.hidden ? $('.rail').getBoundingClientRect().right : dr.getBoundingClientRect().right) + 12, mid = innerWidth / 2;
+  const place = (l, r) => { const w = mc.offsetWidth; if (w > r - l) return false; if (mid - w / 2 < l || mid + w / 2 > r) { mc.style.left = Math.round(l + (r - l - w) / 2) + 'px'; mc.style.transform = 'none'; } return true; };
+  for (const [noStrip, noFind] of [[false, false], [true, false], [true, true]]) {
+    bd.classList.toggle('dock-nostrip', noStrip); mc.classList.toggle('nofind', noFind);
+    if (place(!noStrip && !cs.hidden ? Math.max(base, cs.getBoundingClientRect().right + 10) : base, right)) return;
+  }
+  bd.classList.remove('dock-nostrip'); bd.classList.toggle('dock-nostrip', !cs.hidden && cs.getBoundingClientRect().right > right);
+  const lift = innerHeight - tr.top + 10; mc.style.bottom = lift + 'px'; bd.classList.add('dock-lift');
+  for (const [noFind, tight] of [[false, false], [true, false], [true, true]]) { mc.classList.toggle('nofind', noFind); mc.classList.toggle('tight', tight); if (place(base, innerWidth - 14)) break; }
+  bd.style.setProperty('--dockb', (lift + mc.offsetHeight + 10) + 'px');
+}
+addEventListener('resize', () => fitDock());
 function openTab(k) { sideTab = sideTab === k ? null : k; try { localStorage.setItem('anatolia81.drawer', String(sideTab)); } catch (err) { } renderTabs(); SFX.play('click'); if (sideTab) { const pg = document.querySelector(`#drawer .page[data-page="${sideTab}"]`); if (pg) pg.scrollTop = 0; } }
 $('#stabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; openTab(b.dataset.tab); });
 const FACE = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
@@ -272,6 +293,7 @@ function renderCouncilStrip() {
   const el = $('#councilStrip'); if (!S || S.hi < 0) { el.hidden = true; return; }
   el.hidden = false;
   el.innerHTML = councilOf(S.hi).map(([seat, x]) => `<button class="cm" data-act="opencouncil" title="${SEATN[seat]}: ${esc(x.name)} · ${esc(x.ab)}">${medal(x, seat)}<span><em>${SEATN[seat]}</em>${esc(x.sh || x.name)}</span></button>`).join('');
+  fitDock();
 }
 function renderTreasury() {
   if (S.hi < 0) { $('#treasury').innerHTML = '<h2>Watching</h2><p class="mut">You are not playing a house in this game.</p>'; return; }
@@ -522,7 +544,7 @@ function renderTitle() {
       <button class="ghost" data-act="settings">Settings</button>
       <button class="ghost" data-act="thelp">How to play</button>
     </div>
-    <p class="tfoot mut small">${a ? 'Painting: concept art for the Turkey campaign.' : `The live board of ${esc(M.name)} behind this menu is the game itself.`} Choose another country under New campaign.</p>
+    <p class="tfoot mut small">${a ? `Painting: ${a.status === 'concept' ? 'concept art' : 'artwork'} for the ${esc(M.name)} campaign.` : `The live board of ${esc(M.name)} behind this menu is the game itself.`} Choose another country under New campaign.</p>
   </div>`;
 }
 let TITLE_PREVIEW = true;
@@ -818,11 +840,11 @@ $('#zIn').addEventListener('click', () => { if (V3.on) return V3.zoomBy(0.78); z
 $('#zOut').addEventListener('click', () => { if (V3.on) return V3.zoomBy(1.28); zoom = ZL[Math.max(0, ZL.indexOf(zoom) - 1)]; resize(); });
 $('#rotL').addEventListener('click', () => V3.turn(-Math.PI / 8)); $('#rotR').addEventListener('click', () => V3.turn(Math.PI / 8)); $('#rHome').addEventListener('click', () => V3.reset());
 $('#mini').addEventListener('click', e => MINI.click(e)); $('#miniView').addEventListener('click', e => MINI.click(e));
-function set3d(on) { V3.enable(on); CFG.board = V3.on ? '3d' : '2d'; $('#t3d').setAttribute('aria-pressed', V3.on); $('#t3d').title = V3.on ? 'Switch to the flat atlas' : 'Switch to the living world'; try { localStorage.setItem('anatolia81.view', V3.on ? '3d' : 'flat'); } catch (e) { } if (!V3.on) { zoom = zoom || 1; resize(); } LBL.refresh(); paint(); }
+function set3d(on) { V3.enable(on); CFG.board = V3.on ? '3d' : '2d'; $('#t3d').setAttribute('aria-pressed', V3.on); $('#t3d').title = V3.on ? 'Switch to the flat atlas' : 'Switch to the living world'; try { localStorage.setItem('anatolia81.view', V3.on ? '3d' : 'flat'); } catch (e) { } if (!V3.on) { zoom = zoom || 1; resize(); } LBL.refresh(); paint(); fitDock(); }
 $('#t3d').hidden = !V3.ok; $('#t3d').addEventListener('click', () => set3d(!V3.on));
 const ro = new ResizeObserver(() => resize()); ro.observe($('#mapwrap'));
 setInterval(() => { if (S && !V3.on && (S.sel >= 0 || botFlash >= 0 || quizP >= 0 || (flash && Date.now() < flash.until + 400))) paint(); }, 190);
-if (document.fonts) Promise.all([document.fonts.load('600 16px "Cinzel"'), document.fonts.load('700 16px "Alegreya Sans"')]).then(() => { V3.retext(); LBL.refresh(); }).catch(() => { });
+if (document.fonts) Promise.all([document.fonts.load('600 16px "Cinzel"'), document.fonts.load('700 16px "Alegreya Sans"')]).then(() => { V3.retext(); LBL.refresh(); fitDock(); }).catch(() => { });
 // rail and control icons
 $('#zIn').innerHTML = uic('plus'); $('#zOut').innerHTML = uic('minus'); $('#rotL').innerHTML = uic('rl'); $('#rotR').innerHTML = uic('rr'); $('#rHome').innerHTML = uic('home');
 $('#tView').innerHTML = uic('layers'); $('#t3d').innerHTML = uic('cube'); $('#tNames').innerHTML = uic('tag'); $('#tNums').innerHTML = uic('dice'); $('#tKey').innerHTML = uic('key');

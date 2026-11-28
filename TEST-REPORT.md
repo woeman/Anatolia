@@ -4,6 +4,40 @@ Tested on 27 and 28 November 2026, in a Linux cloud container, with headless Chr
 
 **What this means for numbers:** the draw-call and triangle counts below are real counts from the renderer. No frame rates or timings are given as benchmarks, because software rendering says nothing about speed on real hardware.
 
+## Laptop and browser QA pass (28 November 2026)
+
+Laptop screens only, as asked: no phone or tablet work. Tested in headless Chromium 158 (Playwright 1.63) and in **WebKit, Safari's engine** (WebKitGTK 2.52 MiniBrowser, driven through its WebDriver, `Safari/605.1.15` user agent), both with software WebGL. Browser zoom is emulated the way browsers do it: a CSS viewport of size ÷ zoom at a device pixel ratio equal to the zoom.
+
+| Check | Result |
+| --- | --- |
+| Layout sweep, Chromium (`node tests/laptop-layout.js`): 1280×720, 1366×768, 1440×900 and 1920×1080, each at 100%, 125% and 150%, on 12 screens each (title, setup, introduction, board, inspector, the five drawers, settings, result) | **Before the fix: the bottom map controls overlapped other panels at every one of the 11 laptop-width size and zoom pairs (1280×720 at 150% falls into the phone layout; see below). After the fix: clean at all 11 laptop-width pairs.** No page scroll, nothing off screen, no clipped modals or button text. |
+| The same sweep in WebKit (`tests/webkit-layout.js`) | **Same bug before the fix, clean after it at all 11 laptop-width pairs.** 3D board on, no script errors. |
+| A full Turkey campaign through the real buttons (settle, raise armies, markets, attacks, research, end turn), 1366×768 | **PASS.** All 20 rounds were played to "Victory on points": 76 settlements, 65 battles, 7 revolts and 5 pacts. Play again returned to setup. 0 page or console errors. |
+| China campaign, the same way, 1440×900 | **PASS.** The scripted player was beaten in round 6, which tested the defeat path: the "Your house has fallen" screen appeared, and Play again worked. 0 errors. |
+| A full Iraq campaign the same way, on the fixed build, 1280×720 | **PASS.** All 20 rounds were played to the result screen, where Characene won on points. There were 37 battles and 12 settlements, and Play again returned to setup. 0 errors. |
+| Rules unchanged (`node tests/engine-sim.js js`) | **PASS.** Fingerprint `7c47a663ab2a27939f4a0b41c844e8f39e4e9389`. |
+| Artwork pipeline (`node tests/artwork-pipeline.js`) | **PASS.** |
+
+**What was found and fixed:**
+
+1. **The map controls collided with the other panels on laptop screens.** The bar of map controls (Find, rotate, zoom, view toggles) is centred at the bottom of the screen. On 1280–1440 px screens it ran under the side drawer and the council portraits whenever a drawer was open. At 125% and 150% zoom it also ran under the End turn box and hid the right-hand buttons. `fitDock()` in `js/ui.js` now keeps the bar in the gap between those panels, trying these steps in order:
+   - it keeps the usual centred place when that fits;
+   - it hides the council portrait strip (the House panel shows the same council);
+   - it hides the Find box;
+   - it lifts the bar into a row above the End turn box, moving the minimap, chronicle and map key up with it, and narrowing the buttons slightly if needed.
+   
+   This runs on resize, when a drawer opens or closes, when switching between 3D and 2D, and once the fonts load.
+2. **The blur behind panels was missing in Safari 17 and older.** The `-webkit-backdrop-filter` prefix was added next to the four `backdrop-filter` rules. This is cosmetic only.
+
+**Checked and not a bug:**
+- Inspector buttons sometimes timed out under Playwright's click "stability" check. Software WebGL on the larger China board ran at about one frame a second, and that check waits for two animation frames. The game re-renders nothing in that time. This happens only on the test machine, and the clicks work.
+- A green "+1" laid over the resource numbers in one screenshot. That is the gain animation at the start of a turn. The tribute badges themselves never overlap, which was measured at every width and zoom.
+
+**Not tested or not fixed:**
+- **Firefox:** not tested. This environment's network policy blocks Playwright's browser download (`cdn.playwright.dev`) and Mozilla's servers. The game uses standard WebGL, Web Audio and CSS, plus `color-mix()`, which needs Firefox 113 or later.
+- **Real Safari on a Mac:** WebKitGTK uses the same engine but is not Safari itself. Sound was not checked in WebKit.
+- **1280×720 at 150% zoom:** this leaves 853 px of CSS width, which falls into the phone layout (860 px and below). There the side drawer and the inspector stack as bottom sheets over each other. That layout is out of scope for now, and 1920×1080 at 150% (the common Windows default) is clean.
+
 ## Soundtrack Edition (28 November 2026)
 
 | Check | Result |
@@ -144,7 +178,7 @@ All 16 images in `screenshots/` are captures of the running game at 2× pixel de
 | Item | Why |
 | --- | --- |
 | Real GPUs and frame rates | Only software WebGL was available. The three quality presets do change the load: in the Turkey campaign, about 206k triangles on Low, 217k on Medium and 316k on High. Low also turns off shadows, ships and smoke. |
-| Firefox, Safari, and Chrome on Windows or macOS | Only Chromium on Linux was available. The code uses standard WebGL1/2, Web Audio and CSS, with no browser-specific features. |
+| Firefox, real Safari, and Chrome on Windows or macOS | Chromium and WebKitGTK (Safari's engine) on Linux were tested; see the laptop QA pass above. Firefox could not be downloaded in the test container. |
 | Touch gestures on a real phone or tablet | The phone layout was checked by emulating the viewport. Pinch-zoom and two-finger rotation use Three.js OrbitControls' touch handling, which was not exercised. |
 | Whether the sound is audible, and the mix | The audio code ran (mute, volume, every effect cue and every music cue) with no errors, and playback positions advanced, but a headless browser has no speakers. Nobody has listened to the mix. |
 | iPhone and iPad music volume | iOS Safari ignores volume set from script on audio elements, so the music slider and crossfades do nothing there (mute works). Not tested on a device. |
