@@ -141,16 +141,17 @@ These are in priority order, with sizes in `ARTWORK-SPEC.md`.
 5. **The remaining 181 portraits.** The most-used seats are listed in ARTWORK-COVERAGE.md.
 6. **Event (32) and research (18) pictures, and resource icons (3).** These are optional, because those moments already work as text.
 
-## 6. Outstanding environmental audio and recorded sound effects
+## 6. Audio candidates and remaining integration
 
-These were deliberately deferred, because the generated results were not convincing.
+A first large sound library was generated on 28 November 2026. The candidate list and individual Suno links are in `docs/audio/SUNO-ASSET-CATALOG.md`.
 
-- **Ambience:** today it is a synthesised wind and surf layer (off by default). A recorded bed per biome would be better, for example coast, steppe, mountains and city. The hook is `SFX.ambience()` in `js/audio.js`.
-- **Recorded effects** for the existing cue names (`click`, `dice`, `coin`, `settle`, `build`, `recruit`, `march`, `battle`, `conquer`, `lose`, `revolt`, `research`, `appoint`, `trade`, `pact`, `deny`, `turn`, `victory`, `defeat`, `quizright` and `quizwrong`). A sample per cue could replace a synthesised one without touching the game code. The cue names are listed in `CUES` in `js/audio.js`.
-- **Campaign soundtracks:** sets for the other 7 campaigns. Even one peace and one war piece each would help.
-- **Stings:** the synthesised victory and defeat flourishes still play under the opening of the recorded pieces. They blend well enough, but could be dropped once recorded stings exist.
+- **Ambience:** five generation requests cover an initial Aegean shore pilot, coast, Central Anatolian steppe, eastern highlands and walled city. The game currently has only a synthesized wind/surf layer, off by default. The integration hook remains `SFX.ambience()` in `js/audio.js`.
+- **Recorded sound effects:** all 21 existing cue names have two generated alternatives each. The cue names remain those in `CUES` in `js/audio.js`. Synthesized versions remain active fallbacks until the recorded options are selected and integrated.
+- **Campaign music:** 14 cue requests provide a peace and a war candidate pair for each other campaign (Iraq, China, USA, Japan, Ireland, UK and Pakistan). The existing Turkey set is unchanged. `js/music.js` already supports per-campaign sets and falls back to shared Turkey music.
+- **State:** all links point to clips in Suno. No generated clip has been copied into `audio/`, selected for release or tested in the game. The candidates have not yet received a human listening review. Review loop seams, transient timing, volume and fit before integration.
+- **Integration:** preserve the current cue logic, level-match music to the existing mix, keep ambience off by default, and retain synthesized fallbacks. The standalone build must be refreshed after chosen files are added.
 
-## 7. Known bugs and technical limitations
+## 7.. Known bugs and technical limitations
 
 - **Testing environment:** everything was tested in headless Chromium on Linux with software WebGL. Nothing was tested on real GPUs, Firefox, Safari, real touch devices or with a screen reader. No frame rates were measured, because software rendering says nothing about real hardware.
 - **Audibility:** the headless browser plays the audio, and the playback position, volume, crossfades and cue changes were all checked, but nobody has listened to it. Check the overall mix by ear on real speakers.
@@ -163,12 +164,12 @@ These were deliberately deferred, because the generated results were not convinc
 
 ## 8. Recommendations for the next session
 
-1. **Listen and look on real hardware** (30 minutes). Play one Turkey campaign on a laptop and a phone with sound on, and note the mix levels, the war and peace timing, and any visual issues. This is the cheapest way to find real problems.
-2. **Commission the 7 campaign title paintings and the neutral portraits** of the multi-campaign characters. Then drop them in and run `node tools/scan-artwork.js`. No code work is needed.
-3. **Commission one peace and one war piece per campaign** and add them as `MUSIC_SETS` entries.
-4. **Recorded sound effects and ambience**, when convincing material exists. They fit the cue names in section 6.
-5. **Route music through Web Audio** where the page is served over http(s), for iOS volume control.
-6. **Test on Firefox and Safari**, with a check-through by a screen reader user.
+1. **Review the generated audio** in `docs/audio/SUNO-ASSET-CATALOG.md`. Audition the paired options, record the chosen ids, and test the loop beds at low volume.
+2. **Polish the Turkey campaign framing.** `docs/design/TURKEY-CAMPAIGN-STORY.md` provides a historically clear counterfactual premise and house-specific introductions. Integrate the copy without changing the rules or implying a real simultaneous conflict.
+3. **Integrate a first approved audio batch.** Prioritise the four biome beds and the most audible action cues, then add per-campaign peace/war tracks as files are approved. Preserve existing fallbacks and mix behavior.
+4. **Run the recorded game checks** after audio is integrated: `node tests/music-tests.js tests/out`, `node tests/browser-tests.js tests/out`, and `python3 tools/build-standalone.py`.
+5. **Listen and look on real hardware** (laptop and phone), including the mix, campaign transitions, loop seams and visual layout. Then test Firefox and Safari and arrange a screen reader check.
+6. **Continue the art production roadmap** from section 5: other campaign titles, neutral multi-campaign portraits, Turkey house paintings, then victory/defeat art.
 
 ## 9. How to test
 
