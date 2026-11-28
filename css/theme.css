@@ -345,7 +345,7 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 .tlight { inset: -20% auto auto -10%; width: 70%; height: 90%; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 220, 154, .1), rgba(244, 220, 154, .035) 50%, transparent); animation: tdrift 46s ease-in-out infinite alternate; will-change: transform, opacity }
 @keyframes tdrift { 0% { transform: translate(10%, 18%) scale(1); opacity: .7 } 50% { transform: translate(55%, 6%) scale(1.15); opacity: 1 } 100% { transform: translate(78%, 34%) scale(.95); opacity: .75 } }
 /* swells rolling along the foot of the chart */
-.tsea { inset: auto 0 0 0; height: 30%; overflow: hidden; -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent); mask-image: linear-gradient(0deg, #000 30%, transparent); transform: translateX(calc(var(--px) * 8px)); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1) }
+.tsea { inset: auto 0 0 0; height: 19%; overflow: hidden; -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent); mask-image: linear-gradient(0deg, #000 30%, transparent); transform: translateX(calc(var(--px) * 8px)); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1) }
 .tswell { position: absolute; left: 0; width: 200%; height: 100%; will-change: transform }
 .tswell.s1 { top: 8%; animation: tslide 60s linear infinite }
 .tswell.s2 { top: 34%; animation: tslide 44s linear infinite reverse }
@@ -359,7 +359,7 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 .tstar { position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #f4dc9a; box-shadow: 0 0 8px 2px rgba(244, 220, 154, .45); opacity: 0; animation: ttwinkle 13.6s ease-in-out infinite }
 @keyframes ttwinkle { 0%, 100% { opacity: 0; transform: scale(.4) } 8% { opacity: .85; transform: scale(1) } 18% { opacity: 0; transform: scale(.5) } }
 html.reduce .tstage *, html.reduce .tstage { animation: none !important; transition: none !important }
-html.reduce .tvoyage, html.reduce .tstar { display: none }
+html.reduce .tvoyage, html.reduce .tstar, html.reduce .tbeam, html.reduce .tbirds, html.reduce .tship { display: none }
 #title[hidden] .tstage * { animation-play-state: paused }
 #title .tshade { background: linear-gradient(90deg, rgba(4, 20, 15, .7) 0%, rgba(4, 20, 15, .35) 40%, transparent 70%) }
 .erasebtn { min-height: 38px; padding: 6px 14px; font-size: 14px; margin: 0 0 14px; gap: 6px }
@@ -424,3 +424,45 @@ html.reduce *, html.reduce *::before, html.reduce *::after { transition-duration
 .hd.pic { padding-top: 0; overflow: hidden; max-width: 420px } .hd .hpic { display: block; width: calc(100% + 60px); margin: 0 -30px 8px; height: 150px; overflow: hidden } .hd .hpic img { width: 100%; height: 100%; object-fit: cover; display: block }
 .artcov { width: 100%; font-size: 14px } .artcov td, .artcov th { padding: 5px 6px } .artcov details { margin-top: 6px } .artcov summary { cursor: pointer; color: var(--gold2) }
 .artmiss { max-height: 220px; overflow: auto; font-size: 13px; color: var(--mut); columns: 2; margin: 6px 0 0; padding-left: 16px }
+
+/* ---------- each campaign's own ornament (drawn in js/motifs.js, set as CSS variables) ---------- */
+html[data-motif] .topbar::after { bottom: -11px; height: 10px; background: var(--m-band) center / auto 10px repeat-x; opacity: .5;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) }
+html[data-motif] .topbar::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--m-pat-faint) center / var(--m-pat-w) repeat }
+html[data-motif] .inspector::before, html[data-motif] .box::before { inset: 4px; opacity: .78;
+  background: var(--m-tl) top left / 46px 46px no-repeat, var(--m-tr) top right / 46px 46px no-repeat, var(--m-bl) bottom left / 46px 46px no-repeat, var(--m-br) bottom right / 46px 46px no-repeat }
+html[data-motif] .inspector { background: var(--m-pat-faint) center / var(--m-pat-w) repeat, var(--panel) }
+html[data-motif] .box { background: var(--m-pat-faint) center / var(--m-pat-w) repeat, linear-gradient(180deg, #0c2f25, #07211a) }
+html[data-motif] .drawer { background: var(--m-band) top left / auto 10px repeat-x local, var(--m-emb-faint) right 22px bottom 22px / 168px 168px no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat local, var(--panel) }
+html[data-motif] .events { background: var(--m-band) top center / auto 8px repeat-x, var(--glass) }
+html[data-motif] .introbox { background: var(--m-emb-faint) right 26px bottom 26px / 180px 180px no-repeat, linear-gradient(180deg, #0c2f25, #07211a) }
+html[data-motif] h3.orn::before, html[data-motif] h3.orn::after { height: 10px; background: var(--m-band) center / auto 10px repeat-x; opacity: .6;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent) }
+html[data-motif] .mapctl::before { content: ''; position: absolute; left: 18%; right: 18%; top: -9px; height: 8px; pointer-events: none; background: var(--m-band) center / auto 8px repeat-x; opacity: .45;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent) }
+.brandemb { width: 30px; height: 30px; flex: none; background: var(--m-emb) center / contain no-repeat; opacity: .75 }
+
+/* the title landscape: each range on its own layer, so the pointer parallax gives them depth */
+.tland { will-change: transform; transition: transform 1.4s cubic-bezier(.2, .7, .2, 1) }
+.tland.far { transform: translate(calc(var(--px) * 4px), calc(var(--py) * 2px)) }
+.tland.far2 { transform: translate(calc(var(--px) * 8px), calc(var(--py) * 3px)) }
+.tland.mid { transform: translate(calc(var(--px) * 14px), calc(var(--py) * 5px)) }
+.tland.near { transform: translate(calc(var(--px) * 22px), calc(var(--py) * 8px)) }
+.tsun { inset: auto; left: 56%; top: 52%; width: 12%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(250, 226, 160, .5), rgba(244, 210, 140, .28) 38%, rgba(230, 190, 120, .08) 70%, transparent); animation: tsunpulse 12s ease-in-out infinite }
+@keyframes tsunpulse { 0%, 100% { opacity: .75; transform: translate(-50%, -50%) scale(1) } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) } }
+.tmist { inset: auto; left: -20%; width: 140%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(200, 225, 212, .09), transparent); will-change: transform }
+.tmist.m1 { top: 61%; animation: tmistband 70s ease-in-out infinite alternate }
+.tmist.m2 { top: 69%; animation: tmistband 90s ease-in-out infinite alternate-reverse }
+@keyframes tmistband { from { transform: translateX(-6%) } to { transform: translateX(6%) } }
+.tlamp { position: absolute; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: #ffd98a; box-shadow: 0 0 6px 2px rgba(255, 210, 120, .5); animation: tlamp 9s ease-in-out infinite }
+@keyframes tlamp { 0%, 100% { opacity: .35 } 40% { opacity: 1 } 70% { opacity: .6 } }
+.tbeam { inset: auto; width: 34%; height: 5%; margin-top: -2.5%; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(255, 228, 160, .32), rgba(255, 228, 160, .06) 70%, transparent);
+  clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 55%); animation: tbeam 14s linear infinite; will-change: transform, opacity }
+@keyframes tbeam { 0% { transform: rotate(180deg) scaleX(.2); opacity: 0 } 12% { opacity: 1 } 50% { transform: rotate(200deg) scaleX(1); opacity: .9 } 88% { opacity: 0 } 100% { transform: rotate(220deg) scaleX(.2); opacity: 0 } }
+.tbirds { inset: auto; left: 0; top: 30%; width: 9%; aspect-ratio: 3; animation: tbirdsfly 75s linear infinite; will-change: transform }
+@keyframes tbirdsfly { 0% { transform: translate(-20vw, 0) } 50% { transform: translate(55vw, -4vh) } 100% { transform: translate(130vw, 2vh) } }
+.tbird { animation: tflap .9s ease-in-out infinite alternate }
+@keyframes tflap { from { transform: scaleY(1) } to { transform: scaleY(-.35) } }
+.tship { inset: auto; left: 0; top: 82%; width: 3.6%; aspect-ratio: 1.2; animation: tsail 160s linear infinite; will-change: transform }
+@keyframes tsail { 0% { transform: translate(105vw, 0) rotate(0) } 25% { transform: translate(78vw, .4vh) rotate(1.5deg) } 50% { transform: translate(52vw, 0) rotate(-1deg) } 75% { transform: translate(26vw, .4vh) rotate(1.5deg) } 100% { transform: translate(-10vw, 0) rotate(0) } }
