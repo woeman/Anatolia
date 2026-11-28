@@ -146,6 +146,9 @@ const V3 = (() => {
     }));
   }
   function softTex() { return tex.soft || (tex.soft = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(0.5, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); })); }
+  // every number token and army shield is the same size on screen, whatever the province's size, and small enough
+  // that a little province beside a big one (Yalova beside Bursa) stays visible
+  const TOK_H = 0.022;
   const sprite = (t, h, depth = true) => { const s = new T.Sprite(new T.SpriteMaterial({ map: t, sizeAttenuation: false, depthTest: depth, transparent: true })); const a = t.image.width / t.image.height; s.scale.set(h * a, h, 1); s.renderOrder = 5; return s; };
 
   // ---------- a little geometry builder: merges many small parts into one mesh with vertex colours ----------
@@ -211,6 +214,49 @@ const V3 = (() => {
     };
     MAT.disc = new T.MeshStandardMaterial({ color: lin('#b99a5e'), roughness: 0.55, metalness: 0.35 });
     MAT.fl1 = new T.MeshBasicMaterial({ color: lin('#ff7a2e') }); MAT.fl2 = new T.MeshBasicMaterial({ color: lin('#ffd35c') });
+  }
+  // ---------- fine ground detail: a small tiling texture of grain, tufts and pebbles, mixed in by world position ----------
+  // two scales of it, so it never shows a repeat; its slope also tilts the lighting, so the grain catches the sun
+  const U_DET = { value: null }, U_DETK = { value: 1 };
+  function detailTex() {
+    if (U_DET.value) return U_DET.value;
+    const S = 256, d = new Uint8Array(S * S * 4);
+    const wn = (x, y, p, s) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), m = q => ((q % p) + p) % p; const a = h2(m(xi), m(yi), s), b = h2(m(xi + 1), m(yi), s), c = h2(m(xi), m(yi + 1), s), e = h2(m(xi + 1), m(yi + 1), s); return a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v; };
+    const hgt = new Float32Array(S * S), lush = new Float32Array(S * S);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      let h = 0, a = 0.5, n = 0; for (const p of [8, 16, 32, 64]) { h += wn(x * p / S, y * p / S, p, 41 + p) * a; n += a; a *= 0.55; }
+      h /= n; const r = h2(x, y, 77); if (r > 0.985) h += 0.25; else if (r < 0.02) h -= 0.18; // pebbles and dimples
+      hgt[y * S + x] = h; lush[y * S + x] = wn(x * 4 / S, y * 4 / S, 4, 9) * 0.6 + wn(x * 12 / S, y * 12 / S, 12, 13) * 0.4;
+    }
+    // short tufts of grass, drawn as little upright streaks
+    for (let k = 0; k < 1400; k++) { const x0 = h2(k, 1, 88) * S | 0, y0 = h2(k, 2, 88) * S | 0, L = 2 + (h2(k, 3, 88) * 4 | 0); for (let i = 0; i < L; i++) { const q = ((y0 - i + S) % S) * S + x0; hgt[q] = Math.min(1, hgt[q] + 0.18 * (1 - i / L)); } }
+    // stretch both to the full range, so the grain has real contrast
+    const span = a => { let lo = 1e9, hi = -1e9; for (const v of a) { if (v < lo) lo = v; if (v > hi) hi = v; } return [lo, hi - lo || 1]; }, [h0, hs] = span(hgt), [l0, ls] = span(lush);
+    for (let k = 0; k < S * S; k++) { d[k * 4] = Math.max(0, Math.min(255, (hgt[k] - h0) / hs * 255)); d[k * 4 + 1] = (lush[k] - l0) / ls * 255; d[k * 4 + 2] = 0; d[k * 4 + 3] = 255; }
+    const t = new T.DataTexture(d, S, S, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true;
+    return (U_DET.value = t);
+  }
+  function groundDetail(mat, k = 1) {
+    detailTex(); mat.userData.detK = { value: k };
+    mat.onBeforeCompile = sh => {
+      sh.uniforms.uDet = U_DET; sh.uniforms.uDetK = U_DETK; sh.uniforms.uDetM = mat.userData.detK;
+      sh.vertexShader = 'varying vec3 vDetW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vDetW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = 'uniform sampler2D uDet; uniform float uDetK, uDetM; varying vec3 vDetW;\n' + sh.fragmentShader
+        .replace('#include <map_fragment>', `#include <map_fragment>
+          vec2 dq = vDetW.xz; float dk = uDetK * uDetM;
+          vec4 dA = texture2D(uDet, dq * 0.29), dB = texture2D(uDet, dq * 0.071 + 0.37), dC = texture2D(uDet, dq * 1.13 + 0.61);
+          float grain = (dA.r - 0.5) * 0.28 + (dC.r - 0.5) * 0.22 + (dB.r - 0.5) * 0.14;
+          vec3 lushT = mix(vec3(1.05, 1.0, 0.86), vec3(0.9, 1.04, 0.9), smoothstep(0.25, 0.75, dB.g));
+          diffuseColor.rgb *= mix(vec3(1.0), lushT * (1.0 + grain), dk);`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+          { float e = 1.0 / 256.0; vec2 a = dq * 1.13 + 0.61, b = dq * 0.29;
+            float gx = (texture2D(uDet, a + vec2(e, 0.0)).r - dC.r) * 0.9 + (texture2D(uDet, b + vec2(e, 0.0)).r - dA.r) * 0.6;
+            float gz = (texture2D(uDet, a + vec2(0.0, e)).r - dC.r) * 0.9 + (texture2D(uDet, b + vec2(0.0, e)).r - dA.r) * 0.6;
+            vec3 tX = normalize((viewMatrix * vec4(1.0, 0.0, 0.0, 0.0)).xyz), tZ = normalize((viewMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz);
+            normal = normalize(normal - (tX * gx + tZ * gz) * 6.0 * dk); }`);
+    };
+    mat.customProgramCacheKey = () => 'ground-detail';
+    return mat;
   }
   const tokMat = {};
   const discMats = n => tokMat[n] || (tokMat[n] = [MAT.disc, new T.MeshStandardMaterial({ map: tokenTex(n), roughness: 0.6 }), MAT.disc]);
@@ -278,24 +324,48 @@ const V3 = (() => {
       fragmentShader: `uniform sampler2D uDist; uniform vec2 uSize; uniform float uTime, uFogNear, uFogFar, uMotion; uniform vec3 uDeep, uShallow, uCoast, uFoam, uFog, uSun; varying vec3 vW;
         float h(vec2 p){ p = mod(p, 289.0); return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
         float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+        // one travelling wave: height and its slope; it fades out once it is finer than a few pixels, so the far sea never sparkles with noise
+        vec3 wv(vec2 p, vec2 dir, float fr, float amp, float sp, float t, float fp){ float L = 6.2832 / fr; amp *= 1.0 - smoothstep(L * 0.08, L * 0.32, fp); float ph = dot(dir, p) * fr + t * sp; return vec3(amp * sin(ph), amp * fr * cos(ph) * dir); }
         void main(){
           float t = uTime * uMotion; vec2 uv = vW.xz / uSize;
           // past the edge of the map grid the shelf keeps going, so the shallows fade out instead of stopping on a straight line
           vec2 out2 = max(vec2(0.0), max(-uv, uv - 1.0)) * uSize;
           float d = min(1.0, texture2D(uDist, clamp(uv, 0.5 / uSize, 1.0 - 0.5 / uSize)).r + length(out2) / 22.0 * (0.8 + 0.4 * n(vW.xz * 0.08)));
-          vec2 p = vW.xz;
-          float w1 = 0.5 + 0.25 * sin(p.x * 0.19 + p.y * 0.05 + t * 0.55) + 0.25 * sin(p.y * 0.23 - p.x * 0.07 - t * 0.42);
-          float w2 = 0.5 + 0.25 * sin((p.x + p.y) * 0.31 + t * 0.8) + 0.25 * sin((p.x - p.y) * 0.27 - t * 0.66) * n(p * 0.05);
-          float m = n(p * 0.035 + t * 0.01) * 0.5 + n(p * 0.11 - t * 0.02) * 0.5;
+          vec2 p = vW.xz; float fp = length(fwidth(p));
+          // a swell from the west, a cross sea, and fine wind chop on top
+          vec3 Wv = wv(p, vec2(0.94, 0.34), 0.36, 0.11, 0.85, t, fp) + wv(p, vec2(-0.37, 0.93), 0.53, 0.075, 1.05, t, fp) + wv(p, vec2(0.75, -0.66), 0.91, 0.045, 1.55, t, fp)
+                  + wv(p, vec2(-0.95, -0.31), 1.63, 0.024, 2.2, t, fp) + wv(p, vec2(0.21, 0.98), 2.71, 0.013, 3.0, t, fp) + wv(p, vec2(0.6, 0.8), 4.3, 0.007, 4.1, t, fp);
+          float hw = Wv.x, m = n(p * 0.035 + t * 0.01) * 0.5 + n(p * 0.11 - t * 0.02) * 0.5;
+          // wind ripples: two finer crossing wavelets, faded out before they get finer than the pixels
+          vec3 Rp = wv(p + vec2(sin(p.y * 0.21 + t * 0.3), cos(p.x * 0.17 - t * 0.25)) * 1.4, vec2(0.83, 0.56), 6.1, 0.0045, 5.2, t, fp) + wv(p, vec2(-0.5, 0.87), 8.3, 0.003, 6.3, t, fp);
+          vec2 slope = (Wv.yz + Rp.yz) * 1.25;
+          // calmer water in the shallows, livelier out at sea
+          slope *= 0.45 + 0.55 * smoothstep(0.0, 0.35, d);
+          vec3 N = normalize(vec3(-slope.x, 1.0, -slope.y)), V = normalize(cameraPosition - vW), Hs = normalize(V + uSun);
           vec3 col = mix(uCoast, uShallow, smoothstep(0.0, 0.14, d));
           col = mix(col, uDeep, smoothstep(0.1, 0.55, d));
-          col *= 0.9 + 0.14 * (w1 * 0.6 + w2 * 0.4) + 0.08 * (m - 0.5);
-          float band = 0.5 + 0.5 * sin(d * 80.0 - t * 1.1 + w1 * 2.0);
-          col = mix(col, uFoam, smoothstep(0.86, 1.0, band) * (1.0 - smoothstep(0.012, 0.085, d)) * 0.42);
-          col = mix(col, uFoam, (1.0 - smoothstep(0.0, 0.022, d)) * 0.5);
-          vec3 N = normalize(vec3((w1 - 0.5) * 0.18, 1.0, (w2 - 0.5) * 0.18)), V = normalize(cameraPosition - vW);
-          col += vec3(1.0, 0.88, 0.68) * pow(max(dot(N, normalize(V + uSun)), 0.0), 90.0) * 0.07;
-          col += uShallow * pow(1.0 - max(dot(V, vec3(0, 1, 0)), 0.0), 3.0) * 0.18;
+          col *= 0.95 + hw * 0.55 + 0.08 * (m - 0.5);
+          // sunlight through the shallows: a soft shifting web of caustics
+          float ca = sin(p.x * 1.3 + sin(p.y * 1.1 + t * 0.9) * 1.4 + t * 0.6), cb = sin(p.y * 1.45 + sin(p.x * 0.95 - t * 0.7) * 1.3 - t * 0.5);
+          float cs = pow(1.0 - abs(ca * cb), 5.0) * (1.0 - smoothstep(0.01, 0.17, d)) * (1.0 - smoothstep(0.3, 0.9, fp));
+          col += mix(uShallow, vec3(1.0), 0.5) * cs * 0.16;
+          // the sky in the water at grazing angles
+          float fr = pow(1.0 - max(dot(N, V), 0.0), 4.0);
+          col = mix(col, uFog * 1.08, fr * 0.32);
+          // whitecaps on the crests out at sea
+          float wc = smoothstep(0.21, 0.27, hw + (n(p * 1.3 + t * 0.08) - 0.5) * 0.08) * smoothstep(0.4, 0.75, d) * (1.0 - smoothstep(0.05, 0.16, fp));
+          col = mix(col, uFoam, wc * 0.18);
+          // foam rolling in to every shore, and a bright line where the water meets the sand
+          float band = 0.5 + 0.5 * sin(d * 80.0 + t * 1.2 + hw * 12.0);
+          col = mix(col, uFoam, smoothstep(0.82, 1.0, band) * (1.0 - smoothstep(0.012, 0.085, d)) * 0.5);
+          col = mix(col, uFoam, (1.0 - smoothstep(0.0, 0.022, d)) * 0.55);
+          // the sun on the water: a broad sheen, a hot glint, and glitter that twinkles on the ripples
+          float sp = max(dot(N, Hs), 0.0);
+          col += vec3(1.0, 0.9, 0.72) * (pow(sp, 90.0) * 0.1 + pow(sp, 600.0) * 0.75);
+          vec2 gq = p * 1.25 + vec2(t * 0.05, 0.0), gc = floor(gq); float gh = h(gc), tw = max(0.0, sin(t * 2.6 + gh * 63.0));
+          float gl = step(0.9, gh) * pow(tw, 10.0) * (1.0 - smoothstep(0.12, 0.3, length(fract(gq) - 0.5 + (vec2(h(gc + 7.0), h(gc + 3.0)) - 0.5) * 0.4)))
+                   * (0.3 + 1.8 * pow(sp, 14.0)) * (1.0 - smoothstep(0.18, 0.55, fp)) * smoothstep(0.08, 0.3, d);
+          col += vec3(1.0, 0.95, 0.85) * gl * 0.55;
           gl_FragColor = vec4(mix(col, uFog, smoothstep(uFogNear, uFogFar, length(cameraPosition - vW))), 1.0);
           #include <tonemapping_fragment>
           #include <encodings_fragment>
@@ -576,9 +646,9 @@ const V3 = (() => {
     t.mk.clear();
     const gb = new GB();
     if (v.o < 0) {
-      const d = new T.Mesh(geo.disc, discMats(v.num)); d.castShadow = d.receiveShadow = true; const r = Math.max(0.7, Math.min(1.6, Math.sqrt(I.n) * 0.15)) * Math.min(1.3, ms / 2.4);
+      const d = new T.Mesh(geo.disc, discMats(v.num)); d.castShadow = d.receiveShadow = true; const r = 0.72 * Math.min(1.3, ms / 2.4); // the same size in every province
       d.position.set(ax, top + 0.1, az); d.scale.set(r, 1, r); t.mk.add(d);
-      const tk = sprite(tokenTex(v.num), 0.032 * t.tz); tk.position.set(ax, top + 0.9 + r * 0.25, az); t.mk.add(tk);
+      const tk = sprite(tokenTex(v.num), TOK_H); tk.position.set(ax, top + 0.9 + r * 0.25, az); t.mk.add(tk);
     } else {
       const f = S.f[v.o], cap = isCap(i), key = isKey(i), R = rng(seed + 11);
       // houses: a village, a walled town for a capital
@@ -603,9 +673,9 @@ const V3 = (() => {
       // the garrison: one figure per army, up to five; the shield badge gives the exact count
       const n = Math.min(v.a, 5), fx0 = ax + (cap ? 0.05 : 0.15) * s, fz0 = az + (cap ? 1.15 : 0.72) * s;
       for (let k = 0; k < n; k++) { const row = k < 3 ? 0 : 1, col = row ? k - 3 : k, cnt = row ? n - 3 : Math.min(3, n); soldier(gb, fx0 + (col - (cnt - 1) / 2) * 0.2 * s, top, fz0 + row * 0.2 * s, s, f.col, f.dk, seed + k); }
-      const b = sprite(badgeTex(v.a, f.col, f.dk), 0.05 * Math.max(0.85, t.tz)); b.position.set(ax + 0.62 * s, top + 0.9 * s, az + 0.7 * s); b.renderOrder = 7; t.mk.add(b); t.badge = b;
+      const b = sprite(badgeTex(v.a, f.col, f.dk), TOK_H * 112 / 96 * 1.08); b.position.set(ax + 0.62 * s, top + 0.9 * s, az + 0.7 * s); b.renderOrder = 7; t.mk.add(b); t.badge = b;
       if (v.un > 0 && !showKnow) { const g = new T.Group(); g.add(new T.Mesh(geo.flame, MAT.fl1), new T.Mesh(geo.flame2, MAT.fl2)); g.position.set(ax + 0.42 * s, top, az - 0.05 * s); g.scale.setScalar(s * 0.42); g.userData.flame = R() * 6; t.mk.add(g); }
-      if (showNums) { const tk = sprite(tokenTex(v.num), 0.024); tk.position.set(ax - 0.75 * s, top + 0.55 * s, az + 0.7 * s); t.mk.add(tk); }
+      if (showNums) { const tk = sprite(tokenTex(v.num), TOK_H * 0.86); tk.position.set(ax - 0.75 * s, top + 0.55 * s, az + 0.7 * s); t.mk.add(tk); }
     }
     if (t.dyn.geometry) t.dyn.geometry.dispose();
     t.dyn.geometry = gb.empty ? new T.BufferGeometry() : gb.build();
@@ -656,7 +726,7 @@ const V3 = (() => {
       const v = i + 1, ht = 1.15 + (P[i].h ? 0.32 : 0) + h2(i, 7, 3) * 0.08, top = ht + 0.2;
       const loops = traceLoops((x, y) => G[y * W + x] === v);
       const g = slab(loops, ht, 0.09);
-      const topM = new T.MeshStandardMaterial({ color: C('#ffffff'), map: terrainTex, roughness: 0.93, metalness: 0 }), side = new T.MeshStandardMaterial({ color: C('#7a6446'), roughness: 0.95 });
+      const topM = groundDetail(new T.MeshStandardMaterial({ color: C('#ffffff'), map: terrainTex, roughness: 0.93, metalness: 0 })), side = new T.MeshStandardMaterial({ color: C('#7a6446'), roughness: 0.95 });
       const mesh = new T.Mesh(g, [topM, side]); mesh.castShadow = mesh.receiveShadow = true; mesh.userData.p = i;
       const rg = ribbon(loops, v, top + 0.025, 0.3, 0.86), rbm = new T.MeshBasicMaterial({ color: C('#f1e4c4'), transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 });
       const rb = new T.Mesh(rg, rbm); rb.renderOrder = 2; mesh.add(rb);
@@ -676,7 +746,7 @@ const V3 = (() => {
     fkeep = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (keepF(x, y)) fkeep[y * W + x] = 1;
     const fl = traceLoops((x, y) => fkeep[y * W + x] === 1);
     if (fl.length) {
-      const fm = new T.Mesh(slab(fl, 0.3, 0.05, 0.18), [new T.MeshStandardMaterial({ map: terrainTex, roughness: 1, color: C('#d9d6cc') }), new T.MeshStandardMaterial({ color: lin('#6d6656'), roughness: 1 })]);
+      const fm = new T.Mesh(slab(fl, 0.3, 0.05, 0.18), [groundDetail(new T.MeshStandardMaterial({ map: terrainTex, roughness: 1, color: C('#d9d6cc') }), 0.6), new T.MeshStandardMaterial({ color: lin('#6d6656'), roughness: 1 })]);
       fm.receiveShadow = true; fm.userData.p = -1; root.add(fm); foreignMesh = fm;
     } else foreignMesh = null;
     root.add(water());
@@ -707,6 +777,7 @@ const V3 = (() => {
   }
   function applyViewFlags() {
     const pol = st.view === 'political' || showKnow;
+    U_DETK.value = pol ? 0.45 : 1;
     for (const t of tiles) { if (t.deco) t.deco.visible = !pol; }
     for (const s of ships) s.m.visible = !pol;
   }

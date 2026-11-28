@@ -558,28 +558,59 @@ function renderTitle() {
     <p class="tfoot mut small" id="musicHint"${MUSIC.debug().unlocked || !CFG.music ? ' hidden' : ''}>${uic('sound', 14)} Click anywhere or press a key to start the music. Browsers keep pages silent until then.</p>
   </div>`;
 }
-// the title background: a faint graticule and compass rose in gold on jade, drawn once
+// the title background: a living chart. A jade sea chart with a gold compass rose whose rings turn slowly, a needle that
+// sways, light drifting across, swells rolling under it, a ship's course being sailed and stars glinting on the graticule.
+// Every layer is its own element, moved only by CSS transform and opacity, so the browser composites it without repainting.
 let TITLE_CHART = '';
 function titleChart() {
   if (TITLE_CHART) return TITLE_CHART;
-  const cx = 1180, cy = 470, L = [];
+  const VW = 1600, VH = 940, cx = 1180, cy = 470, L = [];
   for (let i = 1; i <= 9; i++) L.push(`<path d="M ${-200 + i * 190} -40 Q ${cx + (i * 190 - 200 - cx) * 0.55} ${cy} ${-200 + i * 190} 980" />`);
   for (let j = 1; j <= 6; j++) L.push(`<path d="M -40 ${j * 140 - 30} Q ${cx} ${cy + (j * 140 - 30 - cy) * 0.6} 1640 ${j * 140 - 30}" />`);
-  const pts = (r1, r2, k, rot = 0) => Array.from({ length: k * 2 }, (_, i) => { const a = rot + i * Math.PI / k - Math.PI / 2, r = i % 2 ? r2 : r1; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
-  const ticks = Array.from({ length: 72 }, (_, i) => { const a = i * Math.PI / 36, r1 = i % 6 ? 292 : 280; return `<line x1="${(cx + r1 * Math.cos(a)).toFixed(1)}" y1="${(cy + r1 * Math.sin(a)).toFixed(1)}" x2="${(cx + 300 * Math.cos(a)).toFixed(1)}" y2="${(cy + 300 * Math.sin(a)).toFixed(1)}" />`; }).join('');
-  TITLE_CHART = `<svg viewBox="0 0 1600 940" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
-    <defs><radialGradient id="tglow" cx="72%" cy="48%" r="70%"><stop offset="0" stop-color="#14503f"/><stop offset=".55" stop-color="#0b2f25"/><stop offset="1" stop-color="#04140f"/></radialGradient></defs>
-    <rect width="1600" height="940" fill="url(#tglow)"/>
-    <g fill="none" stroke="#e6c983" stroke-opacity=".07" stroke-width="1.2">${L.join('')}</g>
-    <g fill="none" stroke="#c9a65b" stroke-opacity=".22" stroke-width="1.3">
-      <circle cx="${cx}" cy="${cy}" r="300"/><circle cx="${cx}" cy="${cy}" r="272"/><circle cx="${cx}" cy="${cy}" r="120"/><circle cx="${cx}" cy="${cy}" r="430" stroke-opacity=".1"/>${ticks}
-      <polygon points="${pts(250, 34, 4)}"/><polygon points="${pts(170, 26, 4, Math.PI / 4)}" stroke-opacity=".16"/>
-    </g>
-    <polygon points="${pts(250, 34, 4)}" fill="#c9a65b" fill-opacity=".05"/>
-    <text x="${cx}" y="${cy - 318}" text-anchor="middle" fill="#c9a65b" fill-opacity=".35" font-family="Cinzel, serif" font-size="26" letter-spacing="4">N</text>
-  </svg>`;
+  // a compass layer is a square svg centred on the rose; R is its half-size in chart units
+  const R = 450, pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+  const box = (r = R) => `left:${pct(cx - r, VW)};top:${pct(cy - r, VH)};width:${pct(2 * r, VW)};height:${pct(2 * r, VH)}`;
+  const pts = (r1, r2, k, rot = 0) => Array.from({ length: k * 2 }, (_, i) => { const a = rot + i * Math.PI / k - Math.PI / 2, r = i % 2 ? r2 : r1; return `${(R + r * Math.cos(a)).toFixed(1)},${(R + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  const ring = (n, r1, r2, every, rlong) => Array.from({ length: n }, (_, i) => { const a = i * Math.PI * 2 / n, ri = i % every ? r1 : rlong; return `<line x1="${(R + ri * Math.cos(a)).toFixed(1)}" y1="${(R + ri * Math.sin(a)).toFixed(1)}" x2="${(R + r2 * Math.cos(a)).toFixed(1)}" y2="${(R + r2 * Math.sin(a)).toFixed(1)}" />`; }).join('');
+  const sq = inner => `<svg viewBox="0 0 ${2 * R} ${2 * R}" width="100%" height="100%">${inner}</svg>`;
+  // the four cardinal letters ride on the outer ring
+  const card = ['N', 'E', 'S', 'W'].map((c, i) => { const a = i * Math.PI / 2 - Math.PI / 2, x = R + 336 * Math.cos(a), y = R + 336 * Math.sin(a) + 9; return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" transform="rotate(${i * 90} ${x.toFixed(1)} ${(y - 9).toFixed(1)})">${c}</text>`; }).join('');
+  // swells: one period of a gentle wave, repeated across twice the width, so sliding it by half loops seamlessly
+  const swell = (y, amp, per, n) => { let d = `M 0 ${y}`; for (let k = 0; k < n * 2; k++) { const x = k * per; d += ` C ${x + per * 0.25} ${y - amp} ${x + per * 0.25} ${y - amp} ${x + per * 0.5} ${y} S ${x + per * 0.75} ${y + amp} ${x + per} ${y}`; } return d; };
+  const waves = (n, per, rows) => `<svg viewBox="0 0 ${per * n * 2} 200" preserveAspectRatio="none" width="100%" height="100%"><g fill="none" stroke="#e6c983" stroke-linecap="round">${rows.map(([y, a, o, w]) => `<path d="${swell(y, a, per, n)}" stroke-opacity="${o}" stroke-width="${w}"/>`).join('')}</g></svg>`;
+  // a ship's course across the chart, sailed by a small gold light
+  const course = 'M 120 820 C 420 760 560 600 820 640 S 1180 840 1420 700 S 1560 420 1500 260';
+  const stars = [[375, 268], [565, 395], [755, 168], [945, 545], [1325, 120], [470, 690], [1515, 610], [660, 830]].map(([x, y], i) => `<i class="tstar" style="left:${pct(x, VW)};top:${pct(y, VH)};animation-delay:${(-i * 1.7).toFixed(1)}s"></i>`).join('');
+  TITLE_CHART = `<div class="tstage">
+    <svg class="tbase" viewBox="0 0 ${VW} ${VH}" width="100%" height="100%">
+      <defs><radialGradient id="tglow" cx="72%" cy="48%" r="70%"><stop offset="0" stop-color="#14503f"/><stop offset=".55" stop-color="#0b2f25"/><stop offset="1" stop-color="#04140f"/></radialGradient></defs>
+      <rect width="${VW}" height="${VH}" fill="url(#tglow)"/>
+      <g fill="none" stroke="#e6c983" stroke-opacity=".07" stroke-width="1.2">${L.join('')}</g>
+      <path d="${course}" fill="none" stroke="#e6c983" stroke-opacity=".16" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="430" fill="none" stroke="#c9a65b" stroke-opacity=".1" stroke-width="1.3"/>
+    </svg>
+    <div class="tlayer tlight"></div>
+    <div class="tlayer tsea"><div class="tswell s1">${waves(4, 400, [[60, 9, 0.14, 1.4], [130, 7, 0.1, 1.2]])}</div><div class="tswell s2">${waves(5, 320, [[95, 6, 0.11, 1.2], [170, 5, 0.07, 1]])}</div></div>
+    <div class="tlayer tcloud c1"></div><div class="tlayer tcloud c2"></div>
+    <svg class="tlayer tvoyage" viewBox="0 0 ${VW} ${VH}" width="100%" height="100%"><circle r="4" fill="#f4dc9a"><animateMotion dur="38s" repeatCount="indefinite" path="${course}" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.06;.9;1" dur="38s" repeatCount="indefinite"/></circle><circle r="12" fill="#f4dc9a" opacity=".12"><animateMotion dur="38s" repeatCount="indefinite" path="${course}"/></circle></svg>
+    ${stars}
+    <div class="tlayer trose" style="${box()}">
+      <div class="tglowc"></div>
+      <div class="tring outer">${sq(`<g fill="none" stroke="#c9a65b" stroke-opacity=".24" stroke-width="1.3"><circle cx="${R}" cy="${R}" r="300"/><circle cx="${R}" cy="${R}" r="272"/>${ring(72, 292, 300, 6, 280)}</g><g fill="#c9a65b" fill-opacity=".36" font-family="Cinzel, serif" font-size="24" letter-spacing="3">${card}</g>`)}</div>
+      <div class="tring inner">${sq(`<g fill="none" stroke="#c9a65b" stroke-opacity=".2" stroke-width="1.1"><circle cx="${R}" cy="${R}" r="120"/><circle cx="${R}" cy="${R}" r="206" stroke-dasharray="1 7"/>${ring(32, 114, 120, 4, 108)}</g>`)}</div>
+      <div class="tring star">${sq(`<polygon points="${pts(170, 26, 4, Math.PI / 4)}" fill="none" stroke="#c9a65b" stroke-opacity=".16" stroke-width="1.3"/><polygon points="${pts(250, 34, 4)}" fill="#c9a65b" fill-opacity=".05" stroke="#c9a65b" stroke-opacity=".24" stroke-width="1.3"/>`)}</div>
+      <div class="tring needle">${sq(`<polygon points="${R},${R - 236} ${R + 13},${R} ${R},${R + 18} ${R - 13},${R}" fill="#e6c983" fill-opacity=".28"/><polygon points="${R},${R + 236} ${R + 13},${R} ${R - 13},${R}" fill="#c9a65b" fill-opacity=".1"/><circle cx="${R}" cy="${R}" r="7" fill="#e6c983" fill-opacity=".45"/>`)}</div>
+    </div>
+  </div>`;
   return TITLE_CHART;
 }
+// a little parallax: the chart's layers lean away from the pointer, as if the light were moving over a real map
+let TITLE_PX = 0;
+function titleParallax(e) {
+  if (TITLE_PX || document.documentElement.classList.contains('reduce')) return;
+  TITLE_PX = requestAnimationFrame(() => { TITLE_PX = 0; const st = document.querySelector('#title .tstage'); if (!st) return; st.style.setProperty('--px', (e.clientX / innerWidth - 0.5).toFixed(3)); st.style.setProperty('--py', (e.clientY / innerHeight - 0.5).toFixed(3)); });
+}
+document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !document.getElementById('title').hidden) titleParallax(e); }, { passive: true });
 let TITLE_PREVIEW = true;
 function showTitle() { renderTitle(); $('#title').hidden = false; }
 // ---------- setup screen ----------

@@ -1,5 +1,16 @@
 # Changelog
 
+## Living title page and a finer 3D board (28 November 2026)
+
+### Fixed
+- **Campaign banner:** the "Choose your campaign" banner cut off the top of Turkey's painting, including the turbaned man's head. Every campaign title painting now has a `focus` point in its `meta.json`, so the banner crops around the main subject (`fitFocus()` in `js/artwork.js`).
+
+### Changed
+- **Main menu:** the jade chart now moves, gently. The compass rose's rings turn slowly in opposite directions, the needle sways, the star breathes, a warm light drifts across the chart, swells roll along its foot, sea mist drifts past, a small gold light sails a dotted course and stars glint on the graticule. The layers also lean a little away from the mouse. Every layer moves by CSS transform and opacity only, so the page stays light, and it all stops under reduced motion.
+- **3D board, numbers and shields:** every number token and army shield is now the same small size on screen, whatever the size of the province (`TOK_H` in `js/world3d.js`). Bursa's shield no longer hides Yalova. The number discs on unclaimed land are one size too.
+- **3D board, land:** the painted ground has a fine tiling detail of grain, tufts and pebbles at two scales, mixed by world position, with subtle dry and lush patches. Its slope tilts the lighting, so the grain catches the sun (`groundDetail()` in `js/world3d.js`). It is softer in the political view.
+- **3D board, sea:** the water is now built from six travelling waves plus fine wind ripples, each fading out before it gets finer than a pixel. It has a sharp sun glint, glitter that twinkles on the ripples, sky reflection at low angles, caustics in the shallows, rare whitecaps when you zoom in, and foam that rolls in towards the shore.
+
 ## Title, music and map polish (28 November 2026)
 
 ### Changed
