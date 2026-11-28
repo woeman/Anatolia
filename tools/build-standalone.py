@@ -26,6 +26,8 @@ def inline_css(rel):
     return re.sub(r'url\((["\']?)([^)"\']+\.woff2)\1\)', lambda m: 'url(%s)' % data_url(os.path.join(base, m.group(2))), css)
 
 def inline_assets(js):
+    # the single file uses each image's main src only: a srcset would embed the same painting a second time
+    js = re.sub(r'"srcset": "assets/[^"]*"', '"srcset": ""', js)
     # every 'assets/....webp' path in the scripts (manifest src, srcset and portraits) becomes a data URL
     js = re.sub(r'assets/[\w./-]+\.webp', lambda m: data_url(m.group(0)), js)
     # the soundtrack: each music file is named once, in js/music.js, so each is embedded exactly once
