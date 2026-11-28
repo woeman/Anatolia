@@ -67,7 +67,9 @@ const MUSIC = (() => {
     voices.push(v);
     // never more than one piece fading out alongside the new one
     for (const o of voices.slice(0, -2)) stopVoice(o);
-    if (unlocked && !document.hidden) el.play().catch(() => { });
+    // try straight away: a browser that allows autoplay (or has seen this page before) starts the menu music on the
+    // very first screen; one that refuses waits for the first click or key press below
+    if (!document.hidden) el.play().then(() => { if (!unlocked) { unlocked = true; hint(); } }).catch(() => { });
     startFades();
   }
   // switch to a cue; a cue already playing is left alone
@@ -106,11 +108,11 @@ const MUSIC = (() => {
     for (const v of voices) try { v.el.volume = level(v); } catch (e) { }
     if (!cue || !voices.length) { cue = null; update(); }
   }
-  const unlock = () => { if (unlocked) return; unlocked = true; for (const v of voices) v.el.play().catch(() => { }); update(); };
-  addEventListener('pointerdown', unlock, { capture: true });
-  addEventListener('keydown', unlock, { capture: true });
+  const hint = () => { const h = document.getElementById('musicHint'); if (h) h.hidden = true; };
+  const unlock = () => { if (unlocked) return; unlocked = true; hint(); for (const v of voices) v.el.play().catch(() => { }); update(); };
+  for (const ev of ['pointerdown', 'pointerup', 'keydown', 'touchend', 'click']) addEventListener(ev, unlock, { capture: true });
   document.addEventListener('visibilitychange', () => { for (const v of voices) { if (document.hidden) v.el.pause(); else if (unlocked) v.el.play().catch(() => { }); } });
-  setInterval(update, 1000);
+  setInterval(update, 1000); setTimeout(update, 0); // first try as soon as the menu is on screen
 
   const nowPlaying = () => { const v = voices.find(x => x.to === 1); return v ? MUSIC_TRACKS[v.id].title : ''; };
   const debug = () => ({ cue, set, unlocked, warUntil, voices: voices.map(v => ({ id: v.id, cue: v.cue, fade: +v.fade.toFixed(2), to: v.to, vol: +v.el.volume.toFixed(3), paused: v.el.paused, t: +v.el.currentTime.toFixed(1) })), bad: [...bad], history: history.slice() });

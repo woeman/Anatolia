@@ -30,7 +30,7 @@ async function startCampaign(map = 'tur', extra = {}) {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await newPage(b);
   await test('Page loads with no script errors', async () => { await page.goto(URL); await page.waitForTimeout(3000); await ev(() => { scholarOn = false; }); }); // Scholar is tested on its own below
-  await test('Title screen shows, with the Turkey painting', async () => { const r = await ev(() => ({ vis: !$('#title').hidden, img: !!$('#title img.scene'), loaded: [...document.querySelectorAll('#title img')].every(i => i.complete && i.naturalWidth > 0) })); if (!r.vis || !r.img || !r.loaded) throw Error(JSON.stringify(r)); await page.screenshot({ path: OUT + '/01-title.png' }); });
+  await test('Title screen shows, on the neutral chart background', async () => { const r = await ev(() => ({ vis: !$('#title').hidden, chart: !!$('#title .tart.neutral svg'), noPainting: !$('#title img') })); if (!r.vis || !r.chart || !r.noPainting) throw Error(JSON.stringify(r)); await page.screenshot({ path: OUT + '/01-title.png' }); });
   await test('3D board is on by default where WebGL exists', async () => { const r = await ev(() => ({ ok: V3.ok, on: V3.on })); if (!r.ok) return { skip: 'No WebGL in this browser' }; if (!r.on) throw Error('3D off'); });
   await test('Setup screen: portraits on matching council cards, Ottoman art for the Ottomans', async () => {
     await page.click('#title [data-act=newgame]'); await page.waitForTimeout(600);
@@ -114,6 +114,16 @@ async function startCampaign(map = 'tur', extra = {}) {
     await page.click('#title [data-act=resume]'); await page.waitForTimeout(800);
     const r1 = await ev(() => ({ round: S.round, own: S.pv.map(v => v.o).join() })); if (r1.round !== r0.round || r1.own !== r0.own) throw Error('mismatch');
   });
+  await test('Erase saved progress asks first, then starts fresh', async () => {
+    await ev(() => { save(); showTitle(); });
+    await page.click('#title [data-act=erase]'); if (await ev(() => $('#confirmErase').hidden)) throw Error('no confirm');
+    await page.click('[data-act=eraseno]'); if (!(await ev(() => !!localStorage.getItem(SAVE)))) throw Error('kept save was erased');
+    await page.click('#title [data-act=erase]'); await page.click('[data-act=eraseyes]'); await page.waitForTimeout(300);
+    const r = await ev(() => ({ save: localStorage.getItem(SAVE), resume: !!$('#title [data-act=resume], #title [data-act=tclose]'), preview: TITLE_PREVIEW }));
+    if (r.save || r.resume || !r.preview) throw Error(JSON.stringify(r));
+    await page.reload(); await page.waitForTimeout(3000); if (await ev(() => !!$('#title [data-act=resume]'))) throw Error('Continue after reload');
+    await ev(() => { $('#title').hidden = true; }); await startCampaign('tur'); await ev(() => save());
+  });
   await test('Original save format is read unchanged (same storage key)', async () => { const k = await ev(() => SAVE); if (k !== 'anatolia81.v1') throw Error(k); });
   await test('Political view and back', async () => { await page.click('#tView'); await page.waitForTimeout(1200); await page.screenshot({ path: OUT + '/10-political.png' }); await page.click('#tView'); });
   await test('Zoom extremes keep labels and picking working', async () => {
@@ -151,7 +161,7 @@ async function startCampaign(map = 'tur', extra = {}) {
     await page.click('#quiz .qopts button'); await page.waitForTimeout(300);
   });
   await test('Image fallback: a missing painting is replaced by drawn art', async () => {
-    const r = await ev(() => { showTitle(); const img = $('#title img.scene'); artFail(img); const ok = !$('#title img.scene') && !!$('#title .tart svg, #title .tart .svgart'); ART_FAILED.clear(); renderTitle(); $('#title').hidden = true; return ok; });
+    const r = await ev(() => { renderSetup(); const img = $('#setupHero img.scene'); artFail(img); const ok = !$('#setupHero img.scene') && !!$('#setupHero .svgart'); ART_FAILED.clear(); renderSetup(); return ok; });
     if (!r) throw Error('no fallback');
   });
   await test('New game asks before abandoning, then shows setup', async () => {

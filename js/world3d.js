@@ -279,8 +279,10 @@ const V3 = (() => {
         float h(vec2 p){ p = mod(p, 289.0); return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
         float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
         void main(){
-          float t = uTime * uMotion; vec2 uv = vW.xz / uSize; float d = 1.0;
-          if (uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) d = texture2D(uDist, uv).r;
+          float t = uTime * uMotion; vec2 uv = vW.xz / uSize;
+          // past the edge of the map grid the shelf keeps going, so the shallows fade out instead of stopping on a straight line
+          vec2 out2 = max(vec2(0.0), max(-uv, uv - 1.0)) * uSize;
+          float d = min(1.0, texture2D(uDist, clamp(uv, 0.5 / uSize, 1.0 - 0.5 / uSize)).r + length(out2) / 22.0 * (0.8 + 0.4 * n(vW.xz * 0.08)));
           vec2 p = vW.xz;
           float w1 = 0.5 + 0.25 * sin(p.x * 0.19 + p.y * 0.05 + t * 0.55) + 0.25 * sin(p.y * 0.23 - p.x * 0.07 - t * 0.42);
           float w2 = 0.5 + 0.25 * sin((p.x + p.y) * 0.31 + t * 0.8) + 0.25 * sin((p.x - p.y) * 0.27 - t * 0.66) * n(p * 0.05);
