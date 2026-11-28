@@ -1,5 +1,17 @@
 # Changelog
 
+## Mountains fixed, and more life in the land (28 November 2026)
+
+### Fixed
+- **3D mountains:** most mountain faces were wound inside out, so the graphics card skipped them. Only dark slivers showed, over grey patches on the ground. Every face now points outwards. The mountains are also built in three rings (a broad foot, a craggy shoulder and the summit), and only the tall peaks get snow.
+
+### Added
+- **More scenery on every province** (`moreLife()` in `js/world3d.js`), in each country's style:
+  - **Shrines:** a domed tomb with a minaret in Turkey, Iraq and Pakistan; a brick pagoda in China; a torii gate and hall in Japan; a white steepled church in the United States; and a stone chapel or Irish round tower in Ireland and Britain.
+  - **Ruins:** colonnades in the dry south, and stone circles in Britain and Ireland.
+  - **Life along the land:** watchtowers, ox carts out on the roads, wells, yurt camps on the steppe and plateau, palm oases in the desert, dry-stone field walls in Britain and Ireland, and grain silos on American farms.
+- All countryside buildings are about 15% larger, so they read better from the default view.
+
 ## A lived-in countryside, national ornament and a landscape title (28 November 2026)
 
 ### Added
