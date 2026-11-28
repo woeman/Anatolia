@@ -42,7 +42,7 @@ function setMap(id) {
   find.innerHTML = `<option value="">Find a ${MAPD.unit}…</option>` + P.map((p, i) => [p.n, i]).sort((a, b) => a[0].localeCompare(b[0])).map(([n, i]) => `<option value="${i}">${esc(n)}</option>`).join('');
   find.setAttribute('aria-label', `Find a ${MAPD.unit}`);
   cv.setAttribute('aria-label', `Flat atlas of ${MAPD.name}'s ${NP} ${MAPD.units}. Use Find to choose one.`);
-  const th = themeOf(id); document.documentElement.style.setProperty('--camp', th.accent); document.documentElement.dataset.campaign = id;
+  const th = themeOf(id); document.documentElement.style.setProperty('--camp', th.accent); document.documentElement.dataset.campaign = id; applyMotifs(id);
   renderHelp(); LBL.build(); MINI.reset();
 }
 function renderHelp() {
@@ -581,6 +581,49 @@ function titleChart() {
   // a ship's course across the chart, sailed by a small gold light
   const course = 'M 120 820 C 420 760 560 600 820 640 S 1180 840 1420 700 S 1560 420 1500 260';
   const stars = [[375, 268], [565, 395], [755, 168], [945, 545], [1325, 120], [470, 690], [1515, 610], [660, 830]].map(([x, y], i) => `<i class="tstar" style="left:${pct(x, VW)};top:${pct(y, VH)};animation-delay:${(-i * 1.7).toFixed(1)}s"></i>`).join('');
+  // the landscape: an engraved vignette along the foot of the chart, far ranges, a hill town, a headland with a lighthouse
+  const LR = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(81);
+  const ridge = (y0, amp, f1, f2, ph) => { const pts = []; for (let x = -20; x <= VW + 20; x += 10) pts.push([x, y0 - amp * (0.55 * Math.sin(x * f1 + ph) + 0.3 * Math.sin(x * f2 + ph * 2.3) + 0.15 * Math.sin(x * f2 * 3.1 + ph)) - amp * 0.4 * Math.max(0, Math.sin(x * f1 * 0.5 + ph * 0.7)) ** 3]); return pts; };
+  const toPath = pts => 'M' + pts.map(p => p[0].toFixed(0) + ' ' + p[1].toFixed(1)).join(' L');
+  const fillPath = pts => toPath(pts) + ` L${VW + 20} ${VH} L-20 ${VH} Z`;
+  // hatching on the shaded (east) slopes, the way an engraver shades a range
+  const hatch = (pts, len, gap, op) => { let d = ''; for (let i = 1; i < pts.length - 1; i++) { const [x, y] = pts[i], dy = pts[i + 1][1] - pts[i - 1][1]; if (dy > 4 && (i % gap) === 0) d += `M${x} ${(y + 4).toFixed(1)} l${(-len * 0.35).toFixed(1)} ${len.toFixed(1)} `; } return `<path d="${d}" stroke="#e6c983" stroke-opacity="${op}" stroke-width="1" fill="none"/>`; };
+  const snow = pts => { let d = ''; for (let i = 2; i < pts.length - 2; i++) { const [x, y] = pts[i]; if (y < pts[i - 2][1] && y < pts[i + 2][1] && y < 545) d += `M${x - 16} ${(y + 14).toFixed(1)} L${x} ${y.toFixed(1)} L${x + 13} ${(y + 12).toFixed(1)} `; } return `<path d="${d}" stroke="#f3e6c2" stroke-opacity=".38" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`; };
+  // a mountain range: pointed peaks of random height and width over a gently rolling base
+  const range = (y0, n, h0, h1, w0, w1, x0 = 560, x1 = VW + 40) => { const pk = Array.from({ length: n }, () => [x0 + LR() * (x1 - x0), h0 + LR() * (h1 - h0), w0 + LR() * (w1 - w0)]); const pts = []; for (let x = -20; x <= VW + 20; x += 8) { let y = 0; for (const [px, ph, pw] of pk) y = Math.max(y, ph * Math.max(0, 1 - Math.abs(x - px) / pw) ** 1.7); pts.push([x, y0 - y - 6 * Math.sin(x * 0.03) - 3 * Math.sin(x * 0.11)]); } return pts; };
+  const far = range(655, 11, 110, 210, 120, 220), far2 = range(700, 14, 45, 105, 90, 160, 420), mid = ridge(740, 26, 0.0031, 0.009, 0.4);
+  const cypress = (x, y, h) => `<path d="M${x} ${y} C${x - h * 0.16} ${y - h * 0.35} ${x - h * 0.1} ${y - h * 0.8} ${x} ${y - h} C${x + h * 0.1} ${y - h * 0.8} ${x + h * 0.16} ${y - h * 0.35} ${x} ${y} Z" fill="#061a14" stroke="#e6c983" stroke-opacity=".22" stroke-width=".8"/>`;
+  const midY = x => { const i = Math.max(0, Math.min(mid.length - 1, Math.round((x + 20) / 10))); return mid[i][1]; };
+  const trees = Array.from({ length: 26 }, () => { const x = Math.round(640 + LR() * 900); return cypress(x, midY(x) + 3, 16 + LR() * 22); }).join('');
+  // a walled hill town: a curtain wall, towers, a domed hall and roofs climbing the slope
+  const tx = 1385, ty = midY(1385) - 8;
+  const town = `<g stroke="#e6c983" stroke-opacity=".42" stroke-width="1.1" fill="#082620">
+    <path d="M${tx - 120} ${ty + 14} Q${tx} ${ty - 34} ${tx + 120} ${ty + 14} Z" stroke-opacity=".2"/>
+    <path d="M${tx - 92} ${ty} V${ty - 22} H${tx + 92} V${ty}"/>
+    ${[-92, -46, 0, 46, 92].map(dx => `<rect x="${tx + dx - 7}" y="${ty - 36}" width="14" height="36"/><path d="M${tx + dx - 9} ${ty - 36} L${tx + dx} ${ty - 50} L${tx + dx + 9} ${ty - 36} Z"/>`).join('')}
+    <rect x="${tx - 26}" y="${ty - 58}" width="52" height="36"/><path d="M${tx - 22} ${ty - 58} A22 22 0 0 1 ${tx + 22} ${ty - 58} Z"/><path d="M${tx} ${ty - 80} V${ty - 90}"/>
+    <rect x="${tx + 34}" y="${ty - 96}" width="9" height="74"/><path d="M${tx + 32} ${ty - 96} L${tx + 38.5} ${ty - 112} L${tx + 45} ${ty - 96} Z"/>
+    ${[-70, -56, 54, 68].map((dx, k) => `<path d="M${tx + dx - 8} ${ty - 22} V${ty - 32 - k % 2 * 4} L${tx + dx} ${ty - 40 - k % 2 * 4} L${tx + dx + 8} ${ty - 32 - k % 2 * 4} V${ty - 22}"/>`).join('')}
+  </g>`;
+  const lights = [[-70, -27], [-56, -30], [54, -30], [68, -27], [-8, -40], [8, -40], [38, -60], [-40, -14], [40, -14]].map(([dx, dy], i) => `<i class="tlamp" style="left:${pct(tx + dx, VW)};top:${pct(ty + dy, VH)};animation-delay:${(-i * 1.3).toFixed(1)}s"></i>`).join('');
+  // a headland with a lighthouse whose beam sweeps the sea
+  const hx = 1540, hy = 790;
+  const head = `<path d="M1460 ${hy + 40} L1468 ${hy + 6} Q1490 ${hy - 16} ${hx} ${hy - 22} Q1590 ${hy - 20} 1640 ${hy - 6} L1640 ${hy + 40} Z" fill="#05170f" stroke="#e6c983" stroke-opacity=".3" stroke-width="1"/>
+    <g stroke="#e6c983" stroke-opacity=".5" stroke-width="1.1" fill="#082620"><path d="M${hx - 9} ${hy - 22} L${hx - 6} ${hy - 76} H${hx + 6} L${hx + 9} ${hy - 22} Z"/><rect x="${hx - 8}" y="${hy - 88}" width="16" height="12"/><path d="M${hx - 9} ${hy - 88} L${hx} ${hy - 98} L${hx + 9} ${hy - 88} Z"/></g>`;
+  const shore = `<path d="M-20 832 L-20 786 Q50 784 120 790 Q180 796 230 812 L250 832 Z" fill="#05170f" stroke="#e6c983" stroke-opacity=".22" stroke-width="1"/>${cypress(50, 788, 44)}${cypress(84, 790, 34)}${cypress(118, 792, 52)}`;
+  const land = (cls, body) => `<svg class="tlayer tland ${cls}" viewBox="0 0 ${VW} ${VH}" width="100%" height="100%">${body}</svg>`;
+  const LAND = `<div class="tlayer tsun"></div>
+    ${land('far', `<defs><linearGradient id="tfar" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#19503f"/><stop offset=".72" stop-color="#0f3a2f"/><stop offset="1" stop-color="#0a2a21"/></linearGradient></defs>
+      <path d="${fillPath(far)}" fill="url(#tfar)"/><path d="${toPath(far)}" fill="none" stroke="#e6c983" stroke-opacity=".34" stroke-width="1.2"/>${hatch(far, 18, 2, 0.16)}${snow(far)}`)}
+    <div class="tlayer tmist m1"></div>
+    ${land('far2', `<path d="${fillPath(far2)}" fill="#12402f"/><path d="${toPath(far2)}" fill="none" stroke="#e6c983" stroke-opacity=".28" stroke-width="1.1"/>${hatch(far2, 11, 3, 0.1)}`)}
+    <div class="tlayer tmist m2"></div>
+    ${land('mid', `<path d="${fillPath(mid)}" fill="#0a2c23"/><path d="${toPath(mid)}" fill="none" stroke="#e6c983" stroke-opacity=".28" stroke-width="1.2"/>${trees}${town}`)}
+    <div class="tlayer tbeam" style="left:${pct(hx, VW)};top:${pct(hy - 82, VH)}"></div>
+    ${land('near', head + shore)}
+    ${lights}
+    <div class="tlayer tbirds"><svg viewBox="0 0 120 40" width="100%" height="100%">${[[10, 22, 1], [34, 12, 0.8], [52, 26, 0.9], [76, 16, 0.7]].map(([x, y, k], i) => `<g class="tbird" style="animation-delay:${(-i * 0.37).toFixed(2)}s;transform-origin:${x}px ${y}px"><path d="M${x - 7 * k} ${y - 2 * k} Q${x - 3 * k} ${y - 5 * k} ${x} ${y} Q${x + 3 * k} ${y - 5 * k} ${x + 7 * k} ${y - 2 * k}" fill="none" stroke="#e6c983" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/></g>`).join('')}</svg></div>
+    <div class="tlayer tship"><svg viewBox="0 0 60 50" width="100%" height="100%"><g stroke="#e6c983" stroke-opacity=".55" stroke-width="1.1" fill="#082620"><path d="M6 38 H54 L48 46 H12 Z"/><path d="M30 38 V6"/><path d="M31 8 Q46 18 31 34 Z"/><path d="M29 12 Q18 22 29 34 Z"/><path d="M30 6 L38 9 L30 11"/></g></svg></div>`;
   TITLE_CHART = `<div class="tstage">
     <svg class="tbase" viewBox="0 0 ${VW} ${VH}" width="100%" height="100%">
       <defs><radialGradient id="tglow" cx="72%" cy="48%" r="70%"><stop offset="0" stop-color="#14503f"/><stop offset=".55" stop-color="#0b2f25"/><stop offset="1" stop-color="#04140f"/></radialGradient></defs>
@@ -589,6 +632,7 @@ function titleChart() {
       <path d="${course}" fill="none" stroke="#e6c983" stroke-opacity=".16" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/>
       <circle cx="${cx}" cy="${cy}" r="430" fill="none" stroke="#c9a65b" stroke-opacity=".1" stroke-width="1.3"/>
     </svg>
+    ${LAND}
     <div class="tlayer tlight"></div>
     <div class="tlayer tsea"><div class="tswell s1">${waves(4, 400, [[60, 9, 0.14, 1.4], [130, 7, 0.1, 1.2]])}</div><div class="tswell s2">${waves(5, 320, [[95, 6, 0.11, 1.2], [170, 5, 0.07, 1]])}</div></div>
     <div class="tlayer tcloud c1"></div><div class="tlayer tcloud c2"></div>

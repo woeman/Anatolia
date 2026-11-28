@@ -1,5 +1,24 @@
 # Changelog
 
+## A lived-in countryside, national ornament and a landscape title (28 November 2026)
+
+### Added
+- **3D countryside** (`countryside()` in `js/world3d.js`): every province now has scenery chosen from its real product and terrain, in the campaign's own building style.
+  - **Castles:** on high ground and in big provinces. They are stone curtain walls with towers and a keep, a castle keep on a stone base in Japan and China, and a timber stockade in the United States.
+  - **Settlements:** villages line the roads and hamlets are scattered across the land. Busy towns get a market or workshop quarter with a chimney. Unclaimed provinces now show a village behind their number, or a small walled town for the important ones.
+  - **Mines and quarries,** by product: pit heads with winding towers, engine houses and spoil heaps; oil derricks and tanks; salt pans; stone quarries with cut blocks and a crane; and a dam for hydropower.
+  - **Farms:** farmsteads with barns, haystacks or rice racks, and windmills where the country builds them (a windpump in America).
+  - **Pastures:** fenced paddocks with sheep or cattle, and a shepherd's house.
+  - **Woods and coast:** lumber camps with log piles in timber country, and fishing harbours with a jetty, moored boats and net huts on the coast.
+- **Roads:** worn tracks are painted on the ground between neighbouring towns, and they stay off mountains and water.
+- **National ornament in the interface** (`js/motifs.js`): each campaign has its own gold line work, drawn in code and inspired by its tradition.
+  - The pieces are a border band, panel corners, a faint background pattern and an emblem.
+  - The designs: Turkey has tulips, saz scrolls and the Seljuk star. Iraq has glazed rosettes and stepped battlements. China has the key fret and auspicious clouds. The United States has Federal stars and a sunburst fan. Japan has seigaiha waves, the hemp leaf and the cherry blossom. Ireland has spirals, knotwork and the triskele. Britain has Gothic arcading, quatrefoils and the double rose. Pakistan has cusped Mughal arches, jali lattice and flowering vines.
+  - Where they appear: under the top bar, on section headings, on panel corners and backgrounds, as the drawer's watermark, on the chronicle, above the map controls and beside the title.
+- **Title landscape:** an engraved vignette along the foot of the chart.
+  - The scene: two mountain ranges with hatching and snow, drifting mist, a low glowing sun, a hill town with cypresses and flickering lamps, and a headland lighthouse whose beam sweeps the sea. Birds fly over and a ship sails past.
+  - Each range is on its own layer, so the pointer parallax gives the scene depth. Everything moves by transform and opacity only, and it all stops under reduced motion.
+
 ## Living title page and a finer 3D board (28 November 2026)
 
 ### Fixed
