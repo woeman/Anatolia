@@ -151,7 +151,7 @@ A first large sound library was generated on 28 November 2026. The candidate lis
 - **State:** all links point to clips in Suno. No generated clip has been copied into `audio/`, selected for release or tested in the game. The candidates have not yet received a human listening review. Review loop seams, transient timing, volume and fit before integration.
 - **Integration:** preserve the current cue logic, level-match music to the existing mix, keep ambience off by default, and retain synthesized fallbacks. The standalone build must be refreshed after chosen files are added.
 
-## 7.. Known bugs and technical limitations
+## 7. Known bugs and technical limitations
 
 - **Testing environment:** everything was tested in headless Chromium on Linux with software WebGL. Nothing was tested on real GPUs, Firefox, Safari, real touch devices or with a screen reader. No frame rates were measured, because software rendering says nothing about real hardware.
 - **Audibility:** the headless browser plays the audio, and the playback position, volume, crossfades and cue changes were all checked, but nobody has listened to it. Check the overall mix by ear on real speakers.
