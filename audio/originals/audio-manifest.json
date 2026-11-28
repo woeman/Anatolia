@@ -1,0 +1,63 @@
+{
+  "project": "Anatolia 81",
+  "release": "Soundtrack Edition checkpoint",
+  "notes": "Original uploaded MP3 audio preserved byte-for-byte. Suggested cue assignments inferred from track titles and prior soundtrack plan. Paths relative to the Anatolia-Audio folder.",
+  "tracks": [
+    {
+      "title": "Crossroads of Anatolia",
+      "source_filename": "Crossroads of Anatolia.mp3",
+      "file": "music/tur-menu.mp3",
+      "cue": "menu",
+      "duration_seconds": 177.86,
+      "bytes": 4177718
+    },
+    {
+      "title": "Caravan Routes",
+      "source_filename": "Caravan Routes.mp3",
+      "file": "music/tur-peace.mp3",
+      "cue": "peace",
+      "duration_seconds": 143.64,
+      "bytes": 3417427
+    },
+    {
+      "title": "Anatolian Dawn",
+      "source_filename": "Anatolian Dawn.mp3",
+      "file": "music/tur-peace-02.mp3",
+      "cue": "peace",
+      "duration_seconds": 192.84,
+      "bytes": 4421347
+    },
+    {
+      "title": "Candlelit Academies",
+      "source_filename": "Candlelit Academies.mp3",
+      "file": "music/tur-peace-03.mp3",
+      "cue": "peace",
+      "duration_seconds": 201.74,
+      "bytes": 4665106
+    },
+    {
+      "title": "Imperial Advance",
+      "source_filename": "Imperial Advance.mp3",
+      "file": "music/tur-war.mp3",
+      "cue": "war",
+      "duration_seconds": 144.96,
+      "bytes": 3380398
+    },
+    {
+      "title": "The Anatolian Triumph",
+      "source_filename": "The Anatolian Triumph.mp3",
+      "file": "music/tur-victory.mp3",
+      "cue": "victory",
+      "duration_seconds": 159.55,
+      "bytes": 3766181
+    },
+    {
+      "title": "The Last Banner",
+      "source_filename": "The Last Banner.mp3",
+      "file": "music/tur-defeat.mp3",
+      "cue": "defeat",
+      "duration_seconds": 183.62,
+      "bytes": 4166032
+    }
+  ]
+}

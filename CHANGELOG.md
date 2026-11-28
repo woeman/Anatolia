@@ -1,0 +1,149 @@
+# Changelog
+
+## Soundtrack Edition (28 November 2026)
+
+The development checkpoint is recorded in `DEVELOPMENT-CHECKPOINT.md`, and the previous build is backed up in project files › `Anatolia-81-backups/`. Rules, maps, saves, artwork and every existing feature are unchanged, and the engine fingerprint still matches the original.
+
+### New
+- **The soundtrack** (`js/music.js`): seven original pieces.
+  - Menu music plays on the main menu, campaign setup and introduction.
+  - Three peace pieces rotate, never repeating the one just played.
+  - War music plays when your house fights. It is held for two rounds after the last battle and never restarted by further battles.
+  - Victory and defeat pieces play once on the result screen.
+  - Every change is a 3-second crossfade, with at most two pieces at once.
+  - The music starts on the first click or key press, pauses while the tab is hidden, and skips missing files quietly.
+- **Loudness matching:** each piece was measured with ffmpeg's EBU R128 filter and given a gain correction to about −17 LUFS.
+- **Settings › Motion and sound:**
+  - a soundtrack on/off toggle;
+  - a music volume slider, separate from the effects volume (default 0.35);
+  - the title of the piece now playing.
+  The M key mutes or unmutes the music anywhere. These preferences are saved with the existing settings.
+- **Campaign soundtracks:** they can be added later as `MUSIC_SETS.<map id>`. Until then every campaign uses the shared soundtrack.
+- **Encoding:** `audio/music/` holds the pieces at 128 kbps stereo MP3 (19 MB, down from 27 MB). The supplied files are kept unchanged in `audio/originals/`.
+- **Standalone build:** `tools/build-standalone.py` now embeds the soundtrack, each piece once, and writes `dist/Anatolia-81-Soundtrack-Edition.html`. This replaces `Anatolia-81-enhanced-standalone.html`.
+- **Tests:** `tests/music-tests.js` adds 15 soundtrack checks, including offline playback from the standalone.
+
+### Changed
+- The Settings "Volume" slider is now labelled "Effects volume".
+
+## Phase III, part 1: artwork architecture (28 November 2026)
+
+A backup of the Phase II build is in project files › `Anatolia-81-backups/`. Rules, maps, saves, AI and online play are unchanged: `js/maps.js` and `js/engine.js` are still byte copies of the original, and the engine fingerprint still matches.
+
+### Verified counts (from the game data, `node tools/census.js`)
+
+8 campaigns, 224 council roster entries, 184 unique historical characters (16 sit on councils in more than one campaign), 64 houses, 32 events (4 kinds per campaign), 18 research discoveries, 3 resources. Three characters have painted portraits (Adam Smith, Alexander the Great, Epictetus), and only the Turkey campaign and the Ottoman house have paintings. This matches the brief's figures.
+
+### New
+- Stable ids for every subject: characters by name slug (one id per person across campaigns), houses by house id, campaigns by map id, events as `<map>-<kind>`, research by tech id, resources as food, materials and gold.
+- `tools/scan-artwork.js`: finds artwork in `assets/<kind>/<id>/`, validates names against the game data, and writes the runtime registry, the master manifest (`assets/manifest.json`) and `ARTWORK-COVERAGE.md`. Each subject is marked final, concept or fallback. `--check` fails on misspelt folders or file names.
+- `js/artwork.js`: the resolver. Lookups are by exact id only, so a character without a portrait always gets their own drawn emblem. Optional campaign variants live in `assets/<kind>/<id>/<campaign>/`.
+- Drawn fallbacks are marked `data-art="fallback"` with a tooltip saying no painting exists yet. A file that fails to load falls back the same way and is listed in Settings.
+- Settings › Artwork: counts of final, concept and drawn art per kind, and a list of what is still drawn.
+- Hooks for art that doesn't exist yet: campaign victory and defeat paintings on the result screen, event pictures, research pictures in the discovery announcement, and painted resource icons. Each is used as soon as a file is dropped in.
+- `ARTWORK-SPEC.md`, the artist delivery guide.
+- `tests/artwork-pipeline.js`: drops test files into a copy of the build and checks the scanner and resolver.
+
+### Changed
+- Portraits are no longer limited to the Turkey campaign. Adam Smith's portrait now also appears in Iraq, China, Japan, the UK and Pakistan, and Alexander's in Iraq. The three concept portraits were painted with an Ottoman Istanbul background; their meta.json notes that a neutral final portrait can replace them, with these kept as the Turkey variant.
+- Assets moved from `assets/art` and `assets/portraits` into the per-subject layout. `js/assets.js` is replaced by `js/artwork-spec.js`, `js/artwork-registry.js` and `js/artwork.js`.
+
+### Fixed
+- `tests/browser-tests.js` in the Phase II delivery would not run: a comment added in the last minimap fix swallowed the rest of that line, a syntax error. The minimap fix itself had been checked on its own. Fixed, and the whole suite re-run (see TEST-REPORT.md).
+
+## Enhanced edition 1.0 (27 November 2026)
+
+Built from `Anatolia 81 (4).html`, which is kept byte for byte in `original/`.
+
+### Unchanged on purpose
+- **Rules and content:**
+  - rules, turn order, costs, combat, unrest, events, research, diplomacy, trade and scoring;
+  - all 8 campaigns, with their real province geometry and adjacency;
+  - houses, councils, bot AI, Scholar mode, the configurable rules, online play and the save format.
+- **Code:** `js/maps.js` and `js/engine.js` are the original code, copied verbatim. The regression harness gives the same fingerprint for the original and for this build across 48 bot campaigns.
+- **The flat atlas:** the original 2D grid board is still there, restyled. Both boards select the same territory.
+
+### New: the living world (3D board)
+- **Ground:** each campaign gets painted ground from its own theme.
+  - Biomes follow the regions, for example the Marmara's green, the Aegean's olive groves, the Anatolian steppe, the forested Black Sea, the eastern highlands and the arid south-east.
+  - Hillshading, woodland, field patterns, orchards, vineyards, rice paddies, tea terraces, flower fields, beaches and quarries are chosen from each territory's real product.
+- **Scenery:**
+  - Mountain ranges stand only in the provinces the original marks as highland.
+  - Hills, mixed woods, orchards, rocks and grazing sheep fill the land.
+  - All of it is procedural, merged into a few meshes per territory, and coloured per vertex.
+- **Water:**
+  - animated water with depth shading and surf on the coasts;
+  - sailing ships on the open sea;
+  - sea crossings drawn as dotted arcs.
+  - Neighbouring countries are drawn as low, muted land that thins into the sea.
+- **Ownership:** a house shows its land with a coloured border ribbon, flags, shields and a light tint, and no longer paints over the terrain. The political view (P) switches to full house colours.
+- **Visible state:**
+  - **Villages and capitals:** villages grow with the garrison. Capitals are walled, with towers and banners.
+  - **Key territories:** each carries the campaign's landmark, for example a domed mosque, a ziggurat, a pagoda, a capitol or a spire.
+  - **Markets** appear as bazaar stalls.
+  - **Armies:**
+    - up to five soldiers stand in each territory;
+    - a shield badge shows the exact count;
+    - fire and smoke mark unsettled land;
+    - dice discs sit on empty territory.
+- **Feedback:**
+  - each territory that pays out on a roll gets a rising "+n" icon and a ring of light;
+  - conquest gets a burst and a bounce;
+  - legal moves pulse in green (settle), red (attack) and blue (march);
+  - the selected territory lifts and glows gold.
+- **Labels:** names are placed by priority (selected, hovered, capitals, key territories, then by size), shown in more detail as you zoom, and never overlap.
+- **Rendering:**
+  - picking uses the actual meshes;
+  - the board rebuilds itself after a lost WebGL context, or falls back to the flat atlas.
+
+### New: interface
+- **Layout:** the map fills the screen. Over it sit:
+  - a top resource bar showing stores and next turn's tribute (computed with the game's own tribute rule), plus Innovation, Influence and score;
+  - a command rail with a drawer for House, Research, Diplomacy, Standings, Scholar, Online and Help;
+  - a territory inspector;
+  - recent events;
+  - a portrait strip for your council;
+  - a minimap with the view box (click it to move the view);
+  - the map controls;
+  - a large End turn control with the dice.
+- **Disabled actions:** every disabled action shows why, for example "Need 1 Gold", "Wait for your turn" or "No army is ready here".
+- **Screens:**
+  - a title screen with the Turkey painting;
+  - a restyled campaign setup with art for houses and councillors;
+  - a campaign introduction with your council;
+  - result screens with art and fanfare.
+- **Look:** jade, burgundy, gold and parchment colours, Cinzel titles, Alegreya Sans body text, and gold-cornered panels.
+- **Accessibility:**
+  - keyboard shortcuts;
+  - visible focus and ARIA labels;
+  - a reduced-motion setting, which follows the system by default;
+  - layouts for laptop, desktop and phone (a bottom sheet for the inspector and a bottom tab bar).
+
+### New: art
+- **Paintings:** the title splash and the Ottoman court painting are converted to WebP at 1024 and 1920 wide.
+- **Portraits:** Adam Smith, Alexander the Great and Epictetus are cut from the council sheet as round avatars and 4:3 cards, with the painted titles and captions left out.
+- **Where art appears:** each portrait appears wherever that person sits on a council in the Turkey campaign. Because the paintings have Ottoman scenery behind the sitters, other campaigns keep the drawn emblems and show no Ottoman imagery.
+- **Manifest:** every image is listed in `js/assets.js` and `assets/manifest.json` with its source and a drawn fallback. A missing file is replaced by the fallback, never a broken image.
+- **Files:** all assets are local (the fonts are bundled). The six concept PNGs are kept untouched in `concepts/`.
+
+### New: sound
+- **Cues:** every sound is synthesised with Web Audio, with no sound files. There are cues for:
+  - dice, payouts, settling, building, recruiting and marching;
+  - battle, conquest, loss and revolt;
+  - research, appointments, trade and pacts;
+  - turns, victory, defeat and Scholar answers.
+- **Settings:**
+  - optional wind and surf ambience;
+  - mute and volume;
+  - nothing plays before your first click or key press.
+
+### New: settings, build and tests
+- **Settings:**
+  - quality presets (low, medium and high), chosen automatically from the device;
+  - the board type and the view;
+  - which names show, the minimap and recent events;
+  - motion, sound, fast bots and the introduction.
+- **Standalone build:** `tools/build-standalone.py` builds a single-file edition in `dist/`.
+- **Tests:**
+  - `tests/engine-sim.js` is the engine regression harness;
+  - `tests/browser-tests.js` is the Playwright suite.

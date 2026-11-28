@@ -1,0 +1,3318 @@
+{
+ "campaigns": 8,
+ "rosterEntries": 224,
+ "uniqueCharacters": 184,
+ "sameNameDifferentBio": [
+  "Adam Smith",
+  "John Maynard Keynes",
+  "Thomas Malthus",
+  "Alexander the Great",
+  "Aristotle",
+  "Rumi",
+  "Amartya Sen",
+  "Friedrich Hayek",
+  "Milton Friedman",
+  "Karl Marx",
+  "Sun Tzu",
+  "The Buddha"
+ ],
+ "multiCampaign": 16,
+ "houses": [
+  {
+   "id": "tur0",
+   "campaign": "tur",
+   "name": "Ottomans",
+   "cap": "Bursa"
+  },
+  {
+   "id": "tur1",
+   "campaign": "tur",
+   "name": "Byzantines",
+   "cap": "İstanbul"
+  },
+  {
+   "id": "tur2",
+   "campaign": "tur",
+   "name": "Seljuks of Rûm",
+   "cap": "Konya"
+  },
+  {
+   "id": "tur3",
+   "campaign": "tur",
+   "name": "Trebizond",
+   "cap": "Trabzon"
+  },
+  {
+   "id": "tur4",
+   "campaign": "tur",
+   "name": "Artuqids",
+   "cap": "Diyarbakır"
+  },
+  {
+   "id": "tur5",
+   "campaign": "tur",
+   "name": "Aydınids",
+   "cap": "İzmir"
+  },
+  {
+   "id": "tur6",
+   "campaign": "tur",
+   "name": "Hittites",
+   "cap": "Çorum"
+  },
+  {
+   "id": "tur7",
+   "campaign": "tur",
+   "name": "Urartu",
+   "cap": "Van"
+  },
+  {
+   "id": "irq0",
+   "campaign": "irq",
+   "name": "Babylonians",
+   "cap": "Babil"
+  },
+  {
+   "id": "irq1",
+   "campaign": "irq",
+   "name": "Assyrians",
+   "cap": "Nineveh"
+  },
+  {
+   "id": "irq2",
+   "campaign": "irq",
+   "name": "Sumerians of Ur",
+   "cap": "Dhi Qar"
+  },
+  {
+   "id": "irq3",
+   "campaign": "irq",
+   "name": "Abbasids",
+   "cap": "Baghdad"
+  },
+  {
+   "id": "irq4",
+   "campaign": "irq",
+   "name": "Adiabene",
+   "cap": "Erbil"
+  },
+  {
+   "id": "irq5",
+   "campaign": "irq",
+   "name": "Characene",
+   "cap": "Basra"
+  },
+  {
+   "id": "irq6",
+   "campaign": "irq",
+   "name": "Uruk",
+   "cap": "Muthanna"
+  },
+  {
+   "id": "irq7",
+   "campaign": "irq",
+   "name": "Babans",
+   "cap": "Sulaymaniyah"
+  },
+  {
+   "id": "chn0",
+   "campaign": "chn",
+   "name": "Qin",
+   "cap": "Shaanxi"
+  },
+  {
+   "id": "chn1",
+   "campaign": "chn",
+   "name": "Southern Song",
+   "cap": "Zhejiang"
+  },
+  {
+   "id": "chn2",
+   "campaign": "chn",
+   "name": "Shu Han",
+   "cap": "Sichuan"
+  },
+  {
+   "id": "chn3",
+   "campaign": "chn",
+   "name": "Tibetan Empire",
+   "cap": "Tibet"
+  },
+  {
+   "id": "chn4",
+   "campaign": "chn",
+   "name": "Nanyue",
+   "cap": "Guangdong"
+  },
+  {
+   "id": "chn5",
+   "campaign": "chn",
+   "name": "Later Jin",
+   "cap": "Liaoning"
+  },
+  {
+   "id": "chn6",
+   "campaign": "chn",
+   "name": "Shang",
+   "cap": "Henan"
+  },
+  {
+   "id": "chn7",
+   "campaign": "chn",
+   "name": "Yuan",
+   "cap": "Beijing"
+  },
+  {
+   "id": "usa0",
+   "campaign": "usa",
+   "name": "New Netherland",
+   "cap": "New York"
+  },
+  {
+   "id": "usa1",
+   "campaign": "usa",
+   "name": "Virginia Colony",
+   "cap": "Virginia"
+  },
+  {
+   "id": "usa2",
+   "campaign": "usa",
+   "name": "Massachusetts Bay",
+   "cap": "Massachusetts"
+  },
+  {
+   "id": "usa3",
+   "campaign": "usa",
+   "name": "New Spain",
+   "cap": "New Mexico"
+  },
+  {
+   "id": "usa4",
+   "campaign": "usa",
+   "name": "French Louisiana",
+   "cap": "Louisiana"
+  },
+  {
+   "id": "usa5",
+   "campaign": "usa",
+   "name": "Alta California",
+   "cap": "California"
+  },
+  {
+   "id": "usa6",
+   "campaign": "usa",
+   "name": "Republic of Texas",
+   "cap": "Texas"
+  },
+  {
+   "id": "usa7",
+   "campaign": "usa",
+   "name": "Cahokia",
+   "cap": "Illinois"
+  },
+  {
+   "id": "jpn0",
+   "campaign": "jpn",
+   "name": "Oda",
+   "cap": "Aichi"
+  },
+  {
+   "id": "jpn1",
+   "campaign": "jpn",
+   "name": "Tokugawa",
+   "cap": "Tokyo"
+  },
+  {
+   "id": "jpn2",
+   "campaign": "jpn",
+   "name": "Uesugi",
+   "cap": "Niigata"
+  },
+  {
+   "id": "jpn3",
+   "campaign": "jpn",
+   "name": "Mōri",
+   "cap": "Hiroshima"
+  },
+  {
+   "id": "jpn4",
+   "campaign": "jpn",
+   "name": "Shimazu",
+   "cap": "Kagoshima"
+  },
+  {
+   "id": "jpn5",
+   "campaign": "jpn",
+   "name": "Date",
+   "cap": "Miyagi"
+  },
+  {
+   "id": "jpn6",
+   "campaign": "jpn",
+   "name": "Takeda",
+   "cap": "Yamanashi"
+  },
+  {
+   "id": "jpn7",
+   "campaign": "jpn",
+   "name": "Chōsokabe",
+   "cap": "Kochi"
+  },
+  {
+   "id": "irl0",
+   "campaign": "irl",
+   "name": "O’Neills",
+   "cap": "Tyrone"
+  },
+  {
+   "id": "irl1",
+   "campaign": "irl",
+   "name": "O’Briens",
+   "cap": "Clare"
+  },
+  {
+   "id": "irl2",
+   "campaign": "irl",
+   "name": "MacCarthys",
+   "cap": "Cork"
+  },
+  {
+   "id": "irl3",
+   "campaign": "irl",
+   "name": "MacMurroughs",
+   "cap": "Wexford"
+  },
+  {
+   "id": "irl4",
+   "campaign": "irl",
+   "name": "O’Connors",
+   "cap": "Roscommon"
+  },
+  {
+   "id": "irl5",
+   "campaign": "irl",
+   "name": "Norse Dublin",
+   "cap": "Dublin"
+  },
+  {
+   "id": "irl6",
+   "campaign": "irl",
+   "name": "O’Donnells",
+   "cap": "Donegal"
+  },
+  {
+   "id": "irl7",
+   "campaign": "irl",
+   "name": "Butlers of Ormond",
+   "cap": "Kilkenny"
+  },
+  {
+   "id": "gbr0",
+   "campaign": "gbr",
+   "name": "Wessex",
+   "cap": "Hampshire"
+  },
+  {
+   "id": "gbr1",
+   "campaign": "gbr",
+   "name": "Mercia",
+   "cap": "Staffordshire"
+  },
+  {
+   "id": "gbr2",
+   "campaign": "gbr",
+   "name": "Northumbria",
+   "cap": "Northumberland"
+  },
+  {
+   "id": "gbr3",
+   "campaign": "gbr",
+   "name": "Alba",
+   "cap": "Perth and Kinross"
+  },
+  {
+   "id": "gbr4",
+   "campaign": "gbr",
+   "name": "Gwynedd",
+   "cap": "Gwynedd"
+  },
+  {
+   "id": "gbr5",
+   "campaign": "gbr",
+   "name": "East Anglia",
+   "cap": "Suffolk"
+  },
+  {
+   "id": "gbr6",
+   "campaign": "gbr",
+   "name": "Dumnonia",
+   "cap": "Devon"
+  },
+  {
+   "id": "gbr7",
+   "campaign": "gbr",
+   "name": "Dál Riata",
+   "cap": "Argyll and Bute"
+  },
+  {
+   "id": "pak0",
+   "campaign": "pak",
+   "name": "Harappans",
+   "cap": "Larkana"
+  },
+  {
+   "id": "pak1",
+   "campaign": "pak",
+   "name": "Gandhara",
+   "cap": "Rawalpindi"
+  },
+  {
+   "id": "pak2",
+   "campaign": "pak",
+   "name": "Kushans",
+   "cap": "Peshawar"
+  },
+  {
+   "id": "pak3",
+   "campaign": "pak",
+   "name": "Mughals",
+   "cap": "Lahore"
+  },
+  {
+   "id": "pak4",
+   "campaign": "pak",
+   "name": "Talpurs",
+   "cap": "Hyderabad"
+  },
+  {
+   "id": "pak5",
+   "campaign": "pak",
+   "name": "Khanate of Kalat",
+   "cap": "Kalat"
+  },
+  {
+   "id": "pak6",
+   "campaign": "pak",
+   "name": "Nawabs of Bahawalpur",
+   "cap": "Bahawalpur"
+  },
+  {
+   "id": "pak7",
+   "campaign": "pak",
+   "name": "Hunza",
+   "cap": "Gilgit"
+  }
+ ],
+ "eventKinds": [
+  "dis",
+  "ban",
+  "har",
+  "tra"
+ ],
+ "tech": 18,
+ "resources": [
+  "Food",
+  "Materials",
+  "Gold"
+ ],
+ "characters": [
+  {
+   "id": "adam-smith",
+   "name": "Adam Smith",
+   "uses": [
+    "tur:treasurer",
+    "irq:treasurer",
+    "chn:treasurer",
+    "jpn:treasurer",
+    "gbr:treasurer",
+    "pak:treasurer"
+   ]
+  },
+  {
+   "id": "mehmed-cavid-bey",
+   "name": "Mehmed Cavid Bey",
+   "uses": [
+    "tur:treasurer"
+   ]
+  },
+  {
+   "id": "david-ricardo",
+   "name": "David Ricardo",
+   "uses": [
+    "tur:treasurer",
+    "irq:treasurer",
+    "jpn:treasurer",
+    "gbr:treasurer",
+    "pak:treasurer"
+   ]
+  },
+  {
+   "id": "xenophon",
+   "name": "Xenophon",
+   "uses": [
+    "tur:treasurer"
+   ]
+  },
+  {
+   "id": "john-maynard-keynes",
+   "name": "John Maynard Keynes",
+   "uses": [
+    "tur:treasurer",
+    "irq:treasurer",
+    "chn:treasurer",
+    "irl:treasurer",
+    "gbr:treasurer",
+    "pak:treasurer"
+   ]
+  },
+  {
+   "id": "ibn-khaldun",
+   "name": "Ibn Khaldun",
+   "uses": [
+    "tur:treasurer",
+    "irq:chancellor",
+    "pak:treasurer"
+   ]
+  },
+  {
+   "id": "thomas-malthus",
+   "name": "Thomas Malthus",
+   "uses": [
+    "tur:treasurer",
+    "irq:treasurer",
+    "jpn:treasurer",
+    "irl:treasurer",
+    "gbr:treasurer",
+    "pak:treasurer"
+   ]
+  },
+  {
+   "id": "kemal-dervis",
+   "name": "Kemal Derviş",
+   "uses": [
+    "tur:treasurer"
+   ]
+  },
+  {
+   "id": "daron-acemoglu",
+   "name": "Daron Acemoğlu",
+   "uses": [
+    "tur:treasurer"
+   ]
+  },
+  {
+   "id": "dani-rodrik",
+   "name": "Dani Rodrik",
+   "uses": [
+    "tur:treasurer"
+   ]
+  },
+  {
+   "id": "alexander-the-great",
+   "name": "Alexander the Great",
+   "uses": [
+    "tur:marshal",
+    "irq:marshal"
+   ]
+  },
+  {
+   "id": "hannibal",
+   "name": "Hannibal",
+   "uses": [
+    "tur:marshal"
+   ]
+  },
+  {
+   "id": "belisarius",
+   "name": "Belisarius",
+   "uses": [
+    "tur:marshal"
+   ]
+  },
+  {
+   "id": "alp-arslan",
+   "name": "Alp Arslan",
+   "uses": [
+    "tur:marshal"
+   ]
+  },
+  {
+   "id": "mehmed-ii",
+   "name": "Mehmed II",
+   "uses": [
+    "tur:marshal"
+   ]
+  },
+  {
+   "id": "hayreddin-barbarossa",
+   "name": "Hayreddin Barbarossa",
+   "uses": [
+    "tur:marshal"
+   ]
+  },
+  {
+   "id": "osman-pasha",
+   "name": "Osman Pasha",
+   "uses": [
+    "tur:marshal"
+   ]
+  },
+  {
+   "id": "mustafa-kemal-ataturk",
+   "name": "Mustafa Kemal Atatürk",
+   "uses": [
+    "tur:marshal"
+   ]
+  },
+  {
+   "id": "aristotle",
+   "name": "Aristotle",
+   "uses": [
+    "tur:chancellor",
+    "irq:chancellor"
+   ]
+  },
+  {
+   "id": "anaxagoras",
+   "name": "Anaxagoras",
+   "uses": [
+    "tur:chancellor"
+   ]
+  },
+  {
+   "id": "rumi",
+   "name": "Rumi",
+   "uses": [
+    "tur:chancellor",
+    "pak:chancellor"
+   ]
+  },
+  {
+   "id": "thales-of-miletus",
+   "name": "Thales of Miletus",
+   "uses": [
+    "tur:chancellor"
+   ]
+  },
+  {
+   "id": "diogenes-of-sinope",
+   "name": "Diogenes of Sinope",
+   "uses": [
+    "tur:chancellor"
+   ]
+  },
+  {
+   "id": "epictetus",
+   "name": "Epictetus",
+   "uses": [
+    "tur:chancellor"
+   ]
+  },
+  {
+   "id": "galen",
+   "name": "Galen",
+   "uses": [
+    "tur:chancellor"
+   ]
+  },
+  {
+   "id": "heraclitus",
+   "name": "Heraclitus",
+   "uses": [
+    "tur:chancellor"
+   ]
+  },
+  {
+   "id": "anaximander",
+   "name": "Anaximander",
+   "uses": [
+    "tur:chancellor"
+   ]
+  },
+  {
+   "id": "yunus-emre",
+   "name": "Yunus Emre",
+   "uses": [
+    "tur:chancellor"
+   ]
+  },
+  {
+   "id": "muhammad-baqir-al-sadr",
+   "name": "Muhammad Baqir al-Sadr",
+   "uses": [
+    "irq:treasurer"
+   ]
+  },
+  {
+   "id": "abu-yusuf",
+   "name": "Abu Yusuf",
+   "uses": [
+    "irq:treasurer"
+   ]
+  },
+  {
+   "id": "abu-ubayd",
+   "name": "Abu Ubayd",
+   "uses": [
+    "irq:treasurer"
+   ]
+  },
+  {
+   "id": "amartya-sen",
+   "name": "Amartya Sen",
+   "uses": [
+    "irq:treasurer",
+    "chn:treasurer",
+    "irl:treasurer",
+    "pak:treasurer"
+   ]
+  },
+  {
+   "id": "friedrich-hayek",
+   "name": "Friedrich Hayek",
+   "uses": [
+    "irq:treasurer",
+    "irl:treasurer",
+    "gbr:treasurer",
+    "pak:treasurer"
+   ]
+  },
+  {
+   "id": "milton-friedman",
+   "name": "Milton Friedman",
+   "uses": [
+    "irq:treasurer",
+    "chn:treasurer",
+    "usa:treasurer",
+    "irl:treasurer"
+   ]
+  },
+  {
+   "id": "gilgamesh",
+   "name": "Gilgamesh",
+   "uses": [
+    "irq:marshal"
+   ]
+  },
+  {
+   "id": "sargon-of-akkad",
+   "name": "Sargon of Akkad",
+   "uses": [
+    "irq:marshal"
+   ]
+  },
+  {
+   "id": "tiglath-pileser-iii",
+   "name": "Tiglath-Pileser III",
+   "uses": [
+    "irq:marshal"
+   ]
+  },
+  {
+   "id": "nebuchadnezzar-ii",
+   "name": "Nebuchadnezzar II",
+   "uses": [
+    "irq:marshal"
+   ]
+  },
+  {
+   "id": "khalid-ibn-al-walid",
+   "name": "Khalid ibn al-Walid",
+   "uses": [
+    "irq:marshal"
+   ]
+  },
+  {
+   "id": "saladin",
+   "name": "Saladin",
+   "uses": [
+    "irq:marshal"
+   ]
+  },
+  {
+   "id": "hulagu-khan",
+   "name": "Hulagu Khan",
+   "uses": [
+    "irq:marshal"
+   ]
+  },
+  {
+   "id": "al-ghazali",
+   "name": "Al-Ghazali",
+   "uses": [
+    "irq:chancellor"
+   ]
+  },
+  {
+   "id": "plato",
+   "name": "Plato",
+   "uses": [
+    "irq:chancellor"
+   ]
+  },
+  {
+   "id": "al-farabi",
+   "name": "Al-Farabi",
+   "uses": [
+    "irq:chancellor"
+   ]
+  },
+  {
+   "id": "niccolo-machiavelli",
+   "name": "Niccolò Machiavelli",
+   "uses": [
+    "irq:chancellor"
+   ]
+  },
+  {
+   "id": "al-kindi",
+   "name": "Al-Kindi",
+   "uses": [
+    "irq:chancellor"
+   ]
+  },
+  {
+   "id": "the-brethren-of-purity",
+   "name": "The Brethren of Purity",
+   "uses": [
+    "irq:chancellor"
+   ]
+  },
+  {
+   "id": "ibn-al-haytham",
+   "name": "Ibn al-Haytham",
+   "uses": [
+    "irq:chancellor"
+   ]
+  },
+  {
+   "id": "jean-jacques-rousseau",
+   "name": "Jean-Jacques Rousseau",
+   "uses": [
+    "irq:chancellor",
+    "pak:chancellor"
+   ]
+  },
+  {
+   "id": "guan-zhong",
+   "name": "Guan Zhong",
+   "uses": [
+    "chn:treasurer"
+   ]
+  },
+  {
+   "id": "sang-hongyang",
+   "name": "Sang Hongyang",
+   "uses": [
+    "chn:treasurer"
+   ]
+  },
+  {
+   "id": "wang-anshi",
+   "name": "Wang Anshi",
+   "uses": [
+    "chn:treasurer"
+   ]
+  },
+  {
+   "id": "karl-marx",
+   "name": "Karl Marx",
+   "uses": [
+    "chn:treasurer",
+    "irl:treasurer",
+    "gbr:treasurer"
+   ]
+  },
+  {
+   "id": "ma-yinchu",
+   "name": "Ma Yinchu",
+   "uses": [
+    "chn:treasurer"
+   ]
+  },
+  {
+   "id": "ronald-coase",
+   "name": "Ronald Coase",
+   "uses": [
+    "chn:treasurer"
+   ]
+  },
+  {
+   "id": "sun-tzu",
+   "name": "Sun Tzu",
+   "uses": [
+    "chn:marshal",
+    "jpn:chancellor"
+   ]
+  },
+  {
+   "id": "bai-qi",
+   "name": "Bai Qi",
+   "uses": [
+    "chn:marshal"
+   ]
+  },
+  {
+   "id": "xiang-yu",
+   "name": "Xiang Yu",
+   "uses": [
+    "chn:marshal"
+   ]
+  },
+  {
+   "id": "han-xin",
+   "name": "Han Xin",
+   "uses": [
+    "chn:marshal"
+   ]
+  },
+  {
+   "id": "zhuge-liang",
+   "name": "Zhuge Liang",
+   "uses": [
+    "chn:marshal"
+   ]
+  },
+  {
+   "id": "genghis-khan",
+   "name": "Genghis Khan",
+   "uses": [
+    "chn:marshal"
+   ]
+  },
+  {
+   "id": "qi-jiguang",
+   "name": "Qi Jiguang",
+   "uses": [
+    "chn:marshal"
+   ]
+  },
+  {
+   "id": "ching-shih",
+   "name": "Ching Shih",
+   "uses": [
+    "chn:marshal"
+   ]
+  },
+  {
+   "id": "confucius",
+   "name": "Confucius",
+   "uses": [
+    "chn:chancellor",
+    "jpn:chancellor"
+   ]
+  },
+  {
+   "id": "shang-yang",
+   "name": "Shang Yang",
+   "uses": [
+    "chn:chancellor"
+   ]
+  },
+  {
+   "id": "laozi",
+   "name": "Laozi",
+   "uses": [
+    "chn:chancellor"
+   ]
+  },
+  {
+   "id": "xunzi",
+   "name": "Xunzi",
+   "uses": [
+    "chn:chancellor"
+   ]
+  },
+  {
+   "id": "the-buddha",
+   "name": "The Buddha",
+   "uses": [
+    "chn:chancellor",
+    "jpn:chancellor",
+    "pak:chancellor"
+   ]
+  },
+  {
+   "id": "han-feizi",
+   "name": "Han Feizi",
+   "uses": [
+    "chn:chancellor"
+   ]
+  },
+  {
+   "id": "mencius",
+   "name": "Mencius",
+   "uses": [
+    "chn:chancellor"
+   ]
+  },
+  {
+   "id": "mozi",
+   "name": "Mozi",
+   "uses": [
+    "chn:chancellor"
+   ]
+  },
+  {
+   "id": "zhuangzi",
+   "name": "Zhuangzi",
+   "uses": [
+    "chn:chancellor"
+   ]
+  },
+  {
+   "id": "sun-yat-sen",
+   "name": "Sun Yat-sen",
+   "uses": [
+    "chn:chancellor"
+   ]
+  },
+  {
+   "id": "paul-samuelson",
+   "name": "Paul Samuelson",
+   "uses": [
+    "usa:treasurer"
+   ]
+  },
+  {
+   "id": "ben-bernanke",
+   "name": "Ben Bernanke",
+   "uses": [
+    "usa:treasurer"
+   ]
+  },
+  {
+   "id": "paul-krugman",
+   "name": "Paul Krugman",
+   "uses": [
+    "usa:treasurer"
+   ]
+  },
+  {
+   "id": "thorstein-veblen",
+   "name": "Thorstein Veblen",
+   "uses": [
+    "usa:treasurer"
+   ]
+  },
+  {
+   "id": "simon-kuznets",
+   "name": "Simon Kuznets",
+   "uses": [
+    "usa:treasurer"
+   ]
+  },
+  {
+   "id": "john-kenneth-galbraith",
+   "name": "John Kenneth Galbraith",
+   "uses": [
+    "usa:treasurer"
+   ]
+  },
+  {
+   "id": "joseph-stiglitz",
+   "name": "Joseph Stiglitz",
+   "uses": [
+    "usa:treasurer"
+   ]
+  },
+  {
+   "id": "john-nash",
+   "name": "John Nash",
+   "uses": [
+    "usa:treasurer"
+   ]
+  },
+  {
+   "id": "daniel-kahneman",
+   "name": "Daniel Kahneman",
+   "uses": [
+    "usa:treasurer"
+   ]
+  },
+  {
+   "id": "george-washington",
+   "name": "George Washington",
+   "uses": [
+    "usa:marshal"
+   ]
+  },
+  {
+   "id": "francis-marion",
+   "name": "Francis Marion",
+   "uses": [
+    "usa:marshal"
+   ]
+  },
+  {
+   "id": "ulysses-s-grant",
+   "name": "Ulysses S. Grant",
+   "uses": [
+    "usa:marshal"
+   ]
+  },
+  {
+   "id": "william-t-sherman",
+   "name": "William T. Sherman",
+   "uses": [
+    "usa:marshal"
+   ]
+  },
+  {
+   "id": "theodore-roosevelt",
+   "name": "Theodore Roosevelt",
+   "uses": [
+    "usa:marshal"
+   ]
+  },
+  {
+   "id": "george-s-patton",
+   "name": "George S. Patton",
+   "uses": [
+    "usa:marshal"
+   ]
+  },
+  {
+   "id": "dwight-d-eisenhower",
+   "name": "Dwight D. Eisenhower",
+   "uses": [
+    "usa:marshal"
+   ]
+  },
+  {
+   "id": "anthony-mcauliffe",
+   "name": "Anthony McAuliffe",
+   "uses": [
+    "usa:marshal"
+   ]
+  },
+  {
+   "id": "thomas-jefferson",
+   "name": "Thomas Jefferson",
+   "uses": [
+    "usa:chancellor"
+   ]
+  },
+  {
+   "id": "benjamin-franklin",
+   "name": "Benjamin Franklin",
+   "uses": [
+    "usa:chancellor"
+   ]
+  },
+  {
+   "id": "henry-david-thoreau",
+   "name": "Henry David Thoreau",
+   "uses": [
+    "usa:chancellor"
+   ]
+  },
+  {
+   "id": "william-james",
+   "name": "William James",
+   "uses": [
+    "usa:chancellor"
+   ]
+  },
+  {
+   "id": "w-e-b-du-bois",
+   "name": "W. E. B. Du Bois",
+   "uses": [
+    "usa:chancellor"
+   ]
+  },
+  {
+   "id": "ralph-waldo-emerson",
+   "name": "Ralph Waldo Emerson",
+   "uses": [
+    "usa:chancellor"
+   ]
+  },
+  {
+   "id": "martin-luther-king-jr",
+   "name": "Martin Luther King Jr.",
+   "uses": [
+    "usa:chancellor"
+   ]
+  },
+  {
+   "id": "john-rawls",
+   "name": "John Rawls",
+   "uses": [
+    "usa:chancellor"
+   ]
+  },
+  {
+   "id": "hannah-arendt",
+   "name": "Hannah Arendt",
+   "uses": [
+    "usa:chancellor"
+   ]
+  },
+  {
+   "id": "thomas-paine",
+   "name": "Thomas Paine",
+   "uses": [
+    "usa:chancellor"
+   ]
+  },
+  {
+   "id": "shibusawa-eiichi",
+   "name": "Shibusawa Eiichi",
+   "uses": [
+    "jpn:treasurer"
+   ]
+  },
+  {
+   "id": "takahashi-korekiyo",
+   "name": "Takahashi Korekiyo",
+   "uses": [
+    "jpn:treasurer"
+   ]
+  },
+  {
+   "id": "ninomiya-sontoku",
+   "name": "Ninomiya Sontoku",
+   "uses": [
+    "jpn:treasurer"
+   ]
+  },
+  {
+   "id": "kaname-akamatsu",
+   "name": "Kaname Akamatsu",
+   "uses": [
+    "jpn:treasurer"
+   ]
+  },
+  {
+   "id": "joseph-schumpeter",
+   "name": "Joseph Schumpeter",
+   "uses": [
+    "jpn:treasurer"
+   ]
+  },
+  {
+   "id": "hirofumi-uzawa",
+   "name": "Hirofumi Uzawa",
+   "uses": [
+    "jpn:treasurer"
+   ]
+  },
+  {
+   "id": "matsukata-masayoshi",
+   "name": "Matsukata Masayoshi",
+   "uses": [
+    "jpn:treasurer"
+   ]
+  },
+  {
+   "id": "minamoto-no-yoshitsune",
+   "name": "Minamoto no Yoshitsune",
+   "uses": [
+    "jpn:marshal"
+   ]
+  },
+  {
+   "id": "kusunoki-masashige",
+   "name": "Kusunoki Masashige",
+   "uses": [
+    "jpn:marshal"
+   ]
+  },
+  {
+   "id": "murakami-takeyoshi",
+   "name": "Murakami Takeyoshi",
+   "uses": [
+    "jpn:marshal"
+   ]
+  },
+  {
+   "id": "oda-nobunaga",
+   "name": "Oda Nobunaga",
+   "uses": [
+    "jpn:marshal"
+   ]
+  },
+  {
+   "id": "takeda-shingen",
+   "name": "Takeda Shingen",
+   "uses": [
+    "jpn:marshal"
+   ]
+  },
+  {
+   "id": "toyotomi-hideyoshi",
+   "name": "Toyotomi Hideyoshi",
+   "uses": [
+    "jpn:marshal"
+   ]
+  },
+  {
+   "id": "kato-kiyomasa",
+   "name": "Katō Kiyomasa",
+   "uses": [
+    "jpn:marshal"
+   ]
+  },
+  {
+   "id": "togo-heihachiro",
+   "name": "Tōgō Heihachirō",
+   "uses": [
+    "jpn:marshal"
+   ]
+  },
+  {
+   "id": "prince-shotoku",
+   "name": "Prince Shōtoku",
+   "uses": [
+    "jpn:chancellor"
+   ]
+  },
+  {
+   "id": "dogen",
+   "name": "Dōgen",
+   "uses": [
+    "jpn:chancellor"
+   ]
+  },
+  {
+   "id": "fukuzawa-yukichi",
+   "name": "Fukuzawa Yukichi",
+   "uses": [
+    "jpn:chancellor"
+   ]
+  },
+  {
+   "id": "miyamoto-musashi",
+   "name": "Miyamoto Musashi",
+   "uses": [
+    "jpn:chancellor"
+   ]
+  },
+  {
+   "id": "kukai",
+   "name": "Kūkai",
+   "uses": [
+    "jpn:chancellor"
+   ]
+  },
+  {
+   "id": "nishida-kitaro",
+   "name": "Nishida Kitarō",
+   "uses": [
+    "jpn:chancellor"
+   ]
+  },
+  {
+   "id": "d-t-suzuki",
+   "name": "D. T. Suzuki",
+   "uses": [
+    "jpn:chancellor"
+   ]
+  },
+  {
+   "id": "richard-cantillon",
+   "name": "Richard Cantillon",
+   "uses": [
+    "irl:treasurer"
+   ]
+  },
+  {
+   "id": "francis-ysidro-edgeworth",
+   "name": "Francis Ysidro Edgeworth",
+   "uses": [
+    "irl:treasurer"
+   ]
+  },
+  {
+   "id": "william-petty",
+   "name": "William Petty",
+   "uses": [
+    "irl:treasurer"
+   ]
+  },
+  {
+   "id": "t-k-whitaker",
+   "name": "T. K. Whitaker",
+   "uses": [
+    "irl:treasurer"
+   ]
+  },
+  {
+   "id": "brian-boru",
+   "name": "Brian Boru",
+   "uses": [
+    "irl:marshal"
+   ]
+  },
+  {
+   "id": "strongbow",
+   "name": "Strongbow",
+   "uses": [
+    "irl:marshal"
+   ]
+  },
+  {
+   "id": "grace-o-malley",
+   "name": "Grace O’Malley",
+   "uses": [
+    "irl:marshal"
+   ]
+  },
+  {
+   "id": "hugh-o-neill",
+   "name": "Hugh O’Neill",
+   "uses": [
+    "irl:marshal"
+   ]
+  },
+  {
+   "id": "red-hugh-o-donnell",
+   "name": "Red Hugh O’Donnell",
+   "uses": [
+    "irl:marshal"
+   ]
+  },
+  {
+   "id": "owen-roe-o-neill",
+   "name": "Owen Roe O’Neill",
+   "uses": [
+    "irl:marshal"
+   ]
+  },
+  {
+   "id": "patrick-sarsfield",
+   "name": "Patrick Sarsfield",
+   "uses": [
+    "irl:marshal"
+   ]
+  },
+  {
+   "id": "michael-collins",
+   "name": "Michael Collins",
+   "uses": [
+    "irl:marshal"
+   ]
+  },
+  {
+   "id": "edmund-burke",
+   "name": "Edmund Burke",
+   "uses": [
+    "irl:chancellor"
+   ]
+  },
+  {
+   "id": "george-berkeley",
+   "name": "George Berkeley",
+   "uses": [
+    "irl:chancellor"
+   ]
+  },
+  {
+   "id": "george-boole",
+   "name": "George Boole",
+   "uses": [
+    "irl:chancellor"
+   ]
+  },
+  {
+   "id": "c-s-lewis",
+   "name": "C. S. Lewis",
+   "uses": [
+    "irl:chancellor"
+   ]
+  },
+  {
+   "id": "iris-murdoch",
+   "name": "Iris Murdoch",
+   "uses": [
+    "irl:chancellor"
+   ]
+  },
+  {
+   "id": "john-scotus-eriugena",
+   "name": "John Scotus Eriugena",
+   "uses": [
+    "irl:chancellor"
+   ]
+  },
+  {
+   "id": "ludwig-wittgenstein",
+   "name": "Ludwig Wittgenstein",
+   "uses": [
+    "irl:chancellor"
+   ]
+  },
+  {
+   "id": "francis-hutcheson",
+   "name": "Francis Hutcheson",
+   "uses": [
+    "irl:chancellor"
+   ]
+  },
+  {
+   "id": "john-toland",
+   "name": "John Toland",
+   "uses": [
+    "irl:chancellor"
+   ]
+  },
+  {
+   "id": "robert-boyle",
+   "name": "Robert Boyle",
+   "uses": [
+    "irl:chancellor"
+   ]
+  },
+  {
+   "id": "arthur-cecil-pigou",
+   "name": "Arthur Cecil Pigou",
+   "uses": [
+    "gbr:treasurer"
+   ]
+  },
+  {
+   "id": "walter-bagehot",
+   "name": "Walter Bagehot",
+   "uses": [
+    "gbr:treasurer"
+   ]
+  },
+  {
+   "id": "alfred-marshall",
+   "name": "Alfred Marshall",
+   "uses": [
+    "gbr:treasurer"
+   ]
+  },
+  {
+   "id": "william-beveridge",
+   "name": "William Beveridge",
+   "uses": [
+    "gbr:treasurer"
+   ]
+  },
+  {
+   "id": "boudica",
+   "name": "Boudica",
+   "uses": [
+    "gbr:marshal"
+   ]
+  },
+  {
+   "id": "edward-i",
+   "name": "Edward I",
+   "uses": [
+    "gbr:marshal"
+   ]
+  },
+  {
+   "id": "robert-the-bruce",
+   "name": "Robert the Bruce",
+   "uses": [
+    "gbr:marshal"
+   ]
+  },
+  {
+   "id": "owain-glyndwr",
+   "name": "Owain Glyndŵr",
+   "uses": [
+    "gbr:marshal"
+   ]
+  },
+  {
+   "id": "francis-drake",
+   "name": "Francis Drake",
+   "uses": [
+    "gbr:marshal"
+   ]
+  },
+  {
+   "id": "oliver-cromwell",
+   "name": "Oliver Cromwell",
+   "uses": [
+    "gbr:marshal"
+   ]
+  },
+  {
+   "id": "horatio-nelson",
+   "name": "Horatio Nelson",
+   "uses": [
+    "gbr:marshal"
+   ]
+  },
+  {
+   "id": "duke-of-wellington",
+   "name": "Duke of Wellington",
+   "uses": [
+    "gbr:marshal"
+   ]
+  },
+  {
+   "id": "thomas-hobbes",
+   "name": "Thomas Hobbes",
+   "uses": [
+    "gbr:chancellor"
+   ]
+  },
+  {
+   "id": "thomas-more",
+   "name": "Thomas More",
+   "uses": [
+    "gbr:chancellor"
+   ]
+  },
+  {
+   "id": "john-locke",
+   "name": "John Locke",
+   "uses": [
+    "gbr:chancellor"
+   ]
+  },
+  {
+   "id": "jeremy-bentham",
+   "name": "Jeremy Bentham",
+   "uses": [
+    "gbr:chancellor"
+   ]
+  },
+  {
+   "id": "francis-bacon",
+   "name": "Francis Bacon",
+   "uses": [
+    "gbr:chancellor"
+   ]
+  },
+  {
+   "id": "william-of-ockham",
+   "name": "William of Ockham",
+   "uses": [
+    "gbr:chancellor"
+   ]
+  },
+  {
+   "id": "david-hume",
+   "name": "David Hume",
+   "uses": [
+    "gbr:chancellor"
+   ]
+  },
+  {
+   "id": "bertrand-russell",
+   "name": "Bertrand Russell",
+   "uses": [
+    "gbr:chancellor"
+   ]
+  },
+  {
+   "id": "john-stuart-mill",
+   "name": "John Stuart Mill",
+   "uses": [
+    "gbr:chancellor"
+   ]
+  },
+  {
+   "id": "mary-wollstonecraft",
+   "name": "Mary Wollstonecraft",
+   "uses": [
+    "gbr:chancellor"
+   ]
+  },
+  {
+   "id": "mahbub-ul-haq",
+   "name": "Mahbub ul Haq",
+   "uses": [
+    "pak:treasurer"
+   ]
+  },
+  {
+   "id": "atif-mian",
+   "name": "Atif Mian",
+   "uses": [
+    "pak:treasurer"
+   ]
+  },
+  {
+   "id": "akhtar-hameed-khan",
+   "name": "Akhtar Hameed Khan",
+   "uses": [
+    "pak:treasurer"
+   ]
+  },
+  {
+   "id": "porus",
+   "name": "Porus",
+   "uses": [
+    "pak:marshal"
+   ]
+  },
+  {
+   "id": "muhammad-bin-qasim",
+   "name": "Muhammad bin Qasim",
+   "uses": [
+    "pak:marshal"
+   ]
+  },
+  {
+   "id": "mahmud-of-ghazni",
+   "name": "Mahmud of Ghazni",
+   "uses": [
+    "pak:marshal"
+   ]
+  },
+  {
+   "id": "babur",
+   "name": "Babur",
+   "uses": [
+    "pak:marshal"
+   ]
+  },
+  {
+   "id": "sher-shah-suri",
+   "name": "Sher Shah Suri",
+   "uses": [
+    "pak:marshal"
+   ]
+  },
+  {
+   "id": "khushal-khan-khattak",
+   "name": "Khushal Khan Khattak",
+   "uses": [
+    "pak:marshal"
+   ]
+  },
+  {
+   "id": "ahmad-shah-durrani",
+   "name": "Ahmad Shah Durrani",
+   "uses": [
+    "pak:marshal"
+   ]
+  },
+  {
+   "id": "ranjit-singh",
+   "name": "Ranjit Singh",
+   "uses": [
+    "pak:marshal"
+   ]
+  },
+  {
+   "id": "muhammad-iqbal",
+   "name": "Muhammad Iqbal",
+   "uses": [
+    "pak:chancellor"
+   ]
+  },
+  {
+   "id": "al-hujwiri",
+   "name": "Al-Hujwiri",
+   "uses": [
+    "pak:chancellor"
+   ]
+  },
+  {
+   "id": "kautilya",
+   "name": "Kautilya",
+   "uses": [
+    "pak:chancellor"
+   ]
+  },
+  {
+   "id": "guru-nanak",
+   "name": "Guru Nanak",
+   "uses": [
+    "pak:chancellor"
+   ]
+  },
+  {
+   "id": "vasubandhu",
+   "name": "Vasubandhu",
+   "uses": [
+    "pak:chancellor"
+   ]
+  },
+  {
+   "id": "bulleh-shah",
+   "name": "Bulleh Shah",
+   "uses": [
+    "pak:chancellor"
+   ]
+  },
+  {
+   "id": "al-biruni",
+   "name": "Al-Biruni",
+   "uses": [
+    "pak:chancellor"
+   ]
+  }
+ ],
+ "roster": [
+  {
+   "campaign": "tur",
+   "seat": "treasurer",
+   "name": "Adam Smith",
+   "ability": "smith",
+   "bio": "1723–1790. Scottish author of The Wealth of Nations (1776): the invisible hand."
+  },
+  {
+   "campaign": "tur",
+   "seat": "treasurer",
+   "name": "Mehmed Cavid Bey",
+   "ability": "granary",
+   "bio": "1875–1926. Economist who wrote The Science of Wealth (1899) and ran Ottoman finances."
+  },
+  {
+   "campaign": "tur",
+   "seat": "treasurer",
+   "name": "David Ricardo",
+   "ability": "ricardo",
+   "bio": "1772–1823. London stockbroker who set out comparative advantage (1817)."
+  },
+  {
+   "campaign": "tur",
+   "seat": "treasurer",
+   "name": "Xenophon",
+   "ability": "interest",
+   "bio": "About 430–354 BC. Marched across Anatolia in the Anabasis; his Oeconomicus gave us the word economics, and his Ways and Means planned a fund that paid citizens a return."
+  },
+  {
+   "campaign": "tur",
+   "seat": "treasurer",
+   "name": "John Maynard Keynes",
+   "ability": "keynes",
+   "bio": "1883–1946. Wrote The General Theory (1936): spend your way out of a slump."
+  },
+  {
+   "campaign": "tur",
+   "seat": "treasurer",
+   "name": "Ibn Khaldun",
+   "ability": "tax",
+   "bio": "1332–1406. His Muqaddimah (1377) traced how dynasties rise and fall, and warned that high taxes shrink revenue."
+  },
+  {
+   "campaign": "tur",
+   "seat": "treasurer",
+   "name": "Thomas Malthus",
+   "ability": "malthus",
+   "bio": "1766–1834. Warned that population outruns food (1798)."
+  },
+  {
+   "campaign": "tur",
+   "seat": "treasurer",
+   "name": "Kemal Derviş",
+   "ability": "catchup",
+   "bio": "1949–2023. Economy minister who led Turkey’s recovery from its 2001 crash; later head of the UN Development Programme."
+  },
+  {
+   "campaign": "tur",
+   "seat": "treasurer",
+   "name": "Daron Acemoğlu",
+   "ability": "hayek",
+   "bio": "Born in Istanbul in 1967; shared the 2024 Nobel prize; co-wrote Why Nations Fail (2012)."
+  },
+  {
+   "campaign": "tur",
+   "seat": "treasurer",
+   "name": "Dani Rodrik",
+   "ability": "friedman",
+   "bio": "Born in Istanbul in 1957; Harvard economist of globalisation."
+  },
+  {
+   "campaign": "tur",
+   "seat": "marshal",
+   "name": "Alexander the Great",
+   "ability": "alex",
+   "bio": "Crossed into Anatolia in 334 BC and won at the Granicus."
+  },
+  {
+   "campaign": "tur",
+   "seat": "marshal",
+   "name": "Hannibal",
+   "ability": "pincer",
+   "bio": "Won at Cannae by encircling a Roman army; died in exile at Libyssa, today’s Gebze, in 183 BC."
+  },
+  {
+   "campaign": "tur",
+   "seat": "marshal",
+   "name": "Belisarius",
+   "ability": "belisarius",
+   "bio": "Justinian’s great general in the 500s."
+  },
+  {
+   "campaign": "tur",
+   "seat": "marshal",
+   "name": "Alp Arslan",
+   "ability": "alp",
+   "bio": "Seljuk sultan, victor at Manzikert (Malazgirt) in 1071."
+  },
+  {
+   "campaign": "tur",
+   "seat": "marshal",
+   "name": "Mehmed II",
+   "ability": "mehmed",
+   "bio": "Took Constantinople in 1453."
+  },
+  {
+   "campaign": "tur",
+   "seat": "marshal",
+   "name": "Hayreddin Barbarossa",
+   "ability": "plunder",
+   "bio": "Ottoman admiral and corsair who won at Preveza in 1538."
+  },
+  {
+   "campaign": "tur",
+   "seat": "marshal",
+   "name": "Osman Pasha",
+   "ability": "castle",
+   "bio": "Held Plevna for five months against the Russians in 1877."
+  },
+  {
+   "campaign": "tur",
+   "seat": "marshal",
+   "name": "Mustafa Kemal Atatürk",
+   "ability": "momentum",
+   "bio": "Ordered “Armies, your first goal is the Mediterranean. Forward!” in 1922."
+  },
+  {
+   "campaign": "tur",
+   "seat": "chancellor",
+   "name": "Aristotle",
+   "ability": "khaldun",
+   "bio": "384–322 BC. Taught at Assos on the Turkish coast; argued the best city is small enough to take in at a glance."
+  },
+  {
+   "campaign": "tur",
+   "seat": "chancellor",
+   "name": "Anaxagoras",
+   "ability": "hobbes",
+   "bio": "About 500–428 BC. Born at Clazomenae near İzmir; taught that Mind (nous) orders the cosmos."
+  },
+  {
+   "campaign": "tur",
+   "seat": "chancellor",
+   "name": "Rumi",
+   "ability": "concord",
+   "bio": "1207–1273. Sufi philosopher-poet of Konya whose followers welcomed all comers."
+  },
+  {
+   "campaign": "tur",
+   "seat": "chancellor",
+   "name": "Thales of Miletus",
+   "ability": "confucius",
+   "bio": "About 624–546 BC. Often called the first philosopher: everything is water."
+  },
+  {
+   "campaign": "tur",
+   "seat": "chancellor",
+   "name": "Diogenes of Sinope",
+   "ability": "virtue",
+   "bio": "About 412–323 BC. Cynic from Sinop who lived in a jar and taught that virtue is the only good."
+  },
+  {
+   "campaign": "tur",
+   "seat": "chancellor",
+   "name": "Epictetus",
+   "ability": "locke",
+   "bio": "About 50–135. Born a slave at Hierapolis (Pamukkale); Stoic who taught that freedom lies within."
+  },
+  {
+   "campaign": "tur",
+   "seat": "chancellor",
+   "name": "Galen",
+   "ability": "codifier",
+   "bio": "About 129–216. Physician-philosopher of Pergamon whose ordered system ruled medicine for 1,300 years; held that the best doctor is also a philosopher."
+  },
+  {
+   "campaign": "tur",
+   "seat": "chancellor",
+   "name": "Heraclitus",
+   "ability": "machiavelli",
+   "bio": "About 535–475 BC. Philosopher of Ephesus: “war is the father of all”."
+  },
+  {
+   "campaign": "tur",
+   "seat": "chancellor",
+   "name": "Anaximander",
+   "ability": "mill",
+   "bio": "About 610–546 BC. Pupil of Thales, said to have drawn the first map of the world."
+  },
+  {
+   "campaign": "tur",
+   "seat": "chancellor",
+   "name": "Yunus Emre",
+   "ability": "rousseau",
+   "bio": "About 1238–1320. Anatolian Sufi poet-philosopher who wrote in plain Turkish for ordinary people."
+  },
+  {
+   "campaign": "irq",
+   "seat": "treasurer",
+   "name": "Muhammad Baqir al-Sadr",
+   "ability": "smith",
+   "bio": "1935–1980. Najaf scholar whose Iqtisaduna (Our Economics, 1961) shaped modern Islamic economics."
+  },
+  {
+   "campaign": "irq",
+   "seat": "treasurer",
+   "name": "John Maynard Keynes",
+   "ability": "keynes",
+   "bio": "1883–1946. Wrote The General Theory (1936): spend your way out of a slump."
+  },
+  {
+   "campaign": "irq",
+   "seat": "treasurer",
+   "name": "Abu Yusuf",
+   "ability": "tax",
+   "bio": "731–798. Baghdad’s chief judge, who wrote the Kitab al-Kharaj, the Book of Land Tax."
+  },
+  {
+   "campaign": "irq",
+   "seat": "treasurer",
+   "name": "David Ricardo",
+   "ability": "ricardo",
+   "bio": "1772–1823. London stockbroker who set out comparative advantage (1817)."
+  },
+  {
+   "campaign": "irq",
+   "seat": "treasurer",
+   "name": "Abu Ubayd",
+   "ability": "interest",
+   "bio": "774–838. Baghdad scholar whose Kitab al-Amwal, the Book of Wealth, set out how a treasury should raise and keep its funds."
+  },
+  {
+   "campaign": "irq",
+   "seat": "treasurer",
+   "name": "Thomas Malthus",
+   "ability": "malthus",
+   "bio": "1766–1834. Warned that population outruns food (1798)."
+  },
+  {
+   "campaign": "irq",
+   "seat": "treasurer",
+   "name": "Adam Smith",
+   "ability": "catchup",
+   "bio": "1723–1790. Scottish author of The Wealth of Nations (1776): the invisible hand."
+  },
+  {
+   "campaign": "irq",
+   "seat": "treasurer",
+   "name": "Amartya Sen",
+   "ability": "granary",
+   "bio": "Born 1933. Nobel economist who showed that famines come from lost incomes, not only lost food."
+  },
+  {
+   "campaign": "irq",
+   "seat": "treasurer",
+   "name": "Friedrich Hayek",
+   "ability": "hayek",
+   "bio": "1899–1992. Austrian who saw prices as signals; wrote The Road to Serfdom (1944)."
+  },
+  {
+   "campaign": "irq",
+   "seat": "treasurer",
+   "name": "Milton Friedman",
+   "ability": "friedman",
+   "bio": "1912–2006. Monetarist: “inflation is always and everywhere a monetary phenomenon”."
+  },
+  {
+   "campaign": "irq",
+   "seat": "marshal",
+   "name": "Gilgamesh",
+   "ability": "castle",
+   "bio": "Legendary king of Uruk, praised in the epic for building the city’s great walls."
+  },
+  {
+   "campaign": "irq",
+   "seat": "marshal",
+   "name": "Sargon of Akkad",
+   "ability": "alex",
+   "bio": "Built what is often called the first empire, around 2300 BC."
+  },
+  {
+   "campaign": "irq",
+   "seat": "marshal",
+   "name": "Tiglath-Pileser III",
+   "ability": "alp",
+   "bio": "Turned Assyria’s army into a standing force, 745 to 727 BC."
+  },
+  {
+   "campaign": "irq",
+   "seat": "marshal",
+   "name": "Nebuchadnezzar II",
+   "ability": "belisarius",
+   "bio": "Rebuilt Babylon’s walls and raised the Ishtar Gate, around 575 BC."
+  },
+  {
+   "campaign": "irq",
+   "seat": "marshal",
+   "name": "Alexander the Great",
+   "ability": "momentum",
+   "bio": "Beat Darius III at Gaugamela, near Erbil, in 331 BC, and died in Babylon in 323 BC."
+  },
+  {
+   "campaign": "irq",
+   "seat": "marshal",
+   "name": "Khalid ibn al-Walid",
+   "ability": "pincer",
+   "bio": "Encircled a Persian army at Walaja in southern Iraq in 633."
+  },
+  {
+   "campaign": "irq",
+   "seat": "marshal",
+   "name": "Saladin",
+   "ability": "mehmed",
+   "bio": "Born in Tikrit around 1137; took Jerusalem in 1187."
+  },
+  {
+   "campaign": "irq",
+   "seat": "marshal",
+   "name": "Hulagu Khan",
+   "ability": "plunder",
+   "bio": "The Mongol prince who sacked Baghdad in 1258."
+  },
+  {
+   "campaign": "irq",
+   "seat": "chancellor",
+   "name": "Al-Ghazali",
+   "ability": "hobbes",
+   "bio": "1058–1111. Taught at Baghdad’s Nizamiyya; held that even a harsh ruler beats chaos."
+  },
+  {
+   "campaign": "irq",
+   "seat": "chancellor",
+   "name": "Plato",
+   "ability": "codifier",
+   "bio": "About 428–348 BC. Wrote The Republic and The Laws."
+  },
+  {
+   "campaign": "irq",
+   "seat": "chancellor",
+   "name": "Al-Farabi",
+   "ability": "locke",
+   "bio": "About 872–950. Wrote The Virtuous City in Baghdad; called “the second teacher” after Aristotle."
+  },
+  {
+   "campaign": "irq",
+   "seat": "chancellor",
+   "name": "Niccolò Machiavelli",
+   "ability": "machiavelli",
+   "bio": "1469–1527. Florentine who wrote The Prince (1513): better to be feared than loved."
+  },
+  {
+   "campaign": "irq",
+   "seat": "chancellor",
+   "name": "Al-Kindi",
+   "ability": "confucius",
+   "bio": "About 801–873. Baghdad’s “philosopher of the Arabs”."
+  },
+  {
+   "campaign": "irq",
+   "seat": "chancellor",
+   "name": "Aristotle",
+   "ability": "virtue",
+   "bio": "384–322 BC. Tutor of Alexander, who died in Babylon; Baghdad’s translators made him “the first teacher” of Arabic philosophy."
+  },
+  {
+   "campaign": "irq",
+   "seat": "chancellor",
+   "name": "Ibn Khaldun",
+   "ability": "khaldun",
+   "bio": "1332–1406. His Muqaddimah (1377) traced how dynasties rise and fall, and warned that high taxes shrink revenue."
+  },
+  {
+   "campaign": "irq",
+   "seat": "chancellor",
+   "name": "The Brethren of Purity",
+   "ability": "concord",
+   "bio": "Basra philosophers of the 900s who wrote a 52-part encyclopedia."
+  },
+  {
+   "campaign": "irq",
+   "seat": "chancellor",
+   "name": "Ibn al-Haytham",
+   "ability": "mill",
+   "bio": "965–1040. Basra-born scientist-philosopher who wrote the Book of Optics."
+  },
+  {
+   "campaign": "irq",
+   "seat": "chancellor",
+   "name": "Jean-Jacques Rousseau",
+   "ability": "rousseau",
+   "bio": "1712–1778. Wrote The Social Contract (1762)."
+  },
+  {
+   "campaign": "chn",
+   "seat": "treasurer",
+   "name": "Guan Zhong",
+   "ability": "ricardo",
+   "bio": "Chief minister of Qi (died 645 BC) who built its markets and monopolies."
+  },
+  {
+   "campaign": "chn",
+   "seat": "treasurer",
+   "name": "Adam Smith",
+   "ability": "smith",
+   "bio": "1723–1790. Wrote The Wealth of Nations (1776), which called China much richer than any part of Europe."
+  },
+  {
+   "campaign": "chn",
+   "seat": "treasurer",
+   "name": "Sang Hongyang",
+   "ability": "tax",
+   "bio": "Han minister of the salt and iron monopolies; died 80 BC."
+  },
+  {
+   "campaign": "chn",
+   "seat": "treasurer",
+   "name": "John Maynard Keynes",
+   "ability": "keynes",
+   "bio": "1883–1946. Wrote The General Theory (1936): spend your way out of a slump."
+  },
+  {
+   "campaign": "chn",
+   "seat": "treasurer",
+   "name": "Wang Anshi",
+   "ability": "interest",
+   "bio": "1021–1086. Song reformer whose Green Sprouts policy lent farmers seed money at interest."
+  },
+  {
+   "campaign": "chn",
+   "seat": "treasurer",
+   "name": "Karl Marx",
+   "ability": "granary",
+   "bio": "1818–1883. Wrote Capital (1867); his ideas became China’s official doctrine after 1949."
+  },
+  {
+   "campaign": "chn",
+   "seat": "treasurer",
+   "name": "Ma Yinchu",
+   "ability": "malthus",
+   "bio": "1882–1982. Warned of population growth in his New Theory of Population (1957)."
+  },
+  {
+   "campaign": "chn",
+   "seat": "treasurer",
+   "name": "Amartya Sen",
+   "ability": "catchup",
+   "bio": "Born 1933. Nobel economist who compared how China and India fought hunger and poverty."
+  },
+  {
+   "campaign": "chn",
+   "seat": "treasurer",
+   "name": "Ronald Coase",
+   "ability": "hayek",
+   "bio": "1910–2013. Nobel economist of the firm; at 101 co-wrote How China Became Capitalist (2012)."
+  },
+  {
+   "campaign": "chn",
+   "seat": "treasurer",
+   "name": "Milton Friedman",
+   "ability": "friedman",
+   "bio": "1912–2006. Monetarist who toured China in 1980 and 1988 and met its leaders."
+  },
+  {
+   "campaign": "chn",
+   "seat": "marshal",
+   "name": "Sun Tzu",
+   "ability": "belisarius",
+   "bio": "Credited with The Art of War, around the 400s BC."
+  },
+  {
+   "campaign": "chn",
+   "seat": "marshal",
+   "name": "Bai Qi",
+   "ability": "pincer",
+   "bio": "Qin general who surrounded the Zhao army at Changping in 260 BC."
+  },
+  {
+   "campaign": "chn",
+   "seat": "marshal",
+   "name": "Xiang Yu",
+   "ability": "momentum",
+   "bio": "Smashed his cooking pots and sank his boats before winning at Julu in 207 BC."
+  },
+  {
+   "campaign": "chn",
+   "seat": "marshal",
+   "name": "Han Xin",
+   "ability": "alex",
+   "bio": "The Han general famed for bold manoeuvres, died 196 BC."
+  },
+  {
+   "campaign": "chn",
+   "seat": "marshal",
+   "name": "Zhuge Liang",
+   "ability": "castle",
+   "bio": "Shu Han strategist of the Three Kingdoms, famed in legend for the Empty Fort ruse."
+  },
+  {
+   "campaign": "chn",
+   "seat": "marshal",
+   "name": "Genghis Khan",
+   "ability": "mehmed",
+   "bio": "Took Zhongdu, today’s Beijing, in 1215."
+  },
+  {
+   "campaign": "chn",
+   "seat": "marshal",
+   "name": "Qi Jiguang",
+   "ability": "alp",
+   "bio": "Ming general who trained farmers and miners to fight coastal pirates in the 1500s."
+  },
+  {
+   "campaign": "chn",
+   "seat": "marshal",
+   "name": "Ching Shih",
+   "ability": "plunder",
+   "bio": "Pirate chief whose Red Flag Fleet ruled the South China Sea around 1808."
+  },
+  {
+   "campaign": "chn",
+   "seat": "chancellor",
+   "name": "Confucius",
+   "ability": "confucius",
+   "bio": "551–479 BC. His sayings were gathered in the Analects."
+  },
+  {
+   "campaign": "chn",
+   "seat": "chancellor",
+   "name": "Shang Yang",
+   "ability": "machiavelli",
+   "bio": "Died 338 BC. Legalist whose harsh laws made Qin strong enough to unite China."
+  },
+  {
+   "campaign": "chn",
+   "seat": "chancellor",
+   "name": "Laozi",
+   "ability": "khaldun",
+   "bio": "Traditionally the author of the Tao Te Ching, which praised a small state with few people."
+  },
+  {
+   "campaign": "chn",
+   "seat": "chancellor",
+   "name": "Xunzi",
+   "ability": "hobbes",
+   "bio": "About 310–235 BC. Taught that human nature is bad and must be straightened by rites and rulers."
+  },
+  {
+   "campaign": "chn",
+   "seat": "chancellor",
+   "name": "The Buddha",
+   "ability": "virtue",
+   "bio": "About the 400s BC. Founder of Buddhism, whose teaching reached China along the Silk Road by the first century."
+  },
+  {
+   "campaign": "chn",
+   "seat": "chancellor",
+   "name": "Han Feizi",
+   "ability": "codifier",
+   "bio": "Died 233 BC. Legalist who taught rule through clear laws."
+  },
+  {
+   "campaign": "chn",
+   "seat": "chancellor",
+   "name": "Mencius",
+   "ability": "locke",
+   "bio": "About 372–289 BC. Taught that the people matter more than the ruler."
+  },
+  {
+   "campaign": "chn",
+   "seat": "chancellor",
+   "name": "Mozi",
+   "ability": "concord",
+   "bio": "About 470–391 BC. Taught universal love and opposed wars of conquest."
+  },
+  {
+   "campaign": "chn",
+   "seat": "chancellor",
+   "name": "Zhuangzi",
+   "ability": "mill",
+   "bio": "About 369–286 BC. Daoist who dreamt he was a butterfly."
+  },
+  {
+   "campaign": "chn",
+   "seat": "chancellor",
+   "name": "Sun Yat-sen",
+   "ability": "rousseau",
+   "bio": "1866–1925. Set out the Three Principles of the People: nationalism, democracy and livelihood."
+  },
+  {
+   "campaign": "usa",
+   "seat": "treasurer",
+   "name": "Paul Samuelson",
+   "ability": "smith",
+   "bio": "1915–2009. Wrote the best-selling textbook Economics (1948); first American economics Nobel."
+  },
+  {
+   "campaign": "usa",
+   "seat": "treasurer",
+   "name": "Ben Bernanke",
+   "ability": "interest",
+   "bio": "Born 1953. Chaired the Federal Reserve through the 2008 crash; shared the 2022 Nobel prize."
+  },
+  {
+   "campaign": "usa",
+   "seat": "treasurer",
+   "name": "Paul Krugman",
+   "ability": "ricardo",
+   "bio": "Born 1953. Won the 2008 Nobel for explaining trade between similar countries."
+  },
+  {
+   "campaign": "usa",
+   "seat": "treasurer",
+   "name": "Thorstein Veblen",
+   "ability": "malthus",
+   "bio": "1857–1929. Coined “conspicuous consumption” in The Theory of the Leisure Class (1899)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "treasurer",
+   "name": "Simon Kuznets",
+   "ability": "catchup",
+   "bio": "1901–1985. Built the first US national income accounts, the forerunner of GDP; Nobel 1971."
+  },
+  {
+   "campaign": "usa",
+   "seat": "treasurer",
+   "name": "John Kenneth Galbraith",
+   "ability": "keynes",
+   "bio": "1908–2006. Wrote The Affluent Society (1958)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "treasurer",
+   "name": "Joseph Stiglitz",
+   "ability": "tax",
+   "bio": "Born 1943. Nobel economist of information gaps (2001); wrote The Price of Inequality (2012)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "treasurer",
+   "name": "John Nash",
+   "ability": "granary",
+   "bio": "1928–2015. Game theorist of the Nash equilibrium (Nobel 1994); subject of A Beautiful Mind."
+  },
+  {
+   "campaign": "usa",
+   "seat": "treasurer",
+   "name": "Daniel Kahneman",
+   "ability": "hayek",
+   "bio": "1934–2024. Psychologist who won the 2002 economics Nobel; wrote Thinking, Fast and Slow (2011)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "treasurer",
+   "name": "Milton Friedman",
+   "ability": "friedman",
+   "bio": "1912–2006. Monetarist: “inflation is always and everywhere a monetary phenomenon”."
+  },
+  {
+   "campaign": "usa",
+   "seat": "marshal",
+   "name": "George Washington",
+   "ability": "belisarius",
+   "bio": "Held the Continental Army together at Valley Forge, 1777 to 1778."
+  },
+  {
+   "campaign": "usa",
+   "seat": "marshal",
+   "name": "Francis Marion",
+   "ability": "alp",
+   "bio": "The “Swamp Fox”, a militia leader of the Revolutionary War."
+  },
+  {
+   "campaign": "usa",
+   "seat": "marshal",
+   "name": "Ulysses S. Grant",
+   "ability": "mehmed",
+   "bio": "Took Vicksburg after a siege in 1863."
+  },
+  {
+   "campaign": "usa",
+   "seat": "marshal",
+   "name": "William T. Sherman",
+   "ability": "plunder",
+   "bio": "His March to the Sea lived off the land from Atlanta to Savannah in 1864."
+  },
+  {
+   "campaign": "usa",
+   "seat": "marshal",
+   "name": "Theodore Roosevelt",
+   "ability": "momentum",
+   "bio": "Led the Rough Riders’ charge up the San Juan heights in Cuba, 1898."
+  },
+  {
+   "campaign": "usa",
+   "seat": "marshal",
+   "name": "George S. Patton",
+   "ability": "alex",
+   "bio": "Led the fast-moving Third Army across France in 1944."
+  },
+  {
+   "campaign": "usa",
+   "seat": "marshal",
+   "name": "Dwight D. Eisenhower",
+   "ability": "pincer",
+   "bio": "Supreme commander of D-Day, whose armies closed the Falaise Pocket in August 1944."
+  },
+  {
+   "campaign": "usa",
+   "seat": "marshal",
+   "name": "Anthony McAuliffe",
+   "ability": "castle",
+   "bio": "Held the crossroads of Bastogne in 1944 and answered a call to surrender with “Nuts!”"
+  },
+  {
+   "campaign": "usa",
+   "seat": "chancellor",
+   "name": "Thomas Jefferson",
+   "ability": "locke",
+   "bio": "1743–1826. Drafted the Declaration of Independence (1776)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "chancellor",
+   "name": "Benjamin Franklin",
+   "ability": "virtue",
+   "bio": "1706–1790. Founded the American Philosophical Society (1743) and kept a daily chart of 13 virtues."
+  },
+  {
+   "campaign": "usa",
+   "seat": "chancellor",
+   "name": "Henry David Thoreau",
+   "ability": "confucius",
+   "bio": "1817–1862. Wrote Walden (1854) and Civil Disobedience (1849)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "chancellor",
+   "name": "William James",
+   "ability": "machiavelli",
+   "bio": "1842–1910. Philosopher of pragmatism: true ideas are the ones that work."
+  },
+  {
+   "campaign": "usa",
+   "seat": "chancellor",
+   "name": "W. E. B. Du Bois",
+   "ability": "hobbes",
+   "bio": "1868–1963. Harvard-trained philosopher and sociologist who wrote The Souls of Black Folk (1903)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "chancellor",
+   "name": "Ralph Waldo Emerson",
+   "ability": "khaldun",
+   "bio": "1803–1882. Wrote Self-Reliance (1841)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "chancellor",
+   "name": "Martin Luther King Jr.",
+   "ability": "concord",
+   "bio": "1929–1968. Philosopher of nonviolence; wrote Letter from Birmingham Jail (1963)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "chancellor",
+   "name": "John Rawls",
+   "ability": "codifier",
+   "bio": "1921–2002. Wrote A Theory of Justice (1971)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "chancellor",
+   "name": "Hannah Arendt",
+   "ability": "mill",
+   "bio": "1906–1975. German-born New York thinker; wrote The Human Condition (1958)."
+  },
+  {
+   "campaign": "usa",
+   "seat": "chancellor",
+   "name": "Thomas Paine",
+   "ability": "rousseau",
+   "bio": "1737–1809. Wrote Common Sense (1776)."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "treasurer",
+   "name": "Shibusawa Eiichi",
+   "ability": "smith",
+   "bio": "1840–1931. Founded Japan’s first bank (1873); wrote The Analects and the Abacus; on the 10,000 yen note."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "treasurer",
+   "name": "Adam Smith",
+   "ability": "tax",
+   "bio": "1723–1790. Wrote The Wealth of Nations (1776) and its four rules for a fair tax; first translated into Japanese in the 1880s."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "treasurer",
+   "name": "Takahashi Korekiyo",
+   "ability": "keynes",
+   "bio": "1854–1936. “Japan’s Keynes”: spent the country out of the Depression."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "treasurer",
+   "name": "Thomas Malthus",
+   "ability": "malthus",
+   "bio": "1766–1834. Warned that population outruns food (1798)."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "treasurer",
+   "name": "Ninomiya Sontoku",
+   "ability": "granary",
+   "bio": "1787–1856. Farm economist who revived ruined villages through thrift; his statue stands at schools across Japan."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "treasurer",
+   "name": "David Ricardo",
+   "ability": "ricardo",
+   "bio": "1772–1823. London stockbroker who set out comparative advantage (1817)."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "treasurer",
+   "name": "Kaname Akamatsu",
+   "ability": "catchup",
+   "bio": "1896–1974. Economist of the “flying geese” model of catch-up growth."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "treasurer",
+   "name": "Joseph Schumpeter",
+   "ability": "interest",
+   "bio": "1883–1950. Austrian of “creative destruction”, who traced interest to innovation; lectured in Japan in 1931."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "treasurer",
+   "name": "Hirofumi Uzawa",
+   "ability": "hayek",
+   "bio": "1928–2014. Tokyo economist of growth models; awarded Japan’s Order of Culture."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "treasurer",
+   "name": "Matsukata Masayoshi",
+   "ability": "friedman",
+   "bio": "1835–1924. Finance minister whose tight money of the 1880s, the Matsukata deflation, tamed inflation; founded the Bank of Japan (1882)."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "marshal",
+   "name": "Minamoto no Yoshitsune",
+   "ability": "alex",
+   "bio": "Daring commander of the Genpei War in the 1180s."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "marshal",
+   "name": "Kusunoki Masashige",
+   "ability": "belisarius",
+   "bio": "Held Chihaya Castle against a far larger army in 1333."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "marshal",
+   "name": "Murakami Takeyoshi",
+   "ability": "plunder",
+   "bio": "Lord of the Murakami pirates of the Seto Inland Sea in the 1500s."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "marshal",
+   "name": "Oda Nobunaga",
+   "ability": "momentum",
+   "bio": "Surprised and beat a far larger army at Okehazama in 1560."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "marshal",
+   "name": "Takeda Shingen",
+   "ability": "mehmed",
+   "bio": "Took Noda Castle by siege in 1573, under his banner quoting Sun Tzu."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "marshal",
+   "name": "Toyotomi Hideyoshi",
+   "ability": "alp",
+   "bio": "Rose from foot soldier to unify Japan by 1590."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "marshal",
+   "name": "Katō Kiyomasa",
+   "ability": "castle",
+   "bio": "Master castle builder who raised Kumamoto Castle, finished in 1607."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "marshal",
+   "name": "Tōgō Heihachirō",
+   "ability": "pincer",
+   "bio": "Crossed the Russian fleet’s T at Tsushima in 1905."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "chancellor",
+   "name": "Prince Shōtoku",
+   "ability": "codifier",
+   "bio": "Issued the Seventeen-Article Constitution in 604: “harmony is to be valued”."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "chancellor",
+   "name": "Confucius",
+   "ability": "confucius",
+   "bio": "551–479 BC. His sayings were gathered in the Analects."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "chancellor",
+   "name": "Dōgen",
+   "ability": "hobbes",
+   "bio": "1200–1253. Zen philosopher who founded Eiheiji and wrote the Shōbōgenzō."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "chancellor",
+   "name": "Sun Tzu",
+   "ability": "khaldun",
+   "bio": "Credited with The Art of War, which Takeda Shingen quoted on his war banner."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "chancellor",
+   "name": "The Buddha",
+   "ability": "concord",
+   "bio": "About the 400s BC. Founder of Buddhism, which reached Japan from Korea in the 500s."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "chancellor",
+   "name": "Fukuzawa Yukichi",
+   "ability": "locke",
+   "bio": "1835–1901. “Heaven does not create one person above another.”"
+  },
+  {
+   "campaign": "jpn",
+   "seat": "chancellor",
+   "name": "Miyamoto Musashi",
+   "ability": "machiavelli",
+   "bio": "About 1584–1645. Swordsman-philosopher who wrote The Book of Five Rings (1645)."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "chancellor",
+   "name": "Kūkai",
+   "ability": "virtue",
+   "bio": "774–835. Founded Shingon Buddhism on Mount Kōya."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "chancellor",
+   "name": "Nishida Kitarō",
+   "ability": "mill",
+   "bio": "1870–1945. Founder of the Kyoto School of philosophy."
+  },
+  {
+   "campaign": "jpn",
+   "seat": "chancellor",
+   "name": "D. T. Suzuki",
+   "ability": "rousseau",
+   "bio": "1870–1966. Brought Zen philosophy to the West through his books in English."
+  },
+  {
+   "campaign": "irl",
+   "seat": "treasurer",
+   "name": "Richard Cantillon",
+   "ability": "smith",
+   "bio": "About 1680–1734. Irish banker who first described the entrepreneur."
+  },
+  {
+   "campaign": "irl",
+   "seat": "treasurer",
+   "name": "Thomas Malthus",
+   "ability": "malthus",
+   "bio": "1766–1834. Warned that population outruns food (1798), and wrote on Ireland’s fast-growing numbers in 1808."
+  },
+  {
+   "campaign": "irl",
+   "seat": "treasurer",
+   "name": "John Maynard Keynes",
+   "ability": "keynes",
+   "bio": "1883–1946. Wrote The General Theory (1936); gave the 1933 Finlay lecture in Dublin on national self-sufficiency."
+  },
+  {
+   "campaign": "irl",
+   "seat": "treasurer",
+   "name": "Francis Ysidro Edgeworth",
+   "ability": "ricardo",
+   "bio": "1845–1926. Longford-born economist of the Edgeworth box."
+  },
+  {
+   "campaign": "irl",
+   "seat": "treasurer",
+   "name": "Amartya Sen",
+   "ability": "granary",
+   "bio": "Born 1933. Nobel economist who showed that famines come from lost incomes, not only lost food."
+  },
+  {
+   "campaign": "irl",
+   "seat": "treasurer",
+   "name": "William Petty",
+   "ability": "tax",
+   "bio": "1623–1687. Mapped Ireland in the Down Survey and wrote A Treatise of Taxes (1662)."
+  },
+  {
+   "campaign": "irl",
+   "seat": "treasurer",
+   "name": "Karl Marx",
+   "ability": "interest",
+   "bio": "1818–1883. Wrote Capital (1867) and much on Ireland with Engels, whose partner Mary Burns was Irish."
+  },
+  {
+   "campaign": "irl",
+   "seat": "treasurer",
+   "name": "T. K. Whitaker",
+   "ability": "catchup",
+   "bio": "1916–2017. His 1958 plan Economic Development opened up Ireland’s economy."
+  },
+  {
+   "campaign": "irl",
+   "seat": "treasurer",
+   "name": "Friedrich Hayek",
+   "ability": "hayek",
+   "bio": "1899–1992. Austrian who saw prices as signals; wrote The Road to Serfdom (1944)."
+  },
+  {
+   "campaign": "irl",
+   "seat": "treasurer",
+   "name": "Milton Friedman",
+   "ability": "friedman",
+   "bio": "1912–2006. Monetarist: “inflation is always and everywhere a monetary phenomenon”."
+  },
+  {
+   "campaign": "irl",
+   "seat": "marshal",
+   "name": "Brian Boru",
+   "ability": "alex",
+   "bio": "High King of Ireland, victor at Clontarf in 1014."
+  },
+  {
+   "campaign": "irl",
+   "seat": "marshal",
+   "name": "Strongbow",
+   "ability": "mehmed",
+   "bio": "Richard de Clare, who took Waterford and Dublin in 1170."
+  },
+  {
+   "campaign": "irl",
+   "seat": "marshal",
+   "name": "Grace O’Malley",
+   "ability": "plunder",
+   "bio": "The pirate queen of Connacht, who raided from Clew Bay and met Elizabeth I in 1593."
+  },
+  {
+   "campaign": "irl",
+   "seat": "marshal",
+   "name": "Hugh O’Neill",
+   "ability": "belisarius",
+   "bio": "Earl of Tyrone, who won at the Yellow Ford in 1598."
+  },
+  {
+   "campaign": "irl",
+   "seat": "marshal",
+   "name": "Red Hugh O’Donnell",
+   "ability": "pincer",
+   "bio": "Ambushed an English army in the Curlew Pass in 1599."
+  },
+  {
+   "campaign": "irl",
+   "seat": "marshal",
+   "name": "Owen Roe O’Neill",
+   "ability": "alp",
+   "bio": "Raised the Ulster army of the 1640s and won at Benburb in 1646."
+  },
+  {
+   "campaign": "irl",
+   "seat": "marshal",
+   "name": "Patrick Sarsfield",
+   "ability": "castle",
+   "bio": "Held Limerick against William III’s army in 1690."
+  },
+  {
+   "campaign": "irl",
+   "seat": "marshal",
+   "name": "Michael Collins",
+   "ability": "momentum",
+   "bio": "Ran the flying columns and intelligence war of 1919 to 1921."
+  },
+  {
+   "campaign": "irl",
+   "seat": "chancellor",
+   "name": "Edmund Burke",
+   "ability": "hobbes",
+   "bio": "1729–1797. Dublin-born author of Reflections on the Revolution in France."
+  },
+  {
+   "campaign": "irl",
+   "seat": "chancellor",
+   "name": "George Berkeley",
+   "ability": "locke",
+   "bio": "1685–1753. Kilkenny-born philosopher: “to be is to be perceived”."
+  },
+  {
+   "campaign": "irl",
+   "seat": "chancellor",
+   "name": "George Boole",
+   "ability": "virtue",
+   "bio": "1815–1864. First professor of mathematics at Cork; his Laws of Thought (1854) turned logic into algebra."
+  },
+  {
+   "campaign": "irl",
+   "seat": "chancellor",
+   "name": "C. S. Lewis",
+   "ability": "confucius",
+   "bio": "1898–1963. Belfast-born Oxford philosophy tutor who wrote Mere Christianity and Narnia."
+  },
+  {
+   "campaign": "irl",
+   "seat": "chancellor",
+   "name": "Iris Murdoch",
+   "ability": "machiavelli",
+   "bio": "1919–1999. Dublin-born philosopher who wrote The Sovereignty of Good (1970)."
+  },
+  {
+   "campaign": "irl",
+   "seat": "chancellor",
+   "name": "John Scotus Eriugena",
+   "ability": "khaldun",
+   "bio": "About 815–877. Irish philosopher who wrote On the Division of Nature."
+  },
+  {
+   "campaign": "irl",
+   "seat": "chancellor",
+   "name": "Ludwig Wittgenstein",
+   "ability": "concord",
+   "bio": "1889–1951. Vienna-born philosopher who wrote much of his late work in Connemara and Dublin."
+  },
+  {
+   "campaign": "irl",
+   "seat": "chancellor",
+   "name": "Francis Hutcheson",
+   "ability": "codifier",
+   "bio": "1694–1746. Ulster-born teacher of Adam Smith; wrote of “the greatest happiness for the greatest numbers”."
+  },
+  {
+   "campaign": "irl",
+   "seat": "chancellor",
+   "name": "John Toland",
+   "ability": "mill",
+   "bio": "1670–1722. Inishowen-born freethinker who coined the word “pantheist” (1705)."
+  },
+  {
+   "campaign": "irl",
+   "seat": "chancellor",
+   "name": "Robert Boyle",
+   "ability": "rousseau",
+   "bio": "1627–1691. Natural philosopher born at Lismore, Waterford; gave his name to Boyle’s law."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "treasurer",
+   "name": "Adam Smith",
+   "ability": "smith",
+   "bio": "1723–1790. Scottish author of The Wealth of Nations (1776): the invisible hand."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "treasurer",
+   "name": "Arthur Cecil Pigou",
+   "ability": "tax",
+   "bio": "1877–1959. Proposed taxing pollution and other harms (1920): the Pigouvian tax."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "treasurer",
+   "name": "David Ricardo",
+   "ability": "ricardo",
+   "bio": "1772–1823. London stockbroker who set out comparative advantage (1817)."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "treasurer",
+   "name": "Walter Bagehot",
+   "ability": "interest",
+   "bio": "1826–1877. Editor of The Economist whose Lombard Street (1873) told the Bank of England to lend freely in a panic."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "treasurer",
+   "name": "John Maynard Keynes",
+   "ability": "keynes",
+   "bio": "1883–1946. Wrote The General Theory (1936): spend your way out of a slump."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "treasurer",
+   "name": "Alfred Marshall",
+   "ability": "granary",
+   "bio": "1842–1924. Drew the supply and demand curves in Principles of Economics (1890)."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "treasurer",
+   "name": "Thomas Malthus",
+   "ability": "malthus",
+   "bio": "1766–1834. Warned that population outruns food (1798)."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "treasurer",
+   "name": "William Beveridge",
+   "ability": "catchup",
+   "bio": "1879–1963. LSE economist whose 1942 Beveridge Report laid out the welfare state."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "treasurer",
+   "name": "Friedrich Hayek",
+   "ability": "hayek",
+   "bio": "1899–1992. Taught at the LSE from 1931; saw prices as signals and wrote The Road to Serfdom (1944)."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "treasurer",
+   "name": "Karl Marx",
+   "ability": "friedman",
+   "bio": "1818–1883. Wrote Capital (1867) in London and, with Engels, The Communist Manifesto (1848)."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "marshal",
+   "name": "Boudica",
+   "ability": "alex",
+   "bio": "Led the revolt that burned Londinium around AD 60."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "marshal",
+   "name": "Edward I",
+   "ability": "castle",
+   "bio": "Ringed North Wales with castles such as Caernarfon and Harlech in the 1280s."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "marshal",
+   "name": "Robert the Bruce",
+   "ability": "belisarius",
+   "bio": "Won at Bannockburn in 1314."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "marshal",
+   "name": "Owain Glyndŵr",
+   "ability": "alp",
+   "bio": "Led the Welsh rising that began in 1400."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "marshal",
+   "name": "Francis Drake",
+   "ability": "plunder",
+   "bio": "Privateer who raided Spain’s treasure fleets and sailed round the world, 1577 to 1580."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "marshal",
+   "name": "Oliver Cromwell",
+   "ability": "momentum",
+   "bio": "His New Model Army broke the King’s army at Naseby in 1645."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "marshal",
+   "name": "Horatio Nelson",
+   "ability": "pincer",
+   "bio": "Cut the Franco-Spanish line in two places at Trafalgar in 1805."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "marshal",
+   "name": "Duke of Wellington",
+   "ability": "mehmed",
+   "bio": "Stormed the fortress of Badajoz in 1812."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "chancellor",
+   "name": "Thomas Hobbes",
+   "ability": "hobbes",
+   "bio": "1588–1679. Wrote Leviathan (1651): without a strong state, life is “nasty, brutish, and short”."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "chancellor",
+   "name": "Thomas More",
+   "ability": "confucius",
+   "bio": "1478–1535. Lord Chancellor who wrote Utopia (1516), about an island living in perfect harmony."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "chancellor",
+   "name": "John Locke",
+   "ability": "locke",
+   "bio": "1632–1704. Wrote Two Treatises of Government (1689)."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "chancellor",
+   "name": "Jeremy Bentham",
+   "ability": "codifier",
+   "bio": "1748–1832. Founder of utilitarianism; coined the word “codification”."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "chancellor",
+   "name": "Francis Bacon",
+   "ability": "machiavelli",
+   "bio": "1561–1626. Lord Chancellor who said we are “much beholden to Machiavelli”."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "chancellor",
+   "name": "William of Ockham",
+   "ability": "virtue",
+   "bio": "About 1287–1347. Surrey-born friar whose razor says not to multiply things beyond need."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "chancellor",
+   "name": "David Hume",
+   "ability": "khaldun",
+   "bio": "1711–1776. Edinburgh philosopher whose History of England made him famous."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "chancellor",
+   "name": "Bertrand Russell",
+   "ability": "concord",
+   "bio": "1872–1970. Wrote A History of Western Philosophy (1945); co-wrote the Russell–Einstein Manifesto."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "chancellor",
+   "name": "John Stuart Mill",
+   "ability": "mill",
+   "bio": "1806–1873. Wrote On Liberty (1859)."
+  },
+  {
+   "campaign": "gbr",
+   "seat": "chancellor",
+   "name": "Mary Wollstonecraft",
+   "ability": "rousseau",
+   "bio": "1759–1797. Wrote A Vindication of the Rights of Woman (1792)."
+  },
+  {
+   "campaign": "pak",
+   "seat": "treasurer",
+   "name": "Adam Smith",
+   "ability": "smith",
+   "bio": "1723–1790. Scottish author of The Wealth of Nations (1776): the invisible hand."
+  },
+  {
+   "campaign": "pak",
+   "seat": "treasurer",
+   "name": "Mahbub ul Haq",
+   "ability": "catchup",
+   "bio": "1934–1998. Created the Human Development Index (1990) with Amartya Sen."
+  },
+  {
+   "campaign": "pak",
+   "seat": "treasurer",
+   "name": "Thomas Malthus",
+   "ability": "malthus",
+   "bio": "1766–1834. Warned that population outruns food; taught at the college that trained the East India Company’s officials."
+  },
+  {
+   "campaign": "pak",
+   "seat": "treasurer",
+   "name": "Ibn Khaldun",
+   "ability": "tax",
+   "bio": "1332–1406. His Muqaddimah (1377) traced how dynasties rise and fall, and warned that high taxes shrink revenue."
+  },
+  {
+   "campaign": "pak",
+   "seat": "treasurer",
+   "name": "John Maynard Keynes",
+   "ability": "keynes",
+   "bio": "1883–1946. Wrote The General Theory (1936); his first book was Indian Currency and Finance (1913)."
+  },
+  {
+   "campaign": "pak",
+   "seat": "treasurer",
+   "name": "Atif Mian",
+   "ability": "interest",
+   "bio": "Princeton economist who co-wrote House of Debt (2014)."
+  },
+  {
+   "campaign": "pak",
+   "seat": "treasurer",
+   "name": "David Ricardo",
+   "ability": "ricardo",
+   "bio": "1772–1823. London stockbroker who set out comparative advantage (1817)."
+  },
+  {
+   "campaign": "pak",
+   "seat": "treasurer",
+   "name": "Amartya Sen",
+   "ability": "granary",
+   "bio": "Born 1933. Nobel economist of famine who helped Mahbub ul Haq build the Human Development Index."
+  },
+  {
+   "campaign": "pak",
+   "seat": "treasurer",
+   "name": "Friedrich Hayek",
+   "ability": "hayek",
+   "bio": "1899–1992. Austrian who saw prices as signals; wrote The Road to Serfdom (1944)."
+  },
+  {
+   "campaign": "pak",
+   "seat": "treasurer",
+   "name": "Akhtar Hameed Khan",
+   "ability": "friedman",
+   "bio": "1914–1999. Development pioneer of the Comilla model and the Orangi Pilot Project, which lent to the poor."
+  },
+  {
+   "campaign": "pak",
+   "seat": "marshal",
+   "name": "Porus",
+   "ability": "belisarius",
+   "bio": "Held the Hydaspes (Jhelum) against Alexander in 326 BC."
+  },
+  {
+   "campaign": "pak",
+   "seat": "marshal",
+   "name": "Muhammad bin Qasim",
+   "ability": "alex",
+   "bio": "Led the Umayyad army that took Sindh in 712."
+  },
+  {
+   "campaign": "pak",
+   "seat": "marshal",
+   "name": "Mahmud of Ghazni",
+   "ability": "plunder",
+   "bio": "Raided the Punjab and beyond some 17 times between 1000 and 1027."
+  },
+  {
+   "campaign": "pak",
+   "seat": "marshal",
+   "name": "Babur",
+   "ability": "pincer",
+   "bio": "Won at Panipat in 1526 by sweeping round both flanks."
+  },
+  {
+   "campaign": "pak",
+   "seat": "marshal",
+   "name": "Sher Shah Suri",
+   "ability": "castle",
+   "bio": "Built the great Rohtas Fort near Jhelum in the 1540s."
+  },
+  {
+   "campaign": "pak",
+   "seat": "marshal",
+   "name": "Khushal Khan Khattak",
+   "ability": "alp",
+   "bio": "Pashto warrior-poet who rallied the tribes in the 1600s."
+  },
+  {
+   "campaign": "pak",
+   "seat": "marshal",
+   "name": "Ahmad Shah Durrani",
+   "ability": "momentum",
+   "bio": "Swept through Lahore again and again, and won at Panipat in 1761."
+  },
+  {
+   "campaign": "pak",
+   "seat": "marshal",
+   "name": "Ranjit Singh",
+   "ability": "mehmed",
+   "bio": "Took Lahore in 1799 and built the Sikh Empire."
+  },
+  {
+   "campaign": "pak",
+   "seat": "chancellor",
+   "name": "Muhammad Iqbal",
+   "ability": "khaldun",
+   "bio": "1877–1938. Sialkot-born philosopher of khudi, the self."
+  },
+  {
+   "campaign": "pak",
+   "seat": "chancellor",
+   "name": "The Buddha",
+   "ability": "concord",
+   "bio": "About the 400s BC. Founder of Buddhism; Gandhara, around Taxila and Peshawar, became a heartland of Buddhist art."
+  },
+  {
+   "campaign": "pak",
+   "seat": "chancellor",
+   "name": "Al-Hujwiri",
+   "ability": "hobbes",
+   "bio": "About 990–1077. Lahore’s Data Ganj Bakhsh; wrote the oldest Persian book on Sufism."
+  },
+  {
+   "campaign": "pak",
+   "seat": "chancellor",
+   "name": "Kautilya",
+   "ability": "machiavelli",
+   "bio": "Chanakya, who by tradition taught at Taxila; his Arthashastra is a ruthless handbook of statecraft."
+  },
+  {
+   "campaign": "pak",
+   "seat": "chancellor",
+   "name": "Guru Nanak",
+   "ability": "confucius",
+   "bio": "1469–1539. Founder of Sikhism, born at Nankana Sahib near Lahore; taught one humanity."
+  },
+  {
+   "campaign": "pak",
+   "seat": "chancellor",
+   "name": "Rumi",
+   "ability": "virtue",
+   "bio": "1207–1273. Persian Sufi poet-philosopher whom Iqbal called his guide."
+  },
+  {
+   "campaign": "pak",
+   "seat": "chancellor",
+   "name": "Vasubandhu",
+   "ability": "locke",
+   "bio": "Buddhist philosopher of the 300s–400s, born in Purushapura (Peshawar)."
+  },
+  {
+   "campaign": "pak",
+   "seat": "chancellor",
+   "name": "Bulleh Shah",
+   "ability": "codifier",
+   "bio": "1680–1757. Punjabi Sufi poet-philosopher of Kasur."
+  },
+  {
+   "campaign": "pak",
+   "seat": "chancellor",
+   "name": "Al-Biruni",
+   "ability": "mill",
+   "bio": "973–1048. Scholar who measured the size of the Earth from Nandana fort near Jhelum."
+  },
+  {
+   "campaign": "pak",
+   "seat": "chancellor",
+   "name": "Jean-Jacques Rousseau",
+   "ability": "rousseau",
+   "bio": "1712–1778. Wrote The Social Contract (1762)."
+  }
+ ]
+}
