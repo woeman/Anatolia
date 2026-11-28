@@ -1,5 +1,15 @@
 # Changelog
 
+## Laptop QA fixes (28 November 2026)
+
+### Fixed
+- The map controls at the bottom of the board no longer slide under the side drawer, the council portraits or the End turn box on 1280–1440 px laptop screens, or at 125–150% browser zoom. The controls keep their usual place when there is room. When there isn't, they first hide the portrait strip, then the Find box, and finally move up a row (`fitDock()` in `js/ui.js`).
+- The blur behind panels now also shows in Safari 17 and older (`-webkit-backdrop-filter`).
+
+### Tests
+- `tests/laptop-layout.js` checks layout in Chromium at four laptop sizes and three zoom levels, on 12 screens.
+- `tests/webkit-layout.js` runs the same checks in WebKit, Safari's engine.
+
 ## Soundtrack Edition (28 November 2026)
 
 The development checkpoint is recorded in `DEVELOPMENT-CHECKPOINT.md`, and the previous build is backed up in project files › `Anatolia-81-backups/`. Rules, maps, saves, artwork and every existing feature are unchanged, and the engine fingerprint still matches the original.
