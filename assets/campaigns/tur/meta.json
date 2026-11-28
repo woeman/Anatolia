@@ -1,1 +1,7 @@
-{ "status": "concept", "source": "concepts/01-title-splash.png", "alt": "A painted Anatolian panorama: an Ottoman court before a walled harbour city, fields and snowy mountains.", "credit": "Concept art from the Anatolia 81 art-direction pack" }
+{
+ "status": "concept",
+ "source": "concepts/01-title-splash.png",
+ "alt": "A painted Anatolian panorama: an Ottoman court before a walled harbour city, fields and snowy mountains.",
+ "credit": "Concept art from the Anatolia 81 art-direction pack",
+ "focus": "32% 14%"
+}

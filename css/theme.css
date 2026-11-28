@@ -324,7 +324,43 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 .tblurb { font-size: 18.5px; color: var(--parch2); line-height: 1.5; max-width: 50ch }
 .tbtns { display: grid; gap: 10px; margin: 26px 0 18px; max-width: 360px } .tbtns button { justify-content: flex-start; min-height: 50px; font: 600 16.5px var(--title); letter-spacing: .06em; padding: 10px 20px }
 .tfoot { max-width: 46ch; display: flex; gap: 8px; align-items: center } .tfoot[hidden] { display: none }
-.tart.neutral svg { position: absolute; inset: 0; display: block }
+/* the living chart behind the main menu: each layer is moved only by transform and opacity, so it stays cheap */
+.tart.neutral { overflow: hidden; background: #04140f }
+.tstage { --px: 0; --py: 0; position: absolute; left: 50%; top: 50%; width: max(100vw, 170.22vh); height: max(100vh, 58.75vw); transform: translate(-50%, -50%) }
+.tstage svg { display: block }
+.tbase, .tlayer { position: absolute; inset: 0 }
+.tlayer { pointer-events: none }
+.trose { inset: auto; transform: translate(calc(var(--px) * -14px), calc(var(--py) * -10px)); transition: transform 1.2s cubic-bezier(.2, .7, .2, 1) }
+.tring { position: absolute; inset: 0; will-change: transform }
+.tring.outer { animation: tspin 240s linear infinite }
+.tring.inner { animation: tspin 150s linear infinite reverse }
+.tring.star { animation: tbreathe 9s ease-in-out infinite }
+.tring.needle { animation: tsway 11s ease-in-out infinite }
+.tglowc { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(230, 201, 131, .16), rgba(230, 201, 131, .05) 55%, transparent); animation: tpulse 7s ease-in-out infinite }
+@keyframes tspin { to { transform: rotate(360deg) } }
+@keyframes tbreathe { 0%, 100% { transform: scale(1); opacity: .85 } 50% { transform: scale(1.025); opacity: 1 } }
+@keyframes tsway { 0%, 100% { transform: rotate(-4deg) } 30% { transform: rotate(3deg) } 62% { transform: rotate(-1.5deg) } 80% { transform: rotate(2deg) } }
+@keyframes tpulse { 0%, 100% { opacity: .55; transform: scale(.96) } 50% { opacity: 1; transform: scale(1.04) } }
+/* a broad warm light that wanders slowly over the chart */
+.tlight { inset: -20% auto auto -10%; width: 70%; height: 90%; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 220, 154, .1), rgba(244, 220, 154, .035) 50%, transparent); animation: tdrift 46s ease-in-out infinite alternate; will-change: transform, opacity }
+@keyframes tdrift { 0% { transform: translate(10%, 18%) scale(1); opacity: .7 } 50% { transform: translate(55%, 6%) scale(1.15); opacity: 1 } 100% { transform: translate(78%, 34%) scale(.95); opacity: .75 } }
+/* swells rolling along the foot of the chart */
+.tsea { inset: auto 0 0 0; height: 30%; overflow: hidden; -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent); mask-image: linear-gradient(0deg, #000 30%, transparent); transform: translateX(calc(var(--px) * 8px)); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1) }
+.tswell { position: absolute; left: 0; width: 200%; height: 100%; will-change: transform }
+.tswell.s1 { top: 8%; animation: tslide 60s linear infinite }
+.tswell.s2 { top: 34%; animation: tslide 44s linear infinite reverse }
+@keyframes tslide { to { transform: translateX(-50%) } }
+/* faint banks of sea mist drifting across */
+.tcloud { inset: auto; border-radius: 50%; background: radial-gradient(closest-side, rgba(220, 235, 225, .07), rgba(220, 235, 225, .025) 60%, transparent); will-change: transform }
+.tcloud.c1 { left: -30%; top: 8%; width: 55%; height: 26%; animation: tmist 110s linear infinite }
+.tcloud.c2 { left: -30%; top: 58%; width: 40%; height: 20%; animation: tmist 140s linear infinite; animation-delay: -70s }
+@keyframes tmist { 0% { transform: translateX(0); opacity: 0 } 10% { opacity: 1 } 90% { opacity: 1 } 100% { transform: translateX(280%); opacity: 0 } }
+/* stars glinting where the graticule lines cross */
+.tstar { position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #f4dc9a; box-shadow: 0 0 8px 2px rgba(244, 220, 154, .45); opacity: 0; animation: ttwinkle 13.6s ease-in-out infinite }
+@keyframes ttwinkle { 0%, 100% { opacity: 0; transform: scale(.4) } 8% { opacity: .85; transform: scale(1) } 18% { opacity: 0; transform: scale(.5) } }
+html.reduce .tstage *, html.reduce .tstage { animation: none !important; transition: none !important }
+html.reduce .tvoyage, html.reduce .tstar { display: none }
+#title[hidden] .tstage * { animation-play-state: paused }
 #title .tshade { background: linear-gradient(90deg, rgba(4, 20, 15, .7) 0%, rgba(4, 20, 15, .35) 40%, transparent 70%) }
 .erasebtn { min-height: 38px; padding: 6px 14px; font-size: 14px; margin: 0 0 14px; gap: 6px }
 .resume .rbtns { display: flex; gap: 8px }

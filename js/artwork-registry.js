@@ -950,6 +950,7 @@ const ART_REGISTRY = {
   "alt": "A painted Chinese landscape: misty mountains, the Great Wall, a golden palace and pagoda above a river with junks and rice terraces.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn-title.png",
+  "focus": "62% 42%",
   "slots": {
    "title": {
     "src": "assets/campaigns/chn/title-1920.webp",
@@ -963,6 +964,7 @@ const ART_REGISTRY = {
   "alt": "A painted British coastline at sunset: green hills, a castle on a headland, a market town and ships in the harbour.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr-title.png",
+  "focus": "60% 45%",
   "slots": {
    "title": {
     "src": "assets/campaigns/gbr/title-1920.webp",
@@ -976,6 +978,7 @@ const ART_REGISTRY = {
   "alt": "A painted Irish coast: green fields, a round tower and stone castle above the sea under a stormy sky.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl-title.png",
+  "focus": "68% 38%",
   "slots": {
    "title": {
     "src": "assets/campaigns/irl/title-1920.webp",
@@ -989,6 +992,7 @@ const ART_REGISTRY = {
   "alt": "A painted Mesopotamian riverbank at sunset: a stepped ziggurat, the blue Ishtar Gate and a distant city of domes beside the Euphrates.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq-title.png",
+  "focus": "50% 40%",
   "slots": {
    "title": {
     "src": "assets/campaigns/irq/title-1920.webp",
@@ -1002,6 +1006,7 @@ const ART_REGISTRY = {
   "alt": "A painted Japanese coast: a white castle, pagoda and torii gate among cherry blossom, with Mount Fuji behind.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn-title.png",
+  "focus": "72% 38%",
   "slots": {
    "title": {
     "src": "assets/campaigns/jpn/title-1920.webp",
@@ -1015,6 +1020,7 @@ const ART_REGISTRY = {
   "alt": "A painted Pakistani river valley: a red fort and domed mosque beside the Indus, wheat fields and snowy mountains.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak-title.png",
+  "focus": "72% 40%",
   "slots": {
    "title": {
     "src": "assets/campaigns/pak/title-1920.webp",
@@ -1028,6 +1034,7 @@ const ART_REGISTRY = {
   "source": "concepts/01-title-splash.png",
   "alt": "A painted Anatolian panorama: an Ottoman court before a walled harbour city, fields and snowy mountains.",
   "credit": "Concept art from the Anatolia 81 art-direction pack",
+  "focus": "32% 14%",
   "slots": {
    "title": {
     "src": "assets/campaigns/tur/title-1920.webp",
@@ -1041,6 +1048,7 @@ const ART_REGISTRY = {
   "alt": "A painted American valley at sunset: a river town with a domed capitol, a steam train on a bridge and a paddle steamer.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa-title.png",
+  "focus": "72% 45%",
   "slots": {
    "title": {
     "src": "assets/campaigns/usa/title-1920.webp",
