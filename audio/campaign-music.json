@@ -1,0 +1,368 @@
+{
+ "note": "Campaign soundtracks generated in Suno; see docs/audio/CAMPAIGN-SOUNDTRACKS.md",
+ "tracks": [
+  {
+   "key": "irq-menu",
+   "map": "irq",
+   "cue": "menu",
+   "title": "Between the Two Rivers",
+   "suno": "https://suno.com/song/e938763e-86b2-47c2-b0e0-c223ee7ef5a9",
+   "gain": -0.3,
+   "duration": 159.9
+  },
+  {
+   "key": "irq-peace",
+   "map": "irq",
+   "cue": "peace",
+   "title": "Gardens of Babylon",
+   "suno": "https://suno.com/song/d2308cea-c74a-4c73-a016-c0e0abe93455",
+   "gain": -0.4,
+   "duration": 169.9
+  },
+  {
+   "key": "irq-peace-02",
+   "map": "irq",
+   "cue": "peace",
+   "title": "House of Wisdom",
+   "suno": "https://suno.com/song/b21119ab-1e2d-42cd-874a-78907b7ee4d6",
+   "gain": -0.1,
+   "duration": 169.6
+  },
+  {
+   "key": "irq-peace-03",
+   "map": "irq",
+   "cue": "peace",
+   "title": "Reeds of the Marshes",
+   "suno": "https://suno.com/song/e0b2d596-849d-4783-93c1-9d281db5e7e0",
+   "gain": -0.6,
+   "duration": 169.6
+  },
+  {
+   "key": "irq-war",
+   "map": "irq",
+   "cue": "war",
+   "title": "Gates of Ishtar",
+   "suno": "https://suno.com/song/46be0681-f3ea-4855-88db-d5a111bfcf07",
+   "gain": -1.1,
+   "duration": 149.2
+  },
+  {
+   "key": "irq-victory",
+   "map": "irq",
+   "cue": "victory",
+   "title": "The Rivers Crowned",
+   "suno": "https://suno.com/song/90506c3d-243d-4dbe-99ba-cf41b7871fcf",
+   "gain": -0.7,
+   "duration": 138.8
+  },
+  {
+   "key": "irq-defeat",
+   "map": "irq",
+   "cue": "defeat",
+   "title": "Ashes of Uruk",
+   "suno": "https://suno.com/song/898be29f-965c-418f-a84b-dd85ecf7b147",
+   "gain": -0.5,
+   "duration": 139.6
+  },
+  {
+   "key": "chn-menu",
+   "map": "chn",
+   "cue": "menu",
+   "title": "Gates of the Middle Kingdom",
+   "suno": "https://suno.com/song/7160b675-fc6f-46dc-9ded-4b93e738f100",
+   "gain": -0.7,
+   "duration": 159.6
+  },
+  {
+   "key": "chn-peace",
+   "map": "chn",
+   "cue": "peace",
+   "title": "Lanterns on the Silk Road",
+   "suno": "https://suno.com/song/2ebdbda0-9bed-4b43-97b2-65929faa4417",
+   "gain": -0.7,
+   "duration": 168.6
+  },
+  {
+   "key": "chn-peace-02",
+   "map": "chn",
+   "cue": "peace",
+   "title": "Mist Over the Li River",
+   "suno": "https://suno.com/song/b683ab61-394c-449c-8b24-ef36a69b94a1",
+   "gain": -0.1,
+   "duration": 169.7
+  },
+  {
+   "key": "chn-peace-03",
+   "map": "chn",
+   "cue": "peace",
+   "title": "Scholars of the Imperial Academy",
+   "suno": "https://suno.com/song/e7103b23-df7e-4959-8b1f-6821b2806924"
+  },
+  {
+   "key": "chn-war",
+   "map": "chn",
+   "cue": "war",
+   "title": "Thunder on the Great Wall",
+   "suno": "https://suno.com/song/ae47de72-0205-4d71-b966-346125d172c3"
+  },
+  {
+   "key": "chn-victory",
+   "map": "chn",
+   "cue": "victory",
+   "title": "Mandate of Heaven",
+   "suno": "https://suno.com/song/0d9c0b5e-21ae-4895-9d2e-fcd1e4f5bd1a"
+  },
+  {
+   "key": "chn-defeat",
+   "map": "chn",
+   "cue": "defeat",
+   "title": "The Fallen Dynasty",
+   "suno": "https://suno.com/song/70b5bf29-1b23-4e96-bb0b-e8a525f67437"
+  },
+  {
+   "key": "usa-menu",
+   "map": "usa",
+   "cue": "menu",
+   "title": "Fifty Stars Rising",
+   "suno": "https://suno.com/song/cb35c679-845e-4eb4-b9db-271197eed653"
+  },
+  {
+   "key": "usa-peace",
+   "map": "usa",
+   "cue": "peace",
+   "title": "Prairie Morning",
+   "suno": "https://suno.com/song/cab0d57d-3c39-445e-ae90-868343b12ea3"
+  },
+  {
+   "key": "usa-peace-02",
+   "map": "usa",
+   "cue": "peace",
+   "title": "Appalachian Hearth",
+   "suno": "https://suno.com/song/5d77f962-9777-4d48-93c2-0dbc56168963"
+  },
+  {
+   "key": "usa-peace-03",
+   "map": "usa",
+   "cue": "peace",
+   "title": "Halls of the Republic",
+   "suno": "https://suno.com/song/67d60dd2-69f7-44bb-8f71-fe7425cb8814"
+  },
+  {
+   "key": "usa-war",
+   "map": "usa",
+   "cue": "war",
+   "title": "Fife and Drum of the Union",
+   "suno": "https://suno.com/song/8c208e71-ae3a-4691-98cb-6a6c9efc5666"
+  },
+  {
+   "key": "usa-victory",
+   "map": "usa",
+   "cue": "victory",
+   "title": "From Sea to Shining Sea",
+   "suno": "https://suno.com/song/535a94c0-082b-4f78-8345-770dbcca8cbd"
+  },
+  {
+   "key": "usa-defeat",
+   "map": "usa",
+   "cue": "defeat",
+   "title": "Taps at Sundown",
+   "suno": "https://suno.com/song/e4799102-377f-41d7-947e-db65346af378"
+  },
+  {
+   "key": "jpn-menu",
+   "map": "jpn",
+   "cue": "menu",
+   "title": "Land of the Rising Sun",
+   "suno": "https://suno.com/song/82ddb271-2267-4d1f-aacc-3f41ffad7fd5"
+  },
+  {
+   "key": "jpn-peace",
+   "map": "jpn",
+   "cue": "peace",
+   "title": "Cherry Blossom Road",
+   "suno": "https://suno.com/song/49005de3-406b-484b-9259-d6164bfb9e0d"
+  },
+  {
+   "key": "jpn-peace-02",
+   "map": "jpn",
+   "cue": "peace",
+   "title": "Temple Garden Rain",
+   "suno": "https://suno.com/song/718dc344-90d5-4f8a-af53-45aa39be30f6"
+  },
+  {
+   "key": "jpn-peace-03",
+   "map": "jpn",
+   "cue": "peace",
+   "title": "Temple Garden Rain II",
+   "suno": "https://suno.com/song/a7e538a1-e1d8-470c-b030-6f9d9a951905"
+  },
+  {
+   "key": "jpn-war",
+   "map": "jpn",
+   "cue": "war",
+   "title": "Taiko of the Daimyo",
+   "suno": "https://suno.com/song/5cfdd027-f2f6-4185-9a40-c7790a420988"
+  },
+  {
+   "key": "jpn-victory",
+   "map": "jpn",
+   "cue": "victory",
+   "title": "The Shogun Ascendant",
+   "suno": "https://suno.com/song/5950137f-31c4-41e7-9942-17ea4985d2f7"
+  },
+  {
+   "key": "jpn-defeat",
+   "map": "jpn",
+   "cue": "defeat",
+   "title": "Falling Petals",
+   "suno": "https://suno.com/song/333827f9-78ca-4188-bfdb-53290908d949"
+  },
+  {
+   "key": "irl-menu",
+   "map": "irl",
+   "cue": "menu",
+   "title": "The Emerald Crossroads",
+   "suno": "https://suno.com/song/007d2b86-2da9-4dbf-9812-4011d254a7f1"
+  },
+  {
+   "key": "irl-peace",
+   "map": "irl",
+   "cue": "peace",
+   "title": "Morning on the Shannon",
+   "suno": "https://suno.com/song/d48a4c10-382c-4925-bda5-012ee4545dbc"
+  },
+  {
+   "key": "irl-peace-02",
+   "map": "irl",
+   "cue": "peace",
+   "title": "Hearth and Harp",
+   "suno": "https://suno.com/song/36a60fdc-8125-49c1-b429-46c9b0829edf"
+  },
+  {
+   "key": "irl-peace-03",
+   "map": "irl",
+   "cue": "peace",
+   "title": "Fair Day in Galway",
+   "suno": "https://suno.com/song/6e628cf3-1983-4357-8ba2-0328c82bbcc3"
+  },
+  {
+   "key": "irl-war",
+   "map": "irl",
+   "cue": "war",
+   "title": "Rising of the Clans",
+   "suno": "https://suno.com/song/76b07b7f-f1fa-4d5e-ad6e-a24447a3b1b2"
+  },
+  {
+   "key": "irl-victory",
+   "map": "irl",
+   "cue": "victory",
+   "title": "The High King's Return",
+   "suno": "https://suno.com/song/9c19805e-3c39-4bbf-93df-0ede553c226f"
+  },
+  {
+   "key": "irl-defeat",
+   "map": "irl",
+   "cue": "defeat",
+   "title": "Lament for the Lost",
+   "suno": "https://suno.com/song/683655d9-b699-41d7-85ff-d33a45da2159"
+  },
+  {
+   "key": "gbr-menu",
+   "map": "gbr",
+   "cue": "menu",
+   "title": "Albion's Crown",
+   "suno": "https://suno.com/song/ac44aa84-4153-485a-8c04-0fb1d3504420"
+  },
+  {
+   "key": "gbr-peace",
+   "map": "gbr",
+   "cue": "peace",
+   "title": "Green and Pleasant Fields",
+   "suno": "https://suno.com/song/8b7cba74-2138-4f43-b500-1eb8f2cb047f"
+  },
+  {
+   "key": "gbr-peace-02",
+   "map": "gbr",
+   "cue": "peace",
+   "title": "Highland Mist",
+   "suno": "https://suno.com/song/ee6d2b0c-16c5-4ab7-a94a-e694ce8d2480"
+  },
+  {
+   "key": "gbr-peace-03",
+   "map": "gbr",
+   "cue": "peace",
+   "title": "Colleges of Oxford",
+   "suno": "https://suno.com/song/6ae71843-e84f-4899-ae83-3a25def4693d"
+  },
+  {
+   "key": "gbr-war",
+   "map": "gbr",
+   "cue": "war",
+   "title": "Redcoats and Pipes",
+   "suno": "https://suno.com/song/bb773b8f-282f-4271-ac24-a9aaf5f8cfc0"
+  },
+  {
+   "key": "gbr-victory",
+   "map": "gbr",
+   "cue": "victory",
+   "title": "Rule of the Isles",
+   "suno": "https://suno.com/song/09ce9df7-9130-4c4c-8513-adfd9f241e32"
+  },
+  {
+   "key": "gbr-defeat",
+   "map": "gbr",
+   "cue": "defeat",
+   "title": "Last Post at Dusk",
+   "suno": "https://suno.com/song/a3793605-0d02-41ae-a98c-6a338268e86d"
+  },
+  {
+   "key": "pak-menu",
+   "map": "pak",
+   "cue": "menu",
+   "title": "Gateway of the Indus",
+   "suno": "https://suno.com/song/2db226fa-087a-4990-9a99-fcddad2b128a"
+  },
+  {
+   "key": "pak-peace",
+   "map": "pak",
+   "cue": "peace",
+   "title": "Gardens of Lahore",
+   "suno": "https://suno.com/song/93fbd904-7e31-4cc6-a176-b81e6ed7a496"
+  },
+  {
+   "key": "pak-peace-02",
+   "map": "pak",
+   "cue": "peace",
+   "title": "Karakoram Dawn",
+   "suno": "https://suno.com/song/771506fb-3d2c-4ca3-8bca-b45ed51121d1"
+  },
+  {
+   "key": "pak-peace-03",
+   "map": "pak",
+   "cue": "peace",
+   "title": "Shrine of the Sufi Poets",
+   "suno": "https://suno.com/song/12e48227-edf3-4e43-9c34-322907af4d08"
+  },
+  {
+   "key": "pak-war",
+   "map": "pak",
+   "cue": "war",
+   "title": "Drums of the Khyber",
+   "suno": "https://suno.com/song/9f670d0e-ae78-4baf-baf2-70dab9ddf4c1"
+  },
+  {
+   "key": "pak-victory",
+   "map": "pak",
+   "cue": "victory",
+   "title": "Crescent Triumphant",
+   "suno": "https://suno.com/song/86a176eb-33ee-4946-93f7-3cb37630e8e9"
+  },
+  {
+   "key": "pak-defeat",
+   "map": "pak",
+   "cue": "defeat",
+   "title": "Lament of the Five Rivers",
+   "suno": "https://suno.com/song/ed944df7-82b9-4e70-865d-ad9f4194c8cf"
+  }
+ ]
+}

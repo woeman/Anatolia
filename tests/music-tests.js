@@ -11,6 +11,7 @@ const ev = (f, a) => page.evaluate(f, a);
 const dbg = () => ev(() => MUSIC.debug());
 const sleep = ms => page.waitForTimeout(ms);
 const playing = d => d.voices.filter(v => !v.paused);
+const MUSIC_TITLE = id => (TITLES[id] || id); let TITLES = {};
 async function open(file, offline) {
   page = await b.newPage({ viewport: { width: 1400, height: 850 } });
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
@@ -26,6 +27,7 @@ let b;
   b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   await open('index.html');
   await ev(() => { localStorage.removeItem('anatolia81.settings'); });
+  TITLES = await ev(() => Object.fromEntries(Object.entries(MUSIC_TRACKS).map(([k, v]) => [k, v.title])));
   await test('Nothing plays before the first click or key press', async () => { const d = await dbg(); if (d.unlocked || playing(d).length) throw Error(JSON.stringify(d)); return `cue waiting: ${d.cue}`; });
   await test('Main menu music starts on the first click, at the default volume', async () => {
     await page.mouse.click(5, 400); await sleep(3800); const d = await dbg(), p = playing(d);
@@ -90,11 +92,25 @@ let b;
     await ev(() => { $('#over').hidden = false; }); await page.click('#over [data-act=again]'); await sleep(3800); const d = await dbg();
     if (d.cue !== 'menu' || playing(d).length !== 1) throw Error(JSON.stringify(d));
   });
-  await test('Defeat plays The Last Banner', async () => {
+  await test('Defeat in the Iraq campaign plays its own lament, Ashes of Uruk', async () => {
     await startCampaign('irq'); await sleep(1500);
     await ev(() => { S.over = { type: 'defeat' }; finish(); }); await sleep(3800); const d = await dbg();
-    if (d.cue !== 'defeat' || playing(d).length !== 1 || d.voices[0].id !== 'tur-defeat') throw Error(JSON.stringify(d));
-    return 'Iraq campaign uses the shared soundtrack';
+    if (d.cue !== 'defeat' || playing(d).length !== 1 || d.voices[0].id !== 'irq-defeat') throw Error(JSON.stringify(d));
+  });
+  await test('Choosing a campaign at setup crossfades to its menu theme; choosing it again does not restart it', async () => {
+    await ev(() => { $('#over').hidden = true; $('#title').hidden = true; opt.map = 'jpn'; renderSetup(); $('#setup').hidden = false; }); await sleep(4200); const d = await dbg();
+    await sleep(1500); const d2 = await dbg();
+    await ev(() => { opt.map = 'tur'; renderSetup(); }); await sleep(4200); const t = await dbg();
+    if (d.cue !== 'menu' || playing(d).length !== 1 || d.voices[0].id !== 'jpn-menu' || d2.voices[0].t <= d.voices[0].t || t.voices.find(v => v.to === 1).id !== 'tur-menu') throw Error(JSON.stringify({ d, d2, t }));
+    return 'Japan: Land of the Rising Sun; back to Turkey: Crossroads of Anatolia';
+  });
+  for (const map of ['irq', 'chn', 'usa', 'jpn', 'irl', 'gbr', 'pak']) await test(`${map}: peace, war and victory use the campaign's own pieces`, async () => {
+    await ev(() => { $('#over').hidden = true; }); await startCampaign(map); await sleep(4200); const p = await dbg();
+    await ev(() => MUSIC.combat()); await sleep(4200); const w = await dbg();
+    await ev(() => { S.over = { type: 'domination', fi: S.hi }; finish(); }); await sleep(4200); const v = await dbg();
+    const id = d => (d.voices.find(x => x.to === 1) || {}).id;
+    if (!/-peace/.test(id(p)) || !id(p).startsWith(map) || id(w) !== map + '-war' || id(v) !== map + '-victory' || p.bad.length || v.voices.length > 2) throw Error(JSON.stringify({ p, w, v }));
+    return [id(p), id(w), id(v)].map(x => x + ' (' + (x && MUSIC_TITLE(x)) + ')').join(', ');
   });
   await test('Saved game: reload and continue gives peace music, menu gives menu music', async () => {
     await ev(() => { $('#over').hidden = true; }); await startCampaign('tur'); await ev(() => save());
@@ -115,11 +131,22 @@ let b;
     if (errs.length || !d.bad.includes('tur-war') || !m.bad.includes('tur-menu') || m.voices.length || !d.voices.some(v => !v.paused && v.id.startsWith('tur-peace'))) throw Error(JSON.stringify({ errs, m, d }));
     return 'menu silent; war cue keeps the peace music going';
   });
+  await test('A campaign whose own files are missing falls back to the shared soundtrack', async () => {
+    page = await b.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
+    await page.route(/irq-[\w-]+\.mp3$/, r => r.abort());
+    await page.goto('file://' + path.join(ROOT, 'index.html')); await sleep(2500); await page.mouse.click(5, 400); await sleep(1500);
+    await startCampaign('irq'); await sleep(5000); const d = await dbg(); await page.close();
+    const v = d.voices.find(x => x.to === 1);
+    if (errs.length || !v || !v.id.startsWith('tur-peace') || v.paused) throw Error(JSON.stringify({ errs, d }));
+    return `Iraq peace files blocked: ${v.id} plays instead`;
+  });
   await test('Standalone file, network blocked: the soundtrack plays from embedded data', async () => {
     await open('dist/Anatolia-81-Soundtrack-Edition.html', true); await page.mouse.click(5, 400); await sleep(3800); const m = await dbg();
-    await startCampaign('tur'); await sleep(4200); const d = await dbg(); await page.close();
-    if (m.cue !== 'menu' || playing(m).length !== 1 || m.voices[0].t < 1 || d.cue !== 'peace' || playing(d).length !== 1 || d.bad.length) throw Error(JSON.stringify({ m, d }));
-    return `menu at ${m.voices[0].t}s, then ${d.voices[0].id}`;
+    await startCampaign('tur'); await sleep(4200); const d = await dbg();
+    await startCampaign('pak'); await sleep(4200); const k = await dbg(); await page.close();
+    const kv = k.voices.find(x => x.to === 1);
+    if (m.cue !== 'menu' || playing(m).length !== 1 || m.voices[0].t < 1 || d.cue !== 'peace' || playing(d).length !== 1 || d.bad.length || !kv || !kv.id.startsWith('pak-peace') || kv.paused || k.bad.length) throw Error(JSON.stringify({ m, d, k }));
+    return `menu at ${m.voices[0].t}s, then ${d.voices[0].id}; Pakistan: ${kv.id} at ${kv.t}s`;
   });
   await b.close();
   fs.writeFileSync(path.join(OUT, 'music-results.json'), JSON.stringify(results, null, 1));
