@@ -1,0 +1,150 @@
+{
+ "style": "stylized low-poly miniature for a tabletop strategy board game, chunky simple readable shapes, hand-painted look, warm golden-hour colours, a single building, no ground plane, no people",
+ "models": {
+  "tur-castle": {
+   "w": 1.15,
+   "h": 1.0,
+   "prompt": "Ottoman stone fortress like Rumeli Hisari: round crenellated towers with grey conical lead roofs, honey limestone curtain walls, a tall square keep",
+   "texture": "warm honey limestone walls, grey lead roofs, wooden gate"
+  },
+  "tur-shrine": {
+   "w": 0.8,
+   "h": 0.95,
+   "prompt": "small Ottoman mosque with one grey lead dome and a single slim pencil minaret with a pointed cap, cream stone walls, arched portico",
+   "texture": "cream limestone, grey lead dome, pale stone minaret"
+  },
+  "tur-sign": {
+   "w": 0.95,
+   "h": 0.6,
+   "prompt": "Seljuk caravanserai: a low square stone courtyard inn with a tall carved arched gateway portal and flat roofs",
+   "texture": "sandy yellow stone with carved honey portal"
+  },
+  "irq-castle": {
+   "w": 1.15,
+   "h": 0.8,
+   "prompt": "Mesopotamian mud brick citadel on a mound with tall sloping walls, round buttress towers and a single arched gate",
+   "texture": "sun baked ochre mud brick"
+  },
+  "irq-shrine": {
+   "w": 0.8,
+   "h": 0.95,
+   "prompt": "Iraqi shrine with a turquoise blue tiled onion dome and one tall minaret with a balcony, sand coloured walls",
+   "texture": "turquoise and cobalt tiled dome, sandy brick walls, gold finial"
+  },
+  "irq-sign": {
+   "w": 0.55,
+   "h": 1.0,
+   "prompt": "the Great Mosque of Samarra's Malwiya minaret: ONE single wide cone shaped tower of brick, like a ziggurat wound into a helix, with a broad external ramp spiralling five times around it from the square base to a small round pavilion on top",
+   "texture": "warm tan mud brick",
+   "note": "Meshy would not make the Samarra spiral; the second try, a tapering brick minaret, is the one used"
+  },
+  "pak-castle": {
+   "w": 1.15,
+   "h": 0.85,
+   "prompt": "Mughal red sandstone fort with massive walls, round bastions topped by small white domed pavilions and a grand gateway",
+   "texture": "deep red sandstone with white marble kiosks"
+  },
+  "pak-shrine": {
+   "w": 0.85,
+   "h": 0.85,
+   "prompt": "Mughal mosque of white marble with three onion domes in a row and four slim corner minarets",
+   "texture": "white marble domes, red sandstone walls"
+  },
+  "pak-sign": {
+   "w": 0.8,
+   "h": 0.85,
+   "prompt": "Mughal tomb pavilion: a square red sandstone building with a central white marble onion dome and four small domed corner kiosks",
+   "texture": "red sandstone and white marble"
+  },
+  "chn-castle": {
+   "w": 1.15,
+   "h": 0.9,
+   "prompt": "Chinese walled city gate: a thick grey brick wall with a central arched tunnel gate and a two-storey wooden gate tower with curved dark tiled roofs",
+   "texture": "grey brick wall, red wooden pillars, dark grey tiled roofs"
+  },
+  "chn-shrine": {
+   "w": 0.55,
+   "h": 1.0,
+   "prompt": "slender seven storey Chinese pagoda, octagonal, each storey with upturned dark tiled eaves and a gold spire",
+   "texture": "cream and red walls, dark grey roof tiles, gold finial"
+  },
+  "chn-sign": {
+   "w": 1.0,
+   "h": 0.6,
+   "prompt": "a short section of the Great Wall of China with a square crenellated stone watchtower, the wall stepping down a slope",
+   "texture": "weathered grey stone"
+  },
+  "jpn-castle": {
+   "w": 1.0,
+   "h": 1.0,
+   "prompt": "Japanese castle keep (tenshu) on a sloping stone base, stacked white walls with dark grey curved roofs and gold roof ornaments",
+   "texture": "white plaster walls, dark grey tiled roofs, grey stone base"
+  },
+  "jpn-shrine": {
+   "w": 0.85,
+   "h": 0.75,
+   "prompt": "Shinto shrine: a vermilion torii gate in front of a small wooden shrine hall with a sweeping thatched roof",
+   "texture": "vermilion red torii, natural wood hall, brown roof"
+  },
+  "jpn-sign": {
+   "w": 0.55,
+   "h": 1.0,
+   "prompt": "Japanese five storey wooden pagoda with wide dark tiled eaves on every level and a bronze spire",
+   "texture": "dark red wood, grey tiled roofs, bronze spire"
+  },
+  "usa-castle": {
+   "w": 1.15,
+   "h": 0.6,
+   "prompt": "American frontier timber fort: a square stockade of pointed logs with two square blockhouses at opposite corners and a flagpole",
+   "texture": "weathered brown logs, dark shingle roofs"
+  },
+  "usa-shrine": {
+   "w": 0.7,
+   "h": 1.0,
+   "prompt": "New England white clapboard church with a tall pointed white steeple and a dark shingle roof",
+   "texture": "white painted wood, dark grey shingles"
+  },
+  "usa-sign": {
+   "w": 0.95,
+   "h": 0.8,
+   "prompt": "American red barn with white trim and a gambrel roof beside a tall round grey silo with a domed top",
+   "texture": "barn red wood, white trim, grey silo"
+  },
+  "irl-castle": {
+   "w": 0.8,
+   "h": 1.0,
+   "prompt": "Irish Norman tower house: a tall square grey stone castle with stepped battlements and a small walled bawn",
+   "texture": "grey limestone, green moss"
+  },
+  "irl-shrine": {
+   "w": 0.8,
+   "h": 1.0,
+   "prompt": "Irish monastic site: a tall slim round stone tower with a conical cap beside a small roofless stone chapel and a celtic cross",
+   "texture": "grey stone, green moss"
+  },
+  "irl-sign": {
+   "w": 0.9,
+   "h": 0.6,
+   "prompt": "Irish whitewashed stone cottage with a thick golden thatched roof, a red door and a stone chimney",
+   "texture": "white lime walls, golden straw thatch, red door"
+  },
+  "gbr-castle": {
+   "w": 1.15,
+   "h": 0.9,
+   "prompt": "English medieval castle: a square stone keep inside a curtain wall with round corner towers and a gatehouse",
+   "texture": "weathered grey sandstone, dark slate roofs"
+  },
+  "gbr-shrine": {
+   "w": 0.85,
+   "h": 0.85,
+   "prompt": "English village parish church of grey stone with a square crenellated bell tower and a slate roof",
+   "texture": "grey stone, dark slate roof"
+  },
+  "gbr-sign": {
+   "w": 1.0,
+   "h": 0.45,
+   "prompt": "a prehistoric stone circle like Stonehenge: tall grey standing stones in a ring with lintels on top",
+   "texture": "lichen covered grey stone"
+  }
+ }
+}

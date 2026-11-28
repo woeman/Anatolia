@@ -1,5 +1,26 @@
 # Changelog
 
+## Sculpted 3D landmarks made with Meshy (28 November 2026)
+
+### Added
+- **24 sculpted landmark models**, 3 for each campaign, generated with Meshy text-to-3D and painted to match the board:
+  - **Turkey:** an Ottoman fortress, a domed mosque with a pencil minaret, and a Seljuk caravanserai.
+  - **Iraq:** a mud-brick citadel, a turquoise-domed shrine, and a tapering brick minaret.
+  - **Pakistan:** a red sandstone Mughal fort, a white three-domed mosque, and a Mughal tomb pavilion.
+  - **China:** a walled city gate, a seven-storey pagoda, and a stretch of the Great Wall.
+  - **Japan:** a castle keep, a torii gate and shrine hall, and a five-storey pagoda.
+  - **United States:** a frontier stockade fort, a white clapboard church, and a red barn and silo.
+  - **Ireland:** a Norman tower house, a monastic round tower, and a thatched cottage.
+  - **Britain:** a curtain-walled castle, a parish church, and a stone circle.
+- The castles and shrines now use these models. Each country's signature piece is new, and so is a second shrine in large provinces. That makes about 40 to 120 sculpted pieces per map.
+- `js/models3d.js` is a small GLB reader. `world3d.js` draws every copy of a model in a single instanced draw call, so the copies lift with their province, hide in the political view and pick the province under them.
+- `tools/meshy-bake.py` turns a textured Meshy model into a tiny vertex-coloured GLB of about 100 KB, with 16-bit positions and one colour per facet. That gives the flat-shaded look of the rest of the map. The prompts are in `tools/meshy-landmarks.json`.
+- `tests/landmarks-shots.js` renders a whole-board view and a close-up of every campaign.
+
+### Unchanged
+- If a model is missing or can't load, the old primitive building is drawn instead. For example, the multi-file build opened straight from disk can't fetch the models. The single-file build has every model embedded.
+- The rules are untouched: the fingerprint across 48 seeded campaigns is identical.
+
 ## Mountains fixed, and more life in the land (28 November 2026)
 
 ### Fixed
