@@ -14,7 +14,7 @@ The existing Web Audio sound effects remain the fallback. Preserve them until re
 
 | Intended region / use | Candidate A | Candidate B | Suggested eventual file |
 | --- | --- | --- | --- |
-| Aegean coast / harbour | [A](https://suno.com/song/3270637b-d1e5-415e-a20c-daf8737838ba) · [B](https://suno.com/song/4d411092-0f14-4673-888d-4d5047379726) |  | `audio/ambience/tur-coast.mp3` |
+| Aegean coast / harbour | [A](https://suno.com/song/3270637b-1656-4f92-be91-811886f6899d) · [B](https://suno.com/song/4d411092-0f14-4673-888d-4d5047379726) |  | `audio/ambience/tur-coast.mp3` |
 | Central Anatolian steppe | [A](https://suno.com/song/54fafd2c-0162-45c2-9bfe-10872d9a503f) · [B](https://suno.com/song/d92ad41c-98f2-4963-ac35-4e6dcd1030a1) |  | `audio/ambience/tur-steppe.mp3` |
 | Eastern highlands | [A](https://suno.com/song/62716235-d1e5-415e-a20c-daf8737838ba) · [B](https://suno.com/song/07cea4fd-b236-4a0a-9396-196feccc4a48) |  | `audio/ambience/tur-highlands.mp3` |
 | Walled city / courtyard | [A](https://suno.com/song/24a58498-2513-4669-9d06-d8e5f5330ae9) · [B](https://suno.com/song/e4a2b912-2779-444a-a5e9-b5aab5563067) |  | `audio/ambience/tur-city.mp3` |
@@ -73,6 +73,6 @@ The existing Turkey set stays as it is. The other maps can use one peace and one
 
 ## Generated total
 
-The library now contains **30 generation requests** for this project: 5 ambience explorations (including the first pilot), 21 cue effects and 14 campaign music cues. Each request generated two versions, for **60 Suno candidates**. The music request count is 14; 7 are peace and 7 are war. The links above retain the actual generated titles and source clips.
+The library now contains **40 generation requests** for this project: 5 ambience explorations (including the first pilot), 21 cue effects and 14 campaign music cues. Each request generated two versions, for **80 Suno candidates**. The music request count is 14; 7 are peace and 7 are war. The links above retain the actual generated titles and source clips.
 
 > Suno's audio generation produced candidates. Human listening and final in-game mix review are still required before selecting and shipping any of them.
