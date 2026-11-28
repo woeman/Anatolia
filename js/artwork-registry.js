@@ -49,6 +49,214 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "house:chn0": {
+  "status": "final",
+  "alt": "The Qin emperor in black robes stands before a palace with ministers and terracotta-style soldiers.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "chn0.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/chn0/scene-1920.webp",
+    "srcset": "assets/houses/chn0/scene-1024.webp 1024w, assets/houses/chn0/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:chn1": {
+  "status": "final",
+  "alt": "Southern Song court officials gather in a lakeside pavilion beside West Lake.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "chn1.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/chn1/scene-1920.webp",
+    "srcset": "assets/houses/chn1/scene-1024.webp 1024w, assets/houses/chn1/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:chn2": {
+  "status": "final",
+  "alt": "Shu Han lords and a strategist with a feather fan stand in the green hills of Sichuan.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "chn2.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/chn2/scene-1920.webp",
+    "srcset": "assets/houses/chn2/scene-1024.webp 1024w, assets/houses/chn2/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:chn3": {
+  "status": "final",
+  "alt": "A Tibetan emperor in fur-trimmed robes with horsemen, prayer flags and a hilltop palace.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "chn3.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/chn3/scene-1920.webp",
+    "srcset": "assets/houses/chn3/scene-1024.webp 1024w, assets/houses/chn3/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:chn4": {
+  "status": "final",
+  "alt": "Nanyue nobles in a riverside hall with bronze drums under a banyan tree.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "chn4.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/chn4/scene-1920.webp",
+    "srcset": "assets/houses/chn4/scene-1024.webp 1024w, assets/houses/chn4/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:chn5": {
+  "status": "final",
+  "alt": "A Later Jin general in armour rides through snow at the head of banner troops.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "chn5.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/chn5/scene-1920.webp",
+    "srcset": "assets/houses/chn5/scene-1024.webp 1024w, assets/houses/chn5/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:chn6": {
+  "status": "final",
+  "alt": "A Shang king with bronze ritual vessels and oracle bones before a rammed-earth palace.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "chn6.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/chn6/scene-1920.webp",
+    "srcset": "assets/houses/chn6/scene-1024.webp 1024w, assets/houses/chn6/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:chn7": {
+  "status": "final",
+  "alt": "A Yuan khan enthroned among Mongol, Chinese and Persian courtiers, with a white stupa behind.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "chn7.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/chn7/scene-1920.webp",
+    "srcset": "assets/houses/chn7/scene-1024.webp 1024w, assets/houses/chn7/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:irq0": {
+  "status": "final",
+  "alt": "A Babylonian king and court before the blue Ishtar Gate, with a ziggurat behind.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "irq0.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/irq0/scene-1920.webp",
+    "srcset": "assets/houses/irq0/scene-1024.webp 1024w, assets/houses/irq0/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:irq1": {
+  "status": "final",
+  "alt": "An Assyrian king in a chariot before a palace gate guarded by winged bulls.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "irq1.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/irq1/scene-1920.webp",
+    "srcset": "assets/houses/irq1/scene-1024.webp 1024w, assets/houses/irq1/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:irq2": {
+  "status": "final",
+  "alt": "Sumerian nobles of Ur with a lyre and drum before a great ziggurat in the marshes.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "irq2.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/irq2/scene-1920.webp",
+    "srcset": "assets/houses/irq2/scene-1024.webp 1024w, assets/houses/irq2/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:irq3": {
+  "status": "final",
+  "alt": "An Abbasid caliph with scholars, books and astrolabes on a terrace above Baghdad.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "irq3.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/irq3/scene-1920.webp",
+    "srcset": "assets/houses/irq3/scene-1024.webp 1024w, assets/houses/irq3/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:irq4": {
+  "status": "final",
+  "alt": "Adiabene royals on a hillside below the citadel of Erbil.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "irq4.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/irq4/scene-1920.webp",
+    "srcset": "assets/houses/irq4/scene-1024.webp 1024w, assets/houses/irq4/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:irq5": {
+  "status": "final",
+  "alt": "Characene merchants trade pearls and spices at a busy harbour on the Gulf.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "irq5.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/irq5/scene-1920.webp",
+    "srcset": "assets/houses/irq5/scene-1024.webp 1024w, assets/houses/irq5/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:irq6": {
+  "status": "final",
+  "alt": "Priests and people of Uruk before the White Temple in the reed marshes.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "irq6.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/irq6/scene-1920.webp",
+    "srcset": "assets/houses/irq6/scene-1024.webp 1024w, assets/houses/irq6/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:irq7": {
+  "status": "final",
+  "alt": "A Baban prince with mounted warriors above Sulaymaniyah and the Zagros mountains.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "irq7.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/irq7/scene-1920.webp",
+    "srcset": "assets/houses/irq7/scene-1024.webp 1024w, assets/houses/irq7/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
  "house:tur0": {
   "status": "concept",
   "source": "concepts/04-ottoman-faction.png",
@@ -62,6 +270,162 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "house:tur1": {
+  "status": "final",
+  "alt": "A Byzantine emperor and empress with courtiers above Constantinople and Hagia Sophia.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "tur1.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/tur1/scene-1920.webp",
+    "srcset": "assets/houses/tur1/scene-1024.webp 1024w, assets/houses/tur1/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:tur2": {
+  "status": "final",
+  "alt": "A Seljuk sultan and court before the domed mosques and green-tiled tomb of Konya.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "tur2.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/tur2/scene-1920.webp",
+    "srcset": "assets/houses/tur2/scene-1024.webp 1024w, assets/houses/tur2/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:tur3": {
+  "status": "final",
+  "alt": "The emperor of Trebizond with a bishop and guards above the Black Sea coast.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "tur3.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/tur3/scene-1920.webp",
+    "srcset": "assets/houses/tur3/scene-1024.webp 1024w, assets/houses/tur3/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:tur4": {
+  "status": "final",
+  "alt": "An Artuqid ruler on the black basalt walls of Diyarbakır above the Tigris bridge.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "tur4.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/tur4/scene-1920.webp",
+    "srcset": "assets/houses/tur4/scene-1024.webp 1024w, assets/houses/tur4/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:tur5": {
+  "status": "final",
+  "alt": "Aydınid emirs and sailors on the Aegean shore above the harbour of İzmir.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "tur5.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/tur5/scene-1920.webp",
+    "srcset": "assets/houses/tur5/scene-1024.webp 1024w, assets/houses/tur5/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:tur6": {
+  "status": "final",
+  "alt": "A Hittite king and chariots before the Lion Gate of Hattusa.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "tur6.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/tur6/scene-1920.webp",
+    "srcset": "assets/houses/tur6/scene-1024.webp 1024w, assets/houses/tur6/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "house:tur7": {
+  "status": "final",
+  "alt": "An Urartian king and shield-bearing warriors on a rock above Lake Van and its fortress.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "tur7.png",
+  "slots": {
+   "scene": {
+    "src": "assets/houses/tur7/scene-1920.webp",
+    "srcset": "assets/houses/tur7/scene-1024.webp 1024w, assets/houses/tur7/scene-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "campaign:chn": {
+  "status": "final",
+  "alt": "A painted Chinese landscape: misty mountains, the Great Wall, a golden palace and pagoda above a river with junks and rice terraces.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "chn-title.png",
+  "slots": {
+   "title": {
+    "src": "assets/campaigns/chn/title-1920.webp",
+    "srcset": "assets/campaigns/chn/title-1024.webp 1024w, assets/campaigns/chn/title-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "campaign:gbr": {
+  "status": "final",
+  "alt": "A painted British coastline at sunset: green hills, a castle on a headland, a market town and ships in the harbour.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "gbr-title.png",
+  "slots": {
+   "title": {
+    "src": "assets/campaigns/gbr/title-1920.webp",
+    "srcset": "assets/campaigns/gbr/title-1024.webp 1024w, assets/campaigns/gbr/title-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "campaign:irl": {
+  "status": "final",
+  "alt": "A painted Irish coast: green fields, a round tower and stone castle above the sea under a stormy sky.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "irl-title.png",
+  "slots": {
+   "title": {
+    "src": "assets/campaigns/irl/title-1920.webp",
+    "srcset": "assets/campaigns/irl/title-1024.webp 1024w, assets/campaigns/irl/title-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "campaign:jpn": {
+  "status": "final",
+  "alt": "A painted Japanese coast: a white castle, pagoda and torii gate among cherry blossom, with Mount Fuji behind.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "jpn-title.png",
+  "slots": {
+   "title": {
+    "src": "assets/campaigns/jpn/title-1920.webp",
+    "srcset": "assets/campaigns/jpn/title-1024.webp 1024w, assets/campaigns/jpn/title-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "campaign:pak": {
+  "status": "final",
+  "alt": "A painted Pakistani river valley: a red fort and domed mosque beside the Indus, wheat fields and snowy mountains.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "pak-title.png",
+  "slots": {
+   "title": {
+    "src": "assets/campaigns/pak/title-1920.webp",
+    "srcset": "assets/campaigns/pak/title-1024.webp 1024w, assets/campaigns/pak/title-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
  "campaign:tur": {
   "status": "concept",
   "source": "concepts/01-title-splash.png",
@@ -71,6 +435,19 @@ const ART_REGISTRY = {
    "title": {
     "src": "assets/campaigns/tur/title-1920.webp",
     "srcset": "assets/campaigns/tur/title-1024.webp 1024w, assets/campaigns/tur/title-1920.webp 1920w"
+   }
+  },
+  "variants": {}
+ },
+ "campaign:usa": {
+  "status": "final",
+  "alt": "A painted American valley at sunset: a river town with a domed capitol, a steam train on a bridge and a paddle steamer.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "usa-title.png",
+  "slots": {
+   "title": {
+    "src": "assets/campaigns/usa/title-1920.webp",
+    "srcset": "assets/campaigns/usa/title-1024.webp 1024w, assets/campaigns/usa/title-1920.webp 1920w"
    }
   },
   "variants": {}

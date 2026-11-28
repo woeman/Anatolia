@@ -7,8 +7,8 @@ The game has **184 unique historical characters** across **224 council roster en
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
 | character | 184 | 0 | 3 | 181 |
-| house | 64 | 0 | 1 | 63 |
-| campaign | 8 | 0 | 1 | 7 |
+| house | 64 | 23 | 1 | 40 |
+| campaign | 8 | 6 | 1 | 1 |
 | event | 32 | 0 | 0 | 32 |
 | research | 18 | 0 | 0 | 18 |
 | resource | 3 | 0 | 0 | 3 |
@@ -211,29 +211,29 @@ Folder: `assets/houses/<id>/`. Images: `scene` (1920×1080 (16:9), plus scene-10
 | id | Name | Campaigns | Status | Images |
 | --- | --- | --- | --- | --- |
 | `tur0` | Ottomans <br><small>Turkey, capital Bursa</small> | tur | concept | scene |
-| `tur1` | Byzantines <br><small>Turkey, capital İstanbul</small> | tur | fallback | – |
-| `tur2` | Seljuks of Rûm <br><small>Turkey, capital Konya</small> | tur | fallback | – |
-| `tur3` | Trebizond <br><small>Turkey, capital Trabzon</small> | tur | fallback | – |
-| `tur4` | Artuqids <br><small>Turkey, capital Diyarbakır</small> | tur | fallback | – |
-| `tur5` | Aydınids <br><small>Turkey, capital İzmir</small> | tur | fallback | – |
-| `tur6` | Hittites <br><small>Turkey, capital Çorum</small> | tur | fallback | – |
-| `tur7` | Urartu <br><small>Turkey, capital Van</small> | tur | fallback | – |
-| `irq0` | Babylonians <br><small>Iraq, capital Babil</small> | irq | fallback | – |
-| `irq1` | Assyrians <br><small>Iraq, capital Nineveh</small> | irq | fallback | – |
-| `irq2` | Sumerians of Ur <br><small>Iraq, capital Dhi Qar</small> | irq | fallback | – |
-| `irq3` | Abbasids <br><small>Iraq, capital Baghdad</small> | irq | fallback | – |
-| `irq4` | Adiabene <br><small>Iraq, capital Erbil</small> | irq | fallback | – |
-| `irq5` | Characene <br><small>Iraq, capital Basra</small> | irq | fallback | – |
-| `irq6` | Uruk <br><small>Iraq, capital Muthanna</small> | irq | fallback | – |
-| `irq7` | Babans <br><small>Iraq, capital Sulaymaniyah</small> | irq | fallback | – |
-| `chn0` | Qin <br><small>China, capital Shaanxi</small> | chn | fallback | – |
-| `chn1` | Southern Song <br><small>China, capital Zhejiang</small> | chn | fallback | – |
-| `chn2` | Shu Han <br><small>China, capital Sichuan</small> | chn | fallback | – |
-| `chn3` | Tibetan Empire <br><small>China, capital Tibet</small> | chn | fallback | – |
-| `chn4` | Nanyue <br><small>China, capital Guangdong</small> | chn | fallback | – |
-| `chn5` | Later Jin <br><small>China, capital Liaoning</small> | chn | fallback | – |
-| `chn6` | Shang <br><small>China, capital Henan</small> | chn | fallback | – |
-| `chn7` | Yuan <br><small>China, capital Beijing</small> | chn | fallback | – |
+| `tur1` | Byzantines <br><small>Turkey, capital İstanbul</small> | tur | final | scene |
+| `tur2` | Seljuks of Rûm <br><small>Turkey, capital Konya</small> | tur | final | scene |
+| `tur3` | Trebizond <br><small>Turkey, capital Trabzon</small> | tur | final | scene |
+| `tur4` | Artuqids <br><small>Turkey, capital Diyarbakır</small> | tur | final | scene |
+| `tur5` | Aydınids <br><small>Turkey, capital İzmir</small> | tur | final | scene |
+| `tur6` | Hittites <br><small>Turkey, capital Çorum</small> | tur | final | scene |
+| `tur7` | Urartu <br><small>Turkey, capital Van</small> | tur | final | scene |
+| `irq0` | Babylonians <br><small>Iraq, capital Babil</small> | irq | final | scene |
+| `irq1` | Assyrians <br><small>Iraq, capital Nineveh</small> | irq | final | scene |
+| `irq2` | Sumerians of Ur <br><small>Iraq, capital Dhi Qar</small> | irq | final | scene |
+| `irq3` | Abbasids <br><small>Iraq, capital Baghdad</small> | irq | final | scene |
+| `irq4` | Adiabene <br><small>Iraq, capital Erbil</small> | irq | final | scene |
+| `irq5` | Characene <br><small>Iraq, capital Basra</small> | irq | final | scene |
+| `irq6` | Uruk <br><small>Iraq, capital Muthanna</small> | irq | final | scene |
+| `irq7` | Babans <br><small>Iraq, capital Sulaymaniyah</small> | irq | final | scene |
+| `chn0` | Qin <br><small>China, capital Shaanxi</small> | chn | final | scene |
+| `chn1` | Southern Song <br><small>China, capital Zhejiang</small> | chn | final | scene |
+| `chn2` | Shu Han <br><small>China, capital Sichuan</small> | chn | final | scene |
+| `chn3` | Tibetan Empire <br><small>China, capital Tibet</small> | chn | final | scene |
+| `chn4` | Nanyue <br><small>China, capital Guangdong</small> | chn | final | scene |
+| `chn5` | Later Jin <br><small>China, capital Liaoning</small> | chn | final | scene |
+| `chn6` | Shang <br><small>China, capital Henan</small> | chn | final | scene |
+| `chn7` | Yuan <br><small>China, capital Beijing</small> | chn | final | scene |
 | `usa0` | New Netherland <br><small>United States, capital New York</small> | usa | fallback | – |
 | `usa1` | Virginia Colony <br><small>United States, capital Virginia</small> | usa | fallback | – |
 | `usa2` | Massachusetts Bay <br><small>United States, capital Massachusetts</small> | usa | fallback | – |
@@ -283,12 +283,12 @@ Folder: `assets/campaigns/<id>/`. Images: `title` (1920×1080 (16:9), plus title
 | --- | --- | --- | --- | --- |
 | `tur` | Turkey <br><small>Anatolia 81</small> | tur | concept | title |
 | `irq` | Iraq <br><small>Mesopotamia 19</small> | irq | fallback | – |
-| `chn` | China <br><small>China 34</small> | chn | fallback | – |
-| `usa` | United States <br><small>United States 50</small> | usa | fallback | – |
-| `jpn` | Japan <br><small>Japan 47</small> | jpn | fallback | – |
-| `irl` | Ireland <br><small>Ireland 32</small> | irl | fallback | – |
-| `gbr` | United Kingdom <br><small>United Kingdom 93</small> | gbr | fallback | – |
-| `pak` | Pakistan <br><small>Pakistan 35</small> | pak | fallback | – |
+| `chn` | China <br><small>China 34</small> | chn | final | title |
+| `usa` | United States <br><small>United States 50</small> | usa | final | title |
+| `jpn` | Japan <br><small>Japan 47</small> | jpn | final | title |
+| `irl` | Ireland <br><small>Ireland 32</small> | irl | final | title |
+| `gbr` | United Kingdom <br><small>United Kingdom 93</small> | gbr | final | title |
+| `pak` | Pakistan <br><small>Pakistan 35</small> | pak | final | title |
 
 ## Events (on a 7)
 

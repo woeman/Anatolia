@@ -522,7 +522,7 @@ function renderTitle() {
       <button class="ghost" data-act="settings">Settings</button>
       <button class="ghost" data-act="thelp">How to play</button>
     </div>
-    <p class="tfoot mut small">${a ? 'Painting: concept art for the Turkey campaign.' : `The live board of ${esc(M.name)} behind this menu is the game itself.`} Choose another country under New campaign.</p>
+    <p class="tfoot mut small">${a ? `Painting: ${a.status === 'concept' ? 'concept art' : 'artwork'} for the ${esc(M.name)} campaign.` : `The live board of ${esc(M.name)} behind this menu is the game itself.`} Choose another country under New campaign.</p>
   </div>`;
 }
 let TITLE_PREVIEW = true;
