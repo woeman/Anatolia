@@ -2,6 +2,8 @@
 
 How to add commissioned artwork to Anatolia 81. You drop files into folders and run one command; no code changes are needed.
 
+Ready-to-paste prompts for making the missing paintings with ChatGPT or another image generator are in [docs/art/IMAGE-PROMPTS.md](docs/art/IMAGE-PROMPTS.md).
+
 ## The short version
 
 1. Find the subject's id in **ARTWORK-COVERAGE.md**. It lists every character, house, campaign, event, research discovery and resource, with its current status.
