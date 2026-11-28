@@ -54,6 +54,7 @@ const ART_REGISTRY = {
   "alt": "The Qin emperor in black robes stands before a palace with ministers and terracotta-style soldiers.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn0.png",
+  "focus": "47% 20%",
   "slots": {
    "scene": {
     "src": "assets/houses/chn0/scene-1920.webp",
@@ -67,6 +68,7 @@ const ART_REGISTRY = {
   "alt": "Southern Song court officials gather in a lakeside pavilion beside West Lake.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn1.png",
+  "focus": "53% 40%",
   "slots": {
    "scene": {
     "src": "assets/houses/chn1/scene-1920.webp",
@@ -80,6 +82,7 @@ const ART_REGISTRY = {
   "alt": "Shu Han lords and a strategist with a feather fan stand in the green hills of Sichuan.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn2.png",
+  "focus": "54% 30%",
   "slots": {
    "scene": {
     "src": "assets/houses/chn2/scene-1920.webp",
@@ -93,6 +96,7 @@ const ART_REGISTRY = {
   "alt": "A Tibetan emperor in fur-trimmed robes with horsemen, prayer flags and a hilltop palace.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn3.png",
+  "focus": "41% 16%",
   "slots": {
    "scene": {
     "src": "assets/houses/chn3/scene-1920.webp",
@@ -106,6 +110,7 @@ const ART_REGISTRY = {
   "alt": "Nanyue nobles in a riverside hall with bronze drums under a banyan tree.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn4.png",
+  "focus": "53% 35%",
   "slots": {
    "scene": {
     "src": "assets/houses/chn4/scene-1920.webp",
@@ -119,6 +124,7 @@ const ART_REGISTRY = {
   "alt": "A Later Jin general in armour rides through snow at the head of banner troops.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn5.png",
+  "focus": "45% 10%",
   "slots": {
    "scene": {
     "src": "assets/houses/chn5/scene-1920.webp",
@@ -132,6 +138,7 @@ const ART_REGISTRY = {
   "alt": "A Shang king with bronze ritual vessels and oracle bones before a rammed-earth palace.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn6.png",
+  "focus": "46% 17%",
   "slots": {
    "scene": {
     "src": "assets/houses/chn6/scene-1920.webp",
@@ -145,6 +152,7 @@ const ART_REGISTRY = {
   "alt": "A Yuan khan enthroned among Mongol, Chinese and Persian courtiers, with a white stupa behind.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn7.png",
+  "focus": "50% 35%",
   "slots": {
    "scene": {
     "src": "assets/houses/chn7/scene-1920.webp",
@@ -158,6 +166,7 @@ const ART_REGISTRY = {
   "alt": "A king of Wessex and his thegns in council in a timber hall.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr0.png",
+  "focus": "53% 17%",
   "slots": {
    "scene": {
     "src": "assets/houses/gbr0/scene-1920.webp",
@@ -171,6 +180,7 @@ const ART_REGISTRY = {
   "alt": "A king of Mercia and warriors with Anglo-Saxon gold treasure on a hillside.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr1.png",
+  "focus": "51% 30%",
   "slots": {
    "scene": {
     "src": "assets/houses/gbr1/scene-1920.webp",
@@ -184,6 +194,7 @@ const ART_REGISTRY = {
   "alt": "A king of Northumbria with a monk holding an illuminated gospel above Bamburgh and the sea.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr2.png",
+  "focus": "38% 24%",
   "slots": {
    "scene": {
     "src": "assets/houses/gbr2/scene-1920.webp",
@@ -197,6 +208,7 @@ const ART_REGISTRY = {
   "alt": "A king of Alba and his people on a carved stone above a Highland loch.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr3.png",
+  "focus": "51% 16%",
   "slots": {
    "scene": {
     "src": "assets/houses/gbr3/scene-1920.webp",
@@ -210,6 +222,7 @@ const ART_REGISTRY = {
   "alt": "A prince of Gwynedd under the red dragon banner beside a Welsh castle and mountains.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr4.png",
+  "focus": "49% 17%",
   "slots": {
    "scene": {
     "src": "assets/houses/gbr4/scene-1920.webp",
@@ -223,6 +236,7 @@ const ART_REGISTRY = {
   "alt": "A king of East Anglia in a helmet beside a longship on the river.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr5.png",
+  "focus": "46% 21%",
   "slots": {
    "scene": {
     "src": "assets/houses/gbr5/scene-1920.webp",
@@ -236,6 +250,7 @@ const ART_REGISTRY = {
   "alt": "A king of Dumnonia with warriors and a monk above a fortified town in Devon.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr6.png",
+  "focus": "46% 19%",
   "slots": {
    "scene": {
     "src": "assets/houses/gbr6/scene-1920.webp",
@@ -249,6 +264,7 @@ const ART_REGISTRY = {
   "alt": "A king of Dál Riata enthroned among standing stones above Argyll lochs.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr7.png",
+  "focus": "48% 22%",
   "slots": {
    "scene": {
     "src": "assets/houses/gbr7/scene-1920.webp",
@@ -262,6 +278,7 @@ const ART_REGISTRY = {
   "alt": "An O’Neill chieftain under the red hand banner with his household on the hills of Tyrone.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl0.png",
+  "focus": "45% 35%",
   "slots": {
    "scene": {
     "src": "assets/houses/irl0/scene-1920.webp",
@@ -275,6 +292,7 @@ const ART_REGISTRY = {
   "alt": "An O’Brien king with clergy and warriors above the River Shannon in Clare.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl1.png",
+  "focus": "48% 24%",
   "slots": {
    "scene": {
     "src": "assets/houses/irl1/scene-1920.webp",
@@ -288,6 +306,7 @@ const ART_REGISTRY = {
   "alt": "A MacCarthy lord and his people before Blarney Castle in Cork.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl2.png",
+  "focus": "46% 29%",
   "slots": {
    "scene": {
     "src": "assets/houses/irl2/scene-1920.webp",
@@ -301,6 +320,7 @@ const ART_REGISTRY = {
   "alt": "A MacMurrough king on a white horse with his warband in Wexford.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl3.png",
+  "focus": "46% 17%",
   "slots": {
    "scene": {
     "src": "assets/houses/irl3/scene-1920.webp",
@@ -314,6 +334,7 @@ const ART_REGISTRY = {
   "alt": "An O’Connor high king and his court above the plains of Roscommon.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl4.png",
+  "focus": "54% 35%",
   "slots": {
    "scene": {
     "src": "assets/houses/irl4/scene-1920.webp",
@@ -327,6 +348,7 @@ const ART_REGISTRY = {
   "alt": "Norse jarls of Dublin with longships and a church by the Liffey.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl5.png",
+  "focus": "49% 35%",
   "slots": {
    "scene": {
     "src": "assets/houses/irl5/scene-1920.webp",
@@ -340,6 +362,7 @@ const ART_REGISTRY = {
   "alt": "An O’Donnell chieftain and his kin on a Donegal hillside by the sea.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl6.png",
+  "focus": "47% 22%",
   "slots": {
    "scene": {
     "src": "assets/houses/irl6/scene-1920.webp",
@@ -353,6 +376,7 @@ const ART_REGISTRY = {
   "alt": "A Butler earl of Ormond and his knights before Kilkenny Castle.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl7.png",
+  "focus": "43% 37%",
   "slots": {
    "scene": {
     "src": "assets/houses/irl7/scene-1920.webp",
@@ -366,6 +390,7 @@ const ART_REGISTRY = {
   "alt": "A Babylonian king and court before the blue Ishtar Gate, with a ziggurat behind.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq0.png",
+  "focus": "54% 29%",
   "slots": {
    "scene": {
     "src": "assets/houses/irq0/scene-1920.webp",
@@ -379,6 +404,7 @@ const ART_REGISTRY = {
   "alt": "An Assyrian king in a chariot before a palace gate guarded by winged bulls.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq1.png",
+  "focus": "48% 37%",
   "slots": {
    "scene": {
     "src": "assets/houses/irq1/scene-1920.webp",
@@ -392,6 +418,7 @@ const ART_REGISTRY = {
   "alt": "Sumerian nobles of Ur with a lyre and drum before a great ziggurat in the marshes.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq2.png",
+  "focus": "45% 35%",
   "slots": {
    "scene": {
     "src": "assets/houses/irq2/scene-1920.webp",
@@ -405,6 +432,7 @@ const ART_REGISTRY = {
   "alt": "An Abbasid caliph with scholars, books and astrolabes on a terrace above Baghdad.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq3.png",
+  "focus": "50% 44%",
   "slots": {
    "scene": {
     "src": "assets/houses/irq3/scene-1920.webp",
@@ -418,6 +446,7 @@ const ART_REGISTRY = {
   "alt": "Adiabene royals on a hillside below the citadel of Erbil.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq4.png",
+  "focus": "42% 17%",
   "slots": {
    "scene": {
     "src": "assets/houses/irq4/scene-1920.webp",
@@ -431,6 +460,7 @@ const ART_REGISTRY = {
   "alt": "Characene merchants trade pearls and spices at a busy harbour on the Gulf.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq5.png",
+  "focus": "53% 32%",
   "slots": {
    "scene": {
     "src": "assets/houses/irq5/scene-1920.webp",
@@ -444,6 +474,7 @@ const ART_REGISTRY = {
   "alt": "Priests and people of Uruk before the White Temple in the reed marshes.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq6.png",
+  "focus": "55% 49%",
   "slots": {
    "scene": {
     "src": "assets/houses/irq6/scene-1920.webp",
@@ -457,6 +488,7 @@ const ART_REGISTRY = {
   "alt": "A Baban prince with mounted warriors above Sulaymaniyah and the Zagros mountains.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq7.png",
+  "focus": "39% 29%",
   "slots": {
    "scene": {
     "src": "assets/houses/irq7/scene-1920.webp",
@@ -470,6 +502,7 @@ const ART_REGISTRY = {
   "alt": "An Oda warlord with musketeers before a castle on the plain of Owari.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn0.png",
+  "focus": "41% 21%",
   "slots": {
    "scene": {
     "src": "assets/houses/jpn0/scene-1920.webp",
@@ -483,6 +516,7 @@ const ART_REGISTRY = {
   "alt": "A Tokugawa lord and his retainers seated beneath hollyhock-crest banners, Mount Fuji behind.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn1.png",
+  "focus": "51% 37%",
   "slots": {
    "scene": {
     "src": "assets/houses/jpn1/scene-1920.webp",
@@ -496,6 +530,7 @@ const ART_REGISTRY = {
   "alt": "An Uesugi general in white on horseback leads his army through snow in Echigo.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn2.png",
+  "focus": "48% 35%",
   "slots": {
    "scene": {
     "src": "assets/houses/jpn2/scene-1920.webp",
@@ -509,6 +544,7 @@ const ART_REGISTRY = {
   "alt": "A Mōri lord and his court by the sea, with the floating torii of Miyajima behind.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn3.png",
+  "focus": "42% 32%",
   "slots": {
    "scene": {
     "src": "assets/houses/jpn3/scene-1920.webp",
@@ -522,6 +558,7 @@ const ART_REGISTRY = {
   "alt": "Shimazu samurai with muskets on the shore of Kagoshima Bay below the smoking Sakurajima volcano.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn4.png",
+  "focus": "36% 25%",
   "slots": {
    "scene": {
     "src": "assets/houses/jpn4/scene-1920.webp",
@@ -535,6 +572,7 @@ const ART_REGISTRY = {
   "alt": "A Date lord in black armour with a crescent helmet among his retainers.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn5.png",
+  "focus": "55% 27%",
   "slots": {
    "scene": {
     "src": "assets/houses/jpn5/scene-1920.webp",
@@ -548,6 +586,7 @@ const ART_REGISTRY = {
   "alt": "A Takeda general in red armour with his cavalry beneath red banners.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn6.png",
+  "focus": "34% 24%",
   "slots": {
    "scene": {
     "src": "assets/houses/jpn6/scene-1920.webp",
@@ -561,6 +600,7 @@ const ART_REGISTRY = {
   "alt": "A Chōsokabe lord and his farmer-soldiers on the coast of Tosa.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn7.png",
+  "focus": "53% 24%",
   "slots": {
    "scene": {
     "src": "assets/houses/jpn7/scene-1920.webp",
@@ -574,6 +614,7 @@ const ART_REGISTRY = {
   "alt": "Harappan townspeople beside a great brick bath and granary in the Indus valley.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak0.png",
+  "focus": "29% 27%",
   "slots": {
    "scene": {
     "src": "assets/houses/pak0/scene-1920.webp",
@@ -587,6 +628,7 @@ const ART_REGISTRY = {
   "alt": "A Gandharan court with Buddhist monks and carved stone figures near Taxila.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak1.png",
+  "focus": "40% 41%",
   "slots": {
    "scene": {
     "src": "assets/houses/pak1/scene-1920.webp",
@@ -600,6 +642,7 @@ const ART_REGISTRY = {
   "alt": "A Kushan emperor with monks and traders before a great stupa near Peshawar.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak2.png",
+  "focus": "51% 35%",
   "slots": {
    "scene": {
     "src": "assets/houses/pak2/scene-1920.webp",
@@ -613,6 +656,7 @@ const ART_REGISTRY = {
   "alt": "A Mughal emperor holds court in a marble pavilion before the Badshahi Mosque in Lahore.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak3.png",
+  "focus": "48% 43%",
   "slots": {
    "scene": {
     "src": "assets/houses/pak3/scene-1920.webp",
@@ -626,6 +670,7 @@ const ART_REGISTRY = {
   "alt": "A Talpur mir and his court beside a river fort in Sindh.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak4.png",
+  "focus": "52% 49%",
   "slots": {
    "scene": {
     "src": "assets/houses/pak4/scene-1920.webp",
@@ -639,6 +684,7 @@ const ART_REGISTRY = {
   "alt": "The Khan of Kalat and his tribesmen on horseback below a mountain fortress.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak5.png",
+  "focus": "51% 27%",
   "slots": {
    "scene": {
     "src": "assets/houses/pak5/scene-1920.webp",
@@ -652,6 +698,7 @@ const ART_REGISTRY = {
   "alt": "A Nawab of Bahawalpur holds court before a desert fort, with camels behind.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak6.png",
+  "focus": "40% 41%",
   "slots": {
    "scene": {
     "src": "assets/houses/pak6/scene-1920.webp",
@@ -665,6 +712,7 @@ const ART_REGISTRY = {
   "alt": "The Mir of Hunza and his people below Baltit Fort among apricot blossom and snowy peaks.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak7.png",
+  "focus": "60% 37%",
   "slots": {
    "scene": {
     "src": "assets/houses/pak7/scene-1920.webp",
@@ -678,6 +726,7 @@ const ART_REGISTRY = {
   "source": "concepts/04-ottoman-faction.png",
   "alt": "An Ottoman ruler and court overlooking a harbour city, caravans and harvest fields.",
   "credit": "Concept art from the Anatolia 81 art-direction pack",
+  "focus": "22% 19%",
   "slots": {
    "scene": {
     "src": "assets/houses/tur0/scene-1920.webp",
@@ -691,6 +740,7 @@ const ART_REGISTRY = {
   "alt": "A Byzantine emperor and empress with courtiers above Constantinople and Hagia Sophia.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur1.png",
+  "focus": "47% 30%",
   "slots": {
    "scene": {
     "src": "assets/houses/tur1/scene-1920.webp",
@@ -704,6 +754,7 @@ const ART_REGISTRY = {
   "alt": "A Seljuk sultan and court before the domed mosques and green-tiled tomb of Konya.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur2.png",
+  "focus": "46% 38%",
   "slots": {
    "scene": {
     "src": "assets/houses/tur2/scene-1920.webp",
@@ -717,6 +768,7 @@ const ART_REGISTRY = {
   "alt": "The emperor of Trebizond with a bishop and guards above the Black Sea coast.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur3.png",
+  "focus": "46% 30%",
   "slots": {
    "scene": {
     "src": "assets/houses/tur3/scene-1920.webp",
@@ -730,6 +782,7 @@ const ART_REGISTRY = {
   "alt": "An Artuqid ruler on the black basalt walls of Diyarbakır above the Tigris bridge.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur4.png",
+  "focus": "55% 21%",
   "slots": {
    "scene": {
     "src": "assets/houses/tur4/scene-1920.webp",
@@ -743,6 +796,7 @@ const ART_REGISTRY = {
   "alt": "Aydınid emirs and sailors on the Aegean shore above the harbour of İzmir.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur5.png",
+  "focus": "51% 27%",
   "slots": {
    "scene": {
     "src": "assets/houses/tur5/scene-1920.webp",
@@ -756,6 +810,7 @@ const ART_REGISTRY = {
   "alt": "A Hittite king and chariots before the Lion Gate of Hattusa.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur6.png",
+  "focus": "54% 40%",
   "slots": {
    "scene": {
     "src": "assets/houses/tur6/scene-1920.webp",
@@ -769,6 +824,7 @@ const ART_REGISTRY = {
   "alt": "An Urartian king and shield-bearing warriors on a rock above Lake Van and its fortress.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur7.png",
+  "focus": "35% 22%",
   "slots": {
    "scene": {
     "src": "assets/houses/tur7/scene-1920.webp",
@@ -782,6 +838,7 @@ const ART_REGISTRY = {
   "alt": "Dutch burghers and Lenape traders meet at the harbour of New Amsterdam.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa0.png",
+  "focus": "43% 38%",
   "slots": {
    "scene": {
     "src": "assets/houses/usa0/scene-1920.webp",
@@ -795,6 +852,7 @@ const ART_REGISTRY = {
   "alt": "Virginia colonists and Powhatan people meet by a palisaded fort on the James River.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa1.png",
+  "focus": "41% 38%",
   "slots": {
    "scene": {
     "src": "assets/houses/usa1/scene-1920.webp",
@@ -808,6 +866,7 @@ const ART_REGISTRY = {
   "alt": "Puritan settlers gather by a meeting house in Massachusetts Bay.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa2.png",
+  "focus": "46% 27%",
   "slots": {
    "scene": {
     "src": "assets/houses/usa2/scene-1920.webp",
@@ -821,6 +880,7 @@ const ART_REGISTRY = {
   "alt": "A Spanish governor, friars and Pueblo people before an adobe palace in New Mexico.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa3.png",
+  "focus": "45% 46%",
   "slots": {
    "scene": {
     "src": "assets/houses/usa3/scene-1920.webp",
@@ -834,6 +894,7 @@ const ART_REGISTRY = {
   "alt": "French officers, settlers and traders under the white flag beside the Mississippi.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa4.png",
+  "focus": "40% 38%",
   "slots": {
    "scene": {
     "src": "assets/houses/usa4/scene-1920.webp",
@@ -847,6 +908,7 @@ const ART_REGISTRY = {
   "alt": "Californios on horseback before a Spanish mission in Alta California.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa5.png",
+  "focus": "47% 33%",
   "slots": {
    "scene": {
     "src": "assets/houses/usa5/scene-1920.webp",
@@ -860,6 +922,7 @@ const ART_REGISTRY = {
   "alt": "Texian leaders and settlers under the Lone Star flag before the Alamo.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa6.png",
+  "focus": "45% 40%",
   "slots": {
    "scene": {
     "src": "assets/houses/usa6/scene-1920.webp",
@@ -873,6 +936,7 @@ const ART_REGISTRY = {
   "alt": "A Cahokian chief and his people below the great earthen mound beside the Mississippi.",
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa7.png",
+  "focus": "38% 27%",
   "slots": {
    "scene": {
     "src": "assets/houses/usa7/scene-1920.webp",

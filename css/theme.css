@@ -308,7 +308,7 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 .resume { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: rgba(201, 166, 91, .1); box-shadow: inset 0 0 0 1px var(--gold-d); border-radius: 14px; padding: 12px 16px; margin: 14px 0 }
 .houserow { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start }
 .houseshow { border-radius: 14px; overflow: hidden; background: #0a2a21; box-shadow: inset 0 0 0 1px var(--gold-d) }
-.hsart { height: 190px; position: relative } .hsart img, .hsart .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .hsart img { object-fit: cover; object-position: 50% 35% }
+.hsart { aspect-ratio: 3 / 2; position: relative; overflow: hidden } .hsart img, .hsart .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .hsart img { object-fit: cover; object-position: 50% 35% }
 .hstext { display: flex; gap: 12px; padding: 12px 14px } .hstext h4 { margin: 0 !important; font: 600 18px var(--title) !important; color: var(--parch) !important } .hstext p { font-size: 14px; color: var(--parch2) }
 .go { margin-top: 26px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center }
 
@@ -323,7 +323,12 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 .ttl { font: 700 clamp(46px, 7vw, 92px)/1 var(--title); letter-spacing: .06em; color: var(--parch); text-shadow: 0 3px 0 #3a2a10, 0 10px 40px rgba(0, 0, 0, .7); margin: 10px 0 16px }
 .tblurb { font-size: 18.5px; color: var(--parch2); line-height: 1.5; max-width: 50ch }
 .tbtns { display: grid; gap: 10px; margin: 26px 0 18px; max-width: 360px } .tbtns button { justify-content: flex-start; min-height: 50px; font: 600 16.5px var(--title); letter-spacing: .06em; padding: 10px 20px }
-.tfoot { max-width: 46ch }
+.tfoot { max-width: 46ch; display: flex; gap: 8px; align-items: center } .tfoot[hidden] { display: none }
+.tart.neutral svg { position: absolute; inset: 0; display: block }
+#title .tshade { background: linear-gradient(90deg, rgba(4, 20, 15, .7) 0%, rgba(4, 20, 15, .35) 40%, transparent 70%) }
+.erasebtn { min-height: 38px; padding: 6px 14px; font-size: 14px; margin: 0 0 14px; gap: 6px }
+.resume .rbtns { display: flex; gap: 8px }
+button.danger:not(.ghost) { background: linear-gradient(180deg, var(--burg2), var(--burg)); color: var(--parch) !important }
 
 /* campaign intro */
 .introbox { padding: 0; overflow: hidden; max-width: 920px; display: grid; grid-template-columns: 44% 1fr; margin-top: 6vh }

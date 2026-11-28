@@ -1,5 +1,16 @@
 # Changelog
 
+## Title, music and map polish (28 November 2026)
+
+### Changed
+- **Main menu:** the background no longer shows Turkey's painting. It is now a quiet jade chart with a faint gold graticule and compass rose, and it looks the same for every campaign. The text names all eight countries, not the last one played.
+- **Campaign choice:** the house preview is now 3:2 instead of a short strip. Every house scene (all 64) has a `focus` point in its `meta.json`, which marks where the main figure's face is. The crop centres on that point as far as the painting allows, so faces are no longer cut off. The same focus applies wherever a house scene is cropped: the house panel, the campaign introduction and the result screen. This is handled by `fitFocus()` in `js/artwork.js`.
+- **3D board:** the coastal shallows used to stop in a straight line at the edge of the map grid. They now carry on past it and fade into deep water and fog.
+
+### Added
+- **Erase saved progress:** a button on the main menu, and an Erase button beside Continue on campaign setup. Both ask for confirmation first. Erasing deletes the saved campaign and the remembered country, and ends a campaign in progress, so the next load starts fresh.
+- **Music on the first screen:** the menu music now tries to start as soon as the page opens. If the browser blocks sound until you interact, a note on the menu says so, and the first click, tap or key press anywhere starts the music.
+
 ## Campaign and house paintings (28 November 2026)
 
 ### Added

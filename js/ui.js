@@ -527,32 +527,65 @@ function save() { if (ONLINE) return; try { localStorage.setItem(SAVE, JSON.stri
 function loadSave() { try { const s = localStorage.getItem(SAVE); const o = s ? JSON.parse(s) : null; if (o && !o.map) o.map = 'tur'; if (o && !o.rules) o.rules = { unrest: true, research: true, diplo: true, events: true }; if (o && o.f) { if (o && o.f && !Array.isArray(o.rel) || (o && o.rel && o.rel.length !== o.f.length)) { o.rel = o.f.map(() => o.f.map(() => 0)); o.offers = []; o.cool = {}; o.since = {}; o.oid = 1; }
   o.f.forEach(f => { if (!f.ch) f.ch = 'locke'; f.tech = f.tech || {}; f.pin = f.pin || 0; f.pif = f.pif || 0; f.loans = f.loans || []; }); o.pv.forEach(v => { v.un = v.un || 0; }); if (o.stats && o.stats.rev == null) o.stats.rev = 0; } return o && !o.over && o.f && o.f[o.turn] && o.f[o.turn].human && MAPS[o.map] ? o : null; } catch (e) { return null; } }
 function clearSave() { try { localStorage.removeItem(SAVE); } catch (e) { } }
+// the "Erase saved progress" button: forget the saved campaign (and the remembered country), and drop a live one
+function eraseProgress() {
+  $('#confirmErase').hidden = true; clearSave();
+  try { localStorage.removeItem('anatolia81.map'); } catch (e) { }
+  if (S && !S.over && !TITLE_PREVIEW && !ONLINE) { TITLE_PREVIEW = true; busy = false; preview(); }
+  if (!$('#title').hidden) renderTitle();
+  if (!$('#setup').hidden) renderSetup();
+  toast('Saved progress erased. Next time the game starts fresh.');
+}
 
 // ---------- title screen ----------
 function renderTitle() {
-  const M = MAPS[opt.map], sv = loadSave(), a = sceneFor(opt.map), inGame = S && !S.over && $('#setup').hidden && !TITLE_PREVIEW;
+  // the main menu is the same for every campaign: a quiet jade chart with a compass rose, not one country's painting
+  const sv = loadSave(), inGame = S && !S.over && $('#setup').hidden && !TITLE_PREVIEW, n = Object.keys(MAPS).length;
   const box = $('#title');
-  box.classList.toggle('see-through', !a);
-  box.innerHTML = `<div class="tart">${a ? artImg(a, { cls: 'scene', fallback: `<span class="svgart">${mapArt(opt.map, 't')}</span>`, eager: true }) : ''}</div><div class="tshade"></div>
+  box.classList.remove('see-through');
+  box.innerHTML = `<div class="tart neutral" aria-hidden="true">${titleChart()}</div><div class="tshade"></div>
   <div class="tcontent">
-    <span class="kicker">A strategy game of ${esc(M.name)}</span>
-    <h1 class="ttl">${esc(M.title)}</h1>
-    <p class="tblurb">${esc(M.blurb)} Every ${M.unit} pays out its real product, so you learn the map by playing it.</p>
+    <span class="kicker">A strategy game of ${["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || n} countries</span>
+    <h1 class="ttl">Anatolia 81</h1>
+    <p class="tblurb">From Turkey’s 81 provinces to Japan’s 47 prefectures. Every province pays out its real product, so you learn the map by playing it.</p>
     <div class="tbtns">
       ${inGame ? `<button data-act="tclose">Return to the campaign</button>` : sv ? `<button data-act="resume">Continue: ${esc(MAPS[sv.map].name)}, round ${sv.round}</button>` : ''}
       <button class="${inGame || sv ? 'ghost' : ''}" data-act="newgame">New campaign</button>
       <button class="ghost" data-act="settings">Settings</button>
       <button class="ghost" data-act="thelp">How to play</button>
     </div>
-    <p class="tfoot mut small">${a ? `Painting: ${a.status === 'concept' ? 'concept art' : 'artwork'} for the ${esc(M.name)} campaign.` : `The live board of ${esc(M.name)} behind this menu is the game itself.`} Choose another country under New campaign.</p>
+    ${inGame || sv ? `<button class="ghost danger erasebtn" data-act="erase">${uic('close', 14)} Erase saved progress</button>` : ''}
+    <p class="tfoot mut small" id="musicHint"${MUSIC.debug().unlocked || !CFG.music ? ' hidden' : ''}>${uic('sound', 14)} Click anywhere or press a key to start the music. Browsers keep pages silent until then.</p>
   </div>`;
+}
+// the title background: a faint graticule and compass rose in gold on jade, drawn once
+let TITLE_CHART = '';
+function titleChart() {
+  if (TITLE_CHART) return TITLE_CHART;
+  const cx = 1180, cy = 470, L = [];
+  for (let i = 1; i <= 9; i++) L.push(`<path d="M ${-200 + i * 190} -40 Q ${cx + (i * 190 - 200 - cx) * 0.55} ${cy} ${-200 + i * 190} 980" />`);
+  for (let j = 1; j <= 6; j++) L.push(`<path d="M -40 ${j * 140 - 30} Q ${cx} ${cy + (j * 140 - 30 - cy) * 0.6} 1640 ${j * 140 - 30}" />`);
+  const pts = (r1, r2, k, rot = 0) => Array.from({ length: k * 2 }, (_, i) => { const a = rot + i * Math.PI / k - Math.PI / 2, r = i % 2 ? r2 : r1; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  const ticks = Array.from({ length: 72 }, (_, i) => { const a = i * Math.PI / 36, r1 = i % 6 ? 292 : 280; return `<line x1="${(cx + r1 * Math.cos(a)).toFixed(1)}" y1="${(cy + r1 * Math.sin(a)).toFixed(1)}" x2="${(cx + 300 * Math.cos(a)).toFixed(1)}" y2="${(cy + 300 * Math.sin(a)).toFixed(1)}" />`; }).join('');
+  TITLE_CHART = `<svg viewBox="0 0 1600 940" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <defs><radialGradient id="tglow" cx="72%" cy="48%" r="70%"><stop offset="0" stop-color="#14503f"/><stop offset=".55" stop-color="#0b2f25"/><stop offset="1" stop-color="#04140f"/></radialGradient></defs>
+    <rect width="1600" height="940" fill="url(#tglow)"/>
+    <g fill="none" stroke="#e6c983" stroke-opacity=".07" stroke-width="1.2">${L.join('')}</g>
+    <g fill="none" stroke="#c9a65b" stroke-opacity=".22" stroke-width="1.3">
+      <circle cx="${cx}" cy="${cy}" r="300"/><circle cx="${cx}" cy="${cy}" r="272"/><circle cx="${cx}" cy="${cy}" r="120"/><circle cx="${cx}" cy="${cy}" r="430" stroke-opacity=".1"/>${ticks}
+      <polygon points="${pts(250, 34, 4)}"/><polygon points="${pts(170, 26, 4, Math.PI / 4)}" stroke-opacity=".16"/>
+    </g>
+    <polygon points="${pts(250, 34, 4)}" fill="#c9a65b" fill-opacity=".05"/>
+    <text x="${cx}" y="${cy - 318}" text-anchor="middle" fill="#c9a65b" fill-opacity=".35" font-family="Cinzel, serif" font-size="26" letter-spacing="4">N</text>
+  </svg>`;
+  return TITLE_CHART;
 }
 let TITLE_PREVIEW = true;
 function showTitle() { renderTitle(); $('#title').hidden = false; }
 // ---------- setup screen ----------
 function renderSetup() {
   const sv = loadSave();
-  $('#resume').innerHTML = sv ? `<div class="resume"><span>Unfinished ${esc(MAPS[sv.map].name)} campaign as the ${esc(sv.f[sv.hi].name)}, round ${sv.round} of ${sv.maxRounds}.</span><button data-act="resume">Continue</button></div>` : '';
+  $('#resume').innerHTML = sv ? `<div class="resume"><span>Unfinished ${esc(MAPS[sv.map].name)} campaign as the ${esc(sv.f[sv.hi].name)}, round ${sv.round} of ${sv.maxRounds}.</span><span class="rbtns"><button data-act="resume">Continue</button><button class="ghost danger" data-act="erase">Erase</button></span></div>` : '';
   const mArt = sceneFor(opt.map);
   $('#setupHero').innerHTML = mArt ? artImg(mArt, { cls: 'scene', fallback: `<span class="svgart">${mapArt(opt.map, 'h')}</span>`, eager: true }) : `<span class="svgart">${mapArt(opt.map, 'h')}</span>`;
   $('#setupTitle').textContent = MAPS[opt.map].title;
@@ -765,6 +798,9 @@ document.addEventListener('click', e => {
   else if (a === 'again') { $('#over').hidden = true; leaveOnline(); TITLE_PREVIEW = true; renderSetup(); $('#setup').hidden = false; }
   else if (a === 'close') $('#over').hidden = true;
   else if (a === 'newgame') { $('#title').hidden = true; if (ONLINE) { leaveOnline(); renderSetup(); $('#setup').hidden = false; } else if (S && !S.over && !TITLE_PREVIEW) { $('#confirmNew').hidden = false; } else { renderSetup(); $('#setup').hidden = false; } }
+  else if (a === 'erase') { const sv = loadSave(), live = S && !S.over && !TITLE_PREVIEW && !ONLINE; $('#eraseWhat').textContent = live ? `Your ${MAPS[S.map].name} campaign, round ${S.round}, will be deleted and the game will start fresh next time.` : sv ? `Your ${MAPS[sv.map].name} campaign as the ${sv.f[sv.hi].name}, round ${sv.round}, will be deleted and the game will start fresh next time.` : 'Nothing is saved right now.'; $('#confirmErase').hidden = false; $('#confirmErase [data-act=eraseno]').focus(); }
+  else if (a === 'eraseno') $('#confirmErase').hidden = true;
+  else if (a === 'eraseyes') eraseProgress();
   else if (a === 'newyes') { $('#confirmNew').hidden = true; clearSave(); TITLE_PREVIEW = true; renderSetup(); $('#setup').hidden = false; }
   else if (a === 'newno') $('#confirmNew').hidden = true;
   // new screens and controls
@@ -813,6 +849,7 @@ const modalOpen = () => [...document.querySelectorAll('.modal')].some(m => !m.hi
 document.addEventListener('keydown', e => {
   if (e.target.closest('input,select,textarea')) return;
   if (e.key === 'Escape') {
+    if (!$('#confirmErase').hidden) { $('#confirmErase').hidden = true; return; }
     if (!$('#settings').hidden) { $('#settings').hidden = true; return; }
     if (!$('#title').hidden && !TITLE_PREVIEW) { $('#title').hidden = true; return; }
     if (quiz) return closeQuiz();

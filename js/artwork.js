@@ -23,7 +23,7 @@ function artFor(kind, id, slot, campaign = artCampaign()) {
   const v = campaign && e.variants && e.variants[campaign], s = (v && v.slots[slot]) || e.slots[slot];
   if (!s) return null;
   const meta = v && v.slots[slot] ? { ...e, ...v } : e;
-  return { key: `${kind}:${id}:${slot}${v && v.slots[slot] ? ':' + campaign : ''}`, kind, id, slot, src: s.src, srcset: s.srcset || '', alt: meta.alt || '', status: meta.status || 'final', credit: meta.credit || '', variant: v && v.slots[slot] ? campaign : null };
+  return { key: `${kind}:${id}:${slot}${v && v.slots[slot] ? ':' + campaign : ''}`, kind, id, slot, src: s.src, srcset: s.srcset || '', alt: meta.alt || '', status: meta.status || 'final', credit: meta.credit || '', focus: meta.focus || '', variant: v && v.slots[slot] ? campaign : null };
 }
 // the best image of a person for a round medallion or a card; only ever that person's own images
 function portraitFor(name, shape = 'avatar', campaign) {
@@ -49,7 +49,7 @@ function artImg(a, { cls = '', size = '', fallback = '', eager = false, alt = tr
   if (!a || ART_FAILED.has(a.src)) return fallback;
   const id = 'af' + (++artSeq); ARTFAIL[id] = { fallback, src: a.src, key: a.key };
   const ss = a.srcset ? ` srcset="${a.srcset}" sizes="${cls === 'scene' ? '100vw' : '50vw'}"` : '';
-  return `<img class="${cls}" src="${a.src}"${ss} alt="${alt ? esc(a.alt || '') : ''}" ${eager ? '' : 'loading="lazy"'} decoding="async" data-art="${a.status}" data-art-key="${esc(a.key)}" data-af="${id}" onerror="artFail(this)">`;
+  return `<img class="${cls}" src="${a.src}"${ss} alt="${alt ? esc(a.alt || '') : ''}" ${eager ? '' : 'loading="lazy"'} decoding="async"${a.focus ? ` data-focus="${esc(a.focus)}" style="object-position:${esc(a.focus)}"` : ''} data-art="${a.status}" data-art-key="${esc(a.key)}" data-af="${id}" onerror="artFail(this)">`;
 }
 function artFail(img) {
   const f = ARTFAIL[img.dataset.af]; if (!f) { img.remove(); return; }
@@ -58,6 +58,26 @@ function artFail(img) {
   const t = document.createElement('template'); t.innerHTML = f.fallback || '';
   img.replaceWith(t.content.cloneNode(true));
 }
+// A painting with a focus point ("x% y%": where the main figure's face is, from meta.json) is cropped so that point
+// sits as near the middle of its frame as the painting allows, whatever the frame's shape. Without JS layout yet,
+// the inline object-position above already keeps the point inside the frame.
+function fitFocus(img) {
+  const f = (img.dataset.focus || '').match(/([\d.]+)%\s+([\d.]+)%/); if (!f || !img.naturalWidth || !img.clientWidth || !img.clientHeight) return;
+  const ri = img.naturalWidth / img.naturalHeight, rb = img.clientWidth / img.clientHeight;
+  const axis = (p, vis) => { if (vis >= 0.999) return 50; const t = Math.max(0, Math.min(1 - vis, p - vis / 2)); return t / (1 - vis) * 100; };
+  const x = rb < ri ? axis(f[1] / 100, rb / ri) : 50, y = rb > ri ? axis(f[2] / 100, ri / rb) : 50;
+  img.style.objectPosition = `${x.toFixed(1)}% ${y.toFixed(1)}%`;
+}
+const FOCUS_RO = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(es => { for (const e of es) fitFocus(e.target); }) : null;
+function watchFocus(root = document) {
+  for (const img of root.querySelectorAll('img[data-focus]')) {
+    if (img.__focus) continue; img.__focus = true;
+    if (img.complete) fitFocus(img); else img.addEventListener('load', () => fitFocus(img), { once: true });
+    if (FOCUS_RO) FOCUS_RO.observe(img);
+  }
+}
+if (typeof MutationObserver !== 'undefined') new MutationObserver(() => watchFocus()).observe(document.documentElement, { childList: true, subtree: true });
+
 // wrap drawn art so it is never mistaken for a painting
 const FBN = { character: 'emblem', house: 'banner', campaign: 'scene' };
 function fallbackArt(html, kind, name) {
