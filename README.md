@@ -15,7 +15,7 @@ This is the **Soundtrack Edition**: the original game's rules, maps, AI and onli
 ## What's in here
 
 - `index.html`, `js/`, `css/`: the game. `js/maps.js` and `js/engine.js` are the original rules, copied verbatim and never edited.
-- `assets/`, `concepts/`, `fonts/`: artwork, the six concept paintings and the bundled fonts.
+- `assets/`, `concepts/`, `fonts/`: artwork, the six concept paintings and the bundled fonts. `assets/models/` holds the 24 sculpted 3D landmarks (see `tools/meshy-landmarks.json`).
 - `audio/music/` is the soundtrack as played; `audio/originals/` is the supplied recordings, untouched.
 - `dist/`: the single-file build. Rebuild it with `python3 tools/build-standalone.py`.
 - `original/`: the original game file and implementation brief, byte for byte.
@@ -31,8 +31,9 @@ node tests/engine-sim.js js       # rules check: must match the original's finge
 node tests/artwork-pipeline.js    # artwork resolver and manifest
 node tests/music-tests.js         # soundtrack behaviour
 node tests/browser-tests.js tests/out   # full Playwright browser suite (slow)
+node tests/landmarks-shots.js           # close-up renders of the sculpted landmarks on every campaign
 ```
 
 ## Credits
 
-Fonts are Cinzel and Alegreya Sans under the SIL Open Font License (licences in `fonts/`). Three.js is bundled in `js/vendor/`. The soundtrack is original instrumental music generated with Suno for this project.
+Fonts are Cinzel and Alegreya Sans under the SIL Open Font License (licences in `fonts/`). Three.js is bundled in `js/vendor/`. The soundtrack is original instrumental music generated with Suno for this project. The sculpted landmarks were generated with Meshy (text to 3D) and baked to vertex colours by `tools/meshy-bake.py`.

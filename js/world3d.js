@@ -305,7 +305,7 @@ const V3 = (() => {
   function pick(e) {
     const r = el.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(pickList, false)[0];
-    return hit ? hit.object.userData.p : -1;
+    return !hit ? -1 : hit.object.userData.ps ? hit.object.userData.ps[hit.instanceId] : hit.object.userData.p;
   }
 
   // ---------- water: Aegean blues, shallows over the shelf, soft foam on every shore ----------
@@ -650,7 +650,32 @@ const V3 = (() => {
     const a = R() * 6.28;
     for (let k = 0; k < 4; k++) { const t = a + k * Math.PI / 2; gb.add(geo.box, x + Math.cos(t) * 0.16 * s, y + 0.44 * s + Math.sin(t) * 0.16 * s, z + 0.14 * s, 0.32 * s, 0.035 * s, 0.01 * s, '#efe6d2', 0, 0, 0, t); }
   }
+  // ---------- sculpted landmark models (js/models3d.js): one instanced draw call per model, primitives as fallback ----------
+  let inst = [], instMeshes = [], curP = -1;
+  const MD = typeof MODELS3D !== 'undefined' ? MODELS3D : null;
+  function sculpt(key, x, y, z, s, ry) {
+    const m = MD && Q.deco >= 0.3 && MD.get(MAPD.id + '-' + key, s); if (!m) return false;
+    inst.push({ p: curP, key: MAPD.id + '-' + key, x, y, z, k: m.k, ry }); return true;
+  }
+  const _im = new T.Matrix4(), _iq = new T.Quaternion(), _ip = new T.Vector3(), _is = new T.Vector3(), _iy = new T.Vector3(0, 1, 0);
+  function instMatrix(o, lift) { _iq.setFromAxisAngle(_iy, o.ry); _ip.set(o.x, o.y + lift, o.z); _is.setScalar(o.k); return _im.compose(_ip, _iq, _is); }
+  function buildInstances() {
+    instMeshes = []; const by = {};
+    for (const o of inst) (by[o.key] || (by[o.key] = [])).push(o);
+    for (const key in by) {
+      const list = by[key], m = new T.InstancedMesh(MD.geo[key], MAT.deco, list.length);
+      list.forEach((o, j) => { m.setMatrixAt(j, instMatrix(o, 0)); o.mesh = m; o.j = j; (tiles[o.p].inst || (tiles[o.p].inst = [])).push(o); });
+      m.instanceMatrix.needsUpdate = true; m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+      m.userData.p = -1; m.userData.ps = list.map(o => o.p); root.add(m); pickList.push(m); instMeshes.push(m);
+    }
+    st.sculpted = inst.length;
+  }
+  function liftInstances(t) {
+    const y = t.mesh.position.y; if (t.iy === y) return; t.iy = y;
+    for (const o of t.inst) { o.mesh.setMatrixAt(o.j, instMatrix(o, y)); o.mesh.instanceMatrix.needsUpdate = true; }
+  }
   function castle(gb, B, C, x, y, z, s, R, seed) {
+    if (sculpt('castle', x, y, z, s, R() * 6.28)) return;
     if (C.fort === 'tenshu') { // a castle keep on a sloping stone base, roofs stacked above white walls
       gb.add(geo.taper, x, y, z, 0.42 * s, 0.28 * s, 0.42 * s, '#9c968a', Math.PI / 7);
       for (let k = 0; k < 3; k++) { const w = (0.5 - k * 0.11) * s, yy = y + 0.28 * s + k * 0.22 * s; gb.add(geo.box, x, yy, z, w, 0.16 * s, w * 0.8, '#efeae0'); gb.add(geo.pyr, x, yy + 0.15 * s, z, w * 0.82, 0.11 * s, w * 0.7, B.roof); }
@@ -744,6 +769,7 @@ const V3 = (() => {
   const STONE = '#b9b1a2', LIME = '#eee8da';
   function shrine(gb, B, x, y, z, s, R, seed) {
     const id = MAPD.id, ry = R() * 6.28;
+    if (sculpt('shrine', x, y, z, s, ry)) return;
     if (id === 'jpn') { // a torii gate before a small hall
       const c = '#b8382a'; for (const q of [-1, 1]) gb.add(geo.cyl, x + Math.cos(ry) * q * 0.16 * s, y, z - Math.sin(ry) * q * 0.16 * s, 0.022 * s, 0.34 * s, 0.022 * s, c);
       gb.add(geo.box, x, y + 0.34 * s, z, 0.46 * s, 0.035 * s, 0.05 * s, '#2b2620', ry); gb.add(geo.box, x, y + 0.28 * s, z, 0.38 * s, 0.025 * s, 0.035 * s, c, ry);
@@ -803,6 +829,10 @@ const V3 = (() => {
       const tx = 2 * v * (q[2] - q[0]) + 2 * u * (q[4] - q[2]), ty = 2 * v * (q[3] - q[1]) + 2 * u * (q[5] - q[3]); occ.push({ x, y, r: 0.3 }); cart(gb, x, top, y, s, Math.atan2(-ty, tx));
     }
     if (R() < 0.6) { const p = spot(I, i, R, occ, 0.2 * s, I.sr * 1.1, I.sr * 2.2); if (p) well(gb, p.x, top, p.y, s); }
+    // the country's signature piece (a caravanserai, a spiral minaret, a stretch of the Great Wall...), sculpted only
+    if (MD && MD.geo[MAPD.id + '-sign'] && R() < 0.42 + big * 0.25) { const p = spot(I, i, R, occ, 0.8 * s, far); if (p) sculpt('sign', p.x, top, p.y, s, R() * 6.28); }
+    // a second shrine in the larger provinces, so the faith of the land shows across it
+    if (MD && MD.geo[MAPD.id + '-shrine'] && big > 1.1 && R() < 0.5) { const p = spot(I, i, R, occ, 0.7 * s, far); if (p) sculpt('shrine', p.x, top, p.y, s * 0.9, R() * 6.28); }
   }
   // the province's countryside, in order of importance, until its share of the scenery budget is spent
   function countryside(gb, I, i, top, R, occ) {
@@ -832,6 +862,7 @@ const V3 = (() => {
   }
   function decorate(i, top) {
     const I = info[i], gb = new GB(), R = rng(I.seed + 5), d = Q.deco, s = Math.max(1.2, ms * 0.46) * (0.85 + I.tz * 0.15);
+    curP = i;
     const snowy = ['highland', 'alpine', 'plateau', 'moor'].includes(I.biome) || P[i].h;
     const ground = I.B.a;
     for (const m of I.mts) addMountain(gb, m, top, snowy && I.biome !== 'moor', I.seed + Math.round(m.x * 13 + m.y * 7), '#6f6a4c');
@@ -987,7 +1018,7 @@ const V3 = (() => {
   function disposeRoot() {
     if (!root) return;
     scene.remove(root);
-    const keep = new Set(Object.values(geo));
+    const keep = new Set(Object.values(geo).concat(MD ? Object.values(MD.geo) : []));
     root.traverse(o => { if (o.geometry && !keep.has(o.geometry)) o.geometry.dispose(); const ms_ = Array.isArray(o.material) ? o.material : o.material ? [o.material] : []; for (const m of ms_) if (!Object.values(MAT).includes(m) && !Object.values(tokMat).flat().includes(m)) { if (m.map && m.map !== terrainTex && !Object.values(tex).includes(m.map)) m.map.dispose(); m.dispose(); } });
     if (terrainTex) { terrainTex.dispose(); terrainTex = null; }
     if (waterMat) { waterMat.uniforms.uDist.value.dispose(); waterMat.dispose(); }
@@ -997,7 +1028,7 @@ const V3 = (() => {
     parts(); materials();
     const t0 = performance.now();
     disposeRoot();
-    root = new T.Group(); scene.add(root); tiles = []; fx = []; smoke = []; lastFlash = null; pickList = [];
+    root = new T.Group(); scene.add(root); tiles = []; fx = []; smoke = []; lastFlash = null; pickList = []; inst = [];
     TH = themeOf(MAPD.id);
     let land = 0; for (let k = 0; k < W * H; k++) if (G[k] > 0) land++;
     landA = land / NP; ms = Math.max(1.1, Math.min(3.0, Math.sqrt(landA) * 0.27));
@@ -1021,6 +1052,7 @@ const V3 = (() => {
       const mk = new T.Group(); mesh.add(mk); root.add(mesh); pickList.push(mesh);
       tiles.push({ mesh, top: top, topM, side, rb, rbm, deco, dyn, mk, ht, key: '', o: -2, y: 0, pop: 0, tc: new T.Color(), rc: new T.Color(), ro: 0, tz: info[i].tz, glow: null });
     }
+    buildInstances();
     // neighbouring countries: low, muted land fading towards the edge of the map
     // keep only the foreign land near the home country, with a ragged noisy edge, so it fades into the sea
     const fd = new Float32Array(W * H).fill(1e9), fq = [];
@@ -1064,6 +1096,7 @@ const V3 = (() => {
     const pol = st.view === 'political' || showKnow;
     U_DETK.value = pol ? 0.45 : 1;
     for (const t of tiles) { if (t.deco) t.deco.visible = !pol; }
+    for (const m of instMeshes) m.visible = !pol;
     for (const s of ships) s.m.visible = !pol;
   }
 
@@ -1142,6 +1175,7 @@ const V3 = (() => {
       if (t.pop > 0) t.pop = Math.max(0, t.pop - dt * 2.0);
       const bounce = t.pop > 0 ? Math.sin((1 - t.pop) * Math.PI) * 0.7 : 0;
       t.mesh.position.y = t.y + bounce;
+      if (t.inst) liftInstances(t);
       if (t.pop > 0) { const k2 = 1 - t.pop; t.dyn.scale.set(1, 0.4 + 0.6 * Math.min(1, k2 * 1.6), 1); } else if (t.dyn.scale.y !== 1) t.dyn.scale.set(1, 1, 1);
       for (const o of t.mk.children) if (o.userData.flame !== undefined) { const f = 1 + Math.sin(now / 90 + o.userData.flame) * 0.12 + Math.sin(now / 37 + o.userData.flame) * 0.06, b = o.userData.base || (o.userData.base = o.scale.x); o.scale.set(b / f, b * f, b / f); }
     }
@@ -1211,6 +1245,7 @@ const V3 = (() => {
   st.setView = v => { st.view = v; if (st.on) sync(); };
   st.setQuality = () => { Q = QUAL[qualityNow()] || QUAL.medium; if (renderer) applyQuality(); if (st.on && S) { build(); sync(); } };
   st.rebuild = () => { st.built = null; if (st.on && S) { build(); sync(); } };
+  if (MD && !MD.ready) MD.onReady = () => { if (st.built && !st.sculpted) st.rebuild(); };
   st.motion = () => { U_WAVE.value = reduce ? 0 : 1; if (waterMat) waterMat.uniforms.uMotion.value = reduce ? 0.15 : 1; };
   Object.assign(st, { sync, resize, enable, zoomBy, turn, pan, focus, project, footprint, zoomFactor, burst: (i, c) => burst(i, c, 1.3), ring, reset: () => { if (renderer) reset(); } });
   return st;
