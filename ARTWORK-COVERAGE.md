@@ -7,8 +7,8 @@ The game has **184 unique historical characters** across **224 council roster en
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
 | character | 184 | 0 | 3 | 181 |
-| house | 64 | 23 | 1 | 40 |
-| campaign | 8 | 6 | 1 | 1 |
+| house | 64 | 63 | 1 | 0 |
+| campaign | 8 | 7 | 1 | 0 |
 | event | 32 | 0 | 0 | 32 |
 | research | 18 | 0 | 0 | 18 |
 | resource | 3 | 0 | 0 | 3 |
@@ -234,46 +234,46 @@ Folder: `assets/houses/<id>/`. Images: `scene` (1920×1080 (16:9), plus scene-10
 | `chn5` | Later Jin <br><small>China, capital Liaoning</small> | chn | final | scene |
 | `chn6` | Shang <br><small>China, capital Henan</small> | chn | final | scene |
 | `chn7` | Yuan <br><small>China, capital Beijing</small> | chn | final | scene |
-| `usa0` | New Netherland <br><small>United States, capital New York</small> | usa | fallback | – |
-| `usa1` | Virginia Colony <br><small>United States, capital Virginia</small> | usa | fallback | – |
-| `usa2` | Massachusetts Bay <br><small>United States, capital Massachusetts</small> | usa | fallback | – |
-| `usa3` | New Spain <br><small>United States, capital New Mexico</small> | usa | fallback | – |
-| `usa4` | French Louisiana <br><small>United States, capital Louisiana</small> | usa | fallback | – |
-| `usa5` | Alta California <br><small>United States, capital California</small> | usa | fallback | – |
-| `usa6` | Republic of Texas <br><small>United States, capital Texas</small> | usa | fallback | – |
-| `usa7` | Cahokia <br><small>United States, capital Illinois</small> | usa | fallback | – |
-| `jpn0` | Oda <br><small>Japan, capital Aichi</small> | jpn | fallback | – |
-| `jpn1` | Tokugawa <br><small>Japan, capital Tokyo</small> | jpn | fallback | – |
-| `jpn2` | Uesugi <br><small>Japan, capital Niigata</small> | jpn | fallback | – |
-| `jpn3` | Mōri <br><small>Japan, capital Hiroshima</small> | jpn | fallback | – |
-| `jpn4` | Shimazu <br><small>Japan, capital Kagoshima</small> | jpn | fallback | – |
-| `jpn5` | Date <br><small>Japan, capital Miyagi</small> | jpn | fallback | – |
-| `jpn6` | Takeda <br><small>Japan, capital Yamanashi</small> | jpn | fallback | – |
-| `jpn7` | Chōsokabe <br><small>Japan, capital Kochi</small> | jpn | fallback | – |
-| `irl0` | O’Neills <br><small>Ireland, capital Tyrone</small> | irl | fallback | – |
-| `irl1` | O’Briens <br><small>Ireland, capital Clare</small> | irl | fallback | – |
-| `irl2` | MacCarthys <br><small>Ireland, capital Cork</small> | irl | fallback | – |
-| `irl3` | MacMurroughs <br><small>Ireland, capital Wexford</small> | irl | fallback | – |
-| `irl4` | O’Connors <br><small>Ireland, capital Roscommon</small> | irl | fallback | – |
-| `irl5` | Norse Dublin <br><small>Ireland, capital Dublin</small> | irl | fallback | – |
-| `irl6` | O’Donnells <br><small>Ireland, capital Donegal</small> | irl | fallback | – |
-| `irl7` | Butlers of Ormond <br><small>Ireland, capital Kilkenny</small> | irl | fallback | – |
-| `gbr0` | Wessex <br><small>United Kingdom, capital Hampshire</small> | gbr | fallback | – |
-| `gbr1` | Mercia <br><small>United Kingdom, capital Staffordshire</small> | gbr | fallback | – |
-| `gbr2` | Northumbria <br><small>United Kingdom, capital Northumberland</small> | gbr | fallback | – |
-| `gbr3` | Alba <br><small>United Kingdom, capital Perth and Kinross</small> | gbr | fallback | – |
-| `gbr4` | Gwynedd <br><small>United Kingdom, capital Gwynedd</small> | gbr | fallback | – |
-| `gbr5` | East Anglia <br><small>United Kingdom, capital Suffolk</small> | gbr | fallback | – |
-| `gbr6` | Dumnonia <br><small>United Kingdom, capital Devon</small> | gbr | fallback | – |
-| `gbr7` | Dál Riata <br><small>United Kingdom, capital Argyll and Bute</small> | gbr | fallback | – |
-| `pak0` | Harappans <br><small>Pakistan, capital Larkana</small> | pak | fallback | – |
-| `pak1` | Gandhara <br><small>Pakistan, capital Rawalpindi</small> | pak | fallback | – |
-| `pak2` | Kushans <br><small>Pakistan, capital Peshawar</small> | pak | fallback | – |
-| `pak3` | Mughals <br><small>Pakistan, capital Lahore</small> | pak | fallback | – |
-| `pak4` | Talpurs <br><small>Pakistan, capital Hyderabad</small> | pak | fallback | – |
-| `pak5` | Khanate of Kalat <br><small>Pakistan, capital Kalat</small> | pak | fallback | – |
-| `pak6` | Nawabs of Bahawalpur <br><small>Pakistan, capital Bahawalpur</small> | pak | fallback | – |
-| `pak7` | Hunza <br><small>Pakistan, capital Gilgit</small> | pak | fallback | – |
+| `usa0` | New Netherland <br><small>United States, capital New York</small> | usa | final | scene |
+| `usa1` | Virginia Colony <br><small>United States, capital Virginia</small> | usa | final | scene |
+| `usa2` | Massachusetts Bay <br><small>United States, capital Massachusetts</small> | usa | final | scene |
+| `usa3` | New Spain <br><small>United States, capital New Mexico</small> | usa | final | scene |
+| `usa4` | French Louisiana <br><small>United States, capital Louisiana</small> | usa | final | scene |
+| `usa5` | Alta California <br><small>United States, capital California</small> | usa | final | scene |
+| `usa6` | Republic of Texas <br><small>United States, capital Texas</small> | usa | final | scene |
+| `usa7` | Cahokia <br><small>United States, capital Illinois</small> | usa | final | scene |
+| `jpn0` | Oda <br><small>Japan, capital Aichi</small> | jpn | final | scene |
+| `jpn1` | Tokugawa <br><small>Japan, capital Tokyo</small> | jpn | final | scene |
+| `jpn2` | Uesugi <br><small>Japan, capital Niigata</small> | jpn | final | scene |
+| `jpn3` | Mōri <br><small>Japan, capital Hiroshima</small> | jpn | final | scene |
+| `jpn4` | Shimazu <br><small>Japan, capital Kagoshima</small> | jpn | final | scene |
+| `jpn5` | Date <br><small>Japan, capital Miyagi</small> | jpn | final | scene |
+| `jpn6` | Takeda <br><small>Japan, capital Yamanashi</small> | jpn | final | scene |
+| `jpn7` | Chōsokabe <br><small>Japan, capital Kochi</small> | jpn | final | scene |
+| `irl0` | O’Neills <br><small>Ireland, capital Tyrone</small> | irl | final | scene |
+| `irl1` | O’Briens <br><small>Ireland, capital Clare</small> | irl | final | scene |
+| `irl2` | MacCarthys <br><small>Ireland, capital Cork</small> | irl | final | scene |
+| `irl3` | MacMurroughs <br><small>Ireland, capital Wexford</small> | irl | final | scene |
+| `irl4` | O’Connors <br><small>Ireland, capital Roscommon</small> | irl | final | scene |
+| `irl5` | Norse Dublin <br><small>Ireland, capital Dublin</small> | irl | final | scene |
+| `irl6` | O’Donnells <br><small>Ireland, capital Donegal</small> | irl | final | scene |
+| `irl7` | Butlers of Ormond <br><small>Ireland, capital Kilkenny</small> | irl | final | scene |
+| `gbr0` | Wessex <br><small>United Kingdom, capital Hampshire</small> | gbr | final | scene |
+| `gbr1` | Mercia <br><small>United Kingdom, capital Staffordshire</small> | gbr | final | scene |
+| `gbr2` | Northumbria <br><small>United Kingdom, capital Northumberland</small> | gbr | final | scene |
+| `gbr3` | Alba <br><small>United Kingdom, capital Perth and Kinross</small> | gbr | final | scene |
+| `gbr4` | Gwynedd <br><small>United Kingdom, capital Gwynedd</small> | gbr | final | scene |
+| `gbr5` | East Anglia <br><small>United Kingdom, capital Suffolk</small> | gbr | final | scene |
+| `gbr6` | Dumnonia <br><small>United Kingdom, capital Devon</small> | gbr | final | scene |
+| `gbr7` | Dál Riata <br><small>United Kingdom, capital Argyll and Bute</small> | gbr | final | scene |
+| `pak0` | Harappans <br><small>Pakistan, capital Larkana</small> | pak | final | scene |
+| `pak1` | Gandhara <br><small>Pakistan, capital Rawalpindi</small> | pak | final | scene |
+| `pak2` | Kushans <br><small>Pakistan, capital Peshawar</small> | pak | final | scene |
+| `pak3` | Mughals <br><small>Pakistan, capital Lahore</small> | pak | final | scene |
+| `pak4` | Talpurs <br><small>Pakistan, capital Hyderabad</small> | pak | final | scene |
+| `pak5` | Khanate of Kalat <br><small>Pakistan, capital Kalat</small> | pak | final | scene |
+| `pak6` | Nawabs of Bahawalpur <br><small>Pakistan, capital Bahawalpur</small> | pak | final | scene |
+| `pak7` | Hunza <br><small>Pakistan, capital Gilgit</small> | pak | final | scene |
 
 ## Campaigns
 
@@ -282,7 +282,7 @@ Folder: `assets/campaigns/<id>/`. Images: `title` (1920×1080 (16:9), plus title
 | id | Name | Campaigns | Status | Images |
 | --- | --- | --- | --- | --- |
 | `tur` | Turkey <br><small>Anatolia 81</small> | tur | concept | title |
-| `irq` | Iraq <br><small>Mesopotamia 19</small> | irq | fallback | – |
+| `irq` | Iraq <br><small>Mesopotamia 19</small> | irq | final | title |
 | `chn` | China <br><small>China 34</small> | chn | final | title |
 | `usa` | United States <br><small>United States 50</small> | usa | final | title |
 | `jpn` | Japan <br><small>Japan 47</small> | jpn | final | title |

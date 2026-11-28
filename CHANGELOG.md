@@ -3,13 +3,13 @@
 ## Campaign and house paintings (28 November 2026)
 
 ### Added
-- Title paintings for China, Ireland, Japan, Pakistan, the United Kingdom and the United States (`assets/campaigns/<map>/`).
-- House scenes for all eight houses of China and Iraq, and for Turkey's houses 1 to 7 (`assets/houses/<id>/`).
+- Title paintings for Iraq, China, Ireland, Japan, Pakistan, the United Kingdom and the United States (`assets/campaigns/<map>/`). Turkey keeps its concept painting.
+- House scenes for all 64 houses (`assets/houses/<id>/`). Turkey's `tur0` keeps its concept painting.
 - Will made them with ChatGPT from `docs/art/IMAGE-PROMPTS.md`. Each is cropped to 16:9 and saved as WebP at 1920 and 1024 px wide, with `status: final`.
 
 ### Changed
 - The title screen's caption names the campaign whose painting is shown, instead of always saying Turkey.
-- The single-file build embeds each painting once, at 1920 px, instead of twice (src and srcset). This keeps `dist/` at about 45 MB.
+- The single-file build embeds each painting once, at 1920 px, instead of twice (src and srcset). This keeps `dist/` at about 68 MB, under GitHub's 100 MB file limit.
 
 ## Laptop QA fixes (28 November 2026)
 
