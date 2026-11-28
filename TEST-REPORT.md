@@ -14,6 +14,7 @@ Laptop screens only, as asked: no phone or tablet work. Tested in headless Chrom
 | The same sweep in WebKit (`tests/webkit-layout.js`) | **Same bug before the fix, clean after it at all 11 laptop-width pairs.** 3D board on, no script errors. |
 | A full Turkey campaign through the real buttons (settle, raise armies, markets, attacks, research, end turn), 1366×768 | **PASS.** All 20 rounds were played to "Victory on points": 76 settlements, 65 battles, 7 revolts and 5 pacts. Play again returned to setup. 0 page or console errors. |
 | China campaign, the same way, 1440×900 | **PASS.** The scripted player was beaten in round 6, which tested the defeat path: the "Your house has fallen" screen appeared, and Play again worked. 0 errors. |
+| A full Iraq campaign the same way, on the fixed build, 1280×720 | **PASS.** All 20 rounds were played to the result screen, where Characene won on points. There were 37 battles and 12 settlements, and Play again returned to setup. 0 errors. |
 | Rules unchanged (`node tests/engine-sim.js js`) | **PASS.** Fingerprint `7c47a663ab2a27939f4a0b41c844e8f39e4e9389`. |
 | Artwork pipeline (`node tests/artwork-pipeline.js`) | **PASS.** |
 
