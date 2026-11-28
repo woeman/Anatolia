@@ -1,0 +1,8 @@
+ANATOLIA 81 — Art direction package
+
+1. Extract this ZIP into a new local folder.
+2. Open that folder in Claude Code (or cd into it in Terminal and launch claude).
+3. Paste: Read CLAUDE-IMPLEMENTATION-BRIEF.md and inspect all six PNGs in concepts/ using your image-reading capability. Then implement the brief against game/Anatolia-81-original.html. Preserve the original and produce a playable enhanced build. Use your own engineering judgment and test the result; do not merely propose a plan.
+4. Follow the launch instructions Claude provides for the enhanced game.
+
+Includes the original HTML, six untouched concept PNGs, and a detailed implementation brief. No enhanced code or individual transparent 3D/sprite assets are included yet. The concept artwork contains illustrative hexes, labels, resource values and potential buildings that are not instructions to change the original game's mechanics.

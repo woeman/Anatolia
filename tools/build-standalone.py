@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Bundle the enhanced build into one self-contained HTML file.
+
+Usage: python3 tools/build-standalone.py   ->  dist/Anatolia-81-Soundtrack-Edition.html
+
+Stylesheets, fonts, scripts, the soundtrack and every image the game references are inlined (fonts and images as
+base64 data: URLs), so the single file works offline from anywhere, like the original did.
+The multi-file build in the project folder remains the source of truth; this script only copies it.
+"""
+import base64, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'dist', 'Anatolia-81-Soundtrack-Edition.html')
+MIME = {'.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg'}
+
+def read(p):
+    with open(os.path.join(ROOT, p), encoding='utf-8') as f: return f.read()
+
+def data_url(rel):
+    p = os.path.normpath(os.path.join(ROOT, rel))
+    with open(p, 'rb') as f: b = f.read()
+    return 'data:%s;base64,%s' % (MIME[os.path.splitext(p)[1]], base64.b64encode(b).decode())
+
+def inline_css(rel):
+    css = read(rel); base = os.path.dirname(rel)
+    return re.sub(r'url\((["\']?)([^)"\']+\.woff2)\1\)', lambda m: 'url(%s)' % data_url(os.path.join(base, m.group(2))), css)
+
+def inline_assets(js):
+    # every 'assets/....webp' path in the scripts (manifest src, srcset and portraits) becomes a data URL
+    js = re.sub(r'assets/[\w./-]+\.webp', lambda m: data_url(m.group(0)), js)
+    # the soundtrack: each music file is named once, in js/music.js, so each is embedded exactly once
+    return re.sub(r'audio/music/[\w-]+\.mp3', lambda m: data_url(m.group(0)), js)
+
+def main():
+    html = read('index.html')
+    html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: '<style>\n%s\n</style>' % inline_css(m.group(1)), html)
+    def script(m):
+        js = inline_assets(read(m.group(1))).replace('</script', '<\\/script')
+        return '<script>\n%s\n</script>' % js
+    html = re.sub(r'<script src="([^"]+)"></script>', script, html)
+    markup = re.sub(r'<script>.*?</script>', '', html, flags=re.S)
+    left = re.findall(r'(?:src|href)="(?!data:|#|https?:)[^"]+"', markup) + re.findall(r'assets/[\w./-]+\.webp', html) + re.findall(r'audio/music/[\w-]+\.mp3', html)
+    if left: sys.exit('unbundled references left: %s' % left[:5])
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, 'w', encoding='utf-8') as f: f.write(html)
+    print('wrote %s (%.1f MB)' % (os.path.relpath(OUT, ROOT), os.path.getsize(OUT) / 1e6))
+
+if __name__ == '__main__': main()

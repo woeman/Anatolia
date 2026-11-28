@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anatolia 81</title>
+<meta name="description" content="A strategy game played on the real provinces of Turkey and seven other countries.">
+<meta name="theme-color" content="#0f3b2e">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<a class="skip" href="#endBtn">Skip to the turn control</a>
+
+<!-- the board fills the screen; everything else floats over it -->
+<div class="mapwrap" id="mapwrap">
+  <div class="mapscroll"><canvas id="map" role="img" aria-label="Flat atlas of the map. Use Find to choose a territory."></canvas></div>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+  <div class="tip" id="tip" hidden></div>
+</div>
+
+<header class="topbar">
+  <button class="ghost icon" id="menuBtn" data-act="menu" aria-label="Main menu" title="Main menu"></button>
+  <div class="brand"><span id="crestSlot"></span><div><h1 id="brand">Anatolia 81</h1><span id="houseName" class="mut"></span></div></div>
+  <div class="hud" id="hud" aria-label="Your resources, with next turn's tribute"></div>
+  <div class="status"><span id="round">Round 1 of 20</span><span id="turn"><i></i>Your turn</span></div>
+  <button class="ghost icon" id="setBtn" data-act="settings" aria-label="Settings" title="Settings"></button>
+</header>
+
+<nav class="rail" aria-label="Command panels"><div id="stabs" role="tablist" aria-orientation="vertical"></div></nav>
+<aside class="drawer" id="drawer" hidden role="tabpanel">
+  <button class="ghost x dclose" data-act="drawerclose" aria-label="Close the panel" title="Close (Esc)"></button>
+  <div class="page" data-page="realm" hidden><section class="panel orn-panel" id="treasury" aria-label="Your house"></section><section class="panel" id="trade"></section></div>
+  <div class="page" data-page="research" hidden><section class="panel" id="research"></section></div>
+  <div class="page" data-page="diplo" hidden><section class="panel" id="diplo"></section></div>
+  <div class="page" data-page="stand" hidden><section class="panel" id="rivals"></section><section class="panel"><h2>Chronicle</h2><ol id="log"></ol></section></div>
+  <div class="page" data-page="scholar" hidden><section class="panel" id="scholarPanel" hidden></section></div>
+  <div class="page" data-page="online" hidden><section class="panel" id="onlinePanel" hidden></section></div>
+  <div class="page" data-page="help" hidden><section class="panel" id="help"><h2>How to play</h2><ul id="helpList"></ul>
+    <div class="legend l3"><span><i style="background:#2fe0a8"></i>Green ribbon: you can settle</span><span><i style="background:#ff3b22"></i>Red ribbon: you can attack</span><span><i style="background:#38b6ff"></i>Blue ribbon: you can march</span><span><i style="background:#ffc21a"></i>Gold ribbon: selected</span><span><i style="background:#f5e7c8;border-radius:50%"></i>Disc: dice number of an empty territory</span><span><i style="background:#c9a65b"></i>Shield: armies, in the owner's colours</span><span><i style="background:#ff7a2e;border-radius:50%"></i>Smoke and fire: unsettled, may revolt</span></div>
+    <div class="legend l2"><span><i style="background:repeating-linear-gradient(45deg,#fff 0 3px,#d8c69a 3px 9px)"></i>You can settle</span><span><i style="background:repeating-linear-gradient(45deg,#d6452f 0 3px,#d8c69a 3px 9px)"></i>You can attack from the selected territory</span><span><i style="background:#f5e7c8;box-shadow:0 0 0 2px #5a4523"></i>Dice number of an empty territory</span><span><i style="background:#e9c46a"></i>Crown: capital · Stall: market</span><span><i style="background:#ff7a2e"></i>Flame: unsettled</span></div>
+  </section></div>
+</aside>
+
+<section class="panel inspector" id="card" aria-live="polite" aria-label="Selected territory" hidden></section>
+
+<div class="council-strip" id="councilStrip" aria-label="Your council" hidden></div>
+
+<section class="events" id="events" hidden aria-label="Recent events"><button class="ghost evh" data-act="eventsopen" title="Open the full chronicle">Chronicle</button><ol aria-live="polite"></ol></section>
+
+<div class="minimap" id="minimap"><canvas id="mini" aria-label="Minimap: click to move the view"></canvas><canvas id="miniView" aria-hidden="true"></canvas></div>
+
+<div class="mapctl" role="toolbar" aria-label="Map controls">
+  <select id="find" aria-label="Find a territory"></select>
+  <span class="div"></span>
+  <span class="v3only"><button class="ghost icon" id="rotL" aria-label="Turn the board left" title="Turn left"></button><button class="ghost icon" id="rotR" aria-label="Turn the board right" title="Turn right"></button><button class="ghost icon" id="rHome" aria-label="Reset the view" title="Reset the view"></button></span>
+  <button class="ghost icon" id="zOut" aria-label="Zoom out" title="Zoom out (−)"></button><span id="zLbl">1×</span><button class="ghost icon" id="zIn" aria-label="Zoom in" title="Zoom in (+)"></button>
+  <span class="div"></span>
+  <button class="ghost icon v3only" id="tView" aria-pressed="false" aria-label="Political colours" title="Political colours (P)"></button>
+  <button class="ghost icon" id="t3d" aria-pressed="false" aria-label="Living world (3D)" title="Switch board"></button>
+  <button class="ghost icon" id="tNames" aria-pressed="false" aria-label="Show every name" title="Every name"></button>
+  <button class="ghost icon" id="tNums" aria-pressed="false" aria-label="Dice numbers on held land" title="Dice numbers on held land"></button>
+  <button class="ghost icon" id="tKey" aria-pressed="false" aria-label="Map key" title="Map key"></button>
+  <button class="ghost icon" id="tFast" aria-pressed="false" aria-label="Fast bots" title="Fast bots" hidden></button>
+</div>
+<div class="legendpop">
+  <div class="legend l3"><span><i style="background:#2fe0a8"></i>Green: you can settle</span><span><i style="background:#ff3b22"></i>Red: you can attack</span><span><i style="background:#38b6ff"></i>Blue: you can march</span><span><i style="background:#ffc21a"></i>Gold: selected</span><span><i style="background:#f5e7c8;border-radius:50%"></i>Disc: dice number</span><span><i style="background:#c9a65b"></i>Shield: armies</span><span><i style="background:#ff7a2e;border-radius:50%"></i>Fire: unsettled</span></div>
+  <div class="legend l2"><span><i style="background:repeating-linear-gradient(45deg,#fff 0 3px,#d8c69a 3px 9px)"></i>You can settle</span><span><i style="background:repeating-linear-gradient(45deg,#d6452f 0 3px,#d8c69a 3px 9px)"></i>You can attack</span><span><i style="background:#f5e7c8;box-shadow:0 0 0 2px #5a4523"></i>Dice number</span><span><i style="background:#e9c46a"></i>Crown: capital · stall: market</span><span><i style="background:#ff7a2e"></i>Flame: unsettled</span></div>
+</div>
+
+<div class="turnctl">
+  <div class="dice" id="dice" role="img" aria-label="Dice"><div class="die"></div><div class="die"></div><b id="diceTotal"></b></div>
+  <button id="endBtn" class="endturn">End turn</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="herald" id="herald" aria-live="polite"></div>
+<div class="rollbanner" id="rollBanner" hidden aria-hidden="true"></div>
+<div class="quiz" id="quiz" hidden role="dialog" aria-label="Scholar question"></div>
+
+<!-- screens -->
+<div class="screen" id="title" hidden role="dialog" aria-label="Main menu"></div>
+<div class="modal" id="setup" hidden role="dialog" aria-labelledby="setupH">
+  <div class="box setupbox">
+    <div class="hero" id="setupHero" aria-hidden="true"></div>
+    <div class="herohead"><button class="ghost back" data-act="setupback">‹ Menu</button><span class="kicker" id="setupTitle"></span><h2 id="setupH">Choose your campaign</h2><p id="setupIntro"></p></div>
+    <div id="resume"></div>
+    <h3 class="orn">Map</h3><div class="opts" id="oMap"></div>
+    <h3 class="orn">Your house</h3><div class="houserow"><div class="opts" id="oF"></div><div class="houseshow" id="houseShow"></div></div>
+    <h3 class="orn">Treasurer</h3><div class="opts council-opts" id="oT"></div>
+    <h3 class="orn">Marshal</h3><div class="opts council-opts" id="oM"></div>
+    <h3 class="orn">Chancellor</h3><div class="opts council-opts" id="oC"></div>
+    <h3 class="orn">Campaign</h3><div id="oG"></div>
+    <h3 class="orn">Rules</h3><div id="oR"></div>
+    <h3 class="orn">Online with friends</h3><div id="online"><p class="mut">Checking for online play…</p></div>
+    <div class="go"><button data-act="begin" class="big">Begin campaign</button></div>
+  </div>
+</div>
+<div class="modal" id="intro" hidden role="dialog" aria-label="Campaign introduction"><div class="box introbox"></div></div>
+<div class="modal" id="settings" hidden role="dialog" aria-label="Settings"><div class="box setbox"></div></div>
+<div class="modal" id="over" hidden role="dialog" aria-label="Campaign result"><div class="box overbox"></div></div>
+<div class="modal" id="lobby" hidden><div class="box"></div></div>
+<div class="modal" id="confirmNew" hidden role="alertdialog" aria-label="Abandon this campaign?"><div class="box confirm"><h2>Abandon this campaign?</h2><p>Your current game will be lost.</p><div class="btns"><button data-act="newyes">Start a new one</button><button class="ghost" data-act="newno">Keep playing</button></div></div></div>
+<noscript><p class="noscript">Anatolia 81 needs JavaScript.</p></noscript>
+
+<script src="js/vendor/three-r14x-orbit.js"></script>
+<script src="js/prelude.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/art.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/artwork-spec.js"></script>
+<script src="js/artwork-registry.js"></script>
+<script src="js/artwork.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/music.js"></script>
+<script src="js/world3d.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

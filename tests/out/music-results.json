@@ -1,0 +1,77 @@
+[
+ {
+  "name": "Nothing plays before the first click or key press",
+  "status": "PASS",
+  "note": "cue waiting: menu"
+ },
+ {
+  "name": "Main menu music starts on the first click, at the default volume",
+  "status": "PASS",
+  "note": "Crossroads of Anatolia playing, element volume 0.319 (music volume 0.35 with loudness matching)"
+ },
+ {
+  "name": "Campaign setup keeps the menu music without restarting it",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Starting a campaign crossfades to peace music (about 3 s, never more than two pieces)",
+  "status": "PASS",
+  "note": "mid-fade tur-peace-02 1; then tur-peace-02"
+ },
+ {
+  "name": "Peace pieces rotate without repeating the one just played",
+  "status": "PASS",
+  "note": "tur-peace-02 → tur-peace-03 → tur-peace-02 → tur-peace-03 → tur-peace-02 → tur-peace → tur-peace-02 → tur-peace → tur-peace-03"
+ },
+ {
+  "name": "A real battle switches to war music; more battles do not restart it",
+  "status": "PASS",
+  "note": "Imperial Advance at 2.7s, still the same element at 11.1s after 12 more battles"
+ },
+ {
+  "name": "Peace music returns two rounds after the last battle",
+  "status": "PASS",
+  "note": "one round later still war; then tur-peace-02"
+ },
+ {
+  "name": "Music volume slider and M key mute",
+  "status": "PASS",
+  "note": "volume 0.35 → 0.1, saved; muted with no element left; unmuted back to tur-peace-03"
+ },
+ {
+  "name": "Effects volume is independent of music volume",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Victory plays The Anatolian Triumph once, without looping",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Play again returns to menu music",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Defeat plays The Last Banner",
+  "status": "PASS",
+  "note": "Iraq campaign uses the shared soundtrack"
+ },
+ {
+  "name": "Saved game: reload and continue gives peace music, menu gives menu music",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "A missing music file is skipped quietly",
+  "status": "PASS",
+  "note": "menu silent; war cue keeps the peace music going"
+ },
+ {
+  "name": "Standalone file, network blocked: the soundtrack plays from embedded data",
+  "status": "PASS",
+  "note": "menu at 4.4s, then tur-peace"
+ }
+]
