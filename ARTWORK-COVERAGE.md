@@ -6,7 +6,7 @@ The game has **184 unique historical characters** across **224 council roster en
 
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
-| character | 184 | 83 | 3 | 98 |
+| character | 184 | 100 | 3 | 81 |
 | house | 64 | 64 | 0 | 0 |
 | campaign | 8 | 8 | 0 | 0 |
 | event | 32 | 0 | 0 | 32 |
@@ -58,7 +58,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `david-hume` | David Hume | gbr | fallback | – |
 | `david-ricardo` | David Ricardo | tur, irq, jpn, gbr, pak | final | avatar, card |
 | `diogenes-of-sinope` | Diogenes of Sinope | tur | final | avatar, card |
-| `dogen` | Dōgen | jpn | fallback | – |
+| `dogen` | Dōgen | jpn | final | avatar, card |
 | `duke-of-wellington` | Duke of Wellington | gbr | fallback | – |
 | `dwight-d-eisenhower` | Dwight D. Eisenhower | usa | final | avatar, card |
 | `edmund-burke` | Edmund Burke | irl | fallback | – |
@@ -71,7 +71,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `francis-marion` | Francis Marion | usa | final | avatar, card |
 | `francis-ysidro-edgeworth` | Francis Ysidro Edgeworth | irl | fallback | – |
 | `friedrich-hayek` | Friedrich Hayek | irq, irl, gbr, pak | fallback | – |
-| `fukuzawa-yukichi` | Fukuzawa Yukichi | jpn | fallback | – |
+| `fukuzawa-yukichi` | Fukuzawa Yukichi | jpn | final | avatar, card |
 | `galen` | Galen | tur | final | avatar, card |
 | `genghis-khan` | Genghis Khan | chn | final | avatar, card |
 | `george-berkeley` | George Berkeley | irl | fallback | – |
@@ -107,17 +107,17 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `john-scotus-eriugena` | John Scotus Eriugena | irl | fallback | – |
 | `john-stuart-mill` | John Stuart Mill | gbr | fallback | – |
 | `john-toland` | John Toland | irl | fallback | – |
-| `joseph-schumpeter` | Joseph Schumpeter | jpn | fallback | – |
+| `joseph-schumpeter` | Joseph Schumpeter | jpn | final | avatar, card |
 | `joseph-stiglitz` | Joseph Stiglitz | usa | final | avatar, card |
-| `kaname-akamatsu` | Kaname Akamatsu | jpn | fallback | – |
+| `kaname-akamatsu` | Kaname Akamatsu | jpn | final | avatar, card |
 | `karl-marx` | Karl Marx | chn, irl, gbr | final | avatar, card |
-| `kato-kiyomasa` | Katō Kiyomasa | jpn | fallback | – |
+| `kato-kiyomasa` | Katō Kiyomasa | jpn | final | avatar, card |
 | `kautilya` | Kautilya | pak | fallback | – |
 | `kemal-dervis` | Kemal Derviş | tur | final | avatar, card |
 | `khalid-ibn-al-walid` | Khalid ibn al-Walid | irq | final | avatar, card |
 | `khushal-khan-khattak` | Khushal Khan Khattak | pak | fallback | – |
-| `kukai` | Kūkai | jpn | fallback | – |
-| `kusunoki-masashige` | Kusunoki Masashige | jpn | fallback | – |
+| `kukai` | Kūkai | jpn | final | avatar, card |
+| `kusunoki-masashige` | Kusunoki Masashige | jpn | final | avatar, card |
 | `laozi` | Laozi | chn | final | avatar, card |
 | `ludwig-wittgenstein` | Ludwig Wittgenstein | irl | fallback | – |
 | `ma-yinchu` | Ma Yinchu | chn | final | avatar, card |
@@ -130,18 +130,18 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `mehmed-ii` | Mehmed II | tur | final | avatar, card |
 | `mencius` | Mencius | chn | final | avatar, card |
 | `milton-friedman` | Milton Friedman | irq, chn, usa, irl | fallback | – |
-| `minamoto-no-yoshitsune` | Minamoto no Yoshitsune | jpn | fallback | – |
+| `minamoto-no-yoshitsune` | Minamoto no Yoshitsune | jpn | final | avatar, card |
 | `mithridates-vi` | Mithridates VI | tur | final | avatar, card |
-| `miyamoto-musashi` | Miyamoto Musashi | jpn | fallback | – |
+| `miyamoto-musashi` | Miyamoto Musashi | jpn | final | avatar, card |
 | `mozi` | Mozi | chn | final | avatar, card |
 | `muhammad-bin-qasim` | Muhammad bin Qasim | pak | fallback | – |
 | `muhammad-iqbal` | Muhammad Iqbal | pak | fallback | – |
-| `murakami-takeyoshi` | Murakami Takeyoshi | jpn | fallback | – |
+| `murakami-takeyoshi` | Murakami Takeyoshi | jpn | final | avatar, card |
 | `nebuchadnezzar-ii` | Nebuchadnezzar II | irq | final | avatar, card |
 | `niccolo-machiavelli` | Niccolò Machiavelli | irq | final | avatar, card |
-| `ninomiya-sontoku` | Ninomiya Sontoku | jpn | fallback | – |
+| `ninomiya-sontoku` | Ninomiya Sontoku | jpn | final | avatar, card |
 | `nishida-kitaro` | Nishida Kitarō | jpn | fallback | – |
-| `oda-nobunaga` | Oda Nobunaga | jpn | fallback | – |
+| `oda-nobunaga` | Oda Nobunaga | jpn | final | avatar, card |
 | `oliver-cromwell` | Oliver Cromwell | gbr | fallback | – |
 | `osman-pasha` | Osman Pasha | tur | final | avatar, card |
 | `owain-glyndwr` | Owain Glyndŵr | gbr | fallback | – |
@@ -151,7 +151,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `paul-samuelson` | Paul Samuelson | usa | final | avatar, card |
 | `plato` | Plato | irq | final | avatar, card |
 | `porus` | Porus | pak | fallback | – |
-| `prince-shotoku` | Prince Shōtoku | jpn | fallback | – |
+| `prince-shotoku` | Prince Shōtoku | jpn | final | avatar, card |
 | `qi-jiguang` | Qi Jiguang | chn | final | avatar, card |
 | `ralph-waldo-emerson` | Ralph Waldo Emerson | usa | final | avatar, card |
 | `ranjit-singh` | Ranjit Singh | pak | fallback | – |
@@ -166,14 +166,14 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `sargon-of-akkad` | Sargon of Akkad | irq | final | avatar, card |
 | `shang-yang` | Shang Yang | chn | final | avatar, card |
 | `sher-shah-suri` | Sher Shah Suri | pak | fallback | – |
-| `shibusawa-eiichi` | Shibusawa Eiichi | jpn | fallback | – |
+| `shibusawa-eiichi` | Shibusawa Eiichi | jpn | final | avatar, card |
 | `simon-kuznets` | Simon Kuznets | usa | final | avatar, card |
 | `strongbow` | Strongbow | irl | fallback | – |
 | `sun-tzu` | Sun Tzu | chn, jpn | final | avatar, card |
 | `sun-yat-sen` | Sun Yat-sen | chn | fallback | – |
 | `t-k-whitaker` | T. K. Whitaker | irl | fallback | – |
-| `takahashi-korekiyo` | Takahashi Korekiyo | jpn | fallback | – |
-| `takeda-shingen` | Takeda Shingen | jpn | fallback | – |
+| `takahashi-korekiyo` | Takahashi Korekiyo | jpn | final | avatar, card |
+| `takeda-shingen` | Takeda Shingen | jpn | final | avatar, card |
 | `thales-of-miletus` | Thales of Miletus | tur | final | avatar, card |
 | `the-brethren-of-purity` | The Brethren of Purity | irq | final | avatar, card |
 | `the-buddha` | The Buddha | chn, jpn, pak | final | avatar, card |
@@ -186,7 +186,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `thorstein-veblen` | Thorstein Veblen | usa | final | avatar, card |
 | `tiglath-pileser-iii` | Tiglath-Pileser III | irq | final | avatar, card |
 | `togo-heihachiro` | Tōgō Heihachirō | jpn | fallback | – |
-| `toyotomi-hideyoshi` | Toyotomi Hideyoshi | jpn | fallback | – |
+| `toyotomi-hideyoshi` | Toyotomi Hideyoshi | jpn | final | avatar, card |
 | `ulysses-s-grant` | Ulysses S. Grant | usa | final | avatar, card |
 | `vasubandhu` | Vasubandhu | pak | fallback | – |
 | `w-e-b-du-bois` | W. E. B. Du Bois | usa | final | avatar, card |

@@ -1412,7 +1412,7 @@ Portrait: Takeda Shingen, marshal. Warlord of the 16th century. Full beard, red-
 **`togo-heihachiro.png`** · Tōgō Heihachirō, Marshal.
 
 ```text
-Portrait: Tōgō Heihachirō, marshal. Admiral at Tsushima in 1905. Grey beard, naval dress uniform with medals. Battleships and smoke behind.
+Portrait: Tōgō Heihachirō, marshal. Admiral at Tsushima in 1905. Grey beard, naval dress uniform with medals. Battleships and smoke on a grey sea behind. No flags or ensigns anywhere in the picture.
 ```
 
 **`toyotomi-hideyoshi.png`** · Toyotomi Hideyoshi, Marshal.
