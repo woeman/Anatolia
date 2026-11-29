@@ -33,6 +33,70 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:amartya-sen": {
+  "status": "final",
+  "alt": "Portrait of Amartya Sen",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "amartya-sen.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/amartya-sen/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/amartya-sen/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:aristotle": {
+  "status": "final",
+  "alt": "Portrait of Aristotle",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "aristotle.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/aristotle/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/aristotle/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:confucius": {
+  "status": "final",
+  "alt": "Portrait of Confucius",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 23%",
+  "source": "confucius.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/confucius/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/confucius/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:david-ricardo": {
+  "status": "final",
+  "alt": "Portrait of David Ricardo",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 21%",
+  "source": "david-ricardo.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/david-ricardo/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/david-ricardo/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:epictetus": {
   "status": "concept",
   "source": "concepts/05-council-characters.png (right panel; painted title and caption cropped out)",
@@ -45,6 +109,118 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/epictetus/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:ibn-khaldun": {
+  "status": "final",
+  "alt": "Portrait of Ibn Khaldun",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 37%",
+  "source": "ibn-khaldun.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ibn-khaldun/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ibn-khaldun/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:john-maynard-keynes": {
+  "status": "final",
+  "alt": "Portrait of John Maynard Keynes",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 35%",
+  "source": "john-maynard-keynes.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/john-maynard-keynes/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/john-maynard-keynes/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:karl-marx": {
+  "status": "final",
+  "alt": "Portrait of Karl Marx",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "karl-marx.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/karl-marx/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/karl-marx/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:rumi": {
+  "status": "final",
+  "alt": "Portrait of Rumi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 36%",
+  "source": "rumi.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/rumi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/rumi/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:sun-tzu": {
+  "status": "final",
+  "alt": "Portrait of Sun Tzu",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 28%",
+  "source": "sun-tzu.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/sun-tzu/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/sun-tzu/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:the-buddha": {
+  "status": "final",
+  "alt": "Portrait of The Buddha",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 24%",
+  "source": "the-buddha.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/the-buddha/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/the-buddha/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:thomas-malthus": {
+  "status": "final",
+  "alt": "Portrait of Thomas Malthus",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 29%",
+  "source": "thomas-malthus.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/thomas-malthus/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/thomas-malthus/card.webp"
    }
   },
   "variants": {}

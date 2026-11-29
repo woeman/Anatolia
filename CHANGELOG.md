@@ -1,5 +1,14 @@
 # Changelog
 
+## The first council portraits: shared advisers (29 November 2026)
+
+### Added
+- **11 portraits by Will**, made with ChatGPT, of the advisers who sit on more than one country's council: Amartya Sen, Aristotle, Confucius, David Ricardo, Ibn Khaldun, John Maynard Keynes, Karl Marx, Rumi, Sun Tzu, the Buddha and Thomas Malthus. Each gives a 1200×900 card and a 512×512 avatar, and appears in every campaign that person serves.
+
+### Changed
+- The single-file build now carries lighter copies of the paintings (wide paintings at 1440 px, portrait cards at 800×600, avatars at 256), so it stays under GitHub's 100 MB file limit when all 184 portraits are in. It drops from 82.5 MB to 57.4 MB. The multi-file build keeps the full sizes.
+- `tests/artwork-pipeline.js` no longer assumes particular people are still without art.
+
 ## Victory and defeat paintings for every campaign (29 November 2026)
 
 ### Added
