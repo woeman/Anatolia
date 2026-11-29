@@ -1,6 +1,6 @@
 # Artwork delivery guide
 
-How to add commissioned artwork to Anatolia 81. You drop files into folders and run one command; no code changes are needed.
+How to add commissioned artwork to Vassalia. You drop files into folders and run one command; no code changes are needed.
 
 Ready-to-paste prompts for making the missing paintings with ChatGPT or another image generator are in [docs/art/IMAGE-PROMPTS.md](docs/art/IMAGE-PROMPTS.md).
 

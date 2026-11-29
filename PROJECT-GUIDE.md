@@ -1,4 +1,4 @@
-# Anatolia 81: enhanced edition
+# Vassalia: enhanced edition
 
 A strategy game played on the real provinces of Turkey and seven other countries. This edition keeps the original game's rules, maps, AI and online play. It replaces the presentation with a live 3D world, a full-screen strategy interface and the commissioned art.
 
@@ -6,7 +6,7 @@ A strategy game played on the real provinces of Turkey and seven other countries
 
 **Open `index.html` in a browser.** It runs from the file system, so you don't need a server, an install or a network connection. Chrome, Edge, Firefox and Safari all work. The 3D board needs WebGL; without it the game uses the flat atlas.
 
-If you would rather have one file to send or keep, open **`dist/Anatolia-81-Soundtrack-Edition.html`**. It is the same game with every script, font, image and music piece inlined (about 31 MB), and it plays the soundtrack offline. To rebuild it after editing the source, run `python3 tools/build-standalone.py`.
+If you would rather have one file to send or keep, open **`dist/Vassalia.html`**. It is the same game with every script, font, image and music piece inlined (about 31 MB), and it plays the soundtrack offline. To rebuild it after editing the source, run `python3 tools/build-standalone.py`.
 
 Online play with friends works as it did in the original. It uses the hosting platform's `window.claude` storage, so it is available only where the page is served by that platform. Everywhere else the Online section says it is unavailable, and every other feature works offline.
 
