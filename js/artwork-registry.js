@@ -353,6 +353,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:hammurabi": {
+  "status": "final",
+  "alt": "Portrait of Hammurabi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 39%",
+  "source": "hammurabi.png (swap replacements)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/hammurabi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/hammurabi/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:han-feizi": {
   "status": "final",
   "alt": "Portrait of Han Feizi",
@@ -605,6 +621,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/mencius/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:mithridates-vi": {
+  "status": "final",
+  "alt": "Portrait of Mithridates VI",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "49% 30%",
+  "source": "mithridates-vi.png (swap replacements)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/mithridates-vi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/mithridates-vi/card.webp"
    }
   },
   "variants": {}

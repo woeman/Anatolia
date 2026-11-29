@@ -10,6 +10,10 @@
 - **More farming and building:** rice paddies around East Asian towns, pastures in grassland, moor and plateau, up to 7 hamlets per province (was 5), and villages on hilltops.
 
 The ring round each town stays clear for its flag, garrison, camp and market. No rules changed: the engine fingerprint is still 7c47a663ab2a27939f4a0b41c844e8f39e4e9389.
+## Portraits for the two new council members (29 November 2026)
+
+### Added
+- **Hammurabi** (Iraq treasurer) and **Mithridates VI** (Turkey marshal), painted by Will with ChatGPT. Every seat on the Turkey and Iraq choice screens now has a portrait.
 
 ## China council portraits (29 November 2026)
 
