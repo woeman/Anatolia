@@ -1,5 +1,16 @@
 # Changelog
 
+## Clear markers and a living Silk Road desert (29 November 2026)
+
+### Fixed
+- **Mountains no longer hide the markers.** Peaks, ranges, hills, mesas and karst towers keep clear of every town's token, flag, shield and army ring, their own province's and their neighbours'. On the side nearer the camera they keep farther off, and the taller they are, the farther (`clearOfTown` in js/world3d.js). This fixes Qinghai's hidden "1" shield and similar cases on every board.
+
+### Changed
+- **Xinjiang and the other deserts are full of life:** red earth and ochre bands, stronger dune ripples, dune ridges instead of pale lumps, more Tian Shan foothills, pink tamarisk, saxaul and tumbleweed, gazelles, Bactrian camel caravans with packs and a rider, a Silk Road caravanserai, and poplar oases with green fields (two in the big deserts).
+- The land keeps a little more of its colour (`LAND_TONE` saturation 0.84, brightness 0.9).
+
+No rules changed: the engine fingerprint is still 7c47a663ab2a27939f4a0b41c844e8f39e4e9389.
+
 ## A more detailed harbour on the main menu (29 November 2026)
 
 ### Changed
