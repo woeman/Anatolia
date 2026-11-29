@@ -41,6 +41,9 @@ for (const m of Object.values(MAPS)) for (const h of m.houses) subjects.push({ k
 for (const m of Object.values(MAPS)) subjects.push({ kind: 'campaign', id: m.id, name: m.name, campaigns: [m.id], detail: m.title });
 const EVN = { dis: 'Disaster', ban: 'Raiders', har: 'Harvest', tra: 'Trade boom' };
 for (const m of Object.values(MAPS)) for (const k of Object.keys(m.ev || {})) { const v = m.ev[k]; subjects.push({ kind: 'event', id: `${m.id}-${k}`, name: `${EVN[k] || k}: ${Array.isArray(v) ? v[0] : v}`, campaigns: [m.id] }); }
+// historical moments (js/chronicle.js) can each have a painting of their own; until then they reuse the event above
+{ const ch = fs.readFileSync(path.join(R, 'js/chronicle.js'), 'utf8'), C = vm.runInNewContext(ch.slice(ch.indexOf('const CHRONICLE'), ch.indexOf('// ---------- rules')) + '\n;CHRONICLE', {});
+  for (const [m, list] of Object.entries(C)) for (const c of list) subjects.push({ kind: 'event', id: `${m}-${c.id}`, name: `Historical moment: ${c.n} (${c.y})`, campaigns: [m], detail: `until painted, shows the ${EVN[c.art]} picture` }); }
 for (const t of TECH) subjects.push({ kind: 'research', id: t.id, name: t.n, campaigns: [], detail: `${t.t === 'pro' ? 'Progress' : 'Ideas'} tier ${t.tier}` });
 const RSLUG = { F: 'food', M: 'materials', G: 'gold' };
 for (const r of RES) subjects.push({ kind: 'resource', id: RSLUG[r], name: RN[r], campaigns: [] });

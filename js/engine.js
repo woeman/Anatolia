@@ -202,7 +202,7 @@ const DIFF = {
 
 // ---------- helpers ----------
 let S = null;
-const RULES = ['unrest', 'research', 'diplo', 'events', 'cunning'];
+const RULES = ['unrest', 'research', 'diplo', 'events', 'cunning', 'crises'];
 const R = k => !S || !S.rules || S.rules[k] !== false;
 let RNG = Math.random;
 const d6 = () => 1 + Math.floor(RNG() * 6);
@@ -379,6 +379,7 @@ function event(fi) {
 }
 function beginTurn() {
   const fi = S.turn, f = S.f[fi];
+  if (S.crisis && typeof crisisSweep === 'function') crisisSweep();
   for (const v of S.pv) if (v.o === fi) { v.sp = 0; if (v.un > 0) v.un--; }
   afterChange(fi); if (S.over) return 0;
   f.bp = 'diplo'; f.bc = {};
@@ -389,7 +390,7 @@ function beginTurn() {
   if (t === 7) {
     gain = S.f.map(() => ({ F: 0, M: 0, G: 0 }));
     S.f.forEach((g, i) => { if (g.alive && g.treas === 'keynes') { g.res.G++; gain[i].G++; } if (g.alive && g.treas === 'granary') { g.res.F += 1; gain[i].F += 1; } });
-    if (R('events')) { ev = event(fi); S.evText = S.log[0].s; } else { S.evText = 'A quiet year: a 7 pays nobody.'; }
+    if (R('events')) { ev = (typeof crisisRoll === 'function' && crisisRoll(fi)) || event(fi); S.evText = S.log[0].s; } else { S.evText = 'A quiet year: a 7 pays nobody.'; }
     S.revs = revolts();
   } else { gain = produce(t); S.revs = []; }
   const tr = tribute(fi);
@@ -754,6 +755,7 @@ function advance(first) {
 function botify(i) {
   const f = S.f[i]; if (!f) return;
   f.human = false; f.uid = null; log(i, `§f${i}§ are now led by a bot.`);
+  if (S.crisis && S.crisis.fi === i && typeof crisisBot === 'function') crisisBot(i);
   if (S.turn === i && !S.over) { f.bp = 'defend'; f.bc = {}; while (botStep(i) !== null) { } if (!S.over) advance(false); }
 }
 
@@ -868,7 +870,7 @@ function renderLobby() {
   const taken = {}; SEATS.forEach(s => { if (!taken[s.fid]) taken[s.fid] = s.uid; });
   const total = Math.max(SEATS.length, M.bots + 1);
   box.innerHTML = `<h2>${esc(M.name)} online game</h2>
-  <p class="mut">Hosted by ${host ? 'you' : esc(NAMES[g.host] || 'a player')} · ${g.rules && RULES.some(k => g.rules[k] === false) ? 'switched off: ' + RULES.filter(k => g.rules[k] === false).map(k => ({ unrest: 'unrest', research: 'research', diplo: 'diplomacy', events: 'events', cunning: 'cunning rivals' }[k])).join(', ') + ' · ' : ''}${g.rounds || 20} rounds · ${esc(DIFF[g.diff] ? DIFF[g.diff].name : 'Normal')} bots · ${total} houses, ${Math.max(0, total - SEATS.length)} of them bots</p>
+  <p class="mut">Hosted by ${host ? 'you' : esc(NAMES[g.host] || 'a player')} · ${g.rules && RULES.some(k => g.rules[k] === false) ? 'switched off: ' + RULES.filter(k => g.rules[k] === false).map(k => ({ unrest: 'unrest', research: 'research', diplo: 'diplomacy', events: 'events', cunning: 'cunning rivals', crises: 'historical moments' }[k])).join(', ') + ' · ' : ''}${g.rounds || 20} rounds · ${esc(DIFF[g.diff] ? DIFF[g.diff].name : 'Normal')} bots · ${total} houses, ${Math.max(0, total - SEATS.length)} of them bots</p>
   <h3>Players</h3>${SEATS.map(s => { const h = house(s.fid); return `<div class="row"><span><span class="fn"><i style="background:${h.col}"></i>${esc(h.name)}</span> <span class="mut">${s.uid === MYID ? 'you' : esc(NAMES[s.uid] || 'a player')}${s.uid === g.host ? ' · host' : ''}</span></span><span class="mut small">${esc((findP(TR, s.treas) || TR[0]).sh)}, ${esc((gens.find(x => x.id === s.marsh) || gens[0]).name)}, ${esc((findP(CH, s.ch) || CH[0]).sh)}</span></div>`; }).join('') || '<p class="mut">Joining…</p>'}
   ${me ? `<h3>Your house</h3><div class="opts">${M.houses.map(h => `<button class="opt" data-act="lhouse" data-id="${h.id}" aria-pressed="${me.fid === h.id}" ${taken[h.id] && taken[h.id] !== MYID ? 'disabled' : ''}><b><i class="sw" style="background:${h.col}"></i>${esc(h.name)}</b><span class="mut">Capital ${esc(h.cap)}</span></button>`).join('')}</div>
   <h3>Your council</h3><div class="seg">
@@ -933,6 +935,8 @@ function unpack(raw) {
   const goodsOK = g => { const r = {}; if (g && typeof g === 'object') for (const k of RES) if (g[k]) r[k] = num(g[k], 0, 6, 0); return r; };
   o.offers = Array.isArray(o.offers) ? o.offers.slice(0, 20).map(x => ({ id: num(x.id, 1, 1e6, 1), from: num(x.from, 0, n - 1, 0), to: num(x.to, 0, n - 1, 0), kind: ['nap', 'trade', 'swap'].includes(x.kind) ? x.kind : 'nap', give: goodsOK(x.give), get: goodsOK(x.get), r: num(x.r, 1, 99, 1) })).filter(x => x.from !== x.to) : [];
   o.f.forEach(f => { f.dis = num(f.dis, 0, 99, 0); });
+  o.crisis = typeof crisisClean === 'function' ? crisisClean(o.crisis, n) : null;
+  o.cdeck = Array.isArray(o.cdeck) ? o.cdeck.slice(0, 40).map(String).filter(id => typeof crisisById === 'function' && crisisById(id)) : [];
   return o;
 }
 function enterGame(gid, ref, g) {
