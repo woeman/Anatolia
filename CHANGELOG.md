@@ -1,5 +1,14 @@
 # Changelog
 
+## China council portraits (29 November 2026)
+
+### Added
+- **17 portraits by Will** of China's council, made with ChatGPT: Bai Qi, Ching Shih, Genghis Khan, Guan Zhong, Han Feizi, Han Xin, Laozi, Ma Yinchu, Mencius, Mozi, Qi Jiguang, Sang Hongyang, Shang Yang, Wang Anshi, Xiang Yu, Xunzi and Zhuge Liang. With the shared advisers, every seat on the China choice screen now has a painting.
+- **The Brethren of Purity**, redone by Will as a group of four scholars around a lamp and an armillary sphere, so every Iraq seat has a painting too.
+
+### Changed
+- The portrait preamble in `docs/art/IMAGE-PROMPTS.md` names the game Vassalia and insists on an oil painting, never a photograph.
+
 ## Iraq council portraits (29 November 2026)
 
 ### Added
