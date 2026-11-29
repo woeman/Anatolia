@@ -1,5 +1,19 @@
 # Changelog
 
+## Historical moments with choices (29 November 2026)
+
+### Added
+- **48 historical moments**, six for each campaign and all set before 1900. When a 7 is rolled, there is a 55% chance that the house that rolled meets one of its country's moments instead of the usual disaster, raid, harvest or trade boom. Each moment comes with two or three answers, and every answer has a trade-off: Gold, Materials, Food, armies, markets, research or unrest. Some answers are gambles with the odds shown. There is always an answer you can afford.
+- Examples: the Plague of Justinian and the Tulip Era (Turkey), the House of Wisdom (Iraq), the Treasure Fleets (China), the Great Chicago Fire (United States), the Mongol fleets and the Dōjima rice exchange (Japan), the Night of the Big Wind (Ireland), the Great Fire of London and the South Sea Bubble (United Kingdom), and the Grand Trunk Road (Pakistan).
+- A painted card asks for your answer, and your turn waits until you choose. Computer rivals face the same moments and answer them according to their own temper and needs. Their choices appear in the chronicle.
+- The new **Historical moments** switch on the setup screen is on by default. With it off, or with "Events on a 7" off, games play exactly as before.
+- Each moment reuses its campaign's event painting for now. It has its own art slot (`assets/events/<map>-<id>/`), listed in ARTWORK-COVERAGE.md, so it can have its own painting later. Until any event art is installed, the campaign title painting is shown.
+- `node tests/crisis-balance.js [games]` compares all-bot games with the moments on and off. 480 games of each, normal bots and 20 rounds: average top score 55.5 off and 54.9 on, spread between first and last 36.7 and 35.5, dominations 17 and 20, revolts 4.5 and 5.3, and about 7 moments per game.
+
+### How it is built
+- The moments and their rules are in `js/chronicle.js`. `js/engine.js` gets five small hooks: the new `crises` rule key, the call on a 7, a sweep at the start of each turn, a bot answer when a player is replaced by a bot, and a check on online states.
+- `tests/engine-sim.js` runs the classic rule sets with the moments off, and still prints the original fingerprint `7c47a663ab2a27939f4a0b41c844e8f39e4e9389`. It now also plays 32 campaigns with the moments on to check invariants.
+
 ## Painted coats of arms (29 November 2026)
 
 ### Added

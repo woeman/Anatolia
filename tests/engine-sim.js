@@ -16,7 +16,9 @@ if (src.endsWith('.html')) {
 } else {
   // roster.js renames a few council members for display; it is loaded here too, to prove the rules are unchanged by it
   const roster = path.join(src, 'roster.js');
-  code = fs.readFileSync(path.join(src, 'maps.js'), 'utf8') + '\n' + (fs.existsSync(roster) ? fs.readFileSync(roster, 'utf8') + '\n' : '') + fs.readFileSync(path.join(src, 'engine.js'), 'utf8');
+  // chronicle.js holds the historical moments; they only run when the 'crises' rule is on
+  const chron = path.join(src, 'chronicle.js');
+  code = fs.readFileSync(path.join(src, 'maps.js'), 'utf8') + '\n' + (fs.existsSync(roster) ? fs.readFileSync(roster, 'utf8') + '\n' : '') + fs.readFileSync(path.join(src, 'engine.js'), 'utf8') + (fs.existsSync(chron) ? '\n' + fs.readFileSync(chron, 'utf8') : '');
 }
 const stubs = `
   const window = {}, document = { addEventListener(){}, querySelector(){ return null; } };
@@ -40,7 +42,8 @@ const driver = `
 `;
 const run = new Function('crypto', stubs + code + driver)(crypto);
 const maps = ['tur', 'irq', 'chn', 'usa', 'jpn', 'irl', 'gbr', 'pak'];
-const variants = [{}, { diff: 'ruthless', rules: { unrest: false, research: true, diplo: false, events: true } }, { diff: 'relaxed', rounds: 12, rules: { unrest: true, research: false, diplo: true, events: false } }];
+// the classic rule sets: newer optional rules (historical moments) are switched off, so the fingerprint is the original's
+const variants = [{ rules: { crises: false } }, { diff: 'ruthless', rules: { unrest: false, research: true, diplo: false, events: true, crises: false } }, { diff: 'relaxed', rounds: 12, rules: { unrest: true, research: false, diplo: true, events: false, crises: false } }];
 let bad = 0; const out = [];
 for (const m of maps) variants.forEach((o, k) => { for (const seed of [1, 42]) {
   const r = run(m, seed * 7919 + k, o); if (r.issues.length) bad++;
@@ -48,4 +51,14 @@ for (const m of maps) variants.forEach((o, k) => { for (const seed of [1, 42]) {
 } });
 console.log(out.join('\n'));
 console.log(`\n${out.length} campaigns, ${bad} with invariant issues. Fingerprint: ` + crypto.createHash('sha1').update(out.join('\n')).digest('hex'));
+// the same campaigns with historical moments on: invariants must hold here too (this fingerprint is not the original's)
+if (!src.endsWith('.html') && fs.existsSync(path.join(src, 'chronicle.js'))) {
+  const out2 = []; let bad2 = 0;
+  for (const m of maps) [{}, { diff: 'ruthless', rules: { unrest: false, diplo: false } }].forEach((o, k) => { for (const seed of [1, 42]) {
+    const r = run(m, seed * 7919 + k, o); if (r.issues.length) bad2++;
+    out2.push(`${m} h${k} seed${seed}: ${r.over} r${r.round} ${r.hash}${r.issues.length ? ' | ISSUES ' + r.issues.join('; ') : ''}`);
+  } });
+  bad += bad2;
+  console.log(`With historical moments: ${out2.length} campaigns, ${bad2} with invariant issues.` + (bad2 ? '\n' + out2.filter(l => l.includes('ISSUES')).join('\n') : ''));
+}
 process.exit(bad ? 1 : 0);

@@ -33,7 +33,7 @@ The game is plain HTML, CSS and JavaScript, with no build step and no server. Th
 | `js/world3d.js` | The 3D board |
 | `js/ui.js` | The interface. Every action goes through the original engine functions |
 
-**Contract:** `maps.js` and `engine.js` are never edited. `node tests/engine-sim.js js` must print the fingerprint `7c47a663ab2a27939f4a0b41c844e8f39e4e9389`, the same as the original. Saves use the original key `anatolia81.v1` and stay compatible both ways.
+**Contract:** `maps.js` is never edited. `engine.js` only gains optional rules that are switched off for the classic check (so far, the historical moments in `js/chronicle.js`, rule key `crises`). `node tests/engine-sim.js js` must print the fingerprint `7c47a663ab2a27939f4a0b41c844e8f39e4e9389`, the same as the original. Saves use the original key `anatolia81.v1` and stay compatible both ways.
 
 **Tools:**
 

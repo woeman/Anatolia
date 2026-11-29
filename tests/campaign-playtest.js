@@ -44,7 +44,7 @@ const SKIP = new Set(['newgame', 'again', 'erase', 'eraseno', 'resume', 'setting
         // wait for your turn; it counts as stuck only if nothing at all changes (turn, bot move, map) for 3 minutes
         let st = 'timeout', sig = '', still = Date.now();
         while (Date.now() - still < 180000) {
-          const q = await ev(() => ({ ready: !!((S && S.over) || myTurn() || !$('#over').hidden), sig: [S.round, S.turn, botFlash, JSON.stringify(S.pv.map(v => v.o + ',' + v.a))].join('|') }));
+          const q = await ev(() => ({ ready: !!((S && S.over) || myTurn() || !$('#over').hidden || (typeof crisisPending === 'function' && crisisPending(S.hi) && S.turn === S.hi && !busy)), sig: [S.round, S.turn, botFlash, JSON.stringify(S.pv.map(v => v.o + ',' + v.a))].join('|') }));
           if (q.ready) { st = 'ok'; break; }
           if (q.sig !== sig) { sig = q.sig; still = Date.now(); }
           await page.waitForTimeout(1000);
@@ -52,6 +52,12 @@ const SKIP = new Set(['newgame', 'again', 'erase', 'eraseno', 'resume', 'setting
         if (st === 'timeout') { r.stuck.push(await ev(() => ({ round: S.round, turn: S.turn, hi: S.hi, busy, over: !!S.over }))); await page.screenshot({ path: `${OUT}/playtest-${map}-${g}-stuck.png` }).catch(() => { }); break; }
         const info = await ev(() => ({ over: !!S.over || !$('#over').hidden, round: S.round }));
         if (info.over) break;
+        // a historical moment waits for an answer: pick one at random, then close the result card
+        if (await ev(() => typeof crisisPending === 'function' && crisisPending(S.hi))) {
+          await ev(() => { const b = [...document.querySelectorAll('#crisis .copt:not(:disabled)')]; if (b.length) b[Math.floor(Math.random() * b.length)].click(); }); await page.waitForTimeout(300);
+          await aud('crisis'); r.crises = (r.crises || 0) + 1;
+          await ev(() => { const b = document.querySelector('[data-act=crisisok]'); if (b) b.click(); }); await page.waitForTimeout(200);
+        }
         r.turns++; if (process.env.DBG) console.log('turn', r.turns, info.round, Math.round((Date.now() - t0) / 1000) + 's');
         if (info.round !== last) {
           last = info.round;
