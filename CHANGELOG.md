@@ -1,5 +1,10 @@
 # Changelog
 
+## Richer, less bright 3D board (29 November 2026)
+
+### Changed
+- The 3D board's lighting is turned down a little (exposure 1.05 to 0.9, softer sky light), so fields, roofs and seas read deeper and richer instead of washed out.
+
 ## Painted coats of arms (29 November 2026)
 
 ### Added

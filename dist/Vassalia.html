@@ -9490,13 +9490,13 @@ const V3 = (() => {
     el = document.createElement('canvas'); el.id = 'map3'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Three-dimensional board. Use Find, or the province list, to choose a territory.'); el.tabIndex = -1;
     $('#mapwrap .mapscroll').appendChild(el);
     renderer = new T.WebGLRenderer({ canvas: el, antialias: true, powerPreference: 'high-performance' });
-    renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     scene = new T.Scene();
     const fogC = C('#9db1b0'); scene.background = fogC; scene.fog = new T.Fog(fogC, 200, 600);
     camera = new T.PerspectiveCamera(34, 1.6, 1, 3000);
-    hemi = new T.HemisphereLight(lin('#e3edf2'), lin('#5d4b33'), 0.62); scene.add(hemi);
-    sun = new T.DirectionalLight(lin('#ffe1b3'), 1.55); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.35;
+    hemi = new T.HemisphereLight(lin('#e3edf2'), lin("#5d4b33"), 0.54); scene.add(hemi);
+    sun = new T.DirectionalLight(lin("#ffe1b3"), 1.5); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.35;
     scene.add(sun, sun.target);
     fill = new T.DirectionalLight(lin('#9fb6d8'), 0.26); fill.position.set(1, 0.6, -1); scene.add(fill);
     controls = new T.OrbitControls(camera, el);
