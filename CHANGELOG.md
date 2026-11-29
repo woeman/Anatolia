@@ -1,5 +1,12 @@
 # Changelog
 
+## Soldiers and market folk in each country's dress (29 November 2026)
+
+### Added
+- **Soldiers dressed for their country:** spiked helmets in Turkey, headcloths in Iraq, turbans and curved swords in Pakistan, halberds in China, crested helmets and back banners in Japan, tricorns and muskets in the USA, kite shields in England and long axes in Ireland.
+- **People at every market:** a stallholder or two and three or four shoppers in local dress, some carrying baskets, sacks or pots.
+- Built from a few simple shapes merged into each province's mesh, so draw calls are unchanged and a fully armed late-game board adds only about 4% more triangles.
+
 ## Historical moments with choices (29 November 2026)
 
 ### Added
