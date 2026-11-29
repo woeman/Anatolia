@@ -20,7 +20,7 @@ Saves use the original's browser storage key (`anatolia81.v1`). An unfinished ga
 | `css/theme.css`, `css/fonts.css` | Interface styling (jade, burgundy, gold and parchment) and the font faces |
 | `js/vendor/three-r14x-orbit.js` | Three.js r147 and its orbit controls, as bundled in the original |
 | `js/maps.js` | The 8 campaigns' maps and province data, copied verbatim from the original |
-| `js/engine.js` | Rules, bots, diplomacy, research, Scholar mode and online play, copied verbatim from the original |
+| `js/engine.js` | Rules, bots, diplomacy, research, Scholar mode and online play, from the original, plus the cunning rivals (switch the rule off for the original bots) |
 | `js/art.js` | The original's drawn emblems and card art, verbatim (used as fallbacks and for campaigns without paintings) |
 | `js/themes.js` | How each campaign looks: biomes by region, building style, landmarks, sea colours. Visual only |
 | `js/artwork-spec.js` | What images each kind of subject can have (slots, sizes, fallbacks) |
