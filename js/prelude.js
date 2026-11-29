@@ -1,4 +1,4 @@
-// Anatolia 81 · enhanced build
+// Vassalia (formerly Anatolia 81) · enhanced build
 // prelude.js: tiny helpers and player settings, loaded before the rules so every later file can use them.
 // The rules (engine.js) are the original game's code, unchanged; they call $ and esc from here.
 const $ = s => document.querySelector(s);
@@ -6,7 +6,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---------- settings (stored separately from saves, so original saves still load) ----------
-const CFG_KEY = 'anatolia81.settings';
+const CFG_KEY = 'anatolia81.settings';  // the storage keys keep the old name so existing saves and settings still load
 const CFG_DEFAULT = {
   quality: 'auto',      // auto | low | medium | high
   view: 'immersive',    // immersive | political

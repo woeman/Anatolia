@@ -1,5 +1,14 @@
 # Changelog
 
+## The game is now called Vassalia (29 November 2026)
+
+### Changed
+- **The whole game is renamed Vassalia**, after vassals fighting each other for control. The browser tab reads "Vassalia · <campaign>", and the header, the no-JavaScript notice, the README and the guides use the new name.
+- **The single-file build is now `dist/Vassalia.html`** (`python3 tools/build-standalone.py` writes it there). The old `dist/Anatolia-81-Soundtrack-Edition.html` is now a small page that points to the new file, so old links still lead somewhere.
+- The Turkey campaign keeps its title, *Anatolia 81*, because that is the campaign's name in the original rules (`js/maps.js`, never edited).
+- Saves and settings keep their `anatolia81.*` storage keys, so games saved before the rename still load.
+- History below, the development briefs and the project-file folder names keep the old name, because they record what happened at the time.
+
 ## A living harbour on the main menu, and the name Vassalia (29 November 2026)
 
 ### Changed

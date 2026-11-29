@@ -1,12 +1,14 @@
-# Anatolia 81
+# Vassalia
 
 A turn-based historical strategy game played on the real provinces of Turkey and seven other countries. You lead one of the great houses: build up your provinces, raise armies, research, make alliances and govern with a council of historical figures, from Alexander the Great to Adam Smith. An optional Scholar Mode asks questions as you play.
+
+The game was called **Anatolia 81** until November 2026. That name lives on as the title of the Turkey campaign, and saved games from before the rename still load.
 
 This is the **Soundtrack Edition**: the original game's rules, maps, AI and online play, with a live 3D world, a full-screen interface, concept art and a seven-piece original soundtrack.
 
 ## How to play
 
-**Easiest:** open [`dist/Anatolia-81-Soundtrack-Edition.html`](dist/Anatolia-81-Soundtrack-Edition.html) on GitHub, press the download button (about 31 MB) and double-click the downloaded file. It is one self-contained file that runs in any modern browser, fully offline, with the music included.
+**Easiest:** open [`dist/Vassalia.html`](dist/Vassalia.html) on GitHub, press the download button (about 83 MB) and double-click the downloaded file. It is one self-contained file that runs in any modern browser, fully offline, with the music included.
 
 **From the source folder:** download the repository (the green **Code** button, then **Download ZIP**), unzip it and open `index.html` in Chrome, Edge, Firefox or Safari. No server or install is needed. The 3D board needs WebGL; without it the game uses the flat 2D atlas.
 
