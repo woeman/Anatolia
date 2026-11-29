@@ -7,8 +7,8 @@ The game has **184 unique historical characters** across **224 council roster en
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
 | character | 184 | 0 | 3 | 181 |
-| house | 64 | 63 | 1 | 0 |
-| campaign | 8 | 7 | 1 | 0 |
+| house | 64 | 64 | 0 | 0 |
+| campaign | 8 | 8 | 0 | 0 |
 | event | 32 | 0 | 0 | 32 |
 | research | 18 | 0 | 0 | 18 |
 | resource | 3 | 0 | 0 | 3 |
@@ -210,7 +210,7 @@ Folder: `assets/houses/<id>/`. Images: `scene` (1920×1080 (16:9), plus scene-10
 
 | id | Name | Campaigns | Status | Images |
 | --- | --- | --- | --- | --- |
-| `tur0` | Ottomans <br><small>Turkey, capital Bursa</small> | tur | concept | scene |
+| `tur0` | Ottomans <br><small>Turkey, capital Bursa</small> | tur | final | scene |
 | `tur1` | Byzantines <br><small>Turkey, capital İstanbul</small> | tur | final | scene |
 | `tur2` | Seljuks of Rûm <br><small>Turkey, capital Konya</small> | tur | final | scene |
 | `tur3` | Trebizond <br><small>Turkey, capital Trabzon</small> | tur | final | scene |
@@ -281,7 +281,7 @@ Folder: `assets/campaigns/<id>/`. Images: `title` (1920×1080 (16:9), plus title
 
 | id | Name | Campaigns | Status | Images |
 | --- | --- | --- | --- | --- |
-| `tur` | Turkey <br><small>Anatolia 81</small> | tur | concept | title |
+| `tur` | Turkey <br><small>Anatolia 81</small> | tur | final | title |
 | `irq` | Iraq <br><small>Mesopotamia 19</small> | irq | final | title |
 | `chn` | China <br><small>China 34</small> | chn | final | title |
 | `usa` | United States <br><small>United States 50</small> | usa | final | title |

@@ -3,5 +3,10 @@
   "name": "Page loads with no script errors",
   "status": "PASS",
   "note": ""
+ },
+ {
+  "name": "Title screen shows, on the neutral living landscape (or the chart fallback)",
+  "status": "PASS",
+  "note": ""
  }
 ]
