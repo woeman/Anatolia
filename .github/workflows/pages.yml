@@ -1,0 +1,43 @@
+# Publishes Vassalia to GitHub Pages: a landing page at the site's root and the game itself under /play/.
+# It runs on every change to main, and can be run by hand from the Actions tab ("Run workflow").
+# One-time setup: Settings > Pages > Source: "GitHub Actions" (see docs/SHARING.md).
+name: Publish the game website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one publish at a time; a newer change waits for the one in progress rather than cancelling it
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assemble the site
+        run: python3 tools/build-site.py _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

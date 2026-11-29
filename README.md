@@ -8,7 +8,9 @@ This is the **Soundtrack Edition**: the original game's rules, maps, AI and onli
 
 ## How to play
 
-**Easiest:** open [`dist/Vassalia.html`](dist/Vassalia.html) on GitHub, press the download button (about 83 MB) and double-click the downloaded file. It is one self-contained file that runs in any modern browser, fully offline, with the music included.
+**Online:** play at https://woeman.github.io/Anatolia/ (once GitHub Pages is switched on; see [docs/SHARING.md](docs/SHARING.md) for the one-time setup and how the website is built).
+
+**Offline:** open [`dist/Vassalia.html`](dist/Vassalia.html) on GitHub, press the download button (about 83 MB) and double-click the downloaded file. It is one self-contained file that runs in any modern browser, fully offline, with the music included.
 
 **From the source folder:** download the repository (the green **Code** button, then **Download ZIP**), unzip it and open `index.html` in Chrome, Edge, Firefox or Safari. No server or install is needed. The 3D board needs WebGL; without it the game uses the flat 2D atlas.
 

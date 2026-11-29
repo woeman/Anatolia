@@ -13745,7 +13745,9 @@ const GUIDE = (() => {
     async function load(url) {
       const my = ++seq;
       const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
-      const buf = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      // a web server may already have unzipped it (Content-Encoding: gzip), so only unzip what still starts with gzip's magic bytes
+      let buf = await r.arrayBuffer(); const u8 = new Uint8Array(buf, 0, 2);
+      if (u8[0] === 0x1f && u8[1] === 0x8b) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
       const gl = await new Promise((ok, no) => loader.parse(buf, '', ok, no));
       if (my !== seq) return; // a newer guide was asked for meanwhile
       if (root) { sc.remove(root); root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
