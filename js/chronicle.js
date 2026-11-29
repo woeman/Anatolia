@@ -7,7 +7,8 @@
 // Everything is set before 1900 and kept away from religious wars, modern conflicts and modern figures.
 //
 // Each moment: id, n (name), y (year), art (which of the campaign's event paintings to reuse until it has
-// its own: dis, ban, har or tra), at (province names it prefers, in order), t (text; {p} is the province).
+// its own: dis, ban, har or tra), at (province names it prefers, in order), t (text; {p} is the province),
+// good (1 marks a welcome moment even though every answer has a price).
 // Each answer: t (label), d (one line), fx (effects). Effects, all on the house that rolled:
 //   F, M, G   goods (negative is a cost and must be affordable)
 //   a         armies: + raised at the province; - lost, from the province first, never emptying one
@@ -92,7 +93,7 @@ const CHRONICLE = {
       o: [{ t: 'Dredge the canal', d: 'An army of diggers clears it by spring.', fx: { M: -2, G: 3 } },
         { t: 'Ship the grain by sea', d: 'Cheaper, if the junks get through.', fx: { G: -1, odds: [0.6, { G: 4 }, { a: -1 }] }, ok: 'The junks arrive safely in the north.', bad: 'Pirates take the grain fleet and its escort.' },
         { t: 'Let the barges wait', d: 'The markets along the canal go quiet.', fx: { wreck: 1 } }] },
-    { id: 'exams', n: 'The Imperial Examinations', y: '1370', art: 'har', at: ['Jiangsu', 'Beijing', 'Zhejiang'], t: 'Thousands of candidates crowd into the examination halls of {p}, hoping for a post in the government.',
+    { id: 'exams', n: 'The Imperial Examinations', y: '1370', art: 'har', good: 1, at: ['Jiangsu', 'Beijing', 'Zhejiang'], t: 'Thousands of candidates crowd into the examination halls of {p}, hoping for a post in the government.',
       o: [{ t: 'Hold the examinations', d: 'Fair and costly, and the best minds join your service.', fx: { G: -1, rp: 5 } },
         { t: 'Sell the degrees', d: 'Easy gold, but the scholars are furious.', fx: { G: 3, un: 1 } },
         { t: 'Add a military examination', d: 'Archery, riding and strategy.', fx: { F: -1, a: 1, rp: 1 } }] },
@@ -106,7 +107,7 @@ const CHRONICLE = {
       o: [{ t: 'Rebuild in stone and steel', d: 'Costly, but a finer city rises from the ashes.', fx: { M: -3, G: -1, mk: 1 } },
         { t: 'Rebuild in wood', d: 'Quick and cheap.', fx: { M: -2 } },
         { t: 'Let the insurers sort it out', d: 'Trade in the city collapses for a year.', fx: { wreck: 1, un: 1 } }] },
-    { id: 'goldrush', n: 'Gold in the Sierra', y: '1848', art: 'tra', at: ['California', 'Nevada', 'Oregon'], t: 'Gold has been found in a millrace near {p}. Farmhands, sailors and clerks drop everything and head for the hills.',
+    { id: 'goldrush', n: 'Gold in the Sierra', y: '1848', art: 'tra', good: 1, at: ['California', 'Nevada', 'Oregon'], t: 'Gold has been found in a millrace near {p}. Farmhands, sailors and clerks drop everything and head for the hills.',
       o: [{ t: 'Stake claims', d: 'Send your people to dig. Some strike it rich.', fx: { odds: [0.5, { G: 6 }, { F: -1 }] }, ok: 'The claims pay out in nuggets.', bad: 'The claims are worked out and the fields left unplanted.' },
         { t: 'Sell picks and shovels', d: 'The sure way to profit from a rush.', fx: { M: -1, G: 4 } },
         { t: 'Feed the miners', d: 'Sell flour and beef at gold-rush prices.', fx: { F: -1, G: 3 } }] },
@@ -218,7 +219,7 @@ const CHRONICLE = {
       o: [{ t: 'Build a serai', d: 'A walled inn where merchants gather to trade.', fx: { M: -2, mk: 1, G: 1 } },
         { t: 'Start a horse post', d: 'Riders carry news across the empire in days.', fx: { rp: 2 } },
         { t: 'Collect tolls', d: 'A fee from every traveller.', fx: { G: 2 } }] },
-    { id: 'shalimar', n: 'The Gardens of Lahore', y: '1641', art: 'har', at: ['Lahore', 'Gujranwala', 'Sahiwal'], t: 'The court plans terraced gardens with four hundred fountains at {p}, fed by a new canal.',
+    { id: 'shalimar', n: 'The Gardens of Lahore', y: '1641', art: 'har', good: 1, at: ['Lahore', 'Gujranwala', 'Sahiwal'], t: 'The court plans terraced gardens with four hundred fountains at {p}, fed by a new canal.',
       o: [{ t: 'Build the gardens', d: 'Splendid, costly and good for peace.', fx: { M: -2, G: -1, calm: 1, rp: 1 } },
         { t: 'Use the canal for farms', d: 'Water for the wheat fields instead.', fx: { M: -1, F: 3 } },
         { t: 'Spend it on the army', d: 'Horses and cannon instead of fountains.', fx: { G: -1, a: 1 } }] },
@@ -318,6 +319,9 @@ function crisisClean(q, n) {
   if (!(fi >= 0 && fi < n) || !(p >= 0 && p < NP) || !crisisById(String(q.id))) return null;
   return { fi, id: String(q.id), p };
 }
+// a good moment has at least one answer that costs nothing; the rest are troubles
+const crisisHarm = fx => RES.some(r => fx[r] < 0) || fx.a < 0 || !!fx.wreck || !!fx.un || !!(fx.odds && crisisHarm(fx.odds[2]));
+const crisisGood = c => !!c.good || c.o.some(o => !crisisHarm(o.fx));
 const crisisPending = fi => !!(S && S.crisis && S.crisis.fi === fi);
 // short labels for an answer's effects, for the card: [{ t, bad }]
 function crisisFxText(fi, fx, p) {

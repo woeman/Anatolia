@@ -727,8 +727,10 @@ function renderCrisis() {
   if (crisisShown && crisisShown.key === key && !el.hidden) return;
   const first = !crisisShown || crisisShown.key !== key;
   crisisShown = { key, result: mine ? null : crisisShown.result };
-  const p = mine ? q.p : crisisShown.result.p, f = S.f[S.hi], a = crisisArt(c, MAPD.id), tone = { dis: 'bad', ban: 'bad', har: 'good', tra: 'good' }[c.art];
-  const txt = esc(c.t).replace('{p}', `<b>${esc(P[p].n)}</b>`);
+  const p = mine ? q.p : crisisShown.result.p, f = S.f[S.hi], a = crisisArt(c, MAPD.id), tone = crisisGood(c) ? 'good' : 'bad';
+  // told where it happened; when that place isn't yours, the moment reaches your own province instead
+  const home = !c.at || !c.at.length || c.at.includes(P[p].n), where = home ? P[p].n : c.at[0];
+  const txt = esc(c.t).replace('{p}', `<b>${esc(where)}</b>`) + (home ? '' : ` ${tone === 'good' ? 'The same chance now comes to' : 'The same trouble now reaches'} <b>${esc(P[p].n)}</b>.`);
   let body;
   if (mine) {
     body = `<div class="copts">${c.o.map((o, k) => { const ok = crisisCanPay(S.hi, o.fx); return `<button class="ghost copt" data-act="crisis" data-k="${k}" ${ok ? '' : 'disabled'}><b>${esc(o.t)}</b><span>${esc(o.d)}</span><span class="fxs">${crisisFxText(S.hi, o.fx, p).map(x => `<i class="fxc${x.bad ? ' bad' : ''}${x.odds ? ' odds' : ''}">${esc(x.t)}</i>`).join('')}${ok ? '' : '<i class="fxc bad">you can’t afford this</i>'}</span></button>`; }).join('')}</div>`;
