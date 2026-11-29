@@ -431,10 +431,10 @@ html[data-motif] .topbar::after { bottom: -11px; height: 10px; background: var(-
 html[data-motif] .topbar::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--m-pat-faint) center / var(--m-pat-w) repeat }
 html[data-motif] .inspector::before, html[data-motif] .box::before { inset: 4px; opacity: .78;
   background: var(--m-tl) top left / 46px 46px no-repeat, var(--m-tr) top right / 46px 46px no-repeat, var(--m-bl) bottom left / 46px 46px no-repeat, var(--m-br) bottom right / 46px 46px no-repeat }
-html[data-motif] .inspector { background: var(--m-pat-faint) center / var(--m-pat-w) repeat, var(--panel) }
+html[data-motif] .inspector { background: var(--m-sky, none) center bottom / 100% auto no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat, var(--panel) }
 html[data-motif] .box { background: var(--m-pat-faint) center / var(--m-pat-w) repeat, linear-gradient(180deg, #0c2f25, #07211a) }
-html[data-motif] .drawer { background: var(--m-band) top left / auto 10px repeat-x local, var(--m-emb-faint) right 22px bottom 22px / 168px 168px no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat local, var(--panel) }
-html[data-motif] .events { background: var(--m-band) top center / auto 8px repeat-x, var(--glass) }
+html[data-motif] .drawer { background: var(--m-band) top left / auto 10px repeat-x local, var(--m-sky, none) center bottom / 100% auto no-repeat, var(--m-emb-faint) right 22px bottom 96px / 168px 168px no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat local, var(--panel) }
+html[data-motif] .events { background: var(--m-band) top center / auto 8px repeat-x, var(--m-sky, none) right bottom / 62% auto no-repeat, var(--glass) }
 html[data-motif] .introbox { background: var(--m-emb-faint) right 26px bottom 26px / 180px 180px no-repeat, linear-gradient(180deg, #0c2f25, #07211a) }
 html[data-motif] h3.orn::before, html[data-motif] h3.orn::after { height: 10px; background: var(--m-band) center / auto 10px repeat-x; opacity: .6;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent) }

@@ -456,10 +456,10 @@ html[data-motif] .topbar::after { bottom: -11px; height: 10px; background: var(-
 html[data-motif] .topbar::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--m-pat-faint) center / var(--m-pat-w) repeat }
 html[data-motif] .inspector::before, html[data-motif] .box::before { inset: 4px; opacity: .78;
   background: var(--m-tl) top left / 46px 46px no-repeat, var(--m-tr) top right / 46px 46px no-repeat, var(--m-bl) bottom left / 46px 46px no-repeat, var(--m-br) bottom right / 46px 46px no-repeat }
-html[data-motif] .inspector { background: var(--m-pat-faint) center / var(--m-pat-w) repeat, var(--panel) }
+html[data-motif] .inspector { background: var(--m-sky, none) center bottom / 100% auto no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat, var(--panel) }
 html[data-motif] .box { background: var(--m-pat-faint) center / var(--m-pat-w) repeat, linear-gradient(180deg, #0c2f25, #07211a) }
-html[data-motif] .drawer { background: var(--m-band) top left / auto 10px repeat-x local, var(--m-emb-faint) right 22px bottom 22px / 168px 168px no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat local, var(--panel) }
-html[data-motif] .events { background: var(--m-band) top center / auto 8px repeat-x, var(--glass) }
+html[data-motif] .drawer { background: var(--m-band) top left / auto 10px repeat-x local, var(--m-sky, none) center bottom / 100% auto no-repeat, var(--m-emb-faint) right 22px bottom 96px / 168px 168px no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat local, var(--panel) }
+html[data-motif] .events { background: var(--m-band) top center / auto 8px repeat-x, var(--m-sky, none) right bottom / 62% auto no-repeat, var(--glass) }
 html[data-motif] .introbox { background: var(--m-emb-faint) right 26px bottom 26px / 180px 180px no-repeat, linear-gradient(180deg, #0c2f25, #07211a) }
 html[data-motif] h3.orn::before, html[data-motif] h3.orn::after { height: 10px; background: var(--m-band) center / auto 10px repeat-x; opacity: .6;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent) }
@@ -3199,7 +3199,7 @@ const BIOMES = {
   steppe:    { a: '#b5a05c', b: '#cdb877', trees: { broad: .7, conifer: .3 }, dens: .07, hills: .35 },
   highland:  { a: '#8e8752', b: '#a99a66', trees: { conifer: .75, broad: .25 }, dens: .16, hills: .7 },
   arid:      { a: '#c0a066', b: '#d6b97f', trees: { palm: .5, olive: .5 }, dens: .06, hills: .3 },
-  desert:    { a: '#d3b682', b: '#e2c994', trees: { palm: 1 }, dens: .02, hills: .2 },
+  desert:    { a: '#d3b682', b: '#e2c994', trees: { palm: 1 }, dens: .02, hills: .2, dunes: 1 },
   paddy:     { a: '#7ea24a', b: '#9cb65e', trees: { broad: .7, conifer: .3 }, dens: .28, hills: .25 },
   emerald:   { a: '#5e9545', b: '#83ae57', trees: { broad: .8, conifer: .2 }, dens: .26, hills: .35 },
   temperate: { a: '#6b8f43', b: '#8ea657', trees: { broad: .7, conifer: .3 }, dens: .38, hills: .3 },
@@ -3207,28 +3207,78 @@ const BIOMES = {
   alpine:    { a: '#5f7a44', b: '#8a8a5a', trees: { conifer: 1 }, dens: .55, hills: .8 },
   plateau:   { a: '#a39167', b: '#bba878', trees: { conifer: 1 }, dens: .03, hills: .6 },
   subtropic: { a: '#5f8f3c', b: '#86a84e', trees: { broad: .6, palm: .25, conifer: .15 }, dens: .55, hills: .4 },
+  // landscapes that only some countries have, given to single provinces below
+  marsh:     { a: '#71825a', b: '#8a9566', trees: { reed: .65, palm: .35 }, dens: .34, hills: 0, pools: .42 },   // the Mesopotamian marshes
+  bayou:     { a: '#5f7748', b: '#76885a', trees: { broad: .45, reed: .35, cypress: .2 }, dens: .5, hills: 0, pools: .3 },
+  alluvial:  { a: '#9b9a62', b: '#b5a872', trees: { palm: .75, broad: .25 }, dens: .1, hills: .05 },               // irrigated river plain, date groves
+  indus:     { a: '#8f9a5a', b: '#aaa86c', trees: { broad: .75, palm: .25 }, dens: .1, hills: .05 },               // the canal-fed plains of Punjab and Sindh
+  prairie:   { a: '#a9a463', b: '#c0b77a', trees: { broad: 1 }, dens: .03, hills: .15 },
+  drylands:  { a: '#a99a76', b: '#bfae88', trees: { scrub: 1 }, dens: .14, hills: .45 },                         // sagebrush and mesquite country
+  redrock:   { a: '#b27c58', b: '#c59670', trees: { scrub: .7, cactus: .3 }, dens: .1, hills: .65, mesa: 1 },    // the canyon and mesa Southwest
+  tundra:    { a: '#7f8770', b: '#99a08a', trees: { conifer: 1 }, dens: .1, hills: .5 },
+  tropical:  { a: '#4f8040', b: '#6c9a4c', trees: { palm: .55, broad: .45 }, dens: .55, hills: .45 },
+  pnw:       { a: '#4a6a3c', b: '#62804a', trees: { conifer: .9, broad: .1 }, dens: .85, hills: .5 },             // Pacific Northwest rainforest
+  karst:     { a: '#5d8a45', b: '#7a9c55', trees: { broad: .7, conifer: .3 }, dens: .45, hills: .9, karst: 1 },  // the limestone towers of Guangxi and Guizhou
+  burren:    { a: '#a3a394', b: '#b6b5a4', trees: { broad: 1 }, dens: .03, hills: .3 },                           // bare limestone pavement in Clare
+  bog:       { a: '#7c7a52', b: '#8f8a5e', trees: { broad: .5, conifer: .5 }, dens: .05, hills: .05, pools: .12, peat: 1 },
+  loess:     { a: '#b9a06a', b: '#c9b27c', trees: { broad: .6, poplar: .4 }, dens: .06, hills: .6 },             // the yellow loess plateau
+  grassland: { a: '#93a05a', b: '#a9b06a', trees: { broad: 1 }, dens: .02, hills: .4 },                           // the Mongolian steppe
+  gobi:      { a: '#c8ad7e', b: '#d9c193', trees: { poplar: 1 }, dens: .02, hills: .3, dunes: 1 },               // Taklamakan and Gobi, with poplar oases
 };
+// how much the painted land is toned down: sat is the colour kept (1 = as painted), dim the brightness kept
+const LAND_TONE = { sat: 0.74, dim: 0.88 };
+function muteHex(h, k = 1) {
+  const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16), l = 0.3 * r + 0.59 * g + 0.11 * b;
+  const s = 1 - (1 - LAND_TONE.sat) * k, d = 1 - (1 - LAND_TONE.dim) * k, f = v => Math.max(0, Math.min(255, Math.round((l + (v - l) * s) * d))).toString(16).padStart(2, '0');
+  return '#' + f(r) + f(g) + f(b);
+}
 
 // roof/wall palettes for settlements, and landmark styles for key territories
 const BUILD = {
-  terracotta: { wall: '#e8d9b8', roof: '#b4532d', roof2: '#9a4426', tower: '#cfc2a4', top: 'cone', stone: '#d4c6a6' },
-  slate:      { wall: '#ddd5c4', roof: '#55606b', roof2: '#47505a', tower: '#bdb5a6', top: 'crenel', stone: '#b8b0a0' },
-  thatch:     { wall: '#ece2c8', roof: '#b99a5c', roof2: '#a5874e', tower: '#c2b9a5', top: 'crenel', stone: '#bdb39f' },
-  mud:        { wall: '#d8bf91', roof: '#c4a677', roof2: '#b0935f', tower: '#cdb486', top: 'flat', stone: '#ccb184', flat: 1 },
-  tile:       { wall: '#ece4d2', roof: '#4b5059', roof2: '#3d4249', tower: '#d9cfba', top: 'pagoda', stone: '#c9c0ad' },
-  timber:     { wall: '#e9dfca', roof: '#7a5638', roof2: '#674630', tower: '#cbbfa8', top: 'crenel', stone: '#bfb4a0' },
+  terracotta: { wall: '#e8d9b8', roof: '#b4532d', roof2: '#9a4426', tower: '#cfc2a4', top: 'cone', stone: '#d4c6a6', walls: ['#e8d9b8', '#efe9dc', '#d9c7a4'] },
+  slate:      { wall: '#ddd5c4', roof: '#55606b', roof2: '#47505a', tower: '#bdb5a6', top: 'crenel', stone: '#b8b0a0', walls: ['#ddd5c4', '#b46a50', '#d6bf8c'], roofs: ['#55606b', '#47505a', '#9a5a40'] },
+  thatch:     { wall: '#ece2c8', roof: '#b99a5c', roof2: '#a5874e', tower: '#c2b9a5', top: 'crenel', stone: '#bdb39f', walls: ['#efe9dc', '#ece2c8'], roofs: ['#b99a5c', '#a5874e', '#55606b'] },
+  mud:        { wall: '#d8bf91', roof: '#c4a677', roof2: '#b0935f', tower: '#cdb486', top: 'flat', stone: '#ccb184', flat: 1, walls: ['#d8bf91', '#cfb17f', '#e0cba2'] },
+  // Mughal and Punjabi brick, with white domed kiosks on the towers
+  brick:      { wall: '#c58c66', roof: '#cfa77d', roof2: '#bb9068', tower: '#b9704f', top: 'chhatri', stone: '#b5714f', flat: 1, walls: ['#c58c66', '#b9785a', '#d8b58c'] },
+  // Chinese: grey brick and whitewash under hipped grey tile roofs with upturned ridges, red doors
+  tile:       { wall: '#d9d6cf', roof: '#4b5059', roof2: '#3d4249', tower: '#b9b4aa', top: 'pagoda', stone: '#9e9a92', east: 'chn', trim: '#9b3b2b', walls: ['#d9d6cf', '#eeece6', '#a9a69f'] },
+  // Japanese: white plaster over dark timber, deep eaves of dark tile
+  wa:         { wall: '#ebe5d8', roof: '#3a3f47', roof2: '#2f343b', tower: '#efeae0', top: 'pagoda', stone: '#a59e90', east: 'jpn', trim: '#5a4330', walls: ['#ebe5d8', '#d9cdb8'] },
+  timber:     { wall: '#ece9e0', roof: '#5f5d5a', roof2: '#4f4d4a', tower: '#cbbfa8', top: 'crenel', stone: '#bfb4a0', walls: ['#ece9e0', '#e4dccb', '#a85a44'] },
 };
 
 // per-campaign theme: region biomes, building style, landmark, interface accent
 const THEMES = {
   tur: { biome: { MAR: 'lush', AEG: 'olive', MED: 'olive', CA: 'steppe', BS: 'forest', E: 'highland', SE: 'arid' }, build: 'terracotta', landmark: 'dome', accent: '#7a1f1f', accent2: '#c9a65b', sea: ['#16405f', '#2f7f8f', '#62b3ad'] },
   irq: { biome: { KUR: 'highland', UP: 'steppe', CEN: 'arid', SOU: 'desert' }, build: 'mud', landmark: 'ziggurat', accent: '#1f4f7a', accent2: '#c9a65b', sea: ['#17405a', '#2c7c86', '#5fb0a6'] },
-  chn: { biome: { N: 'steppe', NE: 'temperate', E: 'paddy', C: 'lush', S: 'subtropic', SW: 'plateau', NW: 'desert' }, build: 'tile', landmark: 'pagoda', accent: '#8f2a1d', accent2: '#c9a65b', sea: ['#173d58', '#2b7884', '#5eaaa3'] },
+  chn: { biome: { N: 'steppe', NE: 'temperate', E: 'paddy', C: 'lush', S: 'subtropic', SW: 'plateau', NW: 'desert' }, build: 'tile', landmark: 'hall', accent: '#8f2a1d', accent2: '#c9a65b', sea: ['#173d58', '#2b7884', '#5eaaa3'] },
   usa: { biome: { NEN: 'forest', MA: 'temperate', ENC: 'temperate', WNC: 'steppe', SA: 'lush', ESC: 'temperate', WSC: 'arid', MTN: 'highland', PAC: 'olive' }, build: 'timber', landmark: 'capitol', accent: '#23406b', accent2: '#c9a65b', sea: ['#163a5a', '#2a7486', '#5ca8a8'] },
-  jpn: { biome: { HKD: 'forest', THK: 'forest', KNT: 'paddy', CHB: 'alpine', KNS: 'paddy', CHG: 'lush', SHK: 'forest', KYU: 'subtropic' }, build: 'tile', landmark: 'pagoda', accent: '#7a1f2a', accent2: '#c9a65b', sea: ['#143a5c', '#28728a', '#58a6ab'] },
+  jpn: { biome: { HKD: 'forest', THK: 'forest', KNT: 'paddy', CHB: 'alpine', KNS: 'paddy', CHG: 'lush', SHK: 'forest', KYU: 'subtropic' }, build: 'wa', landmark: 'pagoda', accent: '#7a1f2a', accent2: '#c9a65b', sea: ['#143a5c', '#28728a', '#58a6ab'] },
   irl: { biome: { ULS: 'emerald', MUN: 'emerald', LEI: 'emerald', CON: 'moor' }, build: 'thatch', landmark: 'spire', accent: '#1f5a3a', accent2: '#c9a65b', sea: ['#1a3a52', '#2c6f80', '#5a9fa0'] },
   gbr: { biome: { NE: 'temperate', NW: 'temperate', YH: 'temperate', EM: 'temperate', WM: 'temperate', EE: 'temperate', LSE: 'temperate', SW: 'emerald', WAL: 'moor', NI: 'emerald', SHI: 'moor', SNE: 'moor', SCE: 'temperate', SWE: 'moor', SSO: 'moor' }, build: 'slate', landmark: 'spire', accent: '#2a3f6e', accent2: '#c9a65b', sea: ['#1a3a52', '#2c6f80', '#5a9fa0'] },
-  pak: { biome: { PUN: 'paddy', SIN: 'arid', KPK: 'highland', BAL: 'desert', NOR: 'alpine' }, build: 'mud', landmark: 'dome', accent: '#1f5a3e', accent2: '#c9a65b', sea: ['#173f5a', '#2c7b86', '#60ada6'] },
+  pak: { biome: { PUN: 'paddy', SIN: 'arid', KPK: 'highland', BAL: 'desert', NOR: 'alpine' }, build: 'brick', landmark: 'mughal', accent: '#1f5a3e', accent2: '#c9a65b', sea: ['#173f5a', '#2c7b86', '#60ada6'] },
+};
+// the land of single provinces, where it differs from its region (applied after the highland rule, so it wins)
+const PROV_LAND = {
+  tur: { Edirne: 'temperate', 'Kırklareli': 'temperate', 'Tekirdağ': 'temperate', Afyonkarahisar: 'steppe', 'Uşak': 'steppe', 'Kütahya': 'steppe', Burdur: 'steppe', Isparta: 'lush',
+    'Çorum': 'steppe', Amasya: 'lush', Tokat: 'lush', Bayburt: 'highland', 'Gümüşhane': 'highland', 'Şırnak': 'highland', Siirt: 'highland', 'Iğdır': 'arid', Konya: 'steppe', Aksaray: 'steppe' },
+  irq: { Nineveh: 'steppe', Kirkuk: 'steppe', Saladin: 'arid', Anbar: 'desert', Muthanna: 'desert', Najaf: 'arid', Karbala: 'alluvial', Diyala: 'alluvial', Baghdad: 'alluvial', Wasit: 'alluvial',
+    Babil: 'alluvial', Qadisiyyah: 'alluvial', 'Dhi Qar': 'marsh', Maysan: 'marsh', Basra: 'marsh' },
+  chn: { Beijing: 'temperate', Tianjin: 'temperate', Hebei: 'temperate', Shanxi: 'loess', Shaanxi: 'loess', Ningxia: 'loess', 'Inner Mongolia': 'grassland', Gansu: 'gobi', Xinjiang: 'gobi',
+    Qinghai: 'plateau', Tibet: 'plateau', Sichuan: 'lush', Chongqing: 'lush', Guizhou: 'karst', Guangxi: 'karst', Yunnan: 'subtropic', Hainan: 'tropical', Shandong: 'temperate', Henan: 'temperate',
+    Heilongjiang: 'forest', Jiangxi: 'lush', Fujian: 'subtropic', Taiwan: 'subtropic' },
+  usa: { Maine: 'forest', 'New Hampshire': 'forest', Vermont: 'forest', 'West Virginia': 'forest', Michigan: 'forest', Wisconsin: 'forest', Minnesota: 'forest', Pennsylvania: 'temperate',
+    Kansas: 'prairie', Nebraska: 'prairie', 'North Dakota': 'prairie', 'South Dakota': 'prairie', Oklahoma: 'prairie', Iowa: 'temperate', Missouri: 'temperate', Texas: 'drylands',
+    Louisiana: 'bayou', Florida: 'subtropic', Mississippi: 'lush', Alabama: 'lush', Arkansas: 'lush', Arizona: 'redrock', 'New Mexico': 'redrock', Utah: 'redrock', Nevada: 'drylands',
+    Colorado: 'alpine', Wyoming: 'highland', Montana: 'highland', Idaho: 'alpine', California: 'olive', Oregon: 'pnw', Washington: 'pnw', Alaska: 'tundra', Hawaii: 'tropical' },
+  jpn: { Hokkaido: 'forest', Okinawa: 'tropical', Tokyo: 'temperate', Kanagawa: 'temperate', Osaka: 'temperate' },
+  irl: { Clare: 'burren', Offaly: 'bog', Longford: 'bog', Kildare: 'emerald', Donegal: 'moor', Kerry: 'moor', Wicklow: 'moor', Mayo: 'moor', Galway: 'moor', Roscommon: 'emerald', Leitrim: 'emerald' },
+  gbr: { Cumbria: 'moor', Highland: 'moor', 'Argyll and Bute': 'moor', Kent: 'lush', Cornwall: 'emerald', Devon: 'emerald', Lincolnshire: 'temperate', Norfolk: 'temperate', Cambridgeshire: 'temperate' },
+  pak: { Bahawalpur: 'desert', 'Dera Ghazi Khan': 'arid', Faisalabad: 'indus', Gujranwala: 'indus', Lahore: 'indus', Multan: 'indus', Sahiwal: 'indus', Sargodha: 'indus', Rawalpindi: 'steppe',
+    Karachi: 'arid', Hyderabad: 'indus', Larkana: 'indus', Sukkur: 'indus', 'Shaheed Benazirabad': 'indus', 'Mirpur Khas': 'desert', Peshawar: 'indus', Mardan: 'indus', Bannu: 'arid',
+    'Dera Ismail Khan': 'arid', Kohat: 'highland', Hazara: 'forest', Malakand: 'alpine', Quetta: 'plateau', Kalat: 'plateau', Zhob: 'highland', Loralai: 'highland', Nasirabad: 'indus',
+    Sibi: 'arid', Makran: 'desert', Rakhshan: 'desert', Islamabad: 'lush', 'Azad Kashmir': 'forest' },
 };
 const themeOf = id => THEMES[id] || THEMES.tur;
 
@@ -3330,6 +3380,42 @@ const MOTIFS = {
   },
 };
 
+// ---------- skylines: a light silhouette of each country's land and landmarks along the foot of the panels ----------
+// Drawn on a 240 x 48 strip, filled in pale gold; the stylesheet shows them very faintly so text always reads first.
+const SKY = (() => {
+  const G = 48, f = (d, o = 1) => motifFill(d, o), n = v => v.toFixed(1);
+  const hills = (pts, o = 0.45) => f('M0 ' + G + ' ' + pts.map(([x, y]) => `L${x} ${y}`).join(' ') + ` L240 ${G} Z`, o);
+  const smooth = (pts, o = 0.45) => { let d = `M0 ${G} L${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` Q${n((x0 + x1) / 2)} ${n(Math.min(y0, y1) - 3)} ${x1} ${y1}`; } return f(d + ` L240 ${G} Z`, o); };
+  const rect = (x, y, w, h) => `M${n(x)} ${n(y)} h${n(w)} v${n(h)} h${n(-w)} Z`;
+  const dome = (cx, y, r) => `M${n(cx - r)} ${n(y)} A${n(r)} ${n(r)} 0 0 1 ${n(cx + r)} ${n(y)} Z`;
+  const onion = (cx, y, r) => `M${n(cx - r)} ${n(y)} C${n(cx - r * 1.3)} ${n(y - r * 1.1)} ${n(cx - r * 0.2)} ${n(y - r * 1.4)} ${n(cx)} ${n(y - r * 2)} C${n(cx + r * 0.2)} ${n(y - r * 1.4)} ${n(cx + r * 1.3)} ${n(y - r * 1.1)} ${n(cx + r)} ${n(y)} Z`;
+  const minaret = (x, h, w = 2.2) => rect(x - w / 2, G - h, w, h) + `M${n(x - w / 2 - 0.4)} ${n(G - h)} L${n(x)} ${n(G - h - w * 3.2)} L${n(x + w / 2 + 0.4)} ${n(G - h)} Z` + rect(x - w * 0.9, G - h * 0.72, w * 1.8, 1);
+  const tier = (cx, y, w, h, flare = 3) => `M${n(cx - w / 2 - flare)} ${n(y)} Q${n(cx - w / 2)} ${n(y - 1)} ${n(cx - w * 0.3)} ${n(y - h)} H${n(cx + w * 0.3)} Q${n(cx + w / 2)} ${n(y - 1)} ${n(cx + w / 2 + flare)} ${n(y)} Z`;
+  const pagoda = (cx, k, w, step = 7) => { let d = ''; for (let i = 0; i < k; i++) { const y = G - 3 - i * step, ww = w * (1 - i * 0.12); d += rect(cx - ww * 0.32, y - 0.5, ww * 0.64, step * 0.6) + tier(cx, y - step * 0.45, ww, step * 0.5); } return d + rect(cx - 0.5, G - 3 - k * step - 6, 1, 8); };
+  const palm = (x, h) => `M${n(x)} ${G} Q${n(x + 2)} ${n(G - h / 2)} ${n(x + 1)} ${n(G - h)} l0.8 0 Q${n(x + 3)} ${n(G - h / 2)} ${n(x + 1.6)} ${G} Z` + [[-9, 3], [-6, -2], [0, -4], [6, -2], [9, 3]].map(([dx, dy]) => `M${n(x + 1)} ${n(G - h)} Q${n(x + 1 + dx * 0.6)} ${n(G - h + dy - 3)} ${n(x + 1 + dx)} ${n(G - h + dy + 2)} Q${n(x + 1 + dx * 0.5)} ${n(G - h + dy - 1)} ${n(x + 1)} ${n(G - h + 0.6)} Z`).join('');
+  const cypress = (x, h) => `M${n(x)} ${G} C${n(x - 2.6)} ${n(G - h * 0.5)} ${n(x - 1)} ${n(G - h * 0.9)} ${n(x)} ${n(G - h)} C${n(x + 1)} ${n(G - h * 0.9)} ${n(x + 2.6)} ${n(G - h * 0.5)} ${n(x)} ${G} Z`;
+  const pine = (x, h) => `M${n(x)} ${n(G - h)} L${n(x - h * 0.28)} ${n(G - h * 0.35)} H${n(x - 0.6)} V${G} H${n(x + 0.6)} V${n(G - h * 0.35)} H${n(x + h * 0.28)} Z`;
+  const house = (x, w, h, roof = 6) => rect(x, G - h, w, h) + `M${n(x - 1)} ${n(G - h)} L${n(x + w / 2)} ${n(G - h - roof)} L${n(x + w + 1)} ${n(G - h)} Z`;
+  return {
+    // Istanbul's skyline over the Bosphorus hills: a great domed mosque, cypresses and red-roofed houses
+    tur: hills([[0, 38], [40, 34], [90, 37], [150, 33], [200, 36], [240, 34]], 0.3) + f(rect(80, 36, 70, 12) + dome(115, 36, 17) + dome(94, 38, 6) + dome(136, 38, 6) + minaret(76, 34) + minaret(154, 34) + minaret(86, 28) + minaret(144, 28) + rect(114.5, 13, 1, 6), 0.8) + f(cypress(30, 20) + cypress(37, 15) + cypress(190, 18) + house(200, 12, 8) + house(214, 10, 6) + house(40, 11, 7), 0.6),
+    // Mesopotamia: date palms on the river bank, a ziggurat and a spiral minaret
+    irq: f(`M0 ${G} L0 44 H240 V${G} Z`, 0.35) + f(rect(70, 40, 50, 8) + rect(78, 33, 34, 7) + rect(86, 27, 18, 6) + rect(93, 23, 4, 4) + `M150 ${G} L156 18 H160 L166 ${G} Z` + rect(155, 14, 6, 4), 0.75) + f(palm(20, 24) + palm(36, 30) + palm(50, 20) + palm(185, 28) + palm(200, 22) + palm(222, 26), 0.6) + f(rect(120, 41, 18, 7) + rect(170, 40, 12, 8) + dome(176, 40, 4), 0.55),
+    // China: limestone peaks, a pagoda, the Great Wall climbing a ridge and a palace roof
+    chn: smooth([[0, 30], [14, 14], [26, 30], [36, 20], [48, 34], [70, 26], [100, 36], [160, 26], [200, 32], [220, 18], [240, 30]], 0.3) + f(pagoda(40, 6, 18, 6), 0.75) + f(`M120 ${G} L120 34 L135 30 L150 25 L165 22 L180 26 V${G} Z` + rect(146, 18, 7, 7) + rect(168, 16, 6, 7), 0.6) + f(rect(186, 38, 34, 10) + tier(203, 38, 40, 6, 5) + rect(192, 30, 22, 2) + tier(203, 30, 26, 5, 4), 0.75),
+    // Japan: Fuji under snow, a five-storey pagoda, a torii and windswept pines
+    jpn: f(`M60 ${G} L112 10 Q120 6 128 10 L190 ${G} Z`, 0.3) + f(`M106 17 L112 10 Q120 6 128 10 L134 17 L128 15 L124 19 L120 15 L116 19 L112 15 Z`, 0.6) + f(pagoda(36, 5, 16, 7.5), 0.8) + f(rect(196, 30, 2.4, 18) + rect(214, 30, 2.4, 18) + `M190 27 Q207 29 224 27 L223 30 H191 Z` + rect(193, 33, 28, 1.6), 0.8) + f(pine(150, 18) + pine(158, 13) + pine(70, 12), 0.55),
+    // Ireland: green hills, a monastic round tower, a high cross and a thatched cottage
+    irl: smooth([[0, 34], [40, 26], [80, 34], [130, 28], [180, 36], [240, 26]], 0.32) + f(rect(48, 14, 6, 34) + `M47 14 L51 7 L55 14 Z` + rect(62, 30, 14, 18) + `M60 30 L69 24 L78 30 Z`, 0.75) + f(rect(98, 26, 2.4, 22) + rect(93, 31, 12, 2.4), 0.7) + `<circle cx="99.2" cy="32.2" r="4.2" fill="none" stroke="${MOTIF_GOLD}" stroke-opacity=".7" stroke-width="1.4"/>` + f(rect(170, 36, 26, 12) + `M167 37 Q170 28 183 27 Q196 28 199 37 Z` + rect(188, 30, 3, 5), 0.7),
+    // Britain: rolling downs, a parish church spire, a castle keep and the trilithons of a stone circle
+    gbr: smooth([[0, 36], [50, 30], [110, 36], [160, 31], [240, 35]], 0.3) + f(rect(40, 30, 22, 18) + `M39 30 L51 24 L63 30 Z` + rect(62, 22, 8, 26) + `M61.5 22 L66 6 L70.5 22 Z`, 0.75) + f(rect(120, 22, 26, 26) + [0, 1, 2, 3, 4].map(k => rect(120 + k * 5.6, 19, 3, 3)).join('') + rect(112, 32, 8, 16) + rect(146, 32, 8, 16), 0.7) + f(rect(186, 34, 4, 14) + rect(196, 34, 4, 14) + rect(185, 31.5, 16, 3) + rect(206, 35, 4, 13) + rect(216, 35, 4, 13) + rect(205, 32.5, 16, 3), 0.65),
+    // Pakistan: the Karakoram behind, a three-domed Mughal mosque with minarets and a garden
+    pak: hills([[0, 34], [20, 16], [34, 28], [52, 10], [70, 30], [100, 36], [240, 36]], 0.28) + f(`M45 16 L52 10 L58 17 L53 15 Z`, 0.5) + f(rect(120, 34, 60, 14) + onion(150, 34, 8) + onion(132, 36, 5) + onion(168, 36, 5) + rect(145, 38, 10, 10) + minaret(114, 40, 3) + minaret(186, 40, 3), 0.8) + f(cypress(90, 14) + cypress(98, 11) + cypress(204, 14) + cypress(212, 11), 0.55),
+    // America: desert mesas, a capitol dome, a red barn and silo, and pines
+    usa: f(`M0 ${G} V36 H14 L18 26 H46 L50 36 H70 V${G} Z` + `M180 ${G} V34 L184 28 H206 L210 34 H240 V${G} Z`, 0.35) + f(rect(90, 36, 60, 12) + rect(108, 30, 24, 6) + dome(120, 30, 11) + rect(119.5, 12, 1, 8) + [0, 1, 2, 3, 4, 5, 6].map(k => rect(93 + k * 8, 37, 1.4, 11)).join(''), 0.8) + f(rect(160, 36, 14, 12) + `M158 37 L162 31 L167 29 L172 31 L176 37 Z` + rect(177, 26, 6, 22) + dome(180, 26, 3), 0.65) + f(pine(76, 16) + pine(83, 12) + pine(222, 15), 0.55),
+  };
+})();
+
 const svgURL = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>`)}")`;
 // set the campaign's pieces as CSS variables; the stylesheet decides where they show
 function applyMotifs(id) {
@@ -3344,6 +3430,8 @@ function applyMotifs(id) {
   // the corner is drawn for the top left; the other three are mirror images
   const c = (sx, sy) => svgURL(64, 64, `<g transform="translate(${sx < 0 ? 64 : 0} ${sy < 0 ? 64 : 0}) scale(${sx} ${sy})">${m.corner}</g>`);
   R.setProperty('--m-tl', c(1, 1)); R.setProperty('--m-tr', c(-1, 1)); R.setProperty('--m-bl', c(1, -1)); R.setProperty('--m-br', c(-1, -1));
+  // the country's skyline, for the foot of the panels
+  if (SKY[id]) R.setProperty('--m-sky', svgURL(240, 48, `<g opacity=".2">${SKY[id]}</g>`)); else R.removeProperty('--m-sky');
   document.documentElement.dataset.motif = id;
 }
 
@@ -5448,6 +5536,7 @@ const V3 = (() => {
     info = P.map((p, i) => {
       let b = TH.biome[p.r] || 'temperate';
       if (p.h) b = b === 'forest' || b === 'alpine' || b === 'subtropic' ? 'alpine' : b === 'arid' || b === 'desert' || b === 'plateau' ? 'plateau' : b === 'moor' ? 'moor' : 'highland';
+      const own = typeof PROV_LAND !== 'undefined' && (PROV_LAND[MAPD.id] || {})[p.n]; if (own && BIOMES[own]) b = own; // the province's own landscape: Iraq's marshes, Arizona's mesas...
       const B = BIOMES[b], fx = prodFx(p.pr), seed = (i + 1) * 7919 + MAPD.id.charCodeAt(0) * 131;
       let dens = B.dens * (fx.has('forest') ? 1.7 : 1) * (fx.has('urban') ? 0.75 : 1) * (fx.has('fields') || fx.has('paddy') ? 0.8 : 1);
       dens = Math.min(0.92, dens);
@@ -5489,9 +5578,10 @@ const V3 = (() => {
     return m;
   }
   const FIELD_PAL = { fields: ['#d6b65a', '#c9a54b', '#9fb25a', '#b5a053', '#8ea24f', '#ddc77c'], paddy: ['#9ccc6a', '#8dbf62', '#a9d27a', '#86b867'], tea: ['#4f7b33', '#5a8639'], flowers: ['#c66f9e', '#9a64b8', '#d48bb0', '#a98bcf'], pasture: ['#9dbb5c', '#a8c066', '#93b257'] };
-  function fieldKind(I) { for (const k of ['paddy', 'tea', 'flowers', 'vine', 'orchard', 'fields', 'pasture']) if (I.fx.has(k)) return k; return I.biome === 'steppe' || I.biome === 'temperate' || I.biome === 'emerald' ? 'fields' : null; }
+  function fieldKind(I) { for (const k of ['paddy', 'tea', 'flowers', 'vine', 'orchard', 'fields', 'pasture']) if (I.fx.has(k)) return k; return ['steppe', 'temperate', 'emerald', 'prairie', 'alluvial', 'indus', 'loess'].includes(I.biome) ? 'fields' : null; }
 
   // ---------- the painted ground: one texture across every tile ----------
+  const TONE = typeof LAND_TONE !== 'undefined' ? LAND_TONE : { sat: 1, dim: 1 }, MUTE = typeof muteHex === 'function' ? muteHex : h => h;
   function paintGround(R) {
     const gw = W * R, gh = H * R, N = W * H;
     // per-cell biome colours, blurred so neighbouring regions blend naturally
@@ -5533,7 +5623,7 @@ const V3 = (() => {
     const DT = 128, det = new Float32Array(DT * DT); for (let j = 0; j < DT; j++) for (let i = 0; i < DT; i++) det[j * DT + i] = (vn(i * 0.19, j * 0.19, 3) - 0.5) * 0.12 + (h2(i, j, 4) - 0.5) * 0.07;
     const fzR = info.map(I => fieldKind(I) ? I.sr + Math.max(2.4, Math.min(6.5, Math.sqrt(I.n) * 0.42)) : 0);
     const fk = info.map(fieldKind);
-    const SAND = rgb('#d9c79a'), PAVE = rgb('#b8a17a'), ROCK = rgb('#8d8577'), SCREE = rgb('#a39b8b'), QUAR = rgb('#b3aa9c'), HEDGE = rgb('#56703a'), SOIL = rgb('#a48a5e'), FORE = { conifer: rgb('#3b5a2e'), broad: rgb('#4d6e31') }, DOT = rgb('#3f5f2c');
+    const SAND = rgb('#d9c79a'), PAVE = rgb('#b8a17a'), ROCK = rgb('#8d8577'), SCREE = rgb('#a39b8b'), QUAR = rgb('#b3aa9c'), MARSH = rgb('#557d78'), PEAT = rgb('#4f4636'), HEDGE = rgb('#56703a'), SOIL = rgb('#a48a5e'), FORE = { conifer: rgb('#3b5a2e'), broad: rgb('#4d6e31') }, DOT = rgb('#3f5f2c');
     const cv = document.createElement('canvas'); cv.width = gw; cv.height = gh; const g = cv.getContext('2d'), im = g.createImageData(gw, gh), D = im.data;
     const col = [0, 0, 0], cb = [0, 0, 0];
     for (let py = 0; py < gh; py++) for (let px = 0; px < gw; px++) {
@@ -5569,6 +5659,10 @@ const V3 = (() => {
           }
           if (fc) { r += (fc[0] - r) * a; gg += (fc[1] - gg) * a; b += (fc[2] - b) * a; }
         }
+        // marsh water and peat cuttings between the reeds, kept clear of the town
+        if (I.B.pools && rad > I.sr * 1.1) { const n = fbm(x * 0.42 + p * 1.7, y * 0.42, 23, 3), th = 0.66 - I.B.pools * 0.35; if (n > th) { const a = sstep(th, th + 0.05, n) * 0.85, wc = I.B.peat ? PEAT : MARSH; r += (wc[0] - r) * a; gg += (wc[1] - gg) * a; b += (wc[2] - b) * a; } }
+        // wind-combed dunes in the sand seas
+        if (I.B.dunes && rad > I.sr) { const f = 1 + 0.07 * Math.sin((x * 0.8 + y * 0.35) * 2.6 + fbm(x * 0.3, y * 0.3, 29, 2) * 9) * sstep(I.sr, I.sr * 1.6, rad); r *= f; gg *= f; b *= f; }
         // packed earth and paving under the town
         if (rad < I.sr * 0.95) { const a = 0.5 * (1 - sstep(I.sr * 0.45, I.sr * 0.95, rad)); r += (PAVE[0] - r) * a; gg += (PAVE[1] - gg) * a; b += (PAVE[2] - b) * a; }
         // rock and scree around the mountains
@@ -5580,6 +5674,7 @@ const V3 = (() => {
       // beaches along the coast
       const ds = bil(dseaF, W, H, x - 0.5, y - 0.5);
       if (ds < 1.25) { const a = (1 - sstep(0.35, 1.25, ds)) * (v > 0 ? 0.72 : 0.4); r += (SAND[0] - r) * a; gg += (SAND[1] - gg) * a; b += (SAND[2] - b) * a; }
+      { const l = 0.3 * r + 0.59 * gg + 0.11 * b; r = (l + (r - l) * TONE.sat) * TONE.dim; gg = (l + (gg - l) * TONE.sat) * TONE.dim; b = (l + (b - l) * TONE.sat) * TONE.dim; } // toned down, so the pieces read first
       const sh = bil(shade, hw, hh, x * S2, y * S2) * (1 + det[(py & 127) * DT + (px & 127)]);
       D[o] = r * sh; D[o + 1] = gg * sh; D[o + 2] = b * sh; D[o + 3] = 255;
     }
@@ -5605,13 +5700,17 @@ const V3 = (() => {
   }
 
   // ---------- scenery: mountains, hills, woods, orchards, rocks and flocks, merged per territory ----------
-  const TREE = { conifer: '#3d5c2f', broad: '#5c7d36', cypress: '#36522a', olive: '#7f8b57', palm: '#6c8f3a' }, TRUNK = '#6b4f33';
+  const TREE = Object.fromEntries(Object.entries({ conifer: '#3d5c2f', broad: '#5c7d36', cypress: '#36522a', olive: '#7f8b57', palm: '#6c8f3a', scrub: '#7c7f5a', reed: '#9a9a62', poplar: '#738f44', cactus: '#5d7a4a' }).map(([k, v]) => [k, MUTE(v, 0.55)])), TRUNK = '#6b4f33', SAKURA = '#e3b9c4';
   function addTree(gb, kind, x, y, z, s, seed) {
     const R = h2(x * 31, z * 17, seed), tint = R < 0.33 ? '#000' : null;
-    const c = TREE[kind];
+    const c = kind === 'broad' && MAPD.id === 'jpn' && R > 0.84 ? SAKURA : TREE[kind]; // a cherry in blossom among Japan's broadleaves
     if (kind === 'conifer') { gb.add(geo.cyl6, x, y, z, 0.05 * s, 0.2 * s, 0.05 * s, TRUNK); gb.add(geo.cone, x, y + 0.14 * s, z, 0.3 * s, 0.5 * s, 0.3 * s, c, R * 6, 0, 0, 0, 0.1, seed); gb.add(geo.cone, x, y + 0.4 * s, z, 0.22 * s, 0.42 * s, 0.22 * s, c, R * 3, 0, 0, 0, 0.1, seed + 1); }
     else if (kind === 'cypress') { gb.add(geo.cyl6, x, y, z, 0.04 * s, 0.14 * s, 0.04 * s, TRUNK); gb.add(geo.cone, x, y + 0.1 * s, z, 0.13 * s, 0.85 * s, 0.13 * s, c, R * 6, 0, 0, 0, 0.1, seed); }
     else if (kind === 'olive') { gb.add(geo.cyl6, x, y, z, 0.04 * s, 0.16 * s, 0.04 * s, TRUNK); gb.add(geo.ico, x, y + 0.24 * s, z, 0.22 * s, 0.15 * s, 0.22 * s, c, R * 6, 0, 0, 0, 0.12, seed); }
+    else if (kind === 'scrub') { for (let i = 0; i < 2; i++) gb.add(geo.ico, x + (i - 0.5) * 0.12 * s, y + 0.04 * s, z + (R - 0.5) * 0.1 * s, (0.11 + i * 0.03) * s, 0.07 * s, (0.1 + i * 0.03) * s, c, R * 6, 0, 0, 0, 0.15, seed + i); }
+    else if (kind === 'reed') { for (let i = 0; i < 4; i++) { const a = i * 1.7 + R * 6; gb.add(geo.cone, x + Math.cos(a) * 0.07 * s, y, z + Math.sin(a) * 0.07 * s, 0.035 * s, (0.3 + ((i * 7 + R * 10) % 3) * 0.06) * s, 0.035 * s, i % 2 ? c : '#b3a774', 0, 0, (i - 1.5) * 0.12, 0, 0.12, seed + i); } }
+    else if (kind === 'poplar') { gb.add(geo.cyl6, x, y, z, 0.035 * s, 0.16 * s, 0.035 * s, TRUNK); gb.add(geo.ico, x, y + 0.42 * s, z, 0.11 * s, 0.38 * s, 0.11 * s, c, R * 6, 0, 0, 0, 0.12, seed); }
+    else if (kind === 'cactus') { gb.add(geo.cyl6, x, y, z, 0.035 * s, 0.42 * s, 0.035 * s, c); for (const q of [-1, 1]) { gb.add(geo.cyl6, x + q * 0.07 * s, y + (q > 0 ? 0.16 : 0.22) * s, z, 0.022 * s, 0.14 * s, 0.022 * s, c); gb.add(geo.box, x + q * 0.035 * s, y + (q > 0 ? 0.15 : 0.21) * s, z, 0.07 * s, 0.03 * s, 0.03 * s, c); } }
     else if (kind === 'palm') { gb.add(geo.cyl6, x, y, z, 0.035 * s, 0.6 * s, 0.035 * s, '#8a6a45', 0, 0, (R - 0.5) * 0.25); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + R; gb.add(geo.box, x + Math.cos(a) * 0.13 * s, y + 0.56 * s, z + Math.sin(a) * 0.13 * s, 0.3 * s, 0.025 * s, 0.08 * s, c, -a, 0, 0, -0.35); } }
     else { gb.add(geo.cyl6, x, y, z, 0.05 * s, 0.22 * s, 0.05 * s, TRUNK); gb.add(geo.ico, x, y + 0.36 * s, z, 0.27 * s, 0.25 * s, 0.27 * s, c, R * 6, 0, 0, 0, 0.12, seed); }
   }
@@ -5641,8 +5740,8 @@ const V3 = (() => {
   // All of it is static scenery built once per map, in the campaign's own building style. It never changes the rules.
   const HAY = '#d8b65a', STRAW = '#c9a24c', DARK = '#2b2620', IRON = '#4b4a48', RUST = '#8a4a2c';
   const CULT = {
-    tur: { barn: '#b4532d', mill: 1, fort: 'stone' }, irq: { barn: '#c4a677', fort: 'mud' }, pak: { barn: '#c4a677', fort: 'mud' },
-    chn: { barn: '#4b5059', fort: 'tenshu' }, jpn: { barn: '#3d4249', fort: 'tenshu' },
+    tur: { barn: '#b4532d', mill: 1, fort: 'stone', camp: 'tent' }, irq: { barn: '#c4a677', fort: 'mud', camp: 'tent' }, pak: { barn: '#b9785a', fort: 'mud', camp: 'tent' },
+    chn: { barn: '#4b5059', fort: 'gate', camp: 'yurt' }, jpn: { barn: '#3d4249', fort: 'tenshu' },
     usa: { barn: '#8e2f25', mill: 2, fort: 'stockade' }, irl: { barn: '#b99a5c', mill: 1, fort: 'stone' }, gbr: { barn: '#55606b', mill: 1, fort: 'stone' },
   };
   const cultOf = () => CULT[MAPD.id] || CULT.tur;
@@ -5741,6 +5840,14 @@ const V3 = (() => {
       for (let k = 0; k < 3; k++) { const w = (0.5 - k * 0.11) * s, yy = y + 0.28 * s + k * 0.22 * s; gb.add(geo.box, x, yy, z, w, 0.16 * s, w * 0.8, '#efeae0'); gb.add(geo.pyr, x, yy + 0.15 * s, z, w * 0.82, 0.11 * s, w * 0.7, B.roof); }
       gb.add(geo.cone, x, y + 0.98 * s, z, 0.03 * s, 0.08 * s, 0.03 * s, '#d4b15a');
       for (const k of [-1, 1]) gb.add(geo.box, x + k * 0.55 * s, y, z + 0.2 * s, 0.5 * s, 0.16 * s, 0.08 * s, '#a59e90', k * 0.4);
+      return;
+    }
+    if (C.fort === 'gate') { // a city gate: a grey brick wall pierced by an arch, a two-storey red gate tower on top
+      const ry = R() * 6.28, c = Math.cos(ry), sn = Math.sin(ry);
+      gb.add(geo.box, x, y, z, 1.0 * s, 0.32 * s, 0.34 * s, '#8f8b84', ry); gb.add(geo.box, x + sn * 0.171 * s, y, z + c * 0.171 * s, 0.16 * s, 0.2 * s, 0.01 * s, DARK, ry);
+      for (const q of [-1, 1]) gb.add(geo.box, x + c * q * 0.62 * s, y, z - sn * q * 0.62 * s, 0.3 * s, 0.26 * s, 0.24 * s, '#99958d', ry);
+      gb.add(geo.box, x, y + 0.32 * s, z, 0.5 * s, 0.16 * s, 0.22 * s, '#9b3b2b', ry); gb.add(geo.box, x, y + 0.48 * s, z, 0.66 * s, 0.025 * s, 0.34 * s, B.roof, ry); gb.add(geo.pyr, x, y + 0.5 * s, z, 0.38 * s, 0.1 * s, 0.2 * s, B.roof, ry);
+      gb.add(geo.box, x, y + 0.58 * s, z, 0.34 * s, 0.1 * s, 0.15 * s, '#9b3b2b', ry); gb.add(geo.box, x, y + 0.68 * s, z, 0.5 * s, 0.02 * s, 0.26 * s, B.roof, ry); gb.add(geo.pyr, x, y + 0.69 * s, z, 0.28 * s, 0.11 * s, 0.15 * s, B.roof, ry);
       return;
     }
     if (C.fort === 'stockade') { // a timber fort: a square of pointed logs, blockhouses at two corners
@@ -5851,7 +5958,31 @@ const V3 = (() => {
     }
   }
   function ruins(gb, x, y, z, s, R) {
-    if (MAPD.id === 'irl' || MAPD.id === 'gbr') { // a circle of standing stones
+    const id = MAPD.id;
+    if (id === 'irq') { // a tell: a low mound with the stubs of mud brick walls, like Babylon or Ur
+      gb.add(geo.ball, x, y - 0.08 * s, z, 0.55 * s, 0.2 * s, 0.45 * s, MUTE('#bfa37a'));
+      for (let k = 0; k < 6; k++) gb.add(geo.box, x + (k % 3 - 1) * 0.22 * s, y + 0.05 * s, z + ((k / 3) | 0) * 0.22 * s - 0.11 * s, (0.16 + R() * 0.1) * s, (0.06 + R() * 0.12) * s, 0.04 * s, '#c2a274', (k % 2) * Math.PI / 2);
+      return;
+    }
+    if (id === 'pak') { // Gandhara: a brick stupa on a square plinth among low walls, like Taxila
+      gb.add(geo.box, x, y, z, 0.42 * s, 0.08 * s, 0.42 * s, '#b9775a'); gb.add(geo.cyl, x, y + 0.08 * s, z, 0.15 * s, 0.08 * s, 0.15 * s, '#b06d50'); gb.add(geo.dome, x, y + 0.16 * s, z, 0.15 * s, 0.13 * s, 0.15 * s, '#b9775a'); gb.add(geo.box, x, y + 0.28 * s, z, 0.05 * s, 0.05 * s, 0.05 * s, '#a8684b');
+      for (let k = 0; k < 4; k++) gb.add(geo.box, x + (k % 2 ? 0.38 : -0.38) * s, y, z + (k < 2 ? -0.2 : 0.2) * s, 0.24 * s, (0.04 + R() * 0.05) * s, 0.04 * s, '#b06d50', k * 0.4);
+      return;
+    }
+    if (id === 'chn') { // a crumbling rammed earth beacon tower and a broken length of wall
+      gb.add(geo.taper, x, y, z, 0.16 * s, 0.42 * s, 0.16 * s, '#c2a678', 0.785); gb.add(geo.box, x + 0.3 * s, y, z + 0.05 * s, 0.4 * s, 0.14 * s, 0.07 * s, '#b99c6e', 0.3); gb.add(geo.box, x - 0.28 * s, y, z - 0.08 * s, 0.22 * s, 0.09 * s, 0.07 * s, '#b99c6e', 0.3);
+      return;
+    }
+    if (id === 'jpn') { // the stone base of a vanished castle, with a pine and a row of stone lanterns
+      gb.add(geo.taper, x, y, z, 0.34 * s, 0.2 * s, 0.34 * s, '#9c968a', 0.785); addTree(gb, 'conifer', x, y + 0.2 * s, z, s * 0.6, 77);
+      for (let k = 0; k < 3; k++) { const lx = x + 0.45 * s, lz = z + (k - 1) * 0.16 * s; gb.add(geo.box, lx, y, lz, 0.04 * s, 0.12 * s, 0.04 * s, '#a9a397'); gb.add(geo.pyr, lx, y + 0.12 * s, lz, 0.05 * s, 0.04 * s, 0.05 * s, '#8f897d'); }
+      return;
+    }
+    if (id === 'usa') { // an Ancestral Puebloan village of stacked adobe rooms, in the desert Southwest only
+      for (let k = 0; k < 7; k++) { const lv = k < 4 ? 0 : k < 6 ? 1 : 2, u = lv === 0 ? k - 1.5 : lv === 1 ? k - 4.5 : 0; gb.add(geo.box, x + u * 0.16 * s, y + lv * 0.11 * s, z - lv * 0.08 * s, 0.15 * s, 0.11 * s, 0.2 * s, k % 2 ? '#c08a5e' : '#b57f55'); }
+      return;
+    }
+    if (id === 'irl' || id === 'gbr') { // a circle of standing stones
       const n = 9, r = 0.36 * s; for (let k = 0; k < n; k++) { if (R() < 0.15) continue; const a = k / n * 6.28; gb.add(geo.box, x + Math.cos(a) * r, y, z + Math.sin(a) * r, 0.07 * s, (0.18 + R() * 0.08) * s, 0.04 * s, '#9d978b', -a); }
       return;
     }
@@ -5869,7 +6000,19 @@ const V3 = (() => {
   }
   let R0 = Math.random;
   function yurts(gb, x, y, z, s, R) { for (let k = 0; k < 3; k++) { const a = k * 2.1 + R(), px = x + Math.cos(a) * 0.3 * s, pz = z + Math.sin(a) * 0.3 * s; gb.add(geo.cyl, px, y, pz, 0.12 * s, 0.1 * s, 0.12 * s, '#ece4d0'); gb.add(geo.cone8, px, y + 0.1 * s, pz, 0.13 * s, 0.08 * s, 0.13 * s, '#d9cdb2'); } gb.add(geo.cone8, x, y, z, 0.05 * s, 0.03 * s, 0.05 * s, '#5a4a3a'); }
-  function oasis(gb, x, y, z, s, R, seed) { gb.add(geo.cyl, x, y - 0.005, z, 0.34 * s, 0.025 * s, 0.26 * s, '#3f8a96'); for (let k = 0; k < 5; k++) { const a = k * 1.3 + R(), r = 0.42 * s; addTree(gb, 'palm', x + Math.cos(a) * r, y, z + Math.sin(a) * r * 0.8, s * (0.6 + R() * 0.25), seed + k); } }
+  function animals(gb, kind, x, y, z, s, R) {
+    const C = { buffalo: ['#3b3734', '#2f2b28'], bison: ['#4a3426', '#3a291e'], camel: ['#c2a070', '#b08c5c'], yak: ['#2f2a26', '#4a4038'] }[kind], n = kind === 'camel' ? 3 : 5, ry0 = R() * 6.28;
+    for (let k = 0; k < n; k++) {
+      const ry = kind === 'camel' ? ry0 : R() * 6.28, px = kind === 'camel' ? x + Math.cos(ry0) * (k - 1) * 0.24 * s : x + (R() - 0.5) * 0.8 * s, pz = kind === 'camel' ? z - Math.sin(ry0) * (k - 1) * 0.24 * s : z + (R() - 0.5) * 0.6 * s, c = C[k % 2];
+      const leg = kind === 'camel' ? 0.11 : 0.05, bh = kind === 'camel' ? 0.07 : 0.09;
+      for (const q of [-1, 1]) gb.add(geo.box, px + Math.cos(ry) * q * 0.06 * s, y, pz - Math.sin(ry) * q * 0.06 * s, 0.025 * s, leg * s, 0.06 * s, c, ry);
+      gb.add(geo.box, px, y + leg * s, pz, 0.2 * s, bh * s, 0.085 * s, c, ry);
+      if (kind === 'camel') { gb.add(geo.dome, px, y + (leg + bh) * s, pz, 0.06 * s, 0.07 * s, 0.04 * s, c); gb.add(geo.box, px + Math.cos(ry) * 0.12 * s, y + (leg + 0.04) * s, pz - Math.sin(ry) * 0.12 * s, 0.03 * s, 0.13 * s, 0.03 * s, c, ry); gb.add(geo.box, px + Math.cos(ry) * 0.14 * s, y + (leg + 0.16) * s, pz - Math.sin(ry) * 0.14 * s, 0.06 * s, 0.03 * s, 0.03 * s, c, ry); }
+      else { if (kind === 'bison') gb.add(geo.ico, px + Math.cos(ry) * 0.05 * s, y + (leg + bh) * s, pz - Math.sin(ry) * 0.05 * s, 0.07 * s, 0.05 * s, 0.05 * s, c); gb.add(geo.box, px + Math.cos(ry) * 0.12 * s, y + (leg + 0.02) * s, pz - Math.sin(ry) * 0.12 * s, 0.06 * s, 0.06 * s, 0.06 * s, c, ry); if (kind === 'buffalo') gb.add(geo.box, px + Math.cos(ry) * 0.13 * s, y + (leg + 0.08) * s, pz - Math.sin(ry) * 0.13 * s, 0.015 * s, 0.015 * s, 0.14 * s, '#d9d0bc', ry); }
+    }
+  }
+  function blackTents(gb, x, y, z, s, R) { for (let k = 0; k < 2; k++) { const a = k * 2.6 + R(), px = x + Math.cos(a) * 0.25 * s, pz = z + Math.sin(a) * 0.25 * s; gb.add(geo.wedge, px, y, pz, 0.34 * s, 0.13 * s, 0.22 * s, '#3a332d', a); } gb.add(geo.cone8, x, y, z, 0.05 * s, 0.03 * s, 0.05 * s, '#5a4a3a'); for (let k = 0; k < 4; k++) gb.add(geo.ico, x + (R() - 0.5) * 0.7 * s, y + 0.04 * s, z + 0.35 * s + (R() - 0.5) * 0.2 * s, 0.05 * s, 0.04 * s, 0.035 * s, k % 2 ? '#efe8d6' : '#3a3128'); }
+  function oasis(gb, x, y, z, s, R, seed, tk = 'palm') { gb.add(geo.cyl, x, y - 0.005, z, 0.34 * s, 0.025 * s, 0.26 * s, '#3f8a96'); for (let k = 0; k < 5; k++) { const a = k * 1.3 + R(), r = 0.42 * s; addTree(gb, tk, x + Math.cos(a) * r, y, z + Math.sin(a) * r * 0.8, s * (0.6 + R() * 0.25), seed + k); } }
   function fieldWalls(gb, x, y, z, s, R) { const ang = R() * 3, c = Math.cos(ang), sn = Math.sin(ang), L = 1.2 * s; for (const [u, w, len, rot] of [[0, -L / 2, L, 0], [0, L / 2, L, 0], [-L / 2, 0, L, 1], [L / 2, 0, L * 0.6, 1], [0, 0, L, 1]]) gb.add(geo.box, x + u * c - w * sn, y, z + u * sn + w * c, len, 0.05 * s, 0.035 * s, '#a49d90', -(ang + rot * Math.PI / 2)); }
   function well(gb, x, y, z, s) { gb.add(geo.cyl, x, y, z, 0.06 * s, 0.07 * s, 0.06 * s, STONE); for (const q of [-1, 1]) gb.add(geo.cyl6, x + q * 0.05 * s, y, z, 0.008 * s, 0.17 * s, 0.008 * s, WOOD); gb.add(geo.wedge, x, y + 0.17 * s, z, 0.14 * s, 0.05 * s, 0.1 * s, '#7a5638'); }
   function moreLife(gb, I, i, top, R, occ) {
@@ -5878,10 +6021,14 @@ const V3 = (() => {
     const B = BUILD[TH.build] || BUILD.terracotta, s = Math.max(1.1, ms * 0.44) * (0.85 + I.tz * 0.15) * 1.15, far = I.sr * 1.3, seed = I.seed + 1700, bio = I.biome;
     const big = I.n / Math.max(1, landA);
     if (R() < 0.45 + big * 0.2) { const p = spot(I, i, R, occ, 0.6 * s, far); if (p) shrine(gb, B, p.x, top, p.y, s, R, seed); }
-    if (R() < (['olive', 'arid', 'desert', 'steppe', 'plateau', 'moor', 'emerald'].includes(bio) ? 0.4 : 0.15)) { const p = spot(I, i, R, occ, 0.6 * s, far); if (p) ruins(gb, p.x, top, p.y, s, R); }
+    const dryWest = ['redrock', 'drylands'].includes(bio);
+    if ((MAPD.id !== 'usa' || dryWest) && R() < (['olive', 'arid', 'desert', 'steppe', 'plateau', 'moor', 'emerald', 'alluvial', 'loess', 'gobi', 'burren', 'redrock', 'drylands'].includes(bio) ? 0.4 : 0.15)) { const p = spot(I, i, R, occ, 0.6 * s, far); if (p) ruins(gb, p.x, top, p.y, s, R); }
     if (R() < 0.35) { const p = spot(I, i, R, occ, 0.3 * s, far, 1e9, 1); if (p) watchtower(gb, B, p.x, top, p.y, s); }
-    if (['steppe', 'plateau', 'desert'].includes(bio) && R() < 0.55) { const p = spot(I, i, R, occ, 0.6 * s, far); if (p) yurts(gb, p.x, top, p.y, s, R); }
-    if (['desert', 'arid'].includes(bio) && R() < 0.5) { const p = spot(I, i, R, occ, 0.7 * s, far); if (p) oasis(gb, p.x, top, p.y, s, R, seed); }
+    // herders' camps: felt yurts on the Chinese steppe, black goat-hair tents from Anatolia to Balochistan
+    const camp = cultOf().camp;
+    if (camp && ['steppe', 'plateau', 'desert', 'grassland', 'gobi', 'arid'].includes(bio) && R() < (bio === 'arid' ? 0.3 : 0.55)) { const p = spot(I, i, R, occ, 0.6 * s, far); if (p) (camp === 'yurt' && P[i].n !== 'Tibet' ? yurts : blackTents)(gb, p.x, top, p.y, s, R); }
+    if (MAPD.id !== 'usa' && ['desert', 'arid', 'gobi'].includes(bio) && R() < 0.5) { const p = spot(I, i, R, occ, 0.7 * s, far); if (p) oasis(gb, p.x, top, p.y, s, R, seed, bio === 'gobi' ? 'poplar' : 'palm'); }
+    if (bio === 'drylands' && MAPD.id === 'usa') { const p = spot(I, i, R, occ, 0.8 * s, far); if (p) { paddock(gb, p.x, top, p.y, s, R, seed + 3, true); windmill(gb, B, cultOf(), p.x + 0.7 * s, top, p.y, s, R, seed); } } // a cattle ranch with its windpump
     if (['emerald', 'moor', 'temperate'].includes(bio) && (MAPD.id === 'irl' || MAPD.id === 'gbr')) { for (let k = 0; k < 2; k++) { const p = spot(I, i, R, occ, 0.8 * s, far); if (p) fieldWalls(gb, p.x, top, p.y, s, R); } }
     // carts and ox teams out on the roads
     const mine = ROADS.filter(q => (Math.abs(q[0] - I.ax) < 0.01 && Math.abs(q[1] - I.ay) < 0.01));
@@ -5891,6 +6038,9 @@ const V3 = (() => {
       const tx = 2 * v * (q[2] - q[0]) + 2 * u * (q[4] - q[2]), ty = 2 * v * (q[3] - q[1]) + 2 * u * (q[5] - q[3]); occ.push({ x, y, r: 0.3 }); cart(gb, x, top, y, s, Math.atan2(-ty, tx));
     }
     if (R() < 0.6) { const p = spot(I, i, R, occ, 0.2 * s, I.sr * 1.1, I.sr * 2.2); if (p) well(gb, p.x, top, p.y, s); }
+    // the animals of the land: water buffalo in the marshes and paddies, bison on the prairie, camel strings in the deserts
+    const herd = bio === 'marsh' || (bio === 'paddy' && MAPD.id === 'chn') ? 'buffalo' : bio === 'prairie' || (bio === 'highland' && MAPD.id === 'usa') ? 'bison' : ['desert', 'gobi'].includes(bio) || (bio === 'arid' && MAPD.id !== 'usa') ? 'camel' : bio === 'plateau' && MAPD.id === 'chn' ? 'yak' : null;
+    if (herd && R() < 0.75) { const p = spot(I, i, R, occ, 0.6 * s, far); if (p) animals(gb, herd, p.x, top, p.y, s, R); }
     // the country's signature piece (a caravanserai, a spiral minaret, a stretch of the Great Wall...), sculpted only
     if (MD && MD.geo[MAPD.id + '-sign'] && R() < 0.42 + big * 0.25) { const p = spot(I, i, R, occ, 0.8 * s, far); if (p) sculpt('sign', p.x, top, p.y, s, R() * 6.28); }
     // a second shrine in the larger provinces, so the faith of the land shows across it
@@ -5925,10 +6075,24 @@ const V3 = (() => {
   function decorate(i, top) {
     const I = info[i], gb = new GB(), R = rng(I.seed + 5), d = Q.deco, s = Math.max(1.2, ms * 0.46) * (0.85 + I.tz * 0.15);
     curP = i;
-    const snowy = ['highland', 'alpine', 'plateau', 'moor'].includes(I.biome) || P[i].h;
+    const snowy = ['highland', 'alpine', 'plateau', 'moor', 'tundra'].includes(I.biome) || P[i].h;
     const ground = I.B.a;
     for (const m of I.mts) addMountain(gb, m, top, snowy && I.biome !== 'moor', I.seed + Math.round(m.x * 13 + m.y * 7), '#6f6a4c');
-    for (const m of I.hills) { gb.add(geo.ball, m.x, top - m.r * 0.62 * 0.5, m.y, m.r, m.r * 0.62 * (m.h + 0.4), m.r * 0.92, ground, R() * 6, 0, 0, 0, 0.08, I.seed); }
+    for (const m of I.hills) {
+      if (I.B.mesa) { // a flat-topped mesa in banded red rock, sheer sides over a skirt of scree
+        const rr = m.r * 0.7, hh = 0.38 + m.h * 0.9, ang = R() * 6;
+        gb.add(geo.ball, m.x, top - 0.12, m.y, rr * 1.35, 0.3, rr * 1.15, MUTE('#b88a66'), ang, 0, 0, 0, 0.05, I.seed); // the scree skirt
+        for (let k = 0; k < 3; k++) { const a = ang + k * 2.1, d = k ? rr * 0.45 : 0, px = m.x + Math.cos(a) * d, pz = m.y + Math.sin(a) * d, w = rr * (k ? 0.5 + R() * 0.2 : 0.7), h = hh * (k ? 0.75 + R() * 0.2 : 1), ry = R() * 6;
+          gb.add(geo.taper, px, top - 0.05, pz, w, h * 0.55, w * 0.85, MUTE('#a3694a'), ry, 0, 0, 0, 0.05, I.seed + k);
+          gb.add(geo.taper, px, top - 0.05 + h * 0.55, pz, w * 0.72, h * 0.45, w * 0.62, MUTE(k % 2 ? '#c08a62' : '#b57b56'), ry, 0, 0, 0, 0.05, I.seed + k + 5); }
+      } else if ((MAPD.id === 'chn' || MAPD.id === 'jpn') && ['paddy', 'subtropic', 'lush'].includes(I.biome) && R() < 0.6) { // a hill stepped into rice terraces
+        const hh = m.r * 0.62 * (m.h + 0.4), n = 5;
+        for (let k = 0; k < n; k++) { const f = 1 - k / n; gb.add(geo.cyl, m.x, top - 0.05 + hh * k / n, m.y, m.r * 0.95 * f + 0.08, hh / n + 0.02, m.r * 0.85 * f + 0.08, MUTE(k % 2 ? '#8cab5a' : '#7c9c4e'), 0, 0, 0, 0, 0.05, I.seed + k); }
+        addTree(gb, 'broad', m.x, top + hh * 0.98, m.y, 0.9, I.seed);
+      } else if (I.B.karst) { // a cluster of steep limestone towers, wooded to the top
+        for (let k = 0; k < 3; k++) { const a = R() * 6.28, d = m.r * 0.35 * k, w = m.r * (0.42 - k * 0.08); gb.add(geo.ball, m.x + Math.cos(a) * d, top - 0.1, m.y + Math.sin(a) * d, w, (1.3 + R() * 0.8 - k * 0.25) * m.r * 0.7, w * 0.9, MUTE(k % 2 ? '#5f7e44' : '#4f6e3a'), R() * 6, 0, 0, 0, 0.1, I.seed + k); }
+      } else gb.add(geo.ball, m.x, top - m.r * 0.62 * 0.5, m.y, m.r, m.r * 0.62 * (m.h + 0.4), m.r * 0.92, MUTE(ground), R() * 6, 0, 0, 0, 0.08, I.seed);
+    }
     // the countryside goes down first, so the woods leave room for it
     const occ = [], gbC = new GB(); countryside(gbC, I, i, top, rng(I.seed + 77), occ);
     // woods: a jittered grid, kept where the painted woodland is
@@ -5969,14 +6133,31 @@ const V3 = (() => {
   const SKIN = '#c89a72', WOOD = '#6e5134', BRONZE = '#a8823f';
   function house(gb, B, x, y, z, s, ry, seed, big) {
     const w = (0.42 + h2(x, z, seed) * 0.16) * s * (big ? 1.2 : 1), d = 0.34 * s * (big ? 1.15 : 1), hgt = (0.26 + h2(z, x, seed) * 0.1) * s * (big ? 1.25 : 1);
-    gb.add(geo.box, x, y, z, w, hgt, d, B.wall, ry, 0, 0, 0, 0.08, seed);
+    const hv = h2(x, z, seed + 1), wall = B.walls ? B.walls[Math.floor(h2(z, x, seed + 2) * B.walls.length)] : B.wall, roof = B.roofs ? B.roofs[Math.floor(hv * B.roofs.length)] : hv < 0.5 ? B.roof : B.roof2;
+    gb.add(geo.box, x, y, z, w, hgt, d, wall, ry, 0, 0, 0, 0.08, seed);
+    if (B.east) { // East Asian: deep eaves, a hipped tile roof and a ridge with raised ends
+      const c = Math.cos(ry), sn = Math.sin(ry);
+      if (B.east === 'jpn') gb.add(geo.box, x, y, z, w * 1.01, hgt * 0.42, d * 1.01, B.trim, ry); // dark timber below the plaster
+      else gb.add(geo.box, x + sn * d * 0.505, y, z + c * d * 0.505, w * 0.2, hgt * 0.7, 0.01 * s, B.trim, ry); // a red door
+      gb.add(geo.box, x, y + hgt, z, w * 1.32, 0.03 * s, d * 1.42, roof, ry);
+      gb.add(geo.pyr, x, y + hgt + 0.02 * s, z, w * 0.84, d * 0.62, d * 0.9, roof, ry, 0, 0, 0, 0.08, seed);
+      const ry2 = y + hgt + 0.02 * s + d * 0.5;
+      gb.add(geo.box, x, ry2 - 0.03 * s, z, w * 0.5, 0.05 * s, 0.035 * s, roof, ry);
+      if (B.east === 'chn') for (const q of [-1, 1]) gb.add(geo.cone, x + c * q * w * 0.27, ry2 - 0.02 * s, z - sn * q * w * 0.27, 0.025 * s, 0.07 * s, 0.025 * s, roof, ry, 0, 0, -q * 0.5);
+      return;
+    }
     if (B.flat) { gb.add(geo.box, x, y + hgt, z, w * 1.04, 0.05 * s, d * 1.04, B.roof, ry); }
-    else { gb.add(geo.wedge, x, y + hgt, z, w * 1.12, d * 0.9, d * 1.08, h2(x, z, seed + 1) < 0.5 ? B.roof : B.roof2, ry + Math.PI / 2, 0, 0, 0, 0.1, seed); }
+    else { gb.add(geo.wedge, x, y + hgt, z, w * 1.12, d * 0.9, d * 1.08, roof, ry + Math.PI / 2, 0, 0, 0, 0.1, seed); }
   }
   function towerTop(gb, B, x, y, z, r, s) {
     if (B.top === 'cone') gb.add(geo.cone8, x, y, z, r * 1.25, r * 2.0, r * 1.25, B.roof);
     else if (B.top === 'pagoda') { gb.add(geo.pyr, x, y, z, r * 1.9, r * 0.7, r * 1.9, B.roof); gb.add(geo.box, x, y + r * 0.5, z, r * 0.9, r * 0.5, r * 0.9, B.tower); gb.add(geo.pyr, x, y + r * 0.95, z, r * 1.4, r * 0.7, r * 1.4, B.roof); }
     else if (B.top === 'flat') gb.add(geo.cyl, x, y, z, r * 1.08, r * 0.2, r * 1.08, B.stone);
+    else if (B.top === 'chhatri') { // a little open kiosk under a white dome, as on a Mughal fort
+      gb.add(geo.cyl, x, y, z, r * 1.08, r * 0.14, r * 1.08, B.stone);
+      for (let k = 0; k < 4; k++) { const a = k / 4 * Math.PI * 2 + 0.785; gb.add(geo.cyl6, x + Math.cos(a) * r * 0.6, y + r * 0.14, z + Math.sin(a) * r * 0.6, r * 0.1, r * 0.55, r * 0.1, '#e9e2d0'); }
+      gb.add(geo.cyl, x, y + r * 0.69, z, r * 0.85, r * 0.1, r * 0.85, '#e9e2d0'); gb.add(geo.dome, x, y + r * 0.79, z, r * 0.66, r * 0.72, r * 0.66, '#f1ece0'); gb.add(geo.cone, x, y + r * 1.45, z, r * 0.12, r * 0.4, r * 0.12, '#d4b15a');
+    }
     else for (let k = 0; k < 4; k++) { const a = k / 4 * Math.PI * 2; gb.add(geo.box, x + Math.cos(a) * r * 0.72, y, z + Math.sin(a) * r * 0.72, r * 0.42, r * 0.38, r * 0.42, B.tower, a); }
   }
   function landmark(gb, style, B, x, y, z, s) {
@@ -5984,6 +6165,18 @@ const V3 = (() => {
       gb.add(geo.box, x, y, z, 0.72 * s, 0.28 * s, 0.6 * s, '#e7dcc4'); gb.add(geo.cyl, x, y + 0.28 * s, z, 0.24 * s, 0.1 * s, 0.24 * s, '#ddd1b6');
       gb.add(geo.dome, x, y + 0.38 * s, z, 0.25 * s, 0.24 * s, 0.25 * s, '#8b939a'); gb.add(geo.cone, x, y + 0.6 * s, z, 0.025 * s, 0.12 * s, 0.025 * s, '#d4b15a');
       for (const k of [-1, 1]) { gb.add(geo.cyl, x + k * 0.42 * s, y, z - 0.22 * s, 0.035 * s, 0.82 * s, 0.035 * s, '#eee5d2'); gb.add(geo.cone8, x + k * 0.42 * s, y + 0.82 * s, z - 0.22 * s, 0.045 * s, 0.17 * s, 0.045 * s, '#8b939a'); }
+    } else if (style === 'hall') { // a palace hall: a white marble terrace, red columns and walls, a double roof of yellow glazed tile
+      gb.add(geo.box, x, y, z, 0.86 * s, 0.1 * s, 0.6 * s, '#e6e1d6'); gb.add(geo.box, x, y + 0.1 * s, z, 0.74 * s, 0.05 * s, 0.5 * s, '#efebe2');
+      gb.add(geo.box, x, y + 0.15 * s, z, 0.6 * s, 0.24 * s, 0.36 * s, '#9b3b2b');
+      for (let k = -3; k <= 3; k++) gb.add(geo.cyl6, x + k * 0.095 * s, y + 0.15 * s, z + 0.2 * s, 0.014 * s, 0.24 * s, 0.014 * s, '#8a2f22');
+      gb.add(geo.box, x, y + 0.39 * s, z, 0.84 * s, 0.03 * s, 0.56 * s, '#c9a13a'); gb.add(geo.pyr, x, y + 0.41 * s, z, 0.5 * s, 0.14 * s, 0.33 * s, '#c9a13a');
+      gb.add(geo.box, x, y + 0.5 * s, z, 0.42 * s, 0.1 * s, 0.22 * s, '#9b3b2b'); gb.add(geo.box, x, y + 0.6 * s, z, 0.62 * s, 0.025 * s, 0.38 * s, '#c9a13a'); gb.add(geo.pyr, x, y + 0.62 * s, z, 0.36 * s, 0.16 * s, 0.22 * s, '#c9a13a');
+      gb.add(geo.box, x, y + 0.74 * s, z, 0.34 * s, 0.035 * s, 0.03 * s, '#b48c2c');
+    } else if (style === 'mughal') { // a Mughal mosque: red sandstone, three white onion domes, minarets with kiosks
+      gb.add(geo.box, x, y, z, 0.86 * s, 0.06 * s, 0.6 * s, '#b5714f'); gb.add(geo.box, x, y + 0.06 * s, z - 0.06 * s, 0.62 * s, 0.26 * s, 0.26 * s, '#b9704f');
+      gb.add(geo.box, x, y + 0.06 * s, z + 0.075 * s, 0.16 * s, 0.32 * s, 0.02 * s, '#e9e2d0');
+      for (const [dx, k] of [[-0.2, 0.7], [0, 1], [0.2, 0.7]]) { const r = 0.1 * s * k; gb.add(geo.cyl, x + dx * s, y + 0.32 * s, z - 0.06 * s, r * 0.9, 0.04 * s, r * 0.9, '#e9e2d0'); gb.add(geo.ball, x + dx * s, y + 0.36 * s + r * 0.7, z - 0.06 * s, r * 1.1, r * 1.05, r * 1.1, '#f1ece0'); gb.add(geo.cone, x + dx * s, y + 0.36 * s + r * 1.6, z - 0.06 * s, r * 0.25, r * 0.9, r * 0.25, '#d4b15a'); }
+      for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const mx = x + dx * 0.4 * s, mz = z + dz * 0.27 * s; gb.add(geo.taper, mx, y, mz, 0.04 * s, 0.6 * s, 0.04 * s, '#b9704f'); towerTop(gb, { stone: '#b5714f' , top: 'chhatri' }, mx, y + 0.6 * s, mz, 0.045 * s, s); }
     } else if (style === 'pagoda') {
       for (let k = 0; k < 3; k++) { const w = (0.42 - k * 0.09) * s, yy = y + k * 0.27 * s; gb.add(geo.box, x, yy, z, w, 0.17 * s, w, '#9b3b2b'); gb.add(geo.pyr, x, yy + 0.16 * s, z, w * 1.05, 0.12 * s, w * 1.05, '#3e434b'); }
       gb.add(geo.cyl, x, y + 0.95 * s, z, 0.012 * s, 0.16 * s, 0.012 * s, '#d4b15a');
@@ -6068,9 +6261,12 @@ const V3 = (() => {
       const x = 2 + R() * (W - 4), z = 2 + R() * (H - 4), rad = 2.5 + R() * 5;
       let good = true; for (let a = 0; a < 16 && good; a++) { const t = a / 16 * Math.PI * 2; good = seaOK(x + Math.cos(t) * rad, z + Math.sin(t) * rad); }
       if (!good || ships.some(o => Math.hypot(o.cx - x, o.cz - z) < 8)) continue;
-      const gb = new GB(), hull = R() < 0.5 ? '#6b4a2e' : '#5a3f28', sail = R() < 0.3 ? '#a8322a' : '#efe4c9';
+      const id = MAPD.id, junk = id === 'chn' || id === 'jpn', dhow = id === 'irq' || id === 'pak';
+      const gb = new GB(), hull = R() < 0.5 ? '#6b4a2e' : '#5a3f28', sail = junk ? (R() < 0.5 ? '#9a5232' : '#b07a4a') : dhow ? '#e9dcc0' : R() < 0.3 ? '#a8322a' : '#efe4c9';
       gb.add(geo.box, 0, -0.05 * s, 0, 0.6 * s, 0.12 * s, 0.18 * s, hull); gb.add(geo.wedge, 0.36 * s, -0.05 * s, 0, 0.18 * s, 0.24 * s, 0.12 * s, hull, Math.PI / 2, 0, 0, Math.PI);
-      gb.add(geo.cyl6, 0, 0.05 * s, 0, 0.012 * s, 0.55 * s, 0.012 * s, '#4a3a2a'); gb.add(geo.sail, 0.0, 0.35 * s, 0, 0.02, 0.36 * s, 0.4 * s, sail, Math.PI / 2, 0.5);
+      gb.add(geo.cyl6, 0, 0.05 * s, 0, 0.012 * s, 0.55 * s, 0.012 * s, '#4a3a2a');
+      if (dhow) { gb.add(geo.wedge, 0.02 * s, 0.12 * s, 0, 0.62 * s, 0.5 * s, 0.01 * s, sail, 0, 0.5, 0, -0.35); } // a lateen sail on a dhow
+      else { gb.add(geo.sail, 0.0, 0.35 * s, 0, 0.02, 0.36 * s, 0.4 * s, sail, Math.PI / 2, 0.5); if (junk) for (let k = 0; k < 4; k++) gb.add(geo.box, 0, 0.17 * s + k * 0.1 * s, 0, 0.025 * s, 0.008 * s, 0.42 * s, '#3a2a1e'); } // a junk's battened sail
       const m = new T.Mesh(gb.build(), MAT.dyn); m.castShadow = true; root.add(m);
       ships.push({ m, cx: x, cz: z, r: rad, a: R() * 6.28, w: (0.03 + R() * 0.04) * (R() < 0.5 ? -1 : 1) });
     }

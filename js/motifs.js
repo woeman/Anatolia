@@ -77,6 +77,42 @@ const MOTIFS = {
   },
 };
 
+// ---------- skylines: a light silhouette of each country's land and landmarks along the foot of the panels ----------
+// Drawn on a 240 x 48 strip, filled in pale gold; the stylesheet shows them very faintly so text always reads first.
+const SKY = (() => {
+  const G = 48, f = (d, o = 1) => motifFill(d, o), n = v => v.toFixed(1);
+  const hills = (pts, o = 0.45) => f('M0 ' + G + ' ' + pts.map(([x, y]) => `L${x} ${y}`).join(' ') + ` L240 ${G} Z`, o);
+  const smooth = (pts, o = 0.45) => { let d = `M0 ${G} L${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` Q${n((x0 + x1) / 2)} ${n(Math.min(y0, y1) - 3)} ${x1} ${y1}`; } return f(d + ` L240 ${G} Z`, o); };
+  const rect = (x, y, w, h) => `M${n(x)} ${n(y)} h${n(w)} v${n(h)} h${n(-w)} Z`;
+  const dome = (cx, y, r) => `M${n(cx - r)} ${n(y)} A${n(r)} ${n(r)} 0 0 1 ${n(cx + r)} ${n(y)} Z`;
+  const onion = (cx, y, r) => `M${n(cx - r)} ${n(y)} C${n(cx - r * 1.3)} ${n(y - r * 1.1)} ${n(cx - r * 0.2)} ${n(y - r * 1.4)} ${n(cx)} ${n(y - r * 2)} C${n(cx + r * 0.2)} ${n(y - r * 1.4)} ${n(cx + r * 1.3)} ${n(y - r * 1.1)} ${n(cx + r)} ${n(y)} Z`;
+  const minaret = (x, h, w = 2.2) => rect(x - w / 2, G - h, w, h) + `M${n(x - w / 2 - 0.4)} ${n(G - h)} L${n(x)} ${n(G - h - w * 3.2)} L${n(x + w / 2 + 0.4)} ${n(G - h)} Z` + rect(x - w * 0.9, G - h * 0.72, w * 1.8, 1);
+  const tier = (cx, y, w, h, flare = 3) => `M${n(cx - w / 2 - flare)} ${n(y)} Q${n(cx - w / 2)} ${n(y - 1)} ${n(cx - w * 0.3)} ${n(y - h)} H${n(cx + w * 0.3)} Q${n(cx + w / 2)} ${n(y - 1)} ${n(cx + w / 2 + flare)} ${n(y)} Z`;
+  const pagoda = (cx, k, w, step = 7) => { let d = ''; for (let i = 0; i < k; i++) { const y = G - 3 - i * step, ww = w * (1 - i * 0.12); d += rect(cx - ww * 0.32, y - 0.5, ww * 0.64, step * 0.6) + tier(cx, y - step * 0.45, ww, step * 0.5); } return d + rect(cx - 0.5, G - 3 - k * step - 6, 1, 8); };
+  const palm = (x, h) => `M${n(x)} ${G} Q${n(x + 2)} ${n(G - h / 2)} ${n(x + 1)} ${n(G - h)} l0.8 0 Q${n(x + 3)} ${n(G - h / 2)} ${n(x + 1.6)} ${G} Z` + [[-9, 3], [-6, -2], [0, -4], [6, -2], [9, 3]].map(([dx, dy]) => `M${n(x + 1)} ${n(G - h)} Q${n(x + 1 + dx * 0.6)} ${n(G - h + dy - 3)} ${n(x + 1 + dx)} ${n(G - h + dy + 2)} Q${n(x + 1 + dx * 0.5)} ${n(G - h + dy - 1)} ${n(x + 1)} ${n(G - h + 0.6)} Z`).join('');
+  const cypress = (x, h) => `M${n(x)} ${G} C${n(x - 2.6)} ${n(G - h * 0.5)} ${n(x - 1)} ${n(G - h * 0.9)} ${n(x)} ${n(G - h)} C${n(x + 1)} ${n(G - h * 0.9)} ${n(x + 2.6)} ${n(G - h * 0.5)} ${n(x)} ${G} Z`;
+  const pine = (x, h) => `M${n(x)} ${n(G - h)} L${n(x - h * 0.28)} ${n(G - h * 0.35)} H${n(x - 0.6)} V${G} H${n(x + 0.6)} V${n(G - h * 0.35)} H${n(x + h * 0.28)} Z`;
+  const house = (x, w, h, roof = 6) => rect(x, G - h, w, h) + `M${n(x - 1)} ${n(G - h)} L${n(x + w / 2)} ${n(G - h - roof)} L${n(x + w + 1)} ${n(G - h)} Z`;
+  return {
+    // Istanbul's skyline over the Bosphorus hills: a great domed mosque, cypresses and red-roofed houses
+    tur: hills([[0, 38], [40, 34], [90, 37], [150, 33], [200, 36], [240, 34]], 0.3) + f(rect(80, 36, 70, 12) + dome(115, 36, 17) + dome(94, 38, 6) + dome(136, 38, 6) + minaret(76, 34) + minaret(154, 34) + minaret(86, 28) + minaret(144, 28) + rect(114.5, 13, 1, 6), 0.8) + f(cypress(30, 20) + cypress(37, 15) + cypress(190, 18) + house(200, 12, 8) + house(214, 10, 6) + house(40, 11, 7), 0.6),
+    // Mesopotamia: date palms on the river bank, a ziggurat and a spiral minaret
+    irq: f(`M0 ${G} L0 44 H240 V${G} Z`, 0.35) + f(rect(70, 40, 50, 8) + rect(78, 33, 34, 7) + rect(86, 27, 18, 6) + rect(93, 23, 4, 4) + `M150 ${G} L156 18 H160 L166 ${G} Z` + rect(155, 14, 6, 4), 0.75) + f(palm(20, 24) + palm(36, 30) + palm(50, 20) + palm(185, 28) + palm(200, 22) + palm(222, 26), 0.6) + f(rect(120, 41, 18, 7) + rect(170, 40, 12, 8) + dome(176, 40, 4), 0.55),
+    // China: limestone peaks, a pagoda, the Great Wall climbing a ridge and a palace roof
+    chn: smooth([[0, 30], [14, 14], [26, 30], [36, 20], [48, 34], [70, 26], [100, 36], [160, 26], [200, 32], [220, 18], [240, 30]], 0.3) + f(pagoda(40, 6, 18, 6), 0.75) + f(`M120 ${G} L120 34 L135 30 L150 25 L165 22 L180 26 V${G} Z` + rect(146, 18, 7, 7) + rect(168, 16, 6, 7), 0.6) + f(rect(186, 38, 34, 10) + tier(203, 38, 40, 6, 5) + rect(192, 30, 22, 2) + tier(203, 30, 26, 5, 4), 0.75),
+    // Japan: Fuji under snow, a five-storey pagoda, a torii and windswept pines
+    jpn: f(`M60 ${G} L112 10 Q120 6 128 10 L190 ${G} Z`, 0.3) + f(`M106 17 L112 10 Q120 6 128 10 L134 17 L128 15 L124 19 L120 15 L116 19 L112 15 Z`, 0.6) + f(pagoda(36, 5, 16, 7.5), 0.8) + f(rect(196, 30, 2.4, 18) + rect(214, 30, 2.4, 18) + `M190 27 Q207 29 224 27 L223 30 H191 Z` + rect(193, 33, 28, 1.6), 0.8) + f(pine(150, 18) + pine(158, 13) + pine(70, 12), 0.55),
+    // Ireland: green hills, a monastic round tower, a high cross and a thatched cottage
+    irl: smooth([[0, 34], [40, 26], [80, 34], [130, 28], [180, 36], [240, 26]], 0.32) + f(rect(48, 14, 6, 34) + `M47 14 L51 7 L55 14 Z` + rect(62, 30, 14, 18) + `M60 30 L69 24 L78 30 Z`, 0.75) + f(rect(98, 26, 2.4, 22) + rect(93, 31, 12, 2.4), 0.7) + `<circle cx="99.2" cy="32.2" r="4.2" fill="none" stroke="${MOTIF_GOLD}" stroke-opacity=".7" stroke-width="1.4"/>` + f(rect(170, 36, 26, 12) + `M167 37 Q170 28 183 27 Q196 28 199 37 Z` + rect(188, 30, 3, 5), 0.7),
+    // Britain: rolling downs, a parish church spire, a castle keep and the trilithons of a stone circle
+    gbr: smooth([[0, 36], [50, 30], [110, 36], [160, 31], [240, 35]], 0.3) + f(rect(40, 30, 22, 18) + `M39 30 L51 24 L63 30 Z` + rect(62, 22, 8, 26) + `M61.5 22 L66 6 L70.5 22 Z`, 0.75) + f(rect(120, 22, 26, 26) + [0, 1, 2, 3, 4].map(k => rect(120 + k * 5.6, 19, 3, 3)).join('') + rect(112, 32, 8, 16) + rect(146, 32, 8, 16), 0.7) + f(rect(186, 34, 4, 14) + rect(196, 34, 4, 14) + rect(185, 31.5, 16, 3) + rect(206, 35, 4, 13) + rect(216, 35, 4, 13) + rect(205, 32.5, 16, 3), 0.65),
+    // Pakistan: the Karakoram behind, a three-domed Mughal mosque with minarets and a garden
+    pak: hills([[0, 34], [20, 16], [34, 28], [52, 10], [70, 30], [100, 36], [240, 36]], 0.28) + f(`M45 16 L52 10 L58 17 L53 15 Z`, 0.5) + f(rect(120, 34, 60, 14) + onion(150, 34, 8) + onion(132, 36, 5) + onion(168, 36, 5) + rect(145, 38, 10, 10) + minaret(114, 40, 3) + minaret(186, 40, 3), 0.8) + f(cypress(90, 14) + cypress(98, 11) + cypress(204, 14) + cypress(212, 11), 0.55),
+    // America: desert mesas, a capitol dome, a red barn and silo, and pines
+    usa: f(`M0 ${G} V36 H14 L18 26 H46 L50 36 H70 V${G} Z` + `M180 ${G} V34 L184 28 H206 L210 34 H240 V${G} Z`, 0.35) + f(rect(90, 36, 60, 12) + rect(108, 30, 24, 6) + dome(120, 30, 11) + rect(119.5, 12, 1, 8) + [0, 1, 2, 3, 4, 5, 6].map(k => rect(93 + k * 8, 37, 1.4, 11)).join(''), 0.8) + f(rect(160, 36, 14, 12) + `M158 37 L162 31 L167 29 L172 31 L176 37 Z` + rect(177, 26, 6, 22) + dome(180, 26, 3), 0.65) + f(pine(76, 16) + pine(83, 12) + pine(222, 15), 0.55),
+  };
+})();
+
 const svgURL = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>`)}")`;
 // set the campaign's pieces as CSS variables; the stylesheet decides where they show
 function applyMotifs(id) {
@@ -91,5 +127,7 @@ function applyMotifs(id) {
   // the corner is drawn for the top left; the other three are mirror images
   const c = (sx, sy) => svgURL(64, 64, `<g transform="translate(${sx < 0 ? 64 : 0} ${sy < 0 ? 64 : 0}) scale(${sx} ${sy})">${m.corner}</g>`);
   R.setProperty('--m-tl', c(1, 1)); R.setProperty('--m-tr', c(-1, 1)); R.setProperty('--m-bl', c(1, -1)); R.setProperty('--m-br', c(-1, -1));
+  // the country's skyline, for the foot of the panels
+  if (SKY[id]) R.setProperty('--m-sky', svgURL(240, 48, `<g opacity=".2">${SKY[id]}</g>`)); else R.removeProperty('--m-sky');
   document.documentElement.dataset.motif = id;
 }
