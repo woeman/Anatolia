@@ -3,5 +3,11 @@
  "alt": "A Babylonian king and court before the blue Ishtar Gate, with a ziggurat behind.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irq0.png",
- "focus": "54% 29%"
+ "focus": "54% 29%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Babylonians: a striding lion in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

@@ -3,5 +3,11 @@
  "alt": "An Artuqid ruler on the black basalt walls of Diyarbakır above the Tigris bridge.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "tur4.png",
- "focus": "55% 21%"
+ "focus": "55% 21%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Artuqids: an arched stone bridge in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

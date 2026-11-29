@@ -3,5 +3,11 @@
  "alt": "Priests and people of Uruk before the White Temple in the reed marshes.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irq6.png",
- "focus": "55% 49%"
+ "focus": "55% 49%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Uruk: a cuneiform tablet in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

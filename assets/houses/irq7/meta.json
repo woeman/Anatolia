@@ -3,5 +3,11 @@
  "alt": "A Baban prince with mounted warriors above Sulaymaniyah and the Zagros mountains.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irq7.png",
- "focus": "39% 29%"
+ "focus": "39% 29%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Babans: a mountain range under a sun in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

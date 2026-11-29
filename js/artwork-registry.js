@@ -2279,7 +2279,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn0.png",
   "focus": "47% 20%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Qin: a winding fortified wall with a watchtower in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/chn0/crest-384.webp",
+    "srcset": "assets/houses/chn0/crest-192.webp 192w, assets/houses/chn0/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/chn0/scene-1920.webp",
     "srcset": "assets/houses/chn0/scene-1024.webp 1024w, assets/houses/chn0/scene-1920.webp 1920w"
@@ -2293,7 +2303,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn1.png",
   "focus": "53% 40%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Southern Song: a mariner's compass rose in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/chn1/crest-384.webp",
+    "srcset": "assets/houses/chn1/crest-192.webp 192w, assets/houses/chn1/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/chn1/scene-1920.webp",
     "srcset": "assets/houses/chn1/scene-1024.webp 1024w, assets/houses/chn1/scene-1920.webp 1920w"
@@ -2307,7 +2327,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn2.png",
   "focus": "54% 30%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Shu Han: a peach on a branch in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/chn2/crest-384.webp",
+    "srcset": "assets/houses/chn2/crest-192.webp 192w, assets/houses/chn2/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/chn2/scene-1920.webp",
     "srcset": "assets/houses/chn2/scene-1024.webp 1024w, assets/houses/chn2/scene-1920.webp 1920w"
@@ -2321,7 +2351,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn3.png",
   "focus": "41% 16%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Tibetan Empire: snow mountains in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/chn3/crest-384.webp",
+    "srcset": "assets/houses/chn3/crest-192.webp 192w, assets/houses/chn3/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/chn3/scene-1920.webp",
     "srcset": "assets/houses/chn3/scene-1024.webp 1024w, assets/houses/chn3/scene-1920.webp 1920w"
@@ -2335,7 +2375,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn4.png",
   "focus": "53% 35%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Nanyue: a bronze drum in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/chn4/crest-384.webp",
+    "srcset": "assets/houses/chn4/crest-192.webp 192w, assets/houses/chn4/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/chn4/scene-1920.webp",
     "srcset": "assets/houses/chn4/scene-1024.webp 1024w, assets/houses/chn4/scene-1920.webp 1920w"
@@ -2349,7 +2399,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn5.png",
   "focus": "45% 10%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Later Jin: a bow and arrow in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/chn5/crest-384.webp",
+    "srcset": "assets/houses/chn5/crest-192.webp 192w, assets/houses/chn5/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/chn5/scene-1920.webp",
     "srcset": "assets/houses/chn5/scene-1024.webp 1024w, assets/houses/chn5/scene-1920.webp 1920w"
@@ -2363,7 +2423,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn6.png",
   "focus": "46% 17%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Shang: an oracle bone in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/chn6/crest-384.webp",
+    "srcset": "assets/houses/chn6/crest-192.webp 192w, assets/houses/chn6/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/chn6/scene-1920.webp",
     "srcset": "assets/houses/chn6/scene-1024.webp 1024w, assets/houses/chn6/scene-1920.webp 1920w"
@@ -2377,7 +2447,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn7.png",
   "focus": "50% 35%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Yuan: a felt yurt in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/chn7/crest-384.webp",
+    "srcset": "assets/houses/chn7/crest-192.webp 192w, assets/houses/chn7/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/chn7/scene-1920.webp",
     "srcset": "assets/houses/chn7/scene-1024.webp 1024w, assets/houses/chn7/scene-1920.webp 1920w"
@@ -2615,7 +2695,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq0.png",
   "focus": "54% 29%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Babylonians: a striding lion in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irq0/crest-384.webp",
+    "srcset": "assets/houses/irq0/crest-192.webp 192w, assets/houses/irq0/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irq0/scene-1920.webp",
     "srcset": "assets/houses/irq0/scene-1024.webp 1024w, assets/houses/irq0/scene-1920.webp 1920w"
@@ -2629,7 +2719,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq1.png",
   "focus": "48% 37%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Assyrians: a winged human-headed bull in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irq1/crest-384.webp",
+    "srcset": "assets/houses/irq1/crest-192.webp 192w, assets/houses/irq1/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irq1/scene-1920.webp",
     "srcset": "assets/houses/irq1/scene-1024.webp 1024w, assets/houses/irq1/scene-1920.webp 1920w"
@@ -2643,7 +2743,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq2.png",
   "focus": "45% 35%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Sumerians of Ur: a stepped ziggurat in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irq2/crest-384.webp",
+    "srcset": "assets/houses/irq2/crest-192.webp 192w, assets/houses/irq2/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irq2/scene-1920.webp",
     "srcset": "assets/houses/irq2/scene-1024.webp 1024w, assets/houses/irq2/scene-1920.webp 1920w"
@@ -2657,7 +2767,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq3.png",
   "focus": "50% 44%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Abbasids: the round city of Baghdad in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irq3/crest-384.webp",
+    "srcset": "assets/houses/irq3/crest-192.webp 192w, assets/houses/irq3/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irq3/scene-1920.webp",
     "srcset": "assets/houses/irq3/scene-1024.webp 1024w, assets/houses/irq3/scene-1920.webp 1920w"
@@ -2671,7 +2791,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq4.png",
   "focus": "42% 17%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Adiabene: a citadel mound with a temple in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irq4/crest-384.webp",
+    "srcset": "assets/houses/irq4/crest-192.webp 192w, assets/houses/irq4/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irq4/scene-1920.webp",
     "srcset": "assets/houses/irq4/scene-1024.webp 1024w, assets/houses/irq4/scene-1920.webp 1920w"
@@ -2685,7 +2815,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq5.png",
   "focus": "53% 32%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Characene: a trading ship on waves in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irq5/crest-384.webp",
+    "srcset": "assets/houses/irq5/crest-192.webp 192w, assets/houses/irq5/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irq5/scene-1920.webp",
     "srcset": "assets/houses/irq5/scene-1024.webp 1024w, assets/houses/irq5/scene-1920.webp 1920w"
@@ -2699,7 +2839,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq6.png",
   "focus": "55% 49%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Uruk: a cuneiform tablet in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irq6/crest-384.webp",
+    "srcset": "assets/houses/irq6/crest-192.webp 192w, assets/houses/irq6/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irq6/scene-1920.webp",
     "srcset": "assets/houses/irq6/scene-1024.webp 1024w, assets/houses/irq6/scene-1920.webp 1920w"
@@ -2713,7 +2863,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq7.png",
   "focus": "39% 29%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Babans: a mountain range under a sun in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irq7/crest-384.webp",
+    "srcset": "assets/houses/irq7/crest-192.webp 192w, assets/houses/irq7/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irq7/scene-1920.webp",
     "srcset": "assets/houses/irq7/scene-1024.webp 1024w, assets/houses/irq7/scene-1920.webp 1920w"
@@ -2755,7 +2915,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn2.png",
   "focus": "48% 35%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Uesugi: a coiling dragon in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/jpn2/crest-384.webp",
+    "srcset": "assets/houses/jpn2/crest-192.webp 192w, assets/houses/jpn2/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/jpn2/scene-1920.webp",
     "srcset": "assets/houses/jpn2/scene-1024.webp 1024w, assets/houses/jpn2/scene-1920.webp 1920w"
@@ -2769,7 +2939,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn3.png",
   "focus": "42% 32%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Mōri: a bar over three circles in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/jpn3/crest-384.webp",
+    "srcset": "assets/houses/jpn3/crest-192.webp 192w, assets/houses/jpn3/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/jpn3/scene-1920.webp",
     "srcset": "assets/houses/jpn3/scene-1024.webp 1024w, assets/houses/jpn3/scene-1920.webp 1920w"
@@ -2783,7 +2963,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn4.png",
   "focus": "36% 25%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Shimazu: a cross in a ring in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/jpn4/crest-384.webp",
+    "srcset": "assets/houses/jpn4/crest-192.webp 192w, assets/houses/jpn4/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/jpn4/scene-1920.webp",
     "srcset": "assets/houses/jpn4/scene-1024.webp 1024w, assets/houses/jpn4/scene-1920.webp 1920w"
@@ -2797,7 +2987,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn5.png",
   "focus": "55% 27%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Date: a crescent moon in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/jpn5/crest-384.webp",
+    "srcset": "assets/houses/jpn5/crest-192.webp 192w, assets/houses/jpn5/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/jpn5/scene-1920.webp",
     "srcset": "assets/houses/jpn5/scene-1024.webp 1024w, assets/houses/jpn5/scene-1920.webp 1920w"
@@ -2811,7 +3011,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn6.png",
   "focus": "34% 24%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Takeda: four diamonds in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/jpn6/crest-384.webp",
+    "srcset": "assets/houses/jpn6/crest-192.webp 192w, assets/houses/jpn6/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/jpn6/scene-1920.webp",
     "srcset": "assets/houses/jpn6/scene-1024.webp 1024w, assets/houses/jpn6/scene-1920.webp 1920w"
@@ -2825,7 +3035,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn7.png",
   "focus": "53% 24%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Chōsokabe: a wood-sorrel leaf in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/jpn7/crest-384.webp",
+    "srcset": "assets/houses/jpn7/crest-192.webp 192w, assets/houses/jpn7/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/jpn7/scene-1920.webp",
     "srcset": "assets/houses/jpn7/scene-1024.webp 1024w, assets/houses/jpn7/scene-1920.webp 1920w"
@@ -2979,7 +3199,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur2.png",
   "focus": "46% 38%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Seljuks of Rûm: an eight-pointed star in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/tur2/crest-384.webp",
+    "srcset": "assets/houses/tur2/crest-192.webp 192w, assets/houses/tur2/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/tur2/scene-1920.webp",
     "srcset": "assets/houses/tur2/scene-1024.webp 1024w, assets/houses/tur2/scene-1920.webp 1920w"
@@ -2993,7 +3223,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur3.png",
   "focus": "46% 30%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Trebizond: a single-headed eagle in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/tur3/crest-384.webp",
+    "srcset": "assets/houses/tur3/crest-192.webp 192w, assets/houses/tur3/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/tur3/scene-1920.webp",
     "srcset": "assets/houses/tur3/scene-1024.webp 1024w, assets/houses/tur3/scene-1920.webp 1920w"
@@ -3007,7 +3247,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur4.png",
   "focus": "55% 21%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Artuqids: an arched stone bridge in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/tur4/crest-384.webp",
+    "srcset": "assets/houses/tur4/crest-192.webp 192w, assets/houses/tur4/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/tur4/scene-1920.webp",
     "srcset": "assets/houses/tur4/scene-1024.webp 1024w, assets/houses/tur4/scene-1920.webp 1920w"
@@ -3021,7 +3271,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur5.png",
   "focus": "51% 27%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Aydınids: a galley on waves in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/tur5/crest-384.webp",
+    "srcset": "assets/houses/tur5/crest-192.webp 192w, assets/houses/tur5/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/tur5/scene-1920.webp",
     "srcset": "assets/houses/tur5/scene-1024.webp 1024w, assets/houses/tur5/scene-1920.webp 1920w"
@@ -3035,7 +3295,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur6.png",
   "focus": "54% 40%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Hittites: a rayed sun disc in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/tur6/crest-384.webp",
+    "srcset": "assets/houses/tur6/crest-192.webp 192w, assets/houses/tur6/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/tur6/scene-1920.webp",
     "srcset": "assets/houses/tur6/scene-1024.webp 1024w, assets/houses/tur6/scene-1920.webp 1920w"
@@ -3049,7 +3319,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur7.png",
   "focus": "35% 22%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Urartu: a rampant lion in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/tur7/crest-384.webp",
+    "srcset": "assets/houses/tur7/crest-192.webp 192w, assets/houses/tur7/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/tur7/scene-1920.webp",
     "srcset": "assets/houses/tur7/scene-1024.webp 1024w, assets/houses/tur7/scene-1920.webp 1920w"

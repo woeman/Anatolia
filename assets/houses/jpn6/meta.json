@@ -3,5 +3,11 @@
  "alt": "A Takeda general in red armour with his cavalry beneath red banners.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "jpn6.png",
- "focus": "34% 24%"
+ "focus": "34% 24%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Takeda: four diamonds in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

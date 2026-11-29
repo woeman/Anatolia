@@ -546,3 +546,6 @@ html[data-campaign] .drawer, html[data-campaign] .inspector { scrollbar-color: v
 /* the house crests: a soft glow behind, so the gold stands off the lacquer */
 .crest { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)) drop-shadow(0 0 6px rgba(var(--kg), .18)); overflow: visible }
 #crestSlot { display: flex; align-items: center; margin: -4px 0 -6px }
+/* a painted coat of arms in place of the drawn one */
+.crest.painted { display: inline-block; flex: none; line-height: 0 } .crest.painted > img { width: 100%; height: 100%; object-fit: contain; display: block }
+.crest.painted > svg { width: 100%; height: 100% }

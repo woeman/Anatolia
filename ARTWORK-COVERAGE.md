@@ -212,28 +212,28 @@ Folder: `assets/houses/<id>/`. Images: `scene` (1920×1080 (16:9), plus scene-10
 | --- | --- | --- | --- | --- |
 | `tur0` | Ottomans <br><small>Turkey, capital Bursa</small> | tur | final | scene |
 | `tur1` | Byzantines <br><small>Turkey, capital İstanbul</small> | tur | final | scene |
-| `tur2` | Seljuks of Rûm <br><small>Turkey, capital Konya</small> | tur | final | scene |
-| `tur3` | Trebizond <br><small>Turkey, capital Trabzon</small> | tur | final | scene |
-| `tur4` | Artuqids <br><small>Turkey, capital Diyarbakır</small> | tur | final | scene |
-| `tur5` | Aydınids <br><small>Turkey, capital İzmir</small> | tur | final | scene |
-| `tur6` | Hittites <br><small>Turkey, capital Çorum</small> | tur | final | scene |
-| `tur7` | Urartu <br><small>Turkey, capital Van</small> | tur | final | scene |
-| `irq0` | Babylonians <br><small>Iraq, capital Babil</small> | irq | final | scene |
-| `irq1` | Assyrians <br><small>Iraq, capital Nineveh</small> | irq | final | scene |
-| `irq2` | Sumerians of Ur <br><small>Iraq, capital Dhi Qar</small> | irq | final | scene |
-| `irq3` | Abbasids <br><small>Iraq, capital Baghdad</small> | irq | final | scene |
-| `irq4` | Adiabene <br><small>Iraq, capital Erbil</small> | irq | final | scene |
-| `irq5` | Characene <br><small>Iraq, capital Basra</small> | irq | final | scene |
-| `irq6` | Uruk <br><small>Iraq, capital Muthanna</small> | irq | final | scene |
-| `irq7` | Babans <br><small>Iraq, capital Sulaymaniyah</small> | irq | final | scene |
-| `chn0` | Qin <br><small>China, capital Shaanxi</small> | chn | final | scene |
-| `chn1` | Southern Song <br><small>China, capital Zhejiang</small> | chn | final | scene |
-| `chn2` | Shu Han <br><small>China, capital Sichuan</small> | chn | final | scene |
-| `chn3` | Tibetan Empire <br><small>China, capital Tibet</small> | chn | final | scene |
-| `chn4` | Nanyue <br><small>China, capital Guangdong</small> | chn | final | scene |
-| `chn5` | Later Jin <br><small>China, capital Liaoning</small> | chn | final | scene |
-| `chn6` | Shang <br><small>China, capital Henan</small> | chn | final | scene |
-| `chn7` | Yuan <br><small>China, capital Beijing</small> | chn | final | scene |
+| `tur2` | Seljuks of Rûm <br><small>Turkey, capital Konya</small> | tur | final | crest, scene |
+| `tur3` | Trebizond <br><small>Turkey, capital Trabzon</small> | tur | final | crest, scene |
+| `tur4` | Artuqids <br><small>Turkey, capital Diyarbakır</small> | tur | final | crest, scene |
+| `tur5` | Aydınids <br><small>Turkey, capital İzmir</small> | tur | final | crest, scene |
+| `tur6` | Hittites <br><small>Turkey, capital Çorum</small> | tur | final | crest, scene |
+| `tur7` | Urartu <br><small>Turkey, capital Van</small> | tur | final | crest, scene |
+| `irq0` | Babylonians <br><small>Iraq, capital Babil</small> | irq | final | crest, scene |
+| `irq1` | Assyrians <br><small>Iraq, capital Nineveh</small> | irq | final | crest, scene |
+| `irq2` | Sumerians of Ur <br><small>Iraq, capital Dhi Qar</small> | irq | final | crest, scene |
+| `irq3` | Abbasids <br><small>Iraq, capital Baghdad</small> | irq | final | crest, scene |
+| `irq4` | Adiabene <br><small>Iraq, capital Erbil</small> | irq | final | crest, scene |
+| `irq5` | Characene <br><small>Iraq, capital Basra</small> | irq | final | crest, scene |
+| `irq6` | Uruk <br><small>Iraq, capital Muthanna</small> | irq | final | crest, scene |
+| `irq7` | Babans <br><small>Iraq, capital Sulaymaniyah</small> | irq | final | crest, scene |
+| `chn0` | Qin <br><small>China, capital Shaanxi</small> | chn | final | crest, scene |
+| `chn1` | Southern Song <br><small>China, capital Zhejiang</small> | chn | final | crest, scene |
+| `chn2` | Shu Han <br><small>China, capital Sichuan</small> | chn | final | crest, scene |
+| `chn3` | Tibetan Empire <br><small>China, capital Tibet</small> | chn | final | crest, scene |
+| `chn4` | Nanyue <br><small>China, capital Guangdong</small> | chn | final | crest, scene |
+| `chn5` | Later Jin <br><small>China, capital Liaoning</small> | chn | final | crest, scene |
+| `chn6` | Shang <br><small>China, capital Henan</small> | chn | final | crest, scene |
+| `chn7` | Yuan <br><small>China, capital Beijing</small> | chn | final | crest, scene |
 | `usa0` | New Netherland <br><small>United States, capital New York</small> | usa | final | scene |
 | `usa1` | Virginia Colony <br><small>United States, capital Virginia</small> | usa | final | scene |
 | `usa2` | Massachusetts Bay <br><small>United States, capital Massachusetts</small> | usa | final | scene |
@@ -244,12 +244,12 @@ Folder: `assets/houses/<id>/`. Images: `scene` (1920×1080 (16:9), plus scene-10
 | `usa7` | Cahokia <br><small>United States, capital Illinois</small> | usa | final | scene |
 | `jpn0` | Oda <br><small>Japan, capital Aichi</small> | jpn | final | scene |
 | `jpn1` | Tokugawa <br><small>Japan, capital Tokyo</small> | jpn | final | scene |
-| `jpn2` | Uesugi <br><small>Japan, capital Niigata</small> | jpn | final | scene |
-| `jpn3` | Mōri <br><small>Japan, capital Hiroshima</small> | jpn | final | scene |
-| `jpn4` | Shimazu <br><small>Japan, capital Kagoshima</small> | jpn | final | scene |
-| `jpn5` | Date <br><small>Japan, capital Miyagi</small> | jpn | final | scene |
-| `jpn6` | Takeda <br><small>Japan, capital Yamanashi</small> | jpn | final | scene |
-| `jpn7` | Chōsokabe <br><small>Japan, capital Kochi</small> | jpn | final | scene |
+| `jpn2` | Uesugi <br><small>Japan, capital Niigata</small> | jpn | final | crest, scene |
+| `jpn3` | Mōri <br><small>Japan, capital Hiroshima</small> | jpn | final | crest, scene |
+| `jpn4` | Shimazu <br><small>Japan, capital Kagoshima</small> | jpn | final | crest, scene |
+| `jpn5` | Date <br><small>Japan, capital Miyagi</small> | jpn | final | crest, scene |
+| `jpn6` | Takeda <br><small>Japan, capital Yamanashi</small> | jpn | final | crest, scene |
+| `jpn7` | Chōsokabe <br><small>Japan, capital Kochi</small> | jpn | final | crest, scene |
 | `irl0` | O’Neills <br><small>Ireland, capital Tyrone</small> | irl | final | scene |
 | `irl1` | O’Briens <br><small>Ireland, capital Clare</small> | irl | final | scene |
 | `irl2` | MacCarthys <br><small>Ireland, capital Cork</small> | irl | final | scene |

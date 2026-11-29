@@ -3,5 +3,11 @@
  "alt": "The Qin emperor in black robes stands before a palace with ministers and terracotta-style soldiers.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "chn0.png",
- "focus": "47% 20%"
+ "focus": "47% 20%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Qin: a winding fortified wall with a watchtower in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

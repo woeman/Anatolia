@@ -1,5 +1,12 @@
 # Changelog
 
+## Painted coats of arms, first four countries (29 November 2026)
+
+### Added
+- Will's painted coats of arms (made with ChatGPT image generation) for 28 houses: all of China and Iraq, and Japan and Turkey houses 2 to 7. They are saved as `assets/houses/<id>/crest-384.webp` and `crest-192.webp`, using the house "crest" slot.
+- Wherever a house shield appears (top bar, House panel, introduction, results, setup cards and the house preview), the painted arms now show. The drawn arms from js/heraldry.js remain the fallback for houses without a painting and if an image fails to load. The 3D army shields stay drawn.
+- The prompts for the remaining houses are in docs/art/HOUSE-ARMS-PROMPTS.md.
+
 ## United Kingdom council portraits (29 November 2026)
 
 ### Added
