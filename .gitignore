@@ -1,2 +1,5 @@
 # guided-tour test screenshots (tests/guide-tests.js with SHOTS=1)
 tests/out/guide-*.png
+# eyes-on review screenshots (tests/review-shots.js)
+tests/out/review/
+_site/

@@ -24,16 +24,18 @@ const GUIDE = (() => {
   // ---------- the steps, written for the current map and rules ----------
   function steps() {
     const f = S.f[S.hi], cap = P[f.cap].n, u = MAPD.unit, us = MAPD.units, w = st.who;
+    // prices in words, from the same rules the buttons use, so a council member's discount shows here too
+    const price = c => { const p = RES.filter(r => c[r] > 0).map(r => `${c[r]} ${RN[r]}`); return p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0] || 'nothing'; };
     const list = [
       { a: 'bow', t: `${w.line} You can skip me at any time.` },
       { a: 'point', at: '#card', go: () => { centreOn(f.cap); if (S.sel !== f.cap) pickTerr(f.cap); }, t: `This is your capital, <b>${esc(cap)}</b>, marked with a crown. Click any ${esc(u)} on the map and its details appear in this card.` },
-      { a: 'talk', at: '#card', t: `On your turn, empty ${esc(us)} next to your land glow <b class="g-green">green</b>. Settle one for 2 Food and 1 Materials. Every ${esc(u)} you hold is worth points, and settled land is loyal.` },
+      { a: 'talk', at: '#card', t: `On your turn, empty ${esc(us)} next to your land glow <b class="g-green">green</b>. Settle one for ${price(claimCost(S.hi))}. Every ${esc(u)} you hold is worth points, and settled land is loyal.` },
       { a: 'point', at: '#dice', t: `Every turn opens with two dice. Each ${esc(u)} showing that number pays its owner one of its goods.${R('events') ? ' A 7 pays nobody and brings an event instead.' : ''}` },
       { a: 'point', at: '#hud', t: 'These are your Food, Materials and Gold, with what next turn will bring. Spend them freely: goods sitting in the store win nothing.' },
-      { a: 'talk', at: '#card', t: `Raise an army for 1 of each good. Armies march or attack a neighbouring ${esc(u)} that glows <b class="g-red">red</b>, but one always stays home. Battles are dice duels, and defenders win ties.` },
-      { a: 'point', at: '#councilStrip', t: 'This is your council: a Treasurer, a Marshal and a Chancellor. Each one bends a rule in your favour, so read what they do.' },
+      { a: 'talk', at: '#card', t: `Raise an army for ${price(recruitCost(S.hi))}. Armies march or attack a neighbouring ${esc(u)} that glows <b class="g-red">red</b>, but one always stays home. Battles are dice duels, and defenders win ties.` },
+      { a: 'point', at: '#councilStrip', t: 'This is your council: a Treasurer, a Marshal and a Chancellor. Each one bends a rule in your favour. Click a portrait to read what they do.' },
       { a: 'point', at: '.rail', t: `These buttons open your house and markets${R('research') ? ', research' : ''}${R('diplo') ? ', diplomacy' : ''} and the standings. "How to play" is here too, and so am I.` },
-      { a: 'point', at: '#endBtn', t: `When you have done all you want, end your turn here, or press E. Win by holding every capital, settled, or by leading on points after round ${S.maxRounds}.` },
+      { a: 'point', at: '#endBtn', t: `When you have done all you want, end your turn here, or press E. Win by holding every capital on the map once each one has settled, or by leading on points after round ${S.maxRounds}.` },
       { a: w.end || 'cheer', t: 'That is all you need. Good luck! Open "How to play" whenever you want me again.' },
     ];
     return list;
@@ -102,7 +104,12 @@ const GUIDE = (() => {
     return true;
   }
   // the first campaign in each country opens the tour once, unless the player turned it off
-  function auto() { if (CFG.guide && MAPD && !seen()[MAPD.id] && !ONLINE) setTimeout(start, 700); }
+  // if the opening roll brings a historical moment, its card comes first and the tour waits until it is answered
+  function auto() {
+    if (!(CFG.guide && MAPD && !seen()[MAPD.id] && !ONLINE)) return;
+    const go = () => { const c = $('#crisis'); if (typeof busy !== 'undefined' && busy || (c && !c.hidden)) return setTimeout(go, 600); start(); };
+    setTimeout(go, 700);
+  }
   function close() {
     const g = $('#guide'); if (g) g.hidden = true; const ring = $('#guideRing'); if (ring) ring.hidden = true;
     st.open = false; document.body.classList.remove('guiding'); if (st.three) st.three.stop();
@@ -143,7 +150,9 @@ const GUIDE = (() => {
     async function load(url) {
       const my = ++seq;
       const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
-      const buf = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      // a web server may already have unzipped it (Content-Encoding: gzip), so only unzip what still starts with gzip's magic bytes
+      let buf = await r.arrayBuffer(); const u8 = new Uint8Array(buf, 0, 2);
+      if (u8[0] === 0x1f && u8[1] === 0x8b) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
       const gl = await new Promise((ok, no) => loader.parse(buf, '', ok, no));
       if (my !== seq) return; // a newer guide was asked for meanwhile
       if (root) { sc.remove(root); root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }

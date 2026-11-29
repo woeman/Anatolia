@@ -9,6 +9,19 @@
 - **The board's shadow map is drawn again only when something that casts a shadow moves** (a tile lifting or popping, or a province being redressed), not every frame. Turkey's board drops from 1,291 to 712 draw calls a frame, the United Kingdom's from 1,829 to 1,095, the United States' from 936 to 524. Shadows are pixel-for-pixel the same.
 - **Dynamic resolution with Auto quality:** if the board or the harbour keeps running much slower than 60 frames a second (laptop integrated graphics on a high-density screen), the pixel ratio steps down a quarter at a time, never below 1. It resets when the board is rebuilt, the window moves to another screen or the quality changes. Choosing Low, Medium or High in Settings turns it off.
 - Rules are untouched: `node tests/engine-sim.js js` still gives 7c47a663ab2a27939f4a0b41c844e8f39e4e9389. Before and after screenshots of the title and the United Kingdom board differ in under 0.25% of pixels (the reflection's far hill edges): `screenshots/17-speed-before-after.jpg`.
+## Overnight playtest polish (29 November 2026)
+
+16 full games (2 per campaign, 20 rounds) through the real interface at 1366 × 768 ran clean. An eyes-on pass of every intro, tour step, drawer and all 48 historical moments found these, now fixed:
+
+### Fixed
+- **Guided tour:** the highlight ring is a bright dashed line with a wider glow, so it shows on gold-edged panels; settle and army prices come from the rules (Marshal discounts show); the council step says to click a portrait; the Chronicle hides while the tour runs; the tour waits for your turn and for an opening historical moment to be answered, instead of opening under its card.
+- **Map toolbar:** the hidden Fast bots button no longer shows as an empty square.
+- **Diplomacy:** house names no longer run under the pact buttons. **Standings:** the Score column fits.
+- **Wording:** "every capital on the map once each one has settled"; "The Ottomans of Bursa" but plain "Wessex" or "Oda" (intro and battle banners); a tie on points says how it was broken.
+- **Historical moments:** "The choice is yours"; US and Frost Fair texts read right for any state or county; a wrecked market you don't have says why an army is lost instead.
+
+### Added
+- `tests/review-shots.js`: captures every screen above per campaign and flags covered tour targets, clipped cards and odd text. `tests/campaign-playtest.js` takes `BOARD=2d` (about 10× faster on a software renderer) and `URL`.
 
 ## Soldiers and market folk in each country's dress (29 November 2026)
 
