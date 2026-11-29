@@ -287,7 +287,7 @@ body:not(.inspecting) .quiz { right: 14px }
 .badge { display: inline-block; font: 600 12px var(--body); padding: 2px 8px; border-radius: 999px; background: rgba(214, 69, 47, .2); color: #ffc2b6; box-shadow: inset 0 0 0 1px rgba(214, 69, 47, .5); vertical-align: middle }
 .pact { color: var(--good) }
 .offer { background: rgba(79, 134, 181, .1); box-shadow: inset 0 0 0 1px rgba(79, 134, 181, .4); border-radius: 12px; padding: 10px; margin: 6px 0 }
-.row.dip { flex-wrap: nowrap; align-items: center } .row.dip .dn { flex: 1 } .row.dip .btns { justify-content: flex-end; flex-wrap: wrap }
+.row.dip { flex-wrap: nowrap; align-items: center } .row.dip .dn { flex: 1; min-width: 0 } .row.dip .btns { flex: none; flex-direction: column; align-items: stretch } .row.dip .btns button { padding-block: 5px }
 .dthumb { flex: none; width: 46px; height: 46px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; background: rgba(0, 0, 0, .25); box-shadow: inset 0 0 0 1px var(--line) }
 .dthumb img { width: 100%; height: 100%; object-fit: cover }
 #diplo .row .btns button { min-height: 34px; padding: 5px 10px; font-size: 13.5px }
@@ -616,13 +616,19 @@ body.drawer-open .guide { left: calc(var(--rail) + var(--drawer) + 14px); width:
 .guide .gnav .chk { margin-right: auto; color: var(--parch2); opacity: .8 }
 .guide .gnav button { min-height: 34px; padding: 0 14px }
 .guide .gdots { display: flex; gap: 4px; margin-right: 6px } .guide .gdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(var(--kg), .3) } .guide .gdots i.on { background: var(--gold2); box-shadow: 0 0 6px var(--gold) }
-.guide-ring { position: fixed; z-index: 11; pointer-events: none; border-radius: 16px; box-shadow: 0 0 0 2px var(--gold2), 0 0 0 6px rgba(var(--kg), .25), 0 0 34px 4px rgba(var(--kg), .45); transition: left .3s, top .3s, width .3s, height .3s; animation: gring 1.4s ease-in-out infinite alternate }
+/* the ring has to read as "look here" even around panels that already have a gold edge: a bright double line and a wide glow */
+.guide-ring { position: fixed; z-index: 11; pointer-events: none; border-radius: 16px; border: 2px dashed rgba(255, 244, 214, .9); box-shadow: 0 0 0 3px var(--gold2), 0 0 0 8px rgba(var(--kg), .35), 0 0 46px 12px rgba(var(--kg), .6); transition: left .3s, top .3s, width .3s, height .3s; animation: gring 1.4s ease-in-out infinite alternate }
 .guide-ring[hidden] { display: none }
-body.guiding .events { opacity: .25 }
+body.guiding .events { opacity: 0; pointer-events: none; transition: opacity .3s }
 @keyframes guidein { from { opacity: 0; transform: translateY(14px) } }
-@keyframes gring { from { box-shadow: 0 0 0 2px var(--gold2), 0 0 0 4px rgba(var(--kg), .2), 0 0 20px 0 rgba(var(--kg), .3) } }
+@keyframes gring { from { box-shadow: 0 0 0 3px var(--gold2), 0 0 0 5px rgba(var(--kg), .2), 0 0 22px 2px rgba(var(--kg), .3) } }
 @keyframes gpulse { from { opacity: .3 } }
 html.reduce .guide, html.reduce .guide-ring { animation: none; transition: none }
+
+/* a button with [hidden] must stay hidden even where a class sets its display (the Fast bots toggle) */
+.mapctl [hidden] { display: none !important }
+/* the standings table has to fit the drawer: the Score column was cut off at laptop widths */
+#rivals th, #rivals td { padding-left: 3px; padding-right: 3px } #rivals th.n { letter-spacing: .03em } #rivals td:first-child { overflow-wrap: anywhere }
 
 </style>
 </head>
@@ -3124,19 +3130,19 @@ const CHRONICLE = {
         { t: 'Add a military examination', d: 'Archery, riding and strategy.', fx: { F: -1, a: 1, rp: 1 } }] },
   ],
   usa: [
-    { id: 'fever1793', n: 'Yellow Fever in Philadelphia', y: '1793', art: 'dis', at: ['Pennsylvania', 'New Jersey', 'Delaware'], t: 'A fever sweeps through the port near {p}. The government flees, and the docks fall silent.',
+    { id: 'fever1793', n: 'Yellow Fever in Philadelphia', y: '1793', art: 'dis', at: ['Pennsylvania', 'New Jersey', 'Delaware'], t: 'A fever sweeps through the port towns of {p}. The government flees, and the docks fall silent.',
       o: [{ t: 'Quarantine the port', d: 'Pay to hold the ships offshore.', fx: { G: -2 } },
         { t: 'Keep the docks open', d: 'Trade goes on, and so does the fever.', fx: { G: 1, un: 2, sp: 1 } },
         { t: 'Trust the doctors', d: 'Bleeding and purges. It might help.', fx: { G: -1, odds: [0.5, {}, { un: 2 }] }, ok: 'The first frost ends the fever.', bad: 'The fever rages on all autumn.' }] },
-    { id: 'chicago', n: 'The Great Chicago Fire', y: '1871', art: 'dis', at: ['Illinois', 'Indiana', 'Wisconsin'], t: 'Fire races through the wooden streets of the city in {p} for two days, and a hundred thousand are left homeless.',
+    { id: 'chicago', n: 'The Great Chicago Fire', y: '1871', art: 'dis', at: ['Illinois', 'Indiana', 'Wisconsin'], t: 'Fire races through the wooden streets of the largest city in {p} for two days, and a hundred thousand are left homeless.',
       o: [{ t: 'Rebuild in stone and steel', d: 'Costly, but a finer city rises from the ashes.', fx: { M: -3, G: -1, mk: 1 } },
         { t: 'Rebuild in wood', d: 'Quick and cheap.', fx: { M: -2 } },
         { t: 'Let the insurers sort it out', d: 'Trade in the city collapses for a year.', fx: { wreck: 1, un: 1 } }] },
-    { id: 'goldrush', n: 'Gold in the Sierra', y: '1848', art: 'tra', good: 1, at: ['California', 'Nevada', 'Oregon'], t: 'Gold has been found in a millrace near {p}. Farmhands, sailors and clerks drop everything and head for the hills.',
+    { id: 'goldrush', n: 'Gold in the Sierra', y: '1848', art: 'tra', good: 1, at: ['California', 'Nevada', 'Oregon'], t: 'Gold has been found in a millrace in {p}. Farmhands, sailors and clerks drop everything and head for the hills.',
       o: [{ t: 'Stake claims', d: 'Send your people to dig. Some strike it rich.', fx: { odds: [0.5, { G: 6 }, { F: -1 }] }, ok: 'The claims pay out in nuggets.', bad: 'The claims are worked out and the fields left unplanted.' },
         { t: 'Sell picks and shovels', d: 'The sure way to profit from a rush.', fx: { M: -1, G: 4 } },
         { t: 'Feed the miners', d: 'Sell flour and beef at gold-rush prices.', fx: { F: -1, G: 3 } }] },
-    { id: 'madrid', n: 'The New Madrid Earthquakes', y: '1811', art: 'dis', at: ['Missouri', 'Tennessee', 'Kentucky', 'Arkansas'], t: 'The ground near {p} shakes so hard that the Mississippi runs backwards for a time, and new lakes appear in the forest.',
+    { id: 'madrid', n: 'The New Madrid Earthquakes', y: '1811', art: 'dis', at: ['Missouri', 'Tennessee', 'Kentucky', 'Arkansas'], t: 'The ground in {p} shakes so hard that the Mississippi runs backwards for a time, and new lakes appear in the forest.',
       o: [{ t: 'Rebuild the landings', d: 'New wharves and warehouses on the river.', fx: { M: -2, G: -1 } },
         { t: 'Grant new land to settlers', d: 'The government offers fresh land elsewhere.', fx: { G: -1, F: -1 } },
         { t: 'Leave the river towns', d: 'The river trade dries up.', fx: { wreck: 1 } }] },
@@ -3222,7 +3228,7 @@ const CHRONICLE = {
       o: [{ t: 'Buy shares', d: 'Get in now, get out before the fall. If you can.', fx: { G: -2, odds: [0.4, { G: 7 }, {}] }, ok: 'You sell at the top of the market.', bad: 'The bubble bursts and the shares are worthless.' },
         { t: 'Lend to the buyers', d: 'Charge interest and stay out of the market.', fx: { G: 2 } },
         { t: 'Ban the company', d: 'A wise move, but the investors are furious.', fx: { rp: 2, un: 1 } }] },
-    { id: 'frostfair', n: 'The Great Frost Fair', y: '1684', art: 'har', at: ['Greater London', 'Surrey', 'Oxfordshire', 'Berkshire'], t: 'The Thames at {p} freezes so thick that a fair is held on the ice, with ox roasts, printing presses and skittle alleys.',
+    { id: 'frostfair', n: 'The Great Frost Fair', y: '1684', art: 'har', at: ['Greater London', 'Surrey', 'Oxfordshire', 'Berkshire'], t: 'The Thames freezes so thick through {p} that a fair is held on the ice, with ox roasts, printing presses and skittle alleys.',
       o: [{ t: 'Hold the frost fair', d: 'Stall fees galore, but the poor are cold and hungry.', fx: { G: 3, un: 1, sp: 2 } },
         { t: 'Open the granaries', d: 'Feed the city through the cold, and calm the whole realm.', fx: { F: -2, calm: 1 } },
         { t: 'Burn the woods for fuel', d: 'Timber and peat for the city’s fires.', fx: { M: -1, F: -1 } }] },
@@ -3356,7 +3362,7 @@ function crisisFxText(fi, fx, p) {
   if (fx.a > 0) out.push({ t: `+${fx.a} arm${fx.a > 1 ? 'ies' : 'y'} in ${nm}`, bad: false });
   if (fx.a < 0) out.push({ t: `lose ${-fx.a} arm${fx.a < -1 ? 'ies' : 'y'}`, bad: true });
   if (fx.mk) out.push({ t: v.mk ? '+2 Gold (a market already stands)' : `a market in ${nm}`, bad: false });
-  if (fx.wreck) out.push({ t: v.mk ? `the market in ${nm} is wrecked` : 'lose an army', bad: true });
+  if (fx.wreck) out.push({ t: v.mk ? `the market in ${nm} is wrecked` : `no market in ${nm} to lose, so lose an army`, bad: true });
   if (fx.un) { const n = Math.min(fx.sp || 0, P[p].adj.filter(q => S.pv[q].o === fi).length); out.push({ t: `${nm}${n ? ` and ${n} neighbour${n > 1 ? 's' : ''}` : ''} unsettled for ${fx.un} turn${fx.un > 1 ? 's' : ''}`, bad: true }); }
   if (fx.calm) out.push({ t: 'unrest ends everywhere', bad: false });
   if (fx.odds) {
@@ -12604,7 +12610,7 @@ function renderHelp() {
     `Cunning rivals: computer houses remember who attacked them and trust houses that kept their pacts. If one house pulls far ahead, the others make peace with each other and turn on it. An ambitious rival may break a pact, but you will see it massing troops on your border a turn before. On Relaxed they never gang up on you or betray you.`,
     `A 7 pays nobody and brings an event: ${esc(EV.dis[0].replace(/ (in|strikes|floods|batters)$/, '')).toLowerCase()}, raiders who take half from anyone holding more than 10, a harvest, or a trade boom.`,
     `Historical moments: now and then a 7 brings a moment from the history of ${esc(MAPD.name)} instead, such as a plague, a flood or an army at the gates. The house that rolled chooses how to answer, and every answer has its price.`,
-    `Score: 1 per ${MAPD.unit} and per market, +2 per capital, +3 per key ${MAPD.unit}, +3 per complete region (${Object.values(REG).join(', ')}), +1 per research step and +3 per finished tree. Highest score after the last round wins. Hold every capital, settled, to win at once.`,
+    `Score: 1 per ${MAPD.unit} and per market, +2 per capital, +3 per key ${MAPD.unit}, +3 per complete region (${Object.values(REG).join(', ')}), +1 per research step and +3 per finished tree. Highest score after the last round wins. Hold every capital on the map, once each has settled, to win at once.`,
     'Keys: E ends your turn, Escape clears the selection or closes a panel, 1 to 7 open the command panels, arrow keys pan, + and − zoom, P switches the political view. Your game saves itself in this browser.'
   ].filter(t => (R('unrest') || !t.startsWith('Conquered')) && (R('research') || !t.startsWith('Research')) && (R('diplo') || !t.startsWith('Diplomacy')) && (R('events') || !t.startsWith('A 7')) && (R('cunning') || !t.startsWith('Cunning')) && (R('events') && R('crises') || !t.startsWith('Historical'))).map(t => `<li>${t}</li>`).join('');
 }
@@ -12733,6 +12739,9 @@ const UIC = {
 const uic = (k, s = 20) => `<svg class="uic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UIC[k] || ''}</svg>`;
 const cost = c => RES.filter(r => c[r]).map(r => `<span class="cost">${icon(r, 15)}${c[r]}<span class="sr"> ${RN[r]}</span></span>`).join('');
 const who = i => i === S.hi ? ' (you)' : S.f[i].human && S.f[i].uid ? ` (${esc(NAMES[S.f[i].uid] || 'player')})` : '';
+// a house named for a people takes "the" (the Ottomans); one named for a place or clan doesn't (Wessex, Oda)
+const isPeople = n => /^\S+s( of .+)?$/.test(n);
+const theName = (i, lower) => { const n = S.f[i].name; return isPeople(n) ? (lower ? 'the ' : 'The ') + n : n; };
 const fn = i => !S.f[i] ? '' : `<span class="fn"><i style="background:${S.f[i].col};color:${S.f[i].col}"></i>${esc(S.f[i].name)}${who(i)}</span>`;
 const pl = p => `<button class="pl" data-act="sel" data-p="${p}">${esc(P[p].n)}</button>`;
 const md = s => esc(s).replace(/§f(\d+)§/g, (_, i) => fn(+i)).replace(/§p(\d+)§/g, (_, p) => P[+p] ? pl(+p) : '');
@@ -13013,19 +13022,19 @@ function feedback() {
     else if (/signed a (trade pact|non-aggression pact)/.test(s)) { if (hasMe(s)) { SFX.play('pact'); herald(s.includes('trade pact') ? 'Trade pact signed' : 'Non-aggression pact signed', plain(s).replace(/\.$/, ''), '#4fb3d9', 'dip'); } }
     else if (/stormed §p(\d+)§/.test(s)) {
       const p = +s.match(/stormed §p(\d+)§/)[1], att = fs[0], def = fs[1]; if (att === me || def === me) MUSIC.combat();
-      if (att === me) { SFX.play('conquer'); herald(`${P[p].n} is yours`, `Taken from the ${S.f[def] ? S.f[def].name : 'enemy'}`, S.f[me].col, 'war'); }
-      else if (def === me) { SFX.play('lose'); herald(`${P[p].n} has fallen`, `The ${S.f[att].name} took it`, S.f[att].col, 'war bad'); }
+      if (att === me) { SFX.play('conquer'); herald(`${P[p].n} is yours`, `Taken from ${S.f[def] ? theName(def, 1) : 'the enemy'}`, S.f[me].col, 'war'); }
+      else if (def === me) { SFX.play('lose'); herald(`${P[p].n} has fallen`, `${theName(att)} took it`, S.f[att].col, 'war bad'); }
       else SFX.play('battle');
     }
     else if (/attacked §p(\d+)§/.test(s)) { if (hasMe(s)) { SFX.play('battle'); MUSIC.combat(); } }
     else if (/rises in revolt/.test(s)) { SFX.play('revolt'); if (l.fi === me) herald(`${P[ps[0]].n} revolts`, 'It throws off your rule', '#7a1f1f', 'bad'); }
-    else if (/The capital of/.test(s)) { if (fs[0] !== me) herald(`The capital of the ${S.f[fs[0]].name} has fallen`, '', S.f[fs[0]].col, 'war'); }
-    else if (/wiped from the map/.test(s)) herald(`The ${S.f[fs[0]].name} are no more`, 'Wiped from the map', S.f[fs[0]].col, 'war');
+    else if (/The capital of/.test(s)) { if (fs[0] !== me) herald(`The capital of ${theName(fs[0], 1)} has fallen`, '', S.f[fs[0]].col, 'war'); }
+    else if (/wiped from the map/.test(s)) herald(`${theName(fs[0])} ${isPeople(S.f[fs[0]].name) ? 'are' : 'is'} no more`, 'Wiped from the map', S.f[fs[0]].col, 'war');
     else if (l.fi === me && /settled §p/.test(s)) SFX.play('settle');
     else if (l.fi === me && /built a market/.test(s)) SFX.play('build');
     else if (l.fi === me && /raised an army/.test(s)) SFX.play('recruit');
     else if (l.fi === me && /broke their pact/.test(s)) SFX.play('deny');
-    else if (/massing troops on the border with/.test(s)) { if (fs[1] === me && S.f[fs[0]]) { SFX.play('deny'); herald('Troops on your border', `The ${S.f[fs[0]].name} are massing armies. Their pact may not hold`, S.f[fs[0]].col, 'war bad'); } }
+    else if (/massing troops on the border with/.test(s)) { if (fs[1] === me && S.f[fs[0]]) { SFX.play('deny'); herald('Troops on your border', `${theName(fs[0])} ${isPeople(S.f[fs[0]].name) ? 'are' : 'is'} massing armies. The pact may not hold`, S.f[fs[0]].col, 'war bad'); } }
     else if (/begin to stand together/.test(s)) { if (fs[0] === me) herald('Your rivals unite', 'Your rise has the other houses making peace with each other', '#7a1f1f', 'dip bad'); }
   }
 }
@@ -13075,7 +13084,10 @@ function finish() {
   const land = MAPD.id === 'tur' ? 'Anatolia' : MAPD.name;
   if (o.type === 'defeat') { head = 'Your house has fallen'; sub = 'Every province you held is gone. Try a different council or a calmer start.'; }
   else if (o.type === 'domination') { won = o.fi === me; head = o.fi === me ? `${land} is yours` : `${S.f[o.fi].name} rule ${land}`; sub = o.fi === me ? 'You hold every capital on the map.' : 'They took every capital on the map.'; }
-  else { const w = rk[0].i; won = w === me; head = w === me ? 'Victory on points' : `${S.f[w].name} win on points`; sub = `After ${S.maxRounds} rounds, the highest score takes it.`; }
+  else { const w = rk[0].i; won = w === me; head = w === me ? 'Victory on points' : `${S.f[w].name} win on points`; sub = `After ${S.maxRounds} rounds, the highest score takes it.`;
+    // a tie on points is settled by who holds more land; say so, or the result looks arbitrary
+    const tied = rk.filter(x => x.s.total === rk[0].s.total);
+    if (tied.length > 1) sub += ` ${tied.map(x => x.i === me ? 'You' : S.f[x.i].name).join(' and ')} tied on ${rk[0].s.total}, so the house with more ${MAPD.units} wins${rk[0].s.prov === rk[1].s.prov ? ' (and they held the same number, so the first in the standings takes it)' : ''}.`; }
   const meF = me >= 0 ? S.f[me] : null, scene = campaignArt(MAPD.id, won ? 'victory' : 'defeat') || (won && meF ? houseScene(meF.fid, MAPD.id) : null) || (won ? campaignArt(MAPD.id, 'title') : null);
   const own = !!campaignArt(MAPD.id, won ? 'victory' : 'defeat');
   $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
@@ -13287,7 +13299,7 @@ function renderCrisis() {
     body = `<div class="cresult"><span class="kicker">You chose</span><h3>${esc(o.t)}</h3>${r.luck ? `<p>${esc(r.luck)}</p>` : ''}${r.out.length ? `<p class="fxs">${r.out.map(t => `<i class="fxc">${esc(t)}</i>`).join('')}</p>` : ''}</div><div class="btns"><button data-act="crisisok">Continue</button></div>`;
   }
   $('#crisis .box').innerHTML = `<div class="introart">${a ? artImg(a, { cls: 'scene', eager: true, fallback: `<span class="svgart">${mapArt(MAPD.id, 'i')}</span>` }) : `<span class="svgart">${mapArt(MAPD.id, 'i')}</span>`}</div>
-  <div class="introbody crisisbody ${tone}"><span class="kicker">A moment in history · ${esc(c.y)}</span><h2 id="crisisH">${esc(c.n)}</h2><p>${txt}</p>${mine ? `<p class="mut small">The ${esc(f.name)} must decide. Your turn goes on once you have chosen.</p>` : ''}${body}</div>`;
+  <div class="introbody crisisbody ${tone}"><span class="kicker">A moment in history · ${esc(c.y)}</span><h2 id="crisisH">${esc(c.n)}</h2><p>${txt}</p>${mine ? `<p class="mut small">The choice is yours. Your turn goes on once you have chosen.</p>` : ''}${body}</div>`;
   el.hidden = false;
   if (first && mine) SFX.play(tone === 'bad' ? 'revolt' : 'research');
   setTimeout(() => { const b = el.querySelector(mine ? '.copt:not(:disabled)' : '[data-act="crisisok"]'); if (b) b.focus(); }, 30);
@@ -13305,12 +13317,14 @@ function chooseCrisis(k) {
 // ---------- campaign introduction (skippable; off in Settings) ----------
 function showIntro() {
   const f = S.f[S.hi], a = houseScene(f.fid, MAPD.id) || campaignArt(MAPD.id, 'title'), cap = P[f.cap].n, keys = KEYC.map(k => P[k].n);
+  // "The Ottomans of Bursa" reads well; "The Wessex of Hampshire" doesn't, so only a people's name (a plural) gets it
+  const people = isPeople(f.name), plain = people && !/ of /.test(f.name);
   const box = $('#intro .box');
   box.innerHTML = `<div class="introart">${a ? artImg(a, { cls: 'scene', fallback: `<span class="svgart">${houseArt(f, MAPD.id)}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'i')}</span>`}</div>
-  <div class="introbody"><div class="ih">${crest(f, 84)}<div><span class="kicker">${esc(MAPD.title)} · ${S.maxRounds} rounds</span><h2>The ${esc(f.name)} of ${esc(cap)}</h2></div></div>
+  <div class="introbody"><div class="ih">${crest(f, 84)}<div><span class="kicker">${esc(MAPD.title)} · ${S.maxRounds} rounds${plain ? '' : ` · from ${esc(cap)}`}</span><h2>${plain ? `The ${esc(f.name)} of ${esc(cap)}` : people ? `The ${esc(f.name)}` : esc(f.name)}</h2></div></div>
   <p>${esc(f.blurb)}</p>
   <p class="mut">Rivals: ${S.f.filter((x, i) => i !== S.hi).map(x => `<span class="fn"><i style="background:${x.col}"></i>${esc(x.name)}</span>`).join(' ')}</p>
-  <p class="mut">Win by holding every capital, settled, or by leading on points after round ${S.maxRounds}. Key ${MAPD.units}: ${esc(keys.join(', '))}.</p>
+  <p class="mut">Win by holding every capital on the map once each one has settled, or by leading on points after round ${S.maxRounds}. Key ${MAPD.units}: ${esc(keys.join(', '))}.</p>
   <div class="introcouncil">${councilOf(S.hi).map(([seat, x]) => `<div>${medal(x, seat, 64)}<span><em>${SEATN[seat]}</em><b>${esc(x.name)}</b><small>${esc(x.ab)}</small></span></div>`).join('')}</div>
   <div class="btns"><button data-act="introgo" autofocus>Take command</button><label class="chk"><input type="checkbox" id="introSkip" ${CFG.intro ? '' : 'checked'}> Skip this next time</label></div></div>`;
   $('#intro').hidden = false;
@@ -13605,16 +13619,18 @@ const GUIDE = (() => {
   // ---------- the steps, written for the current map and rules ----------
   function steps() {
     const f = S.f[S.hi], cap = P[f.cap].n, u = MAPD.unit, us = MAPD.units, w = st.who;
+    // prices in words, from the same rules the buttons use, so a council member's discount shows here too
+    const price = c => { const p = RES.filter(r => c[r] > 0).map(r => `${c[r]} ${RN[r]}`); return p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0] || 'nothing'; };
     const list = [
       { a: 'bow', t: `${w.line} You can skip me at any time.` },
       { a: 'point', at: '#card', go: () => { centreOn(f.cap); if (S.sel !== f.cap) pickTerr(f.cap); }, t: `This is your capital, <b>${esc(cap)}</b>, marked with a crown. Click any ${esc(u)} on the map and its details appear in this card.` },
-      { a: 'talk', at: '#card', t: `On your turn, empty ${esc(us)} next to your land glow <b class="g-green">green</b>. Settle one for 2 Food and 1 Materials. Every ${esc(u)} you hold is worth points, and settled land is loyal.` },
+      { a: 'talk', at: '#card', t: `On your turn, empty ${esc(us)} next to your land glow <b class="g-green">green</b>. Settle one for ${price(claimCost(S.hi))}. Every ${esc(u)} you hold is worth points, and settled land is loyal.` },
       { a: 'point', at: '#dice', t: `Every turn opens with two dice. Each ${esc(u)} showing that number pays its owner one of its goods.${R('events') ? ' A 7 pays nobody and brings an event instead.' : ''}` },
       { a: 'point', at: '#hud', t: 'These are your Food, Materials and Gold, with what next turn will bring. Spend them freely: goods sitting in the store win nothing.' },
-      { a: 'talk', at: '#card', t: `Raise an army for 1 of each good. Armies march or attack a neighbouring ${esc(u)} that glows <b class="g-red">red</b>, but one always stays home. Battles are dice duels, and defenders win ties.` },
-      { a: 'point', at: '#councilStrip', t: 'This is your council: a Treasurer, a Marshal and a Chancellor. Each one bends a rule in your favour, so read what they do.' },
+      { a: 'talk', at: '#card', t: `Raise an army for ${price(recruitCost(S.hi))}. Armies march or attack a neighbouring ${esc(u)} that glows <b class="g-red">red</b>, but one always stays home. Battles are dice duels, and defenders win ties.` },
+      { a: 'point', at: '#councilStrip', t: 'This is your council: a Treasurer, a Marshal and a Chancellor. Each one bends a rule in your favour. Click a portrait to read what they do.' },
       { a: 'point', at: '.rail', t: `These buttons open your house and markets${R('research') ? ', research' : ''}${R('diplo') ? ', diplomacy' : ''} and the standings. "How to play" is here too, and so am I.` },
-      { a: 'point', at: '#endBtn', t: `When you have done all you want, end your turn here, or press E. Win by holding every capital, settled, or by leading on points after round ${S.maxRounds}.` },
+      { a: 'point', at: '#endBtn', t: `When you have done all you want, end your turn here, or press E. Win by holding every capital on the map once each one has settled, or by leading on points after round ${S.maxRounds}.` },
       { a: w.end || 'cheer', t: 'That is all you need. Good luck! Open "How to play" whenever you want me again.' },
     ];
     return list;
@@ -13683,7 +13699,12 @@ const GUIDE = (() => {
     return true;
   }
   // the first campaign in each country opens the tour once, unless the player turned it off
-  function auto() { if (CFG.guide && MAPD && !seen()[MAPD.id] && !ONLINE) setTimeout(start, 700); }
+  // if the opening roll brings a historical moment, its card comes first and the tour waits until it is answered
+  function auto() {
+    if (!(CFG.guide && MAPD && !seen()[MAPD.id] && !ONLINE)) return;
+    const go = () => { const c = $('#crisis'); if (typeof busy !== 'undefined' && busy || (c && !c.hidden)) return setTimeout(go, 600); start(); };
+    setTimeout(go, 700);
+  }
   function close() {
     const g = $('#guide'); if (g) g.hidden = true; const ring = $('#guideRing'); if (ring) ring.hidden = true;
     st.open = false; document.body.classList.remove('guiding'); if (st.three) st.three.stop();

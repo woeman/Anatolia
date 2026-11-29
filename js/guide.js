@@ -104,7 +104,12 @@ const GUIDE = (() => {
     return true;
   }
   // the first campaign in each country opens the tour once, unless the player turned it off
-  function auto() { if (CFG.guide && MAPD && !seen()[MAPD.id] && !ONLINE) setTimeout(start, 700); }
+  // if the opening roll brings a historical moment, its card comes first and the tour waits until it is answered
+  function auto() {
+    if (!(CFG.guide && MAPD && !seen()[MAPD.id] && !ONLINE)) return;
+    const go = () => { const c = $('#crisis'); if (typeof busy !== 'undefined' && busy || (c && !c.hidden)) return setTimeout(go, 600); start(); };
+    setTimeout(go, 700);
+  }
   function close() {
     const g = $('#guide'); if (g) g.hidden = true; const ring = $('#guideRing'); if (ring) ring.hidden = true;
     st.open = false; document.body.classList.remove('guiding'); if (st.three) st.three.stop();

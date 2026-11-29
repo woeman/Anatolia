@@ -15,7 +15,8 @@ const MAPS_ = (process.env.MAPS || 'tur,irq,chn,jpn,pak,gbr,irl,usa').split(',')
   const ev = (f, a) => page.evaluate(f, a); let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
   for (const id of MAPS_) {
     await ev(id => { scholarOn = false; CFG.intro = false; fast = true; $('#title').hidden = true; opt.map = id; opt.fid = id + '0'; renderSetup(); begin(); }, id);
-    await page.waitForFunction(() => GUIDE.state().open, null, { timeout: 15000 }).catch(() => { });
+    // the tour waits for your turn (and for any opening historical moment), so give it time on a software renderer
+    await page.waitForFunction(() => GUIDE.state().open, null, { timeout: 60000 }).catch(() => { });
     let s = await ev(() => GUIDE.state()); ok(s.open, `${id}: tour opened by itself (${s.guide})`);
     await page.waitForFunction(() => GUIDE.state().loaded === GUIDE.state().guide || GUIDE.state().failed, null, { timeout: 60000 }).catch(() => { });
     await page.waitForTimeout(1500);
