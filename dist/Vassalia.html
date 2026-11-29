@@ -10913,13 +10913,77 @@ const V3 = (() => {
       gb.add(geo.cyl, x, y + 0.24 * s, z, 0.17 * s, 0.14 * s, 0.17 * s, '#e4dfd2'); gb.add(geo.dome, x, y + 0.38 * s, z, 0.17 * s, 0.2 * s, 0.17 * s, '#f1eee6');
     }
   }
+  // the garrison's men, armed and dressed in each country's own way (built from a handful of primitives, so they cost little)
+  const STEEL = '#9ea3a8', DARKM = '#3b3833';
+  function spear(gb, x, y, z, s, h, tip) { gb.add(geo.cyl6, x, y + 0.02 * s, z, 0.007 * s, h * s, 0.007 * s, WOOD); gb.add(geo.cone, x, y + (h + 0.02) * s, z, 0.016 * s, 0.05 * s, 0.016 * s, tip || '#c8c4bc'); }
+  function roundShield(gb, x, y, z, s, r, c, rim) { gb.add(geo.cyl6, x, y, z, 0.012 * s, r * s, r * s, rim || c, 0, 0, 0, Math.PI / 2); gb.add(geo.cyl6, x + 0.004 * s, y + 0.15 * r * s, z, 0.012 * s, r * 0.7 * s, r * 0.7 * s, c, 0, 0, 0, Math.PI / 2); }
   function soldier(gb, x, y, z, s, col, dk, seed) {
-    gb.add(geo.cyl, x, y, z, 0.075 * s, 0.025 * s, 0.075 * s, dk);
+    const id = MAPD.id, hy = y + 0.255 * s;
+    gb.add(geo.cyl6, x, y, z, 0.075 * s, 0.025 * s, 0.075 * s, dk);
     gb.add(geo.taper, x, y + 0.025 * s, z, 0.05 * s, 0.2 * s, 0.05 * s, col, 0, 0, 0, 0, 0.04, seed);
-    gb.add(geo.ico, x, y + 0.255 * s, z, 0.04 * s, 0.045 * s, 0.04 * s, SKIN);
-    gb.add(geo.cone8, x, y + 0.27 * s, z, 0.045 * s, 0.06 * s, 0.045 * s, BRONZE);
-    gb.add(geo.box, x + 0.045 * s, y + 0.07 * s, z + 0.02 * s, 0.018 * s, 0.13 * s, 0.1 * s, dk, -0.3);
-    gb.add(geo.cyl6, x - 0.05 * s, y + 0.02 * s, z, 0.007 * s, 0.42 * s, 0.007 * s, WOOD); gb.add(geo.cone, x - 0.05 * s, y + 0.44 * s, z, 0.016 * s, 0.05 * s, 0.016 * s, '#c8c4bc');
+    gb.add(geo.ico, x, hy, z, 0.04 * s, 0.045 * s, 0.04 * s, SKIN);
+    const sx = x + 0.055 * s, sy = y + 0.13 * s; // where the shield arm is
+    if (id === 'tur') { // a tall spiked helmet, a round shield and a spear
+      gb.add(geo.cyl6, x, hy + 0.01 * s, z, 0.043 * s, 0.025 * s, 0.043 * s, STEEL); gb.add(geo.cone8, x, hy + 0.03 * s, z, 0.04 * s, 0.08 * s, 0.04 * s, STEEL);
+      gb.add(geo.box, x, y + 0.13 * s, z, 0.105 * s, 0.02 * s, 0.105 * s, dk); roundShield(gb, sx, sy, z + 0.01 * s, s, 0.065, col, '#d4b15a'); spear(gb, x - 0.05 * s, y, z, s, 0.42);
+    } else if (id === 'irq') { // a wrapped headcloth, a round leather shield and a spear
+      gb.add(geo.ico, x, hy + 0.025 * s, z, 0.046 * s, 0.03 * s, 0.046 * s, '#ece4d2'); gb.add(geo.cone8, x, hy + 0.04 * s, z, 0.022 * s, 0.04 * s, 0.022 * s, STEEL);
+      gb.add(geo.box, x, y + 0.12 * s, z, 0.104 * s, 0.025 * s, 0.104 * s, '#ece4d2'); roundShield(gb, sx, sy, z + 0.01 * s, s, 0.06, '#8a6a42', dk); spear(gb, x - 0.05 * s, y, z, s, 0.44);
+    } else if (id === 'pak') { // a turban, a small round dhal shield and a curved talwar
+      gb.add(geo.ico, x, hy + 0.03 * s, z, 0.05 * s, 0.035 * s, 0.05 * s, '#efe6cf'); gb.add(geo.cone, x + 0.01 * s, hy + 0.05 * s, z, 0.012 * s, 0.04 * s, 0.012 * s, col);
+      gb.add(geo.box, x, y + 0.12 * s, z, 0.104 * s, 0.03 * s, 0.104 * s, '#d9952f'); roundShield(gb, sx, sy, z, s, 0.05, DARKM, '#d4b15a');
+      gb.add(geo.box, x - 0.06 * s, y + 0.1 * s, z + 0.02 * s, 0.012 * s, 0.2 * s, 0.018 * s, STEEL, 0, 0, 0, 0.35); gb.add(geo.box, x - 0.035 * s, y + 0.1 * s, z + 0.02 * s, 0.05 * s, 0.012 * s, 0.02 * s, '#d4b15a');
+    } else if (id === 'chn') { // a rounded helmet with a red tassel, lamellar plates and a halberd
+      gb.add(geo.ico, x, hy + 0.005 * s, z, 0.047 * s, 0.05 * s, 0.047 * s, DARKM); gb.add(geo.cone, x, hy + 0.05 * s, z, 0.012 * s, 0.035 * s, 0.012 * s, '#c8402e');
+      gb.add(geo.box, x, y + 0.07 * s, z + 0.045 * s, 0.075 * s, 0.13 * s, 0.012 * s, DARKM); spear(gb, x - 0.05 * s, y, z, s, 0.46, STEEL); gb.add(geo.box, x - 0.05 * s, y + 0.42 * s, z, 0.06 * s, 0.012 * s, 0.01 * s, STEEL);
+      gb.add(geo.box, x - 0.05 * s, y + 0.39 * s, z, 0.012 * s, 0.03 * s, 0.03 * s, '#c8402e');
+    } else if (id === 'jpn') { // a crested kabuto, a yari, and a sashimono banner on the back
+      gb.add(geo.ico, x, hy + 0.005 * s, z, 0.05 * s, 0.045 * s, 0.05 * s, '#2d2a28'); gb.add(geo.cyl6, x, hy + 0.0 * s, z, 0.06 * s, 0.012 * s, 0.06 * s, '#2d2a28');
+      gb.add(geo.box, x, hy + 0.045 * s, z + 0.02 * s, 0.06 * s, 0.03 * s, 0.006 * s, '#d4b15a', 0, 0, -0.3);
+      gb.add(geo.box, x, y + 0.13 * s, z, 0.11 * s, 0.025 * s, 0.09 * s, dk); spear(gb, x - 0.05 * s, y, z, s, 0.46, STEEL);
+      gb.add(geo.cyl6, x + 0.01 * s, y + 0.15 * s, z - 0.045 * s, 0.005 * s, 0.32 * s, 0.005 * s, WOOD); gb.add(geo.box, x + 0.035 * s, y + 0.32 * s, z - 0.045 * s, 0.05 * s, 0.13 * s, 0.004 * s, seed % 2 ? col : '#f1ece0');
+    } else if (id === 'usa') { // a tricorn hat, a blue coat with cross belts, and a musket with its bayonet
+      gb.add(geo.cyl6, x, hy + 0.025 * s, z, 0.06 * s, 0.012 * s, 0.06 * s, '#2b2a2e'); gb.add(geo.cyl6, x, hy + 0.03 * s, z, 0.035 * s, 0.03 * s, 0.035 * s, '#2b2a2e');
+      gb.add(geo.box, x, y + 0.05 * s, z + 0.044 * s, 0.012 * s, 0.17 * s, 0.006 * s, '#f1ece0', 0, 0, 0, 0.45); gb.add(geo.box, x, y + 0.05 * s, z + 0.045 * s, 0.012 * s, 0.17 * s, 0.006 * s, '#f1ece0', 0, 0, 0, -0.45);
+      gb.add(geo.box, x - 0.05 * s, y + 0.02 * s, z, 0.012 * s, 0.34 * s, 0.016 * s, '#4a3626'); gb.add(geo.cone, x - 0.05 * s, y + 0.36 * s, z, 0.006 * s, 0.07 * s, 0.006 * s, STEEL);
+    } else if (id === 'irl') { // bare-headed gallowglass with a long axe and a round shield
+      gb.add(geo.ico, x, hy + 0.012 * s, z - 0.006 * s, 0.043 * s, 0.04 * s, 0.043 * s, '#7a4a2a'); roundShield(gb, sx, sy, z + 0.01 * s, s, 0.06, col, '#8a6a42');
+      gb.add(geo.cyl6, x - 0.05 * s, y + 0.02 * s, z, 0.007 * s, 0.44 * s, 0.007 * s, WOOD); gb.add(geo.box, x - 0.07 * s, y + 0.4 * s, z, 0.04 * s, 0.06 * s, 0.008 * s, STEEL);
+    } else { // gbr: a nasal helmet, a kite shield in the house colours and a spear
+      gb.add(geo.ico, x, hy + 0.008 * s, z, 0.045 * s, 0.055 * s, 0.045 * s, STEEL); gb.add(geo.box, x, hy - 0.025 * s, z + 0.04 * s, 0.008 * s, 0.04 * s, 0.008 * s, STEEL);
+      gb.add(geo.box, sx, y + 0.06 * s, z + 0.015 * s, 0.016 * s, 0.15 * s, 0.1 * s, col, -0.3); gb.add(geo.cone, sx, y + 0.065 * s, z + 0.015 * s, 0.05 * s, 0.045 * s, 0.009 * s, col, -0.3, 0, Math.PI);
+      gb.add(geo.box, sx + 0.004 * s, y + 0.1 * s, z + 0.015 * s, 0.016 * s, 0.025 * s, 0.07 * s, dk, -0.3); spear(gb, x - 0.05 * s, y, z, s, 0.42);
+    }
+  }
+  // market folk: stallholders and shoppers in everyday dress, some with baskets or loads
+  const CLOTH = {
+    tur: ['#a8322a', '#2f5d7a', '#e3d6b8', '#6b4a7a', '#3f6b4a'], irq: ['#ece4d2', '#2b2a2e', '#a88a5a', '#3f5f7a', '#7a3a2e'], pak: ['#d9952f', '#b8406a', '#3f8a6a', '#efe6cf', '#4a5aa0'],
+    chn: ['#3f5f8a', '#5a4a3a', '#8a3a2e', '#d8cfb8', '#4a6a5a'], jpn: ['#3a4a6a', '#7a5a3a', '#d8cfb8', '#5a6a4a', '#8a4a5a'], usa: ['#6a4a32', '#3f5f7a', '#a8322a', '#e3d6b8', '#5a6a4a'],
+    gbr: ['#5a4a3a', '#3f6b4a', '#8a3a2e', '#d8cfb8', '#4a5a7a'], irl: ['#3f6b4a', '#6a4a32', '#d8cfb8', '#8a3a2e', '#4a5a6a'],
+  };
+  function person(gb, x, y, z, s, R, lead) {
+    const id = MAPD.id, P = CLOTH[id] || CLOTH.gbr, c = P[Math.floor(R() * P.length)], robe = R() < 0.5, hy = y + 0.235 * s, r = R();
+    gb.add(geo.taper, x, y, z, (robe ? 0.052 : 0.044) * s, 0.2 * s, (robe ? 0.052 : 0.044) * s, c);
+    gb.add(geo.ico, x, hy, z, 0.038 * s, 0.042 * s, 0.038 * s, SKIN);
+    if (id === 'chn' || id === 'jpn') { if (r < 0.55) gb.add(geo.cone8, x, hy + 0.015 * s, z, 0.085 * s, 0.045 * s, 0.085 * s, '#d8c08a'); else gb.add(geo.ico, x, hy + 0.045 * s, z - 0.01 * s, 0.018 * s, 0.018 * s, 0.018 * s, '#2a2622'); }
+    else if (id === 'tur' || id === 'irq' || id === 'pak') { if (robe) gb.add(geo.ico, x, hy - 0.01 * s, z, 0.045 * s, 0.055 * s, 0.045 * s, P[(P.indexOf(c) + 2) % P.length]); else gb.add(geo.ico, x, hy + 0.028 * s, z, 0.044 * s, 0.028 * s, 0.044 * s, '#efe6cf'); }
+    else if (id === 'usa') { gb.add(geo.cyl6, x, hy + 0.025 * s, z, 0.065 * s, 0.008 * s, 0.065 * s, robe ? '#e3d6b8' : '#5a4632'); gb.add(geo.cyl6, x, hy + 0.03 * s, z, 0.035 * s, 0.035 * s, 0.035 * s, robe ? '#e3d6b8' : '#5a4632'); }
+    else { if (robe) gb.add(geo.ico, x, hy - 0.005 * s, z - 0.004 * s, 0.045 * s, 0.05 * s, 0.045 * s, '#efe9dc'); else gb.add(geo.cyl6, x, hy + 0.025 * s, z + 0.005 * s, 0.045 * s, 0.015 * s, 0.05 * s, '#4a4038'); }
+    if (lead) { gb.add(geo.box, x, y + 0.1 * s, z + 0.045 * s, 0.07 * s, 0.1 * s, 0.01 * s, '#efe9dc'); return; } // the stallholder's apron
+    const k = R();
+    if (k < 0.35) { gb.add(geo.cyl6, x + 0.055 * s, y + 0.08 * s, z, 0.03 * s, 0.035 * s, 0.03 * s, '#b08a52'); gb.add(geo.ico, x + 0.055 * s, y + 0.12 * s, z, 0.022 * s, 0.012 * s, 0.022 * s, ['#c0522e', '#d9b04a', '#7f9a3e'][Math.floor(R() * 3)]); } // a basket of produce
+    else if (k < 0.55 && id !== 'usa' && id !== 'gbr' && id !== 'irl') gb.add(geo.cyl6, x, hy + 0.05 * s, z, 0.035 * s, 0.04 * s, 0.035 * s, '#b0643a'); // a pot carried on the head
+    else if (k < 0.7) gb.add(geo.box, x, y + 0.09 * s, z - 0.05 * s, 0.06 * s, 0.08 * s, 0.035 * s, '#8a6a42'); // a sack on the back
+  }
+  function crowd(gb, mx, y, mz, s, R) {
+    const id = MAPD.id, back = id === 'tur' || id === 'irq' || id === 'usa' ? 0.32 : 0.16, spots = [[-0.32, back + 0.1], [0.3, back + 0.12], [-0.05, back + 0.2], [0.42, back - 0.02]];
+    const n = 3 + (R() < 0.5 ? 1 : 0);
+    for (let k = 0; k < n; k++) { const [dx, dz] = spots[k]; person(gb, mx + (dx + (R() - 0.5) * 0.06) * s, y, mz + dz * s, s * 0.92, R, false); }
+    // stallholders behind their wares
+    if (id === 'chn' || id === 'jpn' || id === 'pak') for (const k of [-1, 1]) person(gb, mx + k * 0.25 * s, y, mz - 0.09 * s + (k > 0 ? 0.06 : 0) * s, s * 0.92, R, true);
+    else if (id === 'gbr' || id === 'irl') for (const k of [-1, 1]) person(gb, mx + k * 0.28 * s, y, mz - 0.12 * s, s * 0.92, R, true);
+    else if (id === 'usa') person(gb, mx - 0.1 * s, y, mz + 0.2 * s, s * 0.92, R, true);
+    else person(gb, mx + 0.15 * s, y, mz + 0.27 * s, s * 0.92, R, true);
   }
   function flag(gb, x, y, z, s, col, dk, big) {
     const h = (big ? 1.05 : 0.78) * s, fw = (big ? 0.5 : 0.38) * s, fh = (big ? 0.32 : 0.24) * s;
@@ -11007,6 +11071,7 @@ const V3 = (() => {
       for (let k = 0; k < 3; k++) { const x = mx + (k - 1) * 0.24 * s, z = mz + (k % 2) * 0.08 * s; posts(x, z, 0.17); gb.add(geo.pyr, x, y + 0.17 * s, z, 0.15 * s, 0.05 * s, 0.13 * s, ['#d9952f', '#b8406a', '#3f8a6a'][k]); goods(x, z); }
     }
     for (let k = 0; k < 3; k++) gb.add(geo.cyl, mx + (k - 1) * 0.12 * s, y, mz + 0.3 * s, 0.03 * s, 0.035 * s, 0.03 * s, '#d4b15a'); // the coin the market brings in
+    if (Q.deco >= 0.3) crowd(gb, mx, y, mz, s, R);
   }
 
   // ---------- ships: ambient traffic in deep water, on loops that stay at sea ----------
