@@ -73,7 +73,8 @@ const MODELS3D = (() => {
     // a page opened straight from disk can't fetch its neighbours; the single-file build embeds them as data: URLs
     if (location.protocol === 'file:' && !/^data:/.test(url)) throw new Error('file');
     const r = await fetch(url); if (!r.ok) throw new Error(r.status);
-    const g = parse(await r.arrayBuffer());
+    // the single-file build ships each model gzipped (about a third of the size); unpack it here
+    const g = parse(/^data:application\/gzip/.test(url) ? await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : await r.arrayBuffer());
     st.geo[key] = g; st.size[key] = g.boundingBox.max.y;
   }
   st.load = async () => {

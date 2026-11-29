@@ -13,7 +13,12 @@ const TITLE3D = (() => {
   const st = { ok: false, failed: false, running: false };
   try { const c = document.createElement('canvas'); st.ok = !!(T && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { st.ok = false; }
   let renderer, scene, world, surf, camera, rt, canvas, host = null, sky, water, sun, hemi, lamps;
-  let t0 = 0, last = 0, px = 0, py = 0, tpx = 0, tpy = 0, raf = 0, built = false;
+  let t0 = 0, last = 0, px = 0, py = 0, tpx = 0, tpy = 0, raf = 0, built = false, mainGround = null, reflGround = null;
+  // dynamic resolution, as on the 3D board: with "Auto" quality, if the harbour keeps running well under 60 frames
+  // a second the pixel ratio steps down a quarter at a time (never below 1), so the menu stays smooth on laptops
+  const DR = { k: 1, iv: [], hold: 0, base: () => Math.min(devicePixelRatio || 1, qualityNow() === 'high' ? 1.5 : 1) };
+  DR.ratio = () => Math.max(Math.min(1, DR.base()), DR.base() * DR.k);
+  DR.reset = () => { DR.k = 1; DR.iv.length = 0; DR.hold = performance.now() + 3000; };
   const lin = h => new T.Color(h).convertSRGBToLinear();
   const mixC = (a, b, k) => a.clone().lerp(b, k);
   const anim = [];        // per-frame updaters: f(t, dt, night)
@@ -82,7 +87,26 @@ const TITLE3D = (() => {
       col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
     }
     g.setAttribute('color', new T.BufferAttribute(col, 3));
-    return new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true }));
+    // Triangles wholly under the sea can never be seen: the water is opaque from above, and the mirrored pass clips
+    // everything below the waterline. Leaving them out saves about a quarter of the ground's triangles.
+    const ix = g.index.array, py = i => p.getY(i) < WATER - 0.6, wet = i => py(i) && Math.abs(p.getX(i)) < 1490 && p.getZ(i) > -1890 && p.getZ(i) < 290;
+    const keep = []; for (let i = 0; i < ix.length; i += 3) if (!(wet(ix[i]) && wet(ix[i + 1]) && wet(ix[i + 2]))) keep.push(ix[i], ix[i + 1], ix[i + 2]);
+    g.setIndex(keep);
+    const mesh = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true }));
+    // the reflection is drawn at half resolution and broken up by the waves, so it uses the same ground with every
+    // other row and column of the grid: a quarter of the triangles, the same heights and colours
+    const cols = [], rows = []; for (let i = 0; i <= nx; i += 2) cols.push(i); if (cols[cols.length - 1] !== nx) cols.push(nx); for (let j = 0; j <= nz; j += 2) rows.push(j); if (rows[rows.length - 1] !== nz) rows.push(nz);
+    const lp = new Float32Array(cols.length * rows.length * 3), lc = new Float32Array(lp.length), li = [];
+    rows.forEach((j, b) => cols.forEach((i, a) => { const s = j * (nx + 1) + i, d = (b * cols.length + a) * 3; for (let k = 0; k < 3; k++) { lp[d + k] = p.array[s * 3 + k]; lc[d + k] = col[s * 3 + k]; } }));
+    const lwet = v => lp[v * 3 + 1] < WATER - 0.6 && Math.abs(lp[v * 3]) < 1490 && lp[v * 3 + 2] > -1890 && lp[v * 3 + 2] < 290;
+    for (let b = 0; b < rows.length - 1; b++) for (let a = 0; a < cols.length - 1; a++) {
+      const v0 = b * cols.length + a, v1 = v0 + 1, v2 = v0 + cols.length, v3 = v2 + 1;
+      if (!(lwet(v0) && lwet(v2) && lwet(v1))) li.push(v0, v2, v1);
+      if (!(lwet(v2) && lwet(v3) && lwet(v1))) li.push(v2, v3, v1);
+    }
+    const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.BufferAttribute(lp, 3)); lg.setAttribute('color', new T.BufferAttribute(lc, 3)); lg.setIndex(li); lg.computeVertexNormals();
+    reflGround = new T.Mesh(lg, mesh.material); reflGround.visible = false; mainGround = mesh;
+    const grp = new T.Group(); grp.add(mesh, reflGround); return grp;
   }
   // how much a point belongs to the city (the hill behind the quay) or to the far town across the bay
   const inCity = (x, z) => sm(QX + 8, QX + 16, x) * sm(330, 250, x) * sm(-330, -300, z) * sm(40, 10, z);
@@ -575,10 +599,55 @@ const TITLE3D = (() => {
   }
 
   // ---------- smoke ----------
-  const SMOKE = [];
+  // Every puff of smoke in the harbour (about 150) is drawn in one batch of camera-facing quads, sorted far to near
+  // each frame just as separate sprites would be, with the same soft texture, colour, opacity, fog and clipping.
+  // As separate sprites they cost two draw calls each per frame (the scene and its reflection).
+  const SMOKE = [], PUFFS = []; let smokeMesh = null, smokeP = null, smokeC = null;
+  function smokeBatch() {
+    const n = PUFFS.length; if (!n) return;
+    const q = new T.PlaneGeometry(1, 1), g = new T.InstancedBufferGeometry(); g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv);
+    smokeP = new T.InstancedBufferAttribute(new Float32Array(n * 4), 4); smokeC = new T.InstancedBufferAttribute(new Float32Array(n * 4), 4);
+    smokeP.setUsage(T.DynamicDrawUsage); smokeC.setUsage(T.DynamicDrawUsage); g.setAttribute('iPos', smokeP); g.setAttribute('iCol', smokeC); g.instanceCount = n;
+    const mat = new T.ShaderMaterial({
+      uniforms: T.UniformsUtils.merge([T.UniformsLib.fog, { map: { value: null } }]), transparent: true, depthWrite: false, fog: true, clipping: true,
+      vertexShader: `attribute vec4 iPos; attribute vec4 iCol; varying vec2 vUv; varying vec4 vCol;
+        #include <fog_pars_vertex>
+        #include <clipping_planes_pars_vertex>
+        void main() {
+          vUv = uv; vCol = iCol;
+          vec4 mvPosition = modelViewMatrix * vec4(iPos.xyz, 1.0); mvPosition.xy += position.xy * iPos.w;
+          gl_Position = projectionMatrix * mvPosition;
+          #include <clipping_planes_vertex>
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `uniform sampler2D map; varying vec2 vUv; varying vec4 vCol;
+        #include <fog_pars_fragment>
+        #include <clipping_planes_pars_fragment>
+        void main() {
+          #include <clipping_planes_fragment>
+          gl_FragColor = vCol * texture2D(map, vUv);
+          #include <tonemapping_fragment>
+          #include <encodings_fragment>
+          #include <fog_fragment>
+        }`,
+    });
+    mat.uniforms.map.value = PUFF;
+    smokeMesh = new T.Mesh(g, mat); smokeMesh.frustumCulled = false; smokeMesh.renderOrder = 1; world.add(smokeMesh);
+  }
+  const _sv = new T.Vector3(), _sm = new T.Matrix4();
+  function smokeDraw() {
+    if (!smokeMesh) return;
+    camera.updateMatrixWorld(); _sm.multiplyMatrices(camera.matrixWorldInverse, world.matrixWorld);
+    for (const s of PUFFS) s.z = _sv.copy(s.position).applyMatrix4(_sm).z;
+    PUFFS.sort((a, b) => a.z - b.z);
+    const P = smokeP.array, Cc = smokeC.array;
+    PUFFS.forEach((s, i) => { const k = i * 4, c = s.material.color; P[k] = s.position.x; P[k + 1] = s.position.y; P[k + 2] = s.position.z; P[k + 3] = s.scale.x; Cc[k] = c.r; Cc[k + 1] = c.g; Cc[k + 2] = c.b; Cc[k + 3] = s.material.opacity; });
+    smokeP.needsUpdate = smokeC.needsUpdate = true;
+  }
   function smoker(getPos, n, size, rise, dark = 0) {
     const ss = [];
-    for (let i = 0; i < n; i++) { const m = new T.SpriteMaterial({ map: PUFF, transparent: true, depthWrite: false, opacity: 0, fog: true }); smokeCol.push([m, dark]); const s = new T.Sprite(m); world.add(s); ss.push(s); }
+    // each puff is a stand-in with a sprite's position, scale, colour and opacity; smokeDraw() draws them all at once
+    for (let i = 0; i < n; i++) { const s = { position: new T.Vector3(), scale: new T.Vector3(1, 1, 1), material: { color: new T.Color(1, 1, 1), opacity: 0 }, z: 0 }; smokeCol.push([s.material, dark]); PUFFS.push(s); ss.push(s); }
     const p = new T.Vector3(), ph = R();
     SMOKE.push(t => {
       getPos(p);
@@ -745,9 +814,12 @@ const TITLE3D = (() => {
   function birds() {
     // gulls: each glides on its own wide loop, banking, with now and then a few wingbeats
     const gm = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), gg = gullGeo();
+    // every gull is one instance of a single mesh (one draw call, not 37); each keeps its own pair of placeholder
+    // objects for the glide and the wingbeat, composed into its instance matrix after the gulls have moved
+    const GULLS = [], Bird = () => { const b = new T.Object3D(), lw = new T.Object3D(); lw.add(b); GULLS.push([lw, b]); return [b, lw]; };
     const spots = [[30, -60, 14], [18, -150, 22], [40, -230, 30], [0, -300, 40], [60, -20, 18], [36, -110, 50], [70, -180, 34]];
     for (let i = 0; i < 34; i++) {
-      const [cx, cz, cy] = pick(spots), b = new T.Mesh(gg, gm), lw = new T.Group(); lw.add(b); world.add(lw);
+      const [cx, cz, cy] = pick(spots), [b, lw] = Bird();
       const u = { cx: cx + rr(-10, 10), cz: cz + rr(-15, 15), cy: cy + rr(-5, 8), rx: rr(10, 30), rz: rr(10, 30), w: rr(0.12, 0.26) * (R() < 0.5 ? 1 : -1), ph: R() * 6.28, s: rr(0.9, 1.2) };
       lw.scale.setScalar(u.s);
       anim.push(t => {
@@ -759,17 +831,21 @@ const TITLE3D = (() => {
     }
     // two gulls close to the camera on the right, for depth
     for (let i = 0; i < 3; i++) {
-      const b = new T.Mesh(gg, gm), lw = new T.Group(); lw.add(b); lw.scale.setScalar(1.1); world.add(lw); const ph = i * 2.1;
+      const [b, lw] = Bird(); lw.scale.setScalar(1.1); const ph = i * 2.1;
       anim.push(t => { const a = t * 0.1 + ph, x = 46 + Math.cos(a) * 16, z = -5 + Math.sin(a) * 22, y = 21 + Math.sin(t * 0.4 + ph) * 3;
         lw.position.set(x, y, z); lw.rotation.set(0, Math.atan2(-Math.sin(a) * 16, Math.cos(a) * 22), -0.3); const f = Math.sin(t * 0.5 + ph) > 0.4 ? Math.sin(t * 9 + ph) * 0.5 : 0.05; b.scale.y = 1 + f * 2.2; });
     }
+    { const im = new T.InstancedMesh(gg, gm, GULLS.length), m = new T.Matrix4(); im.frustumCulled = false; world.add(im);
+      anim.push(() => { GULLS.forEach(([lw, b], i) => { lw.updateMatrix(); b.updateMatrix(); im.setMatrixAt(i, m.multiplyMatrices(lw.matrix, b.matrix)); }); im.instanceMatrix.needsUpdate = true; }); }
     // a starling flock wheeling over the upper town
     const fm = new T.MeshBasicMaterial({ color: lin('#1c1a16'), side: T.DoubleSide, fog: true });
     const wing = s => { const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute([0, 0, -0.35, 0, 0, 0.35, s * 1.6, 0.15, -0.1], 3)); return b; };
-    const fl = new T.Group(); world.add(fl); const F = [];
-    for (let i = 0; i < 26; i++) { const b = new T.Group(), l = new T.Mesh(wing(-1), fm), r = new T.Mesh(wing(1), fm); b.add(l, r); fl.add(b); F.push({ b, l, r, ph: R() * 6.28, off: new T.Vector3(rr(-14, 14), rr(-4, 4), rr(-10, 10)), sp: rr(7, 9) }); }
+    const F = [], NS = 26, wl = new T.InstancedMesh(wing(-1), fm, NS), wr = new T.InstancedMesh(wing(1), fm, NS), sm4 = new T.Matrix4(); wl.frustumCulled = wr.frustumCulled = false; world.add(wl, wr);
+    for (let i = 0; i < NS; i++) { const b = new T.Object3D(), l = new T.Object3D(), r = new T.Object3D(); b.add(l, r); F.push({ b, l, r, ph: R() * 6.28, off: new T.Vector3(rr(-14, 14), rr(-4, 4), rr(-10, 10)), sp: rr(7, 9) }); }
     anim.push(t => { const fa = t * 0.05, c = new T.Vector3(190 + Math.cos(fa) * 70, 78 + Math.sin(fa * 1.7) * 8, -200 + Math.sin(fa) * 50);
-      F.forEach((u, i) => { const w = Math.sin(t * u.sp + u.ph) * 0.75; u.b.position.copy(c).add(u.off).add(new T.Vector3(Math.sin(t * 0.4 + i) * 3, Math.sin(t * 0.7 + i * 2) * 1.5, Math.cos(t * 0.3 + i) * 2)); u.b.rotation.y = -fa - Math.PI / 2; u.l.rotation.z = w; u.r.rotation.z = -w; }); });
+      F.forEach((u, i) => { const w = Math.sin(t * u.sp + u.ph) * 0.75; u.b.position.copy(c).add(u.off).add(new T.Vector3(Math.sin(t * 0.4 + i) * 3, Math.sin(t * 0.7 + i * 2) * 1.5, Math.cos(t * 0.3 + i) * 2)); u.b.rotation.y = -fa - Math.PI / 2; u.l.rotation.z = w; u.r.rotation.z = -w;
+        u.b.updateMatrix(); u.l.updateMatrix(); u.r.updateMatrix(); wl.setMatrixAt(i, sm4.multiplyMatrices(u.b.matrix, u.l.matrix)); wr.setMatrixAt(i, sm4.multiplyMatrices(u.b.matrix, u.r.matrix)); });
+      wl.instanceMatrix.needsUpdate = wr.instanceMatrix.needsUpdate = true; });
   }
 
   // ---------- the sky's travellers: an airship circling the upper town, and a hot-air balloon ----------
@@ -910,7 +986,7 @@ const TITLE3D = (() => {
     canvas = document.createElement('canvas'); canvas.className = 'tland3d';
     renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, hi ? 1.5 : 1));
+    DR.reset(); renderer.setPixelRatio(DR.ratio());
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); st.failed = true; stop(); if (typeof renderTitle === 'function' && !$('#title').hidden) renderTitle(); });
     scene = new T.Scene(); scene.fog = new T.Fog(0xffffff, 90, 1350);
     camera = new T.PerspectiveCamera(40, 16 / 9, 1.5, 4000); world = new T.Group(); surf = new T.Group(); scene.add(world, surf);
@@ -936,6 +1012,7 @@ const TITLE3D = (() => {
     lamps = new T.Points(lg, new T.PointsMaterial({ size: 3.2, map: GLOW, transparent: true, depthWrite: false, blending: T.AdditiveBlending, color: lin('#ffd18a'), opacity: 0 }));
     world.add(lamps);
     water = makeWater(); scene.add(water);
+    smokeBatch();
     built = true;
   }
   function size() {
@@ -951,6 +1028,13 @@ const TITLE3D = (() => {
     raf = 0;
     if (!host || !host.isConnected || $('#title').hidden || document.hidden) { st.running = false; return; }
     const still = reduce, t = st.at != null ? st.at : still ? 12 : (now - t0) / 1000 + 12;
+    // 60 frames a second is plenty for a slow drift over the harbour, and halves the work on 120 Hz laptop screens
+    if (last && now - last < 15) { raf = requestAnimationFrame(frame); return; }
+    if (last && CFG.quality === 'auto' && now > DR.hold && now - last < 250) {
+      DR.iv.push(now - last);
+      if (DR.iv.length >= 90) { const med = DR.iv.slice().sort((a, b) => a - b)[45]; DR.iv.length = 0;
+        if (med > 25 && DR.ratio() > Math.min(1, DR.base()) + 0.01) { DR.k = Math.max(0, DR.k - 0.25 / DR.base()); renderer.setPixelRatio(DR.ratio()); size(); DR.hold = now + 1500; } }
+    }
     const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
     const night = light(t);
     // the camera drifts slowly off the harbour mouth and leans with the pointer
@@ -962,12 +1046,13 @@ const TITLE3D = (() => {
     for (const f of anim) f(t, dt, night);
     world.updateMatrixWorld();
     for (const f of SMOKE) f(t);
+    smokeDraw();
     lamps.material.size = 3.2 + Math.sin(t * 7) * 0.12;
     // the harbour's reflection: the world turned upside down under the water, drawn from the same camera into a
     // texture the water samples at its own screen position (three.js flips the face winding for a negative scale)
     world.scale.y = -1; sky.material.uniforms.uMir.value = -1;
-    water.visible = false; surf.visible = false; renderer.clippingPlanes = [clip]; renderer.setRenderTarget(rt); renderer.render(scene, camera);
-    renderer.setRenderTarget(null); renderer.clippingPlanes = []; water.visible = true; surf.visible = true;
+    water.visible = false; surf.visible = false; mainGround.visible = false; reflGround.visible = true; renderer.clippingPlanes = [clip]; renderer.setRenderTarget(rt); renderer.render(scene, camera);
+    renderer.setRenderTarget(null); renderer.clippingPlanes = []; water.visible = true; surf.visible = true; mainGround.visible = true; reflGround.visible = false;
     world.scale.y = 1; sky.material.uniforms.uMir.value = 1;
     renderer.render(scene, camera);
     if (!still) raf = requestAnimationFrame(frame); else st.running = false;
@@ -980,7 +1065,7 @@ const TITLE3D = (() => {
     try { if (!built) { build(); t0 = performance.now(); } } catch (e) { console.warn('title harbour unavailable', e); st.failed = true; return false; }
     host = el; el.appendChild(canvas); size(); start(); return true;
   }
-  addEventListener('resize', () => { if (built && host && host.isConnected) { size(); if (!st.running) start(); } });
+  addEventListener('resize', () => { if (built && host && host.isConnected) { if (DR.dpr !== devicePixelRatio) { DR.dpr = devicePixelRatio; DR.reset(); renderer.setPixelRatio(DR.ratio()); } size(); if (!st.running) start(); } });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && built && host && host.isConnected) start(); });
   document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || reduce) return; tpx = e.clientX / innerWidth - 0.5; tpy = e.clientY / innerHeight - 0.5; }, { passive: true });
   return Object.assign(st, { mount, start, stop, info: () => renderer && { ...renderer.info.render, geometries: renderer.info.memory.geometries }, available: () => st.ok && !st.failed && qualityNow() !== 'low' });
