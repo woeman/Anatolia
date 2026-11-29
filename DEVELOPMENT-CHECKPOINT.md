@@ -24,7 +24,7 @@ The game is plain HTML, CSS and JavaScript, with no build step and no server. Th
 | `js/vendor/three-r14x-orbit.js` | Three.js r147 with orbit controls (from the original) |
 | `js/prelude.js` | Settings (`CFG`, saved in `anatolia81.settings`) and helpers |
 | `js/maps.js` | **Original, verbatim.** The 8 campaigns' provinces, borders, houses and events |
-| `js/engine.js` | **Original, verbatim.** Rules, bots, diplomacy, research, Scholar mode, online play and the council roster |
+| `js/engine.js` | **Original**, plus the cunning rivals block. Rules, bots, diplomacy, research, Scholar mode, online play and the council roster |
 | `js/art.js` | **Original, verbatim.** Drawn emblems, banners and scenes, now used as fallbacks |
 | `js/themes.js` | How each campaign looks in 3D (biomes, buildings, landmarks, sea) |
 | `js/artwork-spec.js`, `js/artwork-registry.js` (generated), `js/artwork.js` | Artwork slots, the registry of files present, and the resolver |
@@ -33,7 +33,7 @@ The game is plain HTML, CSS and JavaScript, with no build step and no server. Th
 | `js/world3d.js` | The 3D board |
 | `js/ui.js` | The interface. Every action goes through the original engine functions |
 
-**Contract:** `maps.js` and `engine.js` are never edited. `node tests/engine-sim.js js` must print the fingerprint `7c47a663ab2a27939f4a0b41c844e8f39e4e9389`, the same as the original. Saves use the original key `anatolia81.v1` and stay compatible both ways.
+**Contract:** `maps.js` is never edited, and `engine.js` changes only add rules that can be switched off. With the cunning rivals and historical moments (`js/chronicle.js`) off (the harness does this), `node tests/engine-sim.js js` must print the fingerprint `7c47a663ab2a27939f4a0b41c844e8f39e4e9389`, the same as the original. Saves use the original key `anatolia81.v1` and stay compatible both ways.
 
 **Tools:**
 

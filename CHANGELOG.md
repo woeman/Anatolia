@@ -9,6 +9,30 @@
 - `js/vendor/gltf-meshopt.js` adds three.js r147's GLTFLoader and meshoptimizer's decoder (both MIT), used only by the tour.
 - If WebGL or the model is unavailable (for example the multi-file build opened straight from disk), the guide's painted portrait stands in.
 - Test: `node tests/guide-tests.js [url]` checks every country (the tour opens once, the model loads with its clips and draws, every step stays on screen, How to play replays it, Escape closes it).
+## Historical moments with choices (29 November 2026)
+
+### Added
+- **48 historical moments**, six for each campaign and all set before 1900. When a 7 is rolled, there is a 55% chance that the house that rolled meets one of its country's moments instead of the usual disaster, raid, harvest or trade boom. Each moment comes with two or three answers, and every answer has a trade-off: Gold, Materials, Food, armies, markets, research or unrest. Some answers are gambles with the odds shown. There is always an answer you can afford.
+- Examples: the Plague of Justinian and the Tulip Era (Turkey), the House of Wisdom (Iraq), the Treasure Fleets (China), the Great Chicago Fire (United States), the Mongol fleets and the Dōjima rice exchange (Japan), the Night of the Big Wind (Ireland), the Great Fire of London and the South Sea Bubble (United Kingdom), and the Grand Trunk Road (Pakistan).
+- A painted card asks for your answer, and your turn waits until you choose. Computer rivals face the same moments and answer them according to their own temper and needs. Their choices appear in the chronicle.
+- The new **Historical moments** switch on the setup screen is on by default. With it off, or with "Events on a 7" off, games play exactly as before.
+- Each moment reuses its campaign's event painting for now. It has its own art slot (`assets/events/<map>-<id>/`), listed in ARTWORK-COVERAGE.md, so it can have its own painting later. Until any event art is installed, the campaign title painting is shown.
+- `node tests/crisis-balance.js [games]` compares all-bot games with the moments on and off. 480 games of each, normal bots and 20 rounds: average top score 55.5 off and 54.9 on, spread between first and last 36.7 and 35.5, dominations 17 and 20, revolts 4.5 and 5.3, and about 7 moments per game.
+
+### How it is built
+- The moments and their rules are in `js/chronicle.js`. `js/engine.js` gets five small hooks: the new `crises` rule key, the call on a 7, a sweep at the start of each turn, a bot answer when a player is replaced by a bot, and a check on online states.
+- `tests/engine-sim.js` runs the classic rule sets with the moments off, and still prints the original fingerprint `7c47a663ab2a27939f4a0b41c844e8f39e4e9389`. It now also plays 32 campaigns with the moments on to check invariants.
+## Cunning rivals (29 November 2026)
+
+### Added
+- **Smarter computer houses**, on by default as the new "Cunning rivals" rule on the setup screen. Switching it off brings back the original bots exactly (the engine-sim fingerprint is unchanged with it off).
+  - **They remember.** A house you attack holds a grudge that fades over a few rounds. While it lasts it won't sign a pact with you (unless you clearly outmatch it on that border) and it is readier to strike back. Breaking a pact earns a grudge too. Pacts that run their full course build trust, which makes the next one easier.
+  - **They gang up on a runaway leader.** When one house leads the next by a quarter and at least 5 points, the others make peace with each other, refuse the leader's pacts, and aim their armies at it. The chronicle and a herald say when this starts and ends.
+  - **They watch their borders.** Threat counts every hostile stack next to a province, so rivals reinforce where armies are massing and seek a pact on a second front.
+  - **Betrayal with a warning.** An ambitious rival may break a pact with a weak or leading partner, at most once a game (twice with Machiavelli), and only after "massing troops on the border" has appeared at least a round earlier. If it is your border, a herald tells you.
+  - **Reasons.** Refused offers say why, such as "they have not forgotten what you did at Eskişehir".
+  - On **Relaxed**, rivals never gang up on you or betray you.
+- `tests/rivals-checks.js` (behaviour checks) and `tests/rivals-sim.js` (balance across all 8 campaigns, classic vs cunning).
 ## Painted panel banners, ready for art (29 November 2026)
 - The Research, Diplomacy, Standings, Chronicle and How to play panels can each show a nation's own painted banner (new campaign slots `research`, `diplomacy`, `standings`, `chronicle` and `help`, 1536×512).
 - Until a banner arrives, each panel shows a strip of the campaign's title painting as before. The Chronicle and How to play panels now get that painted header too.

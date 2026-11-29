@@ -4,6 +4,27 @@ Tested on 27 and 28 November 2026, in a Linux cloud container, with headless Chr
 
 **What this means for numbers:** the draw-call and triangle counts below are real counts from the renderer. No frame rates or timings are given as benchmarks, because software rendering says nothing about speed on real hardware.
 
+## Cunning rivals (29 November 2026)
+
+Headless, all 8 campaigns, 80 seeded computer-only games per campaign per mode at Normal (1,280 games), with house 0 played by the classic bot as a stand-in for a steady player. Full table: `node tests/rivals-sim.js 80`.
+
+| Measure (average over the 8 campaigns) | Classic rivals | Cunning rivals |
+| --- | --- | --- |
+| The leader at round 8 goes on to win | 46% | 35% |
+| Winner's lead over second place | 13.1 | 13.6 |
+| Games won by taking every capital | 3% | 5% |
+| Attacks per game | 47 | 54 |
+| Pacts signed / broken per game | 9.8 / 0.95 | 11.7 / 0.53 |
+| Stand-in player wins (fair share about 26%) | 29% | 26% |
+| Stand-in with +1 goods a turn (a stronger player) | 44% | 32% |
+
+Every game finished in all modes, and at Relaxed and Ruthless too. On Relaxed the stand-in wins 30% with cunning rivals (33% classic).
+
+| Check | Result |
+| --- | --- |
+| `node tests/engine-sim.js js` (cunning off) | **PASS.** Fingerprint `7c47a663ab2a27939f4a0b41c844e8f39e4e9389`, same as the original. |
+| `node tests/rivals-checks.js` | **PASS.** A rival you attack refuses your pact and names the place, unless outmatched; the grudge fades; a runaway leader is refused; nobody gangs up on Relaxed; 120 games finish; 42 of 42 broken pacts were signalled at least a round ahead. |
+
 ## Campaign playtest pass (29 November 2026)
 
 All 8 campaigns on the current main (after PR 23 and 24), at 1440×900 with the 3D board on.

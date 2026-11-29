@@ -369,6 +369,22 @@ html.reduce .tvoyage, html.reduce .tstar, html.reduce .tbeam, html.reduce .tbird
 .resume .rbtns { display: flex; gap: 8px }
 button.danger:not(.ghost) { background: linear-gradient(180deg, var(--burg2), var(--burg)); color: var(--parch) !important }
 
+/* historical moments (chronicle.js): a painted card with two or three answers */
+.crisisbox { max-width: 980px; grid-template-columns: 40% 1fr; margin-top: 7vh }
+.crisisbox .introart { min-height: 460px }
+.crisisbody h2 { font-size: clamp(24px, 2.6vw, 32px); margin: 4px 0 8px }
+.crisisbody > p { margin-bottom: 10px } .crisisbody > p b { color: var(--gold2); font-weight: 600 }
+.crisisbody.bad .kicker { color: #ff9a3c }
+.copts { display: grid; gap: 8px; margin-top: 14px }
+.copt { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: start; gap: 3px; width: 100%; padding: 11px 14px; border-radius: 12px; text-align: left; font: 400 14.5px/1.35 var(--body) }
+.copt b { font: 600 16px var(--title); color: var(--gold2) } .copt > span { color: var(--parch2) }
+.copt:disabled b { color: #8f8a7c }
+.fxs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px }
+.fxc { font-style: normal; font-size: 12.5px; line-height: 1.5; padding: 1px 9px; border-radius: 10px; background: rgba(var(--kg), .13); color: var(--gold2); box-shadow: inset 0 0 0 1px rgba(var(--kg), .25) }
+.fxc.bad { color: #ffb27a; background: rgba(255, 120, 60, .1); box-shadow: inset 0 0 0 1px rgba(255, 120, 60, .3) }
+.fxc.odds { color: #cfe3f2; background: rgba(79, 179, 217, .1); box-shadow: inset 0 0 0 1px rgba(79, 179, 217, .3) }
+.cresult { margin: 14px 0 18px } .cresult h3 { margin: 4px 0 8px; font-size: 18px; text-transform: none; letter-spacing: .02em }
+
 /* campaign intro */
 .introbox { padding: 0; overflow: hidden; max-width: 920px; display: grid; grid-template-columns: 44% 1fr; margin-top: 6vh }
 .introart { position: relative; min-height: 420px; background: var(--c2) } .introart img, .introart .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .introart img { object-fit: cover; object-position: 50% 35% }
@@ -412,7 +428,7 @@ html.reduce *, html.reduce *::before, html.reduce *::after { transition-duration
   .inspector { left: 0; right: 0; top: auto; bottom: 60px; width: auto; max-height: 52vh; border-radius: 18px 18px 0 0; z-index: 9 }
   .turnctl { top: calc(var(--top) + 8px); bottom: auto; right: 10px; padding: 5px 5px 5px 10px } .endturn { min-height: 44px; font-size: 15px } .die { width: 28px; height: 28px; padding: 5px } .mapctl { bottom: 70px; left: 10px; transform: none; flex-wrap: wrap; max-width: calc(100vw - 210px) } .mapctl select { display: none } .mapctl .div { display: none }
   .council-strip, .minimap { display: none !important } .legendpop { bottom: 130px }
-  .introbox { grid-template-columns: 1fr } .introart { min-height: 200px }
+  .introbox { grid-template-columns: 1fr } .introart { min-height: 200px } .crisisbox .introart { min-height: 180px }
   .tcontent { margin: 4vh 16px; padding: 24px } .quiz, .quiz.left { left: 8px; right: 8px; width: auto; top: calc(var(--top) + 74px); bottom: auto; z-index: 10 }
   .srow { grid-template-columns: 1fr }
   .stack thead { display: none } .stack tr { display: grid; padding-block: 8px; border-bottom: 1px solid var(--line2) } .stack td { display: flow-root; border: 0; padding: 3px 0 3px 7.5em } .stack td::before { content: attr(data-l); float: left; width: 7em; margin-left: -7.5em; color: var(--mut) } .stack td:empty { display: none }
