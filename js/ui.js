@@ -322,7 +322,8 @@ function renderCard() {
   if (v.mk) tags.push('Market');
   if (v.un > 0) tags.push(`Unsettled: ${v.un} more turn${v.un > 1 ? 's' : ''}`);
   const owner = v.o >= 0 ? S.f[v.o] : null;
-  let h = `<div class="ch" style="--own:${owner ? owner.col : '#8b8475'}"><span class="plate${(st.c || '').length > 2 ? ' wide' : ''}" title="${MAPD.id === 'tur' ? 'Licence plate code' : MAPD.id === 'chn' ? 'Licence plate character' : MAPD.id === 'usa' ? 'Postal code' : MAPD.id === 'jpn' ? 'Prefecture code' : 'Number'}">${esc(st.c || pad(p + 1))}</span><div><h2>${esc(st.n)}</h2><div class="mut">${st.a ? `<span lang="${{ jpn: 'ja', chn: 'zh', irl: 'ga', irq: 'ar', pak: 'ur' }[MAPD.id] || ''}">${esc(st.a)}</span> · ` : ''}${REG[st.r]}</div></div><button class="ghost x" data-act="desel" aria-label="Close the ${MAPD.unit} panel" title="Close (Esc)">${uic('close', 18)}</button></div>
+  const chArt = owner ? houseScene(owner.fid, MAPD.id) : campaignArt(MAPD.id, 'title');
+  let h = `<div class="ch${chArt ? ' painted' : ''}" style="--own:${owner ? owner.col : '#8b8475'}">${chArt ? `<span class="chpaint" aria-hidden="true">${artImg(chArt, { cls: 'scene', alt: false })}</span>` : ''}<span class="plate${(st.c || '').length > 2 ? ' wide' : ''}" title="${MAPD.id === 'tur' ? 'Licence plate code' : MAPD.id === 'chn' ? 'Licence plate character' : MAPD.id === 'usa' ? 'Postal code' : MAPD.id === 'jpn' ? 'Prefecture code' : 'Number'}">${esc(st.c || pad(p + 1))}</span><div><h2>${esc(st.n)}</h2><div class="mut">${st.a ? `<span lang="${{ jpn: 'ja', chn: 'zh', irl: 'ga', irq: 'ar', pak: 'ur' }[MAPD.id] || ''}">${esc(st.a)}</span> · ` : ''}${REG[st.r]}</div></div><button class="ghost x" data-act="desel" aria-label="Close the ${MAPD.unit} panel" title="Close (Esc)">${uic('close', 18)}</button></div>
   <dl class="facts"><dt>Produces</dt><dd>${icon(st.res, 18)} ${esc(st.pr)} <span class="mut">(${RN[st.res]})</span></dd>
   <dt>Dice</dt><dd><span class="tok${v.num === 6 || v.num === 8 ? ' hot' : ''}">${v.num}</span> <span class="mut">pays on ${pips(v.num)} of 36 rolls</span></dd>
   <dt>Held by</dt><dd>${v.o < 0 ? 'Nobody yet' : fn(v.o)}</dd>
@@ -367,8 +368,8 @@ function renderDiplo() {
   const goods = o => RES.filter(r => o[r]).map(r => `${o[r]} ${RN[r]}`).join(' and ');
   const others = S.f.map((x, j) => j).filter(j => j !== me && S.f[j].alive);
   const left = j => { const k = Math.min(me, j) + '-' + Math.max(me, j); return Math.max(0, pactLen(me, j) - (S.round - ((S.since || {})[k] || 0))); };
-  const scene = j => { const a = sceneFor(MAPD.id, S.f[j].fid); return a ? `<span class="dthumb">${artImg(a, { fallback: crest(S.f[j], 30), alt: false })}</span>` : `<span class="dthumb">${crest(S.f[j], 30)}</span>`; };
-  el.innerHTML = `<h2>Diplomacy${inc.length ? ` <span class="badge">${inc.length} offer${inc.length > 1 ? 's' : ''}</span>` : ''}</h2>
+  const scene = j => houseThumb(j);
+  el.innerHTML = `${pageHero(`Diplomacy${inc.length ? ` <span class="badge">${inc.length} offer${inc.length > 1 ? 's' : ''}</span>` : ''}`, '52% 38%')}
   ${distrusted(me) ? `<p class="small warn">You broke a pact. Houses refuse deals until round ${f.dis + 1}, and your unsettled land revolts more easily.</p>` : ''}
   ${inc.map(o => `<div class="row offer"><span class="small">${fn(o.from)} ${o.kind === 'swap' ? `offer ${goods(o.give)} for your ${goods(o.get)}` : `offer a ${o.kind === 'trade' ? 'trade pact' : 'non-aggression pact'}`}</span><span class="btns"><button data-act="oyes" data-id="${o.id}" ${can ? '' : `disabled title="${waitWhy()}"`}>Accept</button><button class="ghost" data-act="ono" data-id="${o.id}" ${can ? '' : `disabled title="${waitWhy()}"`}>Decline</button></span></div>`).join('')}
   ${out.length ? `<p class="small mut">Waiting for answers from ${out.map(o => esc(S.f[o.to].name)).join(', ')}.</p>` : ''}
@@ -383,6 +384,14 @@ function renderDiplo() {
     <button data-act="pswap" ${can ? '' : `disabled title="${waitWhy()}"`}>Offer swap</button></div></details>
   <p class="small mut">Pacts stop both sides attacking and last ${PACT_LEN} rounds. Trade pacts also pay you Gold each turn and give you the 2-for-1 bank rate. Breaking one costs you trust.</p>`;
 }
+// a painted header for a drawer page: a strip of the campaign's title painting, each page showing a different part
+// of it (the focus point picks which), fading into the panel under the page title
+function pageHero(title, focus) {
+  const a = campaignArt(MAPD.id, 'title');
+  return a ? `<div class="pagehero">${artImg({ ...a, focus }, { cls: 'scene', alt: false })}<h2>${title}</h2></div>` : `<h2>${title}</h2>`;
+}
+// a small square of a house's painting, beside its name in lists
+const houseThumb = (j, sz = 30) => { const a = sceneFor(MAPD.id, S.f[j].fid); return `<span class="dthumb">${a ? artImg(a, { fallback: crest(S.f[j], sz), alt: false }) : crest(S.f[j], sz)}</span>`; };
 function renderResearch() {
   const el = $('#research'); if (!el) return;
   el.hidden = !R('research'); if (el.hidden) return;
@@ -390,7 +399,7 @@ function renderResearch() {
   const me = S.hi, f = S.f[me], inc = researchIncome(me), can = myTurn();
   const pool = rtab === 'pro' ? (f.pin || 0) : (f.pif || 0), pname = rtab === 'pro' ? 'Innovation' : 'Influence';
   const nodes = TECH.filter(t => t.t === rtab);
-  el.innerHTML = `<h2>Research</h2>
+  el.innerHTML = `${pageHero('Research', '18% 40%')}
   <div class="pools"><div>${icon('IN', 26)}<b>${f.pin || 0}</b><span>Innovation</span><span class="mut">+${inc.IN} a turn</span></div><div>${icon('IF', 26)}<b>${f.pif || 0}</b><span>Influence</span><span class="mut">+${inc.IF} a turn</span></div></div>
   <p class="small mut">Innovation comes from markets and key ${MAPD.units}; Influence from settled land and capitals.</p>
   <div class="tabs" role="tablist"><button class="chip" role="tab" data-act="rtab" data-t="pro" aria-pressed="${rtab === 'pro'}">Progress</button><button class="chip" role="tab" data-act="rtab" data-t="ide" aria-pressed="${rtab === 'ide'}">Ideas</button></div>
@@ -402,7 +411,7 @@ function renderResearch() {
 }
 function renderRivals() {
   const rk = ranking();
-  $('#rivals').innerHTML = `<h2>Standings</h2><table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1, 4)}.</th><th class="n">Armies</th><th class="n">Goods</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => { const f = S.f[i]; const ar = ownList(i).reduce((a, p) => a + S.pv[p].a, 0); return `<tr class="${f.alive ? '' : 'dead'}"><td>${fn(i)}${S.hi >= 0 && i !== S.hi && relOf(S.hi, i) ? ` <span class="small pact">${relOf(S.hi, i) === 2 ? 'trade pact' : 'pact'}</span>` : ''}<br><span class="mut small">${esc(P[f.cap].n)} · ${esc(personOf(f, 'treas').sh)}, ${esc((MARSH.find(m => m.id === f.marsh) || MARSH[0]).name)}, ${esc(personOf(f, 'ch').sh)}</span></td><td class="n">${s.prov}</td><td class="n">${ar}</td><td class="n">${total(i)}</td><td class="n"><b>${s.total}</b></td></tr>`; }).join('')}</tbody></table><p class="small mut">Research steps: ${rk.map(({ i, s }) => `${esc(S.f[i].name)} ${s.tech}`).join(' · ')}</p>`;
+  $('#rivals').innerHTML = `${pageHero('Standings', '86% 40%')}<table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1, 4)}.</th><th class="n">Armies</th><th class="n">Goods</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => { const f = S.f[i]; const ar = ownList(i).reduce((a, p) => a + S.pv[p].a, 0); return `<tr class="${f.alive ? '' : 'dead'}"><td><div class="sthouse">${houseThumb(i, 24)}<div>${fn(i)}${S.hi >= 0 && i !== S.hi && relOf(S.hi, i) ? ` <span class="small pact">${relOf(S.hi, i) === 2 ? 'trade pact' : 'pact'}</span>` : ''}<br><span class="mut small">${esc(P[f.cap].n)} · ${esc(personOf(f, 'treas').sh)}, ${esc((MARSH.find(m => m.id === f.marsh) || MARSH[0]).name)}, ${esc(personOf(f, 'ch').sh)}</span></div></div></td><td class="n">${s.prov}</td><td class="n">${ar}</td><td class="n">${total(i)}</td><td class="n"><b>${s.total}</b></td></tr>`; }).join('')}</tbody></table><p class="small mut">Research steps: ${rk.map(({ i, s }) => `${esc(S.f[i].name)} ${s.tech}`).join(' · ')}</p>`;
 }
 function renderLog() {
   $('#log').innerHTML = S.log.slice(0, 40).map(l => `<li class="${logKind(l.s)}"><span class="rd">R${l.r}</span><span>${md(l.s)}</span></li>`).join('');
@@ -516,7 +525,8 @@ function finish() {
   else if (o.type === 'domination') { won = o.fi === me; head = o.fi === me ? `${land} is yours` : `${S.f[o.fi].name} rule ${land}`; sub = o.fi === me ? 'You hold every capital on the map.' : 'They took every capital on the map.'; }
   else { const w = rk[0].i; won = w === me; head = w === me ? 'Victory on points' : `${S.f[w].name} win on points`; sub = `After ${S.maxRounds} rounds, the highest score takes it.`; }
   const meF = me >= 0 ? S.f[me] : null, scene = campaignArt(MAPD.id, won ? 'victory' : 'defeat') || (won && meF ? houseScene(meF.fid, MAPD.id) : null) || (won ? campaignArt(MAPD.id, 'title') : null);
-  $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 54) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
+  const own = !!campaignArt(MAPD.id, won ? 'victory' : 'defeat');
+  $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 54) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
   <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th><th class="n">Research</th><th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td><td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td><td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
   <p class="mut">${S.stats.claim} ${MAPD.units} settled and ${S.stats.atk} battles fought, ${S.stats.cap} of them won by the attacker, and ${S.stats.rev} revolts.</p>
   <div class="btns"><button data-act="again">Play again</button><button class="ghost" data-act="close">Look at the map</button></div>`;
@@ -543,7 +553,8 @@ function renderTitle() {
   const sv = loadSave(), inGame = S && !S.over && $('#setup').hidden && !TITLE_PREVIEW, n = Object.keys(MAPS).length;
   const box = $('#title');
   box.classList.remove('see-through');
-  box.innerHTML = `<div class="tart neutral" aria-hidden="true">${titleChart()}</div><div class="tshade"></div>
+  const live = TITLE3D.available();
+  box.innerHTML = `<div class="tart neutral${live ? ' live' : ''}" aria-hidden="true">${live ? '' : titleChart()}</div><div class="tshade"></div>
   <div class="tcontent">
     <span class="kicker">A strategy game of ${["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || n} countries</span>
     <h1 class="ttl">Anatolia 81</h1>
@@ -557,6 +568,8 @@ function renderTitle() {
     ${inGame || sv ? `<button class="ghost danger erasebtn" data-act="erase">${uic('close', 14)} Erase saved progress</button>` : ''}
     <p class="tfoot mut small" id="musicHint"${MUSIC.debug().unlocked || !CFG.music ? ' hidden' : ''}>${uic('sound', 14)} Click anywhere or press a key to start the music. Browsers keep pages silent until then.</p>
   </div>`;
+  // the living landscape (title3d.js) goes behind the menu; the engraved chart stays as the fallback
+  if (live) { const tart = box.querySelector('.tart'); if (!TITLE3D.mount(tart)) { tart.classList.remove('live'); tart.innerHTML = titleChart(); } }
 }
 // the title background: a living chart. A jade sea chart with a gold compass rose whose rings turn slowly, a needle that
 // sways, light drifting across, swells rolling under it, a ship's course being sailed and stars glinting on the graticule.

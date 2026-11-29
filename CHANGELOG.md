@@ -19,6 +19,32 @@
 - On the Low quality setting, villages and farms keep their simple primitive buildings, to stay light on older laptops.
 - Missing models still fall back to the primitive buildings, and the rules fingerprint is identical.
 
+## A living landscape on the main menu, painted panels, and victory and defeat paintings (29 November 2026)
+
+### Added
+- **A living landscape behind the main menu** (`js/title3d.js`), drawn in real time with the same local Three.js the board uses. It shows a lake valley that belongs to no one country:
+  - a painted sky whose clouds drift, with a sun that slowly sinks from golden afternoon to a red dusk and rises again, about every three and a half minutes
+  - stars that come out at dusk, and lamps that come on in the hill town
+  - far snow ranges fading into haze, forested shores, chimney smoke, a sailing boat, a wheeling flock of birds and banks of mist on the water
+  - a lake that mirrors all of it, with ripples and a glittering sun path
+  - a camera that drifts slowly and leans with the mouse
+  The left side, where the menu sits, stays open water and sky. With graphics set to Low, without WebGL, or if the graphics card drops the context, the engraved chart from before is shown instead. With reduced motion the landscape is a still picture.
+- **Painted panel headers.** The Research, Diplomacy and Standings pages open with a strip of the campaign's title painting, and each page shows a different part of it. The province card shows its owner's house painting behind the province name, or the campaign painting for unclaimed land. Standings shows each house's painting beside its name, as Diplomacy already did.
+- **Victory and defeat paintings.** `docs/art/IMAGE-PROMPTS.md` section 3a has ChatGPT prompts for a victory and a defeat painting for each of the 8 campaigns (`irq-victory.png`, `irq-defeat.png` and so on). The end screen already shows them once installed. A real defeat painting is now shown in full colour instead of the grey tint used for stand-ins.
+
+### Changed
+- The 3D board redraws only once a second while the opaque main menu covers it, so the two scenes don't compete for the graphics card.
+
+### Unchanged
+- The rules are untouched: the fingerprint across 48 seeded campaigns is identical.
+
+## Ottoman house and Turkey title paintings (29 November 2026)
+
+### Changed
+- The Ottomans (house tur0, capital Bursa) now use Will's own painting of the sultan and court above Bursa, replacing the concept art. All 64 houses now have final paintings. The scene is centred on the sultan's face when cropped.
+- Turkey's campaign title is now Will's painting of an Anatolian harbour city at sunset, with no people in it, replacing the concept art. All 8 campaign titles are now final.
+
+
 ## Sculpted 3D landmarks made with Meshy (28 November 2026)
 
 ### Added

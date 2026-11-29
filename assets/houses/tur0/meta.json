@@ -1,7 +1,7 @@
 {
- "status": "concept",
- "source": "concepts/04-ottoman-faction.png",
- "alt": "An Ottoman ruler and court overlooking a harbour city, caravans and harvest fields.",
- "credit": "Concept art from the Anatolia 81 art-direction pack",
- "focus": "22% 19%"
+ "status": "final",
+ "alt": "An early Ottoman sultan and his court on a terrace above Bursa, with the Green Mosque, mulberry orchards, silk-winders and snowy Mount Uludag behind.",
+ "credit": "Made by Will with ChatGPT image generation, 2026",
+ "source": "tur0.png",
+ "focus": "36% 27%"
 }
