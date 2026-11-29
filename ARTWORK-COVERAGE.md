@@ -7,7 +7,7 @@ The game has **184 unique historical characters** across **224 council roster en
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
 | character | 184 | 0 | 3 | 181 |
-| house | 64 | 63 | 1 | 0 |
+| house | 64 | 64 | 0 | 0 |
 | campaign | 8 | 7 | 1 | 0 |
 | event | 32 | 0 | 0 | 32 |
 | research | 18 | 0 | 0 | 18 |
@@ -210,7 +210,7 @@ Folder: `assets/houses/<id>/`. Images: `scene` (1920×1080 (16:9), plus scene-10
 
 | id | Name | Campaigns | Status | Images |
 | --- | --- | --- | --- | --- |
-| `tur0` | Ottomans <br><small>Turkey, capital Bursa</small> | tur | concept | scene |
+| `tur0` | Ottomans <br><small>Turkey, capital Bursa</small> | tur | final | scene |
 | `tur1` | Byzantines <br><small>Turkey, capital İstanbul</small> | tur | final | scene |
 | `tur2` | Seljuks of Rûm <br><small>Turkey, capital Konya</small> | tur | final | scene |
 | `tur3` | Trebizond <br><small>Turkey, capital Trabzon</small> | tur | final | scene |
