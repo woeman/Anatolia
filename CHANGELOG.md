@@ -1,5 +1,10 @@
 # Changelog
 
+## United States council portraits (29 November 2026)
+
+### Added
+- **24 portraits by Will** of the United States council, made with ChatGPT: the 8 treasurers (Samuelson, Bernanke, Krugman, Veblen, Kuznets, Galbraith, Stiglitz, Nash), the 8 marshals (Washington, Marion, Grant, Sherman, Theodore Roosevelt, Patton, Eisenhower, McAuliffe) and the 8 chancellors (Jefferson, Franklin, Thoreau, William James, Du Bois, Emerson, Martin Luther King Jr., Rawls). Every seat on the United States choice screen now has a painting.
+
 ## Carved stonework on the title harbour's towers (29 November 2026)
 
 ### Changed
