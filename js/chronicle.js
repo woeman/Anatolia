@@ -99,19 +99,19 @@ const CHRONICLE = {
         { t: 'Add a military examination', d: 'Archery, riding and strategy.', fx: { F: -1, a: 1, rp: 1 } }] },
   ],
   usa: [
-    { id: 'fever1793', n: 'Yellow Fever in Philadelphia', y: '1793', art: 'dis', at: ['Pennsylvania', 'New Jersey', 'Delaware'], t: 'A fever sweeps through the port near {p}. The government flees, and the docks fall silent.',
+    { id: 'fever1793', n: 'Yellow Fever in Philadelphia', y: '1793', art: 'dis', at: ['Pennsylvania', 'New Jersey', 'Delaware'], t: 'A fever sweeps through the port towns of {p}. The government flees, and the docks fall silent.',
       o: [{ t: 'Quarantine the port', d: 'Pay to hold the ships offshore.', fx: { G: -2 } },
         { t: 'Keep the docks open', d: 'Trade goes on, and so does the fever.', fx: { G: 1, un: 2, sp: 1 } },
         { t: 'Trust the doctors', d: 'Bleeding and purges. It might help.', fx: { G: -1, odds: [0.5, {}, { un: 2 }] }, ok: 'The first frost ends the fever.', bad: 'The fever rages on all autumn.' }] },
-    { id: 'chicago', n: 'The Great Chicago Fire', y: '1871', art: 'dis', at: ['Illinois', 'Indiana', 'Wisconsin'], t: 'Fire races through the wooden streets of the city in {p} for two days, and a hundred thousand are left homeless.',
+    { id: 'chicago', n: 'The Great Chicago Fire', y: '1871', art: 'dis', at: ['Illinois', 'Indiana', 'Wisconsin'], t: 'Fire races through the wooden streets of the largest city in {p} for two days, and a hundred thousand are left homeless.',
       o: [{ t: 'Rebuild in stone and steel', d: 'Costly, but a finer city rises from the ashes.', fx: { M: -3, G: -1, mk: 1 } },
         { t: 'Rebuild in wood', d: 'Quick and cheap.', fx: { M: -2 } },
         { t: 'Let the insurers sort it out', d: 'Trade in the city collapses for a year.', fx: { wreck: 1, un: 1 } }] },
-    { id: 'goldrush', n: 'Gold in the Sierra', y: '1848', art: 'tra', good: 1, at: ['California', 'Nevada', 'Oregon'], t: 'Gold has been found in a millrace near {p}. Farmhands, sailors and clerks drop everything and head for the hills.',
+    { id: 'goldrush', n: 'Gold in the Sierra', y: '1848', art: 'tra', good: 1, at: ['California', 'Nevada', 'Oregon'], t: 'Gold has been found in a millrace in {p}. Farmhands, sailors and clerks drop everything and head for the hills.',
       o: [{ t: 'Stake claims', d: 'Send your people to dig. Some strike it rich.', fx: { odds: [0.5, { G: 6 }, { F: -1 }] }, ok: 'The claims pay out in nuggets.', bad: 'The claims are worked out and the fields left unplanted.' },
         { t: 'Sell picks and shovels', d: 'The sure way to profit from a rush.', fx: { M: -1, G: 4 } },
         { t: 'Feed the miners', d: 'Sell flour and beef at gold-rush prices.', fx: { F: -1, G: 3 } }] },
-    { id: 'madrid', n: 'The New Madrid Earthquakes', y: '1811', art: 'dis', at: ['Missouri', 'Tennessee', 'Kentucky', 'Arkansas'], t: 'The ground near {p} shakes so hard that the Mississippi runs backwards for a time, and new lakes appear in the forest.',
+    { id: 'madrid', n: 'The New Madrid Earthquakes', y: '1811', art: 'dis', at: ['Missouri', 'Tennessee', 'Kentucky', 'Arkansas'], t: 'The ground in {p} shakes so hard that the Mississippi runs backwards for a time, and new lakes appear in the forest.',
       o: [{ t: 'Rebuild the landings', d: 'New wharves and warehouses on the river.', fx: { M: -2, G: -1 } },
         { t: 'Grant new land to settlers', d: 'The government offers fresh land elsewhere.', fx: { G: -1, F: -1 } },
         { t: 'Leave the river towns', d: 'The river trade dries up.', fx: { wreck: 1 } }] },
@@ -197,7 +197,7 @@ const CHRONICLE = {
       o: [{ t: 'Buy shares', d: 'Get in now, get out before the fall. If you can.', fx: { G: -2, odds: [0.4, { G: 7 }, {}] }, ok: 'You sell at the top of the market.', bad: 'The bubble bursts and the shares are worthless.' },
         { t: 'Lend to the buyers', d: 'Charge interest and stay out of the market.', fx: { G: 2 } },
         { t: 'Ban the company', d: 'A wise move, but the investors are furious.', fx: { rp: 2, un: 1 } }] },
-    { id: 'frostfair', n: 'The Great Frost Fair', y: '1684', art: 'har', at: ['Greater London', 'Surrey', 'Oxfordshire', 'Berkshire'], t: 'The Thames at {p} freezes so thick that a fair is held on the ice, with ox roasts, printing presses and skittle alleys.',
+    { id: 'frostfair', n: 'The Great Frost Fair', y: '1684', art: 'har', at: ['Greater London', 'Surrey', 'Oxfordshire', 'Berkshire'], t: 'The Thames freezes so thick through {p} that a fair is held on the ice, with ox roasts, printing presses and skittle alleys.',
       o: [{ t: 'Hold the frost fair', d: 'Stall fees galore, but the poor are cold and hungry.', fx: { G: 3, un: 1, sp: 2 } },
         { t: 'Open the granaries', d: 'Feed the city through the cold, and calm the whole realm.', fx: { F: -2, calm: 1 } },
         { t: 'Burn the woods for fuel', d: 'Timber and peat for the city’s fires.', fx: { M: -1, F: -1 } }] },
@@ -331,7 +331,7 @@ function crisisFxText(fi, fx, p) {
   if (fx.a > 0) out.push({ t: `+${fx.a} arm${fx.a > 1 ? 'ies' : 'y'} in ${nm}`, bad: false });
   if (fx.a < 0) out.push({ t: `lose ${-fx.a} arm${fx.a < -1 ? 'ies' : 'y'}`, bad: true });
   if (fx.mk) out.push({ t: v.mk ? '+2 Gold (a market already stands)' : `a market in ${nm}`, bad: false });
-  if (fx.wreck) out.push({ t: v.mk ? `the market in ${nm} is wrecked` : 'lose an army', bad: true });
+  if (fx.wreck) out.push({ t: v.mk ? `the market in ${nm} is wrecked` : `no market in ${nm} to lose, so lose an army`, bad: true });
   if (fx.un) { const n = Math.min(fx.sp || 0, P[p].adj.filter(q => S.pv[q].o === fi).length); out.push({ t: `${nm}${n ? ` and ${n} neighbour${n > 1 ? 's' : ''}` : ''} unsettled for ${fx.un} turn${fx.un > 1 ? 's' : ''}`, bad: true }); }
   if (fx.calm) out.push({ t: 'unrest ends everywhere', bad: false });
   if (fx.odds) {

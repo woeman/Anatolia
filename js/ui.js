@@ -59,7 +59,7 @@ function renderHelp() {
     `Cunning rivals: computer houses remember who attacked them and trust houses that kept their pacts. If one house pulls far ahead, the others make peace with each other and turn on it. An ambitious rival may break a pact, but you will see it massing troops on your border a turn before. On Relaxed they never gang up on you or betray you.`,
     `A 7 pays nobody and brings an event: ${esc(EV.dis[0].replace(/ (in|strikes|floods|batters)$/, '')).toLowerCase()}, raiders who take half from anyone holding more than 10, a harvest, or a trade boom.`,
     `Historical moments: now and then a 7 brings a moment from the history of ${esc(MAPD.name)} instead, such as a plague, a flood or an army at the gates. The house that rolled chooses how to answer, and every answer has its price.`,
-    `Score: 1 per ${MAPD.unit} and per market, +2 per capital, +3 per key ${MAPD.unit}, +3 per complete region (${Object.values(REG).join(', ')}), +1 per research step and +3 per finished tree. Highest score after the last round wins. Hold every capital, settled, to win at once.`,
+    `Score: 1 per ${MAPD.unit} and per market, +2 per capital, +3 per key ${MAPD.unit}, +3 per complete region (${Object.values(REG).join(', ')}), +1 per research step and +3 per finished tree. Highest score after the last round wins. Hold every capital on the map, once each has settled, to win at once.`,
     'Keys: E ends your turn, Escape clears the selection or closes a panel, 1 to 7 open the command panels, arrow keys pan, + and − zoom, P switches the political view. Your game saves itself in this browser.'
   ].filter(t => (R('unrest') || !t.startsWith('Conquered')) && (R('research') || !t.startsWith('Research')) && (R('diplo') || !t.startsWith('Diplomacy')) && (R('events') || !t.startsWith('A 7')) && (R('cunning') || !t.startsWith('Cunning')) && (R('events') && R('crises') || !t.startsWith('Historical'))).map(t => `<li>${t}</li>`).join('');
 }
@@ -188,6 +188,9 @@ const UIC = {
 const uic = (k, s = 20) => `<svg class="uic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UIC[k] || ''}</svg>`;
 const cost = c => RES.filter(r => c[r]).map(r => `<span class="cost">${icon(r, 15)}${c[r]}<span class="sr"> ${RN[r]}</span></span>`).join('');
 const who = i => i === S.hi ? ' (you)' : S.f[i].human && S.f[i].uid ? ` (${esc(NAMES[S.f[i].uid] || 'player')})` : '';
+// a house named for a people takes "the" (the Ottomans); one named for a place or clan doesn't (Wessex, Oda)
+const isPeople = n => /^\S+s( of .+)?$/.test(n);
+const theName = (i, lower) => { const n = S.f[i].name; return isPeople(n) ? (lower ? 'the ' : 'The ') + n : n; };
 const fn = i => !S.f[i] ? '' : `<span class="fn"><i style="background:${S.f[i].col};color:${S.f[i].col}"></i>${esc(S.f[i].name)}${who(i)}</span>`;
 const pl = p => `<button class="pl" data-act="sel" data-p="${p}">${esc(P[p].n)}</button>`;
 const md = s => esc(s).replace(/§f(\d+)§/g, (_, i) => fn(+i)).replace(/§p(\d+)§/g, (_, p) => P[+p] ? pl(+p) : '');
@@ -468,19 +471,19 @@ function feedback() {
     else if (/signed a (trade pact|non-aggression pact)/.test(s)) { if (hasMe(s)) { SFX.play('pact'); herald(s.includes('trade pact') ? 'Trade pact signed' : 'Non-aggression pact signed', plain(s).replace(/\.$/, ''), '#4fb3d9', 'dip'); } }
     else if (/stormed §p(\d+)§/.test(s)) {
       const p = +s.match(/stormed §p(\d+)§/)[1], att = fs[0], def = fs[1]; if (att === me || def === me) MUSIC.combat();
-      if (att === me) { SFX.play('conquer'); herald(`${P[p].n} is yours`, `Taken from the ${S.f[def] ? S.f[def].name : 'enemy'}`, S.f[me].col, 'war'); }
-      else if (def === me) { SFX.play('lose'); herald(`${P[p].n} has fallen`, `The ${S.f[att].name} took it`, S.f[att].col, 'war bad'); }
+      if (att === me) { SFX.play('conquer'); herald(`${P[p].n} is yours`, `Taken from ${S.f[def] ? theName(def, 1) : 'the enemy'}`, S.f[me].col, 'war'); }
+      else if (def === me) { SFX.play('lose'); herald(`${P[p].n} has fallen`, `${theName(att)} took it`, S.f[att].col, 'war bad'); }
       else SFX.play('battle');
     }
     else if (/attacked §p(\d+)§/.test(s)) { if (hasMe(s)) { SFX.play('battle'); MUSIC.combat(); } }
     else if (/rises in revolt/.test(s)) { SFX.play('revolt'); if (l.fi === me) herald(`${P[ps[0]].n} revolts`, 'It throws off your rule', '#7a1f1f', 'bad'); }
-    else if (/The capital of/.test(s)) { if (fs[0] !== me) herald(`The capital of the ${S.f[fs[0]].name} has fallen`, '', S.f[fs[0]].col, 'war'); }
-    else if (/wiped from the map/.test(s)) herald(`The ${S.f[fs[0]].name} are no more`, 'Wiped from the map', S.f[fs[0]].col, 'war');
+    else if (/The capital of/.test(s)) { if (fs[0] !== me) herald(`The capital of ${theName(fs[0], 1)} has fallen`, '', S.f[fs[0]].col, 'war'); }
+    else if (/wiped from the map/.test(s)) herald(`${theName(fs[0])} ${isPeople(S.f[fs[0]].name) ? 'are' : 'is'} no more`, 'Wiped from the map', S.f[fs[0]].col, 'war');
     else if (l.fi === me && /settled §p/.test(s)) SFX.play('settle');
     else if (l.fi === me && /built a market/.test(s)) SFX.play('build');
     else if (l.fi === me && /raised an army/.test(s)) SFX.play('recruit');
     else if (l.fi === me && /broke their pact/.test(s)) SFX.play('deny');
-    else if (/massing troops on the border with/.test(s)) { if (fs[1] === me && S.f[fs[0]]) { SFX.play('deny'); herald('Troops on your border', `The ${S.f[fs[0]].name} are massing armies. Their pact may not hold`, S.f[fs[0]].col, 'war bad'); } }
+    else if (/massing troops on the border with/.test(s)) { if (fs[1] === me && S.f[fs[0]]) { SFX.play('deny'); herald('Troops on your border', `${theName(fs[0])} ${isPeople(S.f[fs[0]].name) ? 'are' : 'is'} massing armies. The pact may not hold`, S.f[fs[0]].col, 'war bad'); } }
     else if (/begin to stand together/.test(s)) { if (fs[0] === me) herald('Your rivals unite', 'Your rise has the other houses making peace with each other', '#7a1f1f', 'dip bad'); }
   }
 }
@@ -530,7 +533,10 @@ function finish() {
   const land = MAPD.id === 'tur' ? 'Anatolia' : MAPD.name;
   if (o.type === 'defeat') { head = 'Your house has fallen'; sub = 'Every province you held is gone. Try a different council or a calmer start.'; }
   else if (o.type === 'domination') { won = o.fi === me; head = o.fi === me ? `${land} is yours` : `${S.f[o.fi].name} rule ${land}`; sub = o.fi === me ? 'You hold every capital on the map.' : 'They took every capital on the map.'; }
-  else { const w = rk[0].i; won = w === me; head = w === me ? 'Victory on points' : `${S.f[w].name} win on points`; sub = `After ${S.maxRounds} rounds, the highest score takes it.`; }
+  else { const w = rk[0].i; won = w === me; head = w === me ? 'Victory on points' : `${S.f[w].name} win on points`; sub = `After ${S.maxRounds} rounds, the highest score takes it.`;
+    // a tie on points is settled by who holds more land; say so, or the result looks arbitrary
+    const tied = rk.filter(x => x.s.total === rk[0].s.total);
+    if (tied.length > 1) sub += ` ${tied.map(x => x.i === me ? 'You' : S.f[x.i].name).join(' and ')} tied on ${rk[0].s.total}, so the house with more ${MAPD.units} wins${rk[0].s.prov === rk[1].s.prov ? ' (and they held the same number, so the first in the standings takes it)' : ''}.`; }
   const meF = me >= 0 ? S.f[me] : null, scene = campaignArt(MAPD.id, won ? 'victory' : 'defeat') || (won && meF ? houseScene(meF.fid, MAPD.id) : null) || (won ? campaignArt(MAPD.id, 'title') : null);
   const own = !!campaignArt(MAPD.id, won ? 'victory' : 'defeat');
   $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
@@ -742,7 +748,7 @@ function renderCrisis() {
     body = `<div class="cresult"><span class="kicker">You chose</span><h3>${esc(o.t)}</h3>${r.luck ? `<p>${esc(r.luck)}</p>` : ''}${r.out.length ? `<p class="fxs">${r.out.map(t => `<i class="fxc">${esc(t)}</i>`).join('')}</p>` : ''}</div><div class="btns"><button data-act="crisisok">Continue</button></div>`;
   }
   $('#crisis .box').innerHTML = `<div class="introart">${a ? artImg(a, { cls: 'scene', eager: true, fallback: `<span class="svgart">${mapArt(MAPD.id, 'i')}</span>` }) : `<span class="svgart">${mapArt(MAPD.id, 'i')}</span>`}</div>
-  <div class="introbody crisisbody ${tone}"><span class="kicker">A moment in history · ${esc(c.y)}</span><h2 id="crisisH">${esc(c.n)}</h2><p>${txt}</p>${mine ? `<p class="mut small">The ${esc(f.name)} must decide. Your turn goes on once you have chosen.</p>` : ''}${body}</div>`;
+  <div class="introbody crisisbody ${tone}"><span class="kicker">A moment in history · ${esc(c.y)}</span><h2 id="crisisH">${esc(c.n)}</h2><p>${txt}</p>${mine ? `<p class="mut small">The choice is yours. Your turn goes on once you have chosen.</p>` : ''}${body}</div>`;
   el.hidden = false;
   if (first && mine) SFX.play(tone === 'bad' ? 'revolt' : 'research');
   setTimeout(() => { const b = el.querySelector(mine ? '.copt:not(:disabled)' : '[data-act="crisisok"]'); if (b) b.focus(); }, 30);
@@ -760,12 +766,14 @@ function chooseCrisis(k) {
 // ---------- campaign introduction (skippable; off in Settings) ----------
 function showIntro() {
   const f = S.f[S.hi], a = houseScene(f.fid, MAPD.id) || campaignArt(MAPD.id, 'title'), cap = P[f.cap].n, keys = KEYC.map(k => P[k].n);
+  // "The Ottomans of Bursa" reads well; "The Wessex of Hampshire" doesn't, so only a people's name (a plural) gets it
+  const people = isPeople(f.name), plain = people && !/ of /.test(f.name);
   const box = $('#intro .box');
   box.innerHTML = `<div class="introart">${a ? artImg(a, { cls: 'scene', fallback: `<span class="svgart">${houseArt(f, MAPD.id)}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'i')}</span>`}</div>
-  <div class="introbody"><div class="ih">${crest(f, 84)}<div><span class="kicker">${esc(MAPD.title)} · ${S.maxRounds} rounds</span><h2>The ${esc(f.name)} of ${esc(cap)}</h2></div></div>
+  <div class="introbody"><div class="ih">${crest(f, 84)}<div><span class="kicker">${esc(MAPD.title)} · ${S.maxRounds} rounds${plain ? '' : ` · from ${esc(cap)}`}</span><h2>${plain ? `The ${esc(f.name)} of ${esc(cap)}` : people ? `The ${esc(f.name)}` : esc(f.name)}</h2></div></div>
   <p>${esc(f.blurb)}</p>
   <p class="mut">Rivals: ${S.f.filter((x, i) => i !== S.hi).map(x => `<span class="fn"><i style="background:${x.col}"></i>${esc(x.name)}</span>`).join(' ')}</p>
-  <p class="mut">Win by holding every capital, settled, or by leading on points after round ${S.maxRounds}. Key ${MAPD.units}: ${esc(keys.join(', '))}.</p>
+  <p class="mut">Win by holding every capital on the map once each one has settled, or by leading on points after round ${S.maxRounds}. Key ${MAPD.units}: ${esc(keys.join(', '))}.</p>
   <div class="introcouncil">${councilOf(S.hi).map(([seat, x]) => `<div>${medal(x, seat, 64)}<span><em>${SEATN[seat]}</em><b>${esc(x.name)}</b><small>${esc(x.ab)}</small></span></div>`).join('')}</div>
   <div class="btns"><button data-act="introgo" autofocus>Take command</button><label class="chk"><input type="checkbox" id="introSkip" ${CFG.intro ? '' : 'checked'}> Skip this next time</label></div></div>`;
   $('#intro').hidden = false;

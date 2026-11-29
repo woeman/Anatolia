@@ -24,16 +24,18 @@ const GUIDE = (() => {
   // ---------- the steps, written for the current map and rules ----------
   function steps() {
     const f = S.f[S.hi], cap = P[f.cap].n, u = MAPD.unit, us = MAPD.units, w = st.who;
+    // prices in words, from the same rules the buttons use, so a council member's discount shows here too
+    const price = c => { const p = RES.filter(r => c[r] > 0).map(r => `${c[r]} ${RN[r]}`); return p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0] || 'nothing'; };
     const list = [
       { a: 'bow', t: `${w.line} You can skip me at any time.` },
       { a: 'point', at: '#card', go: () => { centreOn(f.cap); if (S.sel !== f.cap) pickTerr(f.cap); }, t: `This is your capital, <b>${esc(cap)}</b>, marked with a crown. Click any ${esc(u)} on the map and its details appear in this card.` },
-      { a: 'talk', at: '#card', t: `On your turn, empty ${esc(us)} next to your land glow <b class="g-green">green</b>. Settle one for 2 Food and 1 Materials. Every ${esc(u)} you hold is worth points, and settled land is loyal.` },
+      { a: 'talk', at: '#card', t: `On your turn, empty ${esc(us)} next to your land glow <b class="g-green">green</b>. Settle one for ${price(claimCost(S.hi))}. Every ${esc(u)} you hold is worth points, and settled land is loyal.` },
       { a: 'point', at: '#dice', t: `Every turn opens with two dice. Each ${esc(u)} showing that number pays its owner one of its goods.${R('events') ? ' A 7 pays nobody and brings an event instead.' : ''}` },
       { a: 'point', at: '#hud', t: 'These are your Food, Materials and Gold, with what next turn will bring. Spend them freely: goods sitting in the store win nothing.' },
-      { a: 'talk', at: '#card', t: `Raise an army for 1 of each good. Armies march or attack a neighbouring ${esc(u)} that glows <b class="g-red">red</b>, but one always stays home. Battles are dice duels, and defenders win ties.` },
-      { a: 'point', at: '#councilStrip', t: 'This is your council: a Treasurer, a Marshal and a Chancellor. Each one bends a rule in your favour, so read what they do.' },
+      { a: 'talk', at: '#card', t: `Raise an army for ${price(recruitCost(S.hi))}. Armies march or attack a neighbouring ${esc(u)} that glows <b class="g-red">red</b>, but one always stays home. Battles are dice duels, and defenders win ties.` },
+      { a: 'point', at: '#councilStrip', t: 'This is your council: a Treasurer, a Marshal and a Chancellor. Each one bends a rule in your favour. Click a portrait to read what they do.' },
       { a: 'point', at: '.rail', t: `These buttons open your house and markets${R('research') ? ', research' : ''}${R('diplo') ? ', diplomacy' : ''} and the standings. "How to play" is here too, and so am I.` },
-      { a: 'point', at: '#endBtn', t: `When you have done all you want, end your turn here, or press E. Win by holding every capital, settled, or by leading on points after round ${S.maxRounds}.` },
+      { a: 'point', at: '#endBtn', t: `When you have done all you want, end your turn here, or press E. Win by holding every capital on the map once each one has settled, or by leading on points after round ${S.maxRounds}.` },
       { a: w.end || 'cheer', t: 'That is all you need. Good luck! Open "How to play" whenever you want me again.' },
     ];
     return list;
