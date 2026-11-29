@@ -1162,7 +1162,8 @@ const V3 = (() => {
   // ---------- animation ----------
   let lastDraw = 0, smokeT = 0;
   function frame(now) {
-    const gap = document.querySelector('.modal:not([hidden]):not(.see-through)') ? 250 : Q.gap;
+    // behind an opaque menu (the main menu has its own living landscape) the board barely needs drawing
+    const gap = document.querySelector('#title:not([hidden]):not(.see-through)') ? 1000 : document.querySelector('.modal:not([hidden]):not(.see-through)') ? 250 : Q.gap;
     if (now - lastDraw < gap) return; lastDraw = now;
     const dt = Math.min(0.05, (now - (frameT || now)) / 1000); frameT = now;
     const pulse = 0.6 + 0.4 * Math.sin(now / 260);
