@@ -401,6 +401,9 @@ const V3 = (() => {
 
   // ---------- per-map analysis: distances, biomes, scenery layout ----------
   let dsea = null, dins = null;
+  // a peak or hill must stand clear of the town's token, flag, shield and army ring; on the side nearer the camera it must
+  // also stay low enough, or far enough, not to hide them
+  function clearOfTown(I, x, y, r, h) { return info.every(J => Math.hypot(x - J.ax, y - J.ay) > J.sr * 1.35 + r * 0.95 + (y > J.ay - 0.5 ? h * 0.9 + 0.6 : 0)); } // every town, neighbours' included
   function analyse() {
     const N = W * H;
     // steps from the sea across land, for beaches; and from each territory's own edge, for placing scenery inside it
@@ -432,24 +435,26 @@ const V3 = (() => {
           if (I.mts.length >= want) break;
           const r = Math.min(c.d * 0.95, 1.1 + R() * 1.6) * Math.max(0.8, ms / 2.6);
           if (I.mts.some(m => Math.hypot(m.x - c.x, m.y - c.y) < (m.r + r) * 0.62)) continue;
-          I.mts.push({ x: c.x + (R() - 0.5) * 0.6, y: c.y + (R() - 0.5) * 0.6, r, h: r * (1.0 + R() * 0.55) });
+          const mx = c.x + (R() - 0.5) * 0.6, my = c.y + (R() - 0.5) * 0.6, mh = r * (1.0 + R() * 0.55); if (!clearOfTown(I, mx, my, r, mh)) continue;
+          I.mts.push({ x: mx, y: my, r, h: mh });
         }
       } else if (I.B.hills > 0.25) {
         const want = Math.round(I.n / 55 * I.B.hills);
         for (let t = 0; t < 40 && I.hills.length < want; t++) {
           const c = cand[Math.floor(R() * cand.length)]; if (!c || far(c) < I.sr * 1.4) continue;
-          const r = Math.min(c.d, 1.2 + R() * 1.1); if (I.hills.some(m => Math.hypot(m.x - c.x, m.y - c.y) < m.r + r)) continue;
+          const r = Math.min(c.d, 1.2 + R() * 1.1); if (I.hills.some(m => Math.hypot(m.x - c.x, m.y - c.y) < m.r + r) || !clearOfTown(I, c.x, c.y, r, I.B.karst || I.B.mesa ? r : r * 0.4)) continue;
           I.hills.push({ x: c.x, y: c.y, r, h: 0.28 + R() * 0.3 });
         }
       }
       // the dry interiors get low ranges of their own, and the basins a salt lake, so a barren province is never an empty one
       if (!P[i].h && ['gobi', 'desert', 'plateau', 'drylands', 'highland', 'loess', 'arid', 'grassland', 'tundra'].includes(I.biome)) {
-        const want = Math.min(5, Math.round(I.n / 38)), pool = cand.filter(c => far(c) > I.sr * 1.6 && c.d >= 2).sort((a, b) => (b.d + R() * 3) - (a.d + R() * 3));
+        const want = Math.min(I.biome === 'gobi' ? 9 : 5, Math.round(I.n / (I.biome === 'gobi' ? 26 : 38))), pool = cand.filter(c => far(c) > I.sr * 1.6 && c.d >= 2).sort((a, b) => (b.d + R() * 3) - (a.d + R() * 3));
         for (const c of pool) {
           if (I.mts.length >= want) break;
           const r = Math.min(c.d * 0.9, 0.9 + R() * 1.1) * Math.max(0.8, ms / 2.6);
-          if (I.mts.some(m => Math.hypot(m.x - c.x, m.y - c.y) < (m.r + r) * 0.7) || I.hills.some(m => Math.hypot(m.x - c.x, m.y - c.y) < m.r + r)) continue;
-          I.mts.push({ x: c.x, y: c.y, r, h: r * (0.95 + R() * 0.5), low: 1 });
+          const mh = r * (0.95 + R() * 0.5);
+          if (I.mts.some(m => Math.hypot(m.x - c.x, m.y - c.y) < (m.r + r) * 0.7) || I.hills.some(m => Math.hypot(m.x - c.x, m.y - c.y) < m.r + r) || !clearOfTown(I, c.x, c.y, r, mh)) continue;
+          I.mts.push({ x: c.x, y: c.y, r, h: mh, low: 1 });
         }
       }
       if (I.B.salt || (['gobi', 'plateau', 'desert'].includes(I.biome) && I.n > 60 && R() < 0.6)) {
@@ -517,7 +522,7 @@ const V3 = (() => {
     const DT = 128, det = new Float32Array(DT * DT); for (let j = 0; j < DT; j++) for (let i = 0; i < DT; i++) det[j * DT + i] = (vn(i * 0.19, j * 0.19, 3) - 0.5) * 0.12 + (h2(i, j, 4) - 0.5) * 0.07;
     const fzR = info.map(I => fieldKind(I) ? I.sr + Math.max(2.4, Math.min(6.5, Math.sqrt(I.n) * 0.42)) : 0);
     const fk = info.map(fieldKind);
-    const SAND = rgb('#d9c79a'), PAVE = rgb('#b8a17a'), ROCK = rgb('#8d8577'), SCREE = rgb('#a39b8b'), QUAR = rgb('#b3aa9c'), GOLD = rgb('#c9b06a'), OCHRE = rgb('#b97f48'), GRAVEL = rgb('#8f8a7c'), MEADOW = rgb('#8fae58'), SWALE = rgb('#6f8b4a'), WADI = rgb('#d8ccb0'), SALT = rgb('#ebe6da'), SALTW = rgb('#6fb3ad'),
+    const SAND = rgb('#d9c79a'), PAVE = rgb('#b8a17a'), ROCK = rgb('#8d8577'), SCREE = rgb('#a39b8b'), QUAR = rgb('#b3aa9c'), GOLD = rgb('#c9b06a'), OCHRE = rgb('#b97f48'), REDE = rgb('#b0603c'), GRAVEL = rgb('#8f8a7c'), MEADOW = rgb('#8fae58'), SWALE = rgb('#6f8b4a'), WADI = rgb('#d8ccb0'), SALT = rgb('#ebe6da'), SALTW = rgb('#6fb3ad'),
       FLOWER = ['#d9c04a', '#c46a8e', '#9a7cc4', '#e8e2d4', '#d47a3c'].map(rgb), MARSH = rgb('#557d78'), PEAT = rgb('#4f4636'), HEDGE = rgb('#56703a'), SOIL = rgb('#a48a5e'), FORE = { conifer: rgb('#3b5a2e'), broad: rgb('#4d6e31') }, DOT = rgb('#3f5f2c');
     const cv = document.createElement('canvas'); cv.width = gw; cv.height = gh; const g = cv.getContext('2d'), im = g.createImageData(gw, gh), D = im.data;
     const col = [0, 0, 0], cb = [0, 0, 0];
@@ -557,7 +562,7 @@ const V3 = (() => {
         // marsh water and peat cuttings between the reeds, kept clear of the town
         if (I.B.pools && rad > I.sr * 1.1) { const n = fbm(x * 0.42 + p * 1.7, y * 0.42, 23, 3), th = 0.66 - I.B.pools * 0.35; if (n > th) { const a = sstep(th, th + 0.05, n) * 0.85, wc = I.B.peat ? PEAT : MARSH; r += (wc[0] - r) * a; gg += (wc[1] - gg) * a; b += (wc[2] - b) * a; } }
         // wind-combed dunes in the sand seas
-        if (I.B.dunes && rad > I.sr) { const f = 1 + 0.1 * Math.sin((x * 0.8 + y * 0.35) * 2.6 + fbm(x * 0.3, y * 0.3, 29, 2) * 9) * sstep(I.sr, I.sr * 1.6, rad); r *= f; gg *= f; b *= f; }
+        if (I.B.dunes && rad > I.sr) { const f = 1 + (I.biome === 'gobi' ? 0.14 : 0.1) * Math.sin((x * 0.8 + y * 0.35) * 2.6 + fbm(x * 0.3, y * 0.3, 29, 2) * 9) * sstep(I.sr, I.sr * 1.6, rad); r *= f; gg *= f; b *= f; }
         // golden grass and green swales across open country, and wildflowers in the meadows
         if (['steppe', 'grassland', 'prairie', 'plateau', 'highland', 'moor', 'tundra', 'emerald', 'temperate', 'lush'].includes(I.biome)) {
           const gN = fbm(x * 0.17 + 40, y * 0.17, 41, 3), warm = ['steppe', 'grassland', 'prairie', 'plateau'].includes(I.biome);
@@ -566,7 +571,7 @@ const V3 = (() => {
         }
         // ochre sands, grey gravel plains and red earth, so the deserts are never one flat colour
         if (['desert', 'gobi', 'arid', 'drylands', 'plateau', 'loess'].includes(I.biome)) {
-          const dN = fbm(x * 0.11 + 13, y * 0.11, 71, 3), dc = dN > 0.56 ? OCHRE : dN < 0.43 ? GRAVEL : null;
+          const dN = fbm(x * 0.11 + 13, y * 0.11, 71, 3), dc = dN > 0.66 && I.biome === 'gobi' ? REDE : dN > 0.56 ? OCHRE : dN < 0.43 ? GRAVEL : null;
           if (dc) { const a = (dN > 0.56 ? sstep(0.56, 0.7, dN) : sstep(0.43, 0.3, dN)) * 0.8; r += (dc[0] - r) * a; gg += (dc[1] - gg) * a; b += (dc[2] - b) * a; }
         }
         // dry riverbeds winding through the barren land
@@ -613,7 +618,7 @@ const V3 = (() => {
   }
 
   // ---------- scenery: mountains, hills, woods, orchards, rocks and flocks, merged per territory ----------
-  const TREE = Object.fromEntries(Object.entries({ conifer: '#3d5c2f', broad: '#5c7d36', cypress: '#36522a', olive: '#7f8b57', palm: '#6c8f3a', scrub: '#7c7f5a', reed: '#9a9a62', poplar: '#738f44', cactus: '#5d7a4a' }).map(([k, v]) => [k, MUTE(v, 0.55)])), TRUNK = '#6b4f33', SAKURA = '#e3b9c4', AUTUMN = ['#b8742f', '#a84a2a', '#c99a3a'].map(h => MUTE(h, 0.5)), FRESH = MUTE('#7d9a3e', 0.5), AUTUMN_IN = new Set(['usa', 'jpn', 'chn', 'gbr', 'irl', 'tur']);
+  const TREE = Object.fromEntries(Object.entries({ conifer: '#3d5c2f', broad: '#5c7d36', cypress: '#36522a', olive: '#7f8b57', palm: '#6c8f3a', scrub: '#7c7f5a', reed: '#9a9a62', poplar: '#738f44', cactus: '#5d7a4a', saxaul: '#8a9468', tamarisk: '#c98fa4' }).map(([k, v]) => [k, MUTE(v, 0.55)])), TRUNK = '#6b4f33', SAKURA = '#e3b9c4', TAMA2 = '#9aa070', AUTUMN = ['#b8742f', '#a84a2a', '#c99a3a'].map(h => MUTE(h, 0.5)), FRESH = MUTE('#7d9a3e', 0.5), AUTUMN_IN = new Set(['usa', 'jpn', 'chn', 'gbr', 'irl', 'tur']);
   function addTree(gb, kind, x, y, z, s, seed) {
     const R = h2(x * 31, z * 17, seed), tint = R < 0.33 ? '#000' : null;
     const c = kind === 'broad' && MAPD.id === 'jpn' && R > 0.84 ? SAKURA : kind === 'broad' && R < 0.14 && AUTUMN_IN.has(MAPD.id) ? AUTUMN[Math.floor(R * 21) % 3] : kind === 'broad' && R > 0.9 ? FRESH : TREE[kind]; // a cherry in blossom among Japan's broadleaves
@@ -621,6 +626,8 @@ const V3 = (() => {
     else if (kind === 'cypress') { gb.add(geo.cyl6, x, y, z, 0.04 * s, 0.14 * s, 0.04 * s, TRUNK); gb.add(geo.cone, x, y + 0.1 * s, z, 0.13 * s, 0.85 * s, 0.13 * s, c, R * 6, 0, 0, 0, 0.1, seed); }
     else if (kind === 'olive') { gb.add(geo.cyl6, x, y, z, 0.04 * s, 0.16 * s, 0.04 * s, TRUNK); gb.add(geo.ico, x, y + 0.24 * s, z, 0.22 * s, 0.15 * s, 0.22 * s, c, R * 6, 0, 0, 0, 0.12, seed); }
     else if (kind === 'scrub') { for (let i = 0; i < 2; i++) gb.add(geo.ico, x + (i - 0.5) * 0.12 * s, y + 0.04 * s, z + (R - 0.5) * 0.1 * s, (0.11 + i * 0.03) * s, 0.07 * s, (0.1 + i * 0.03) * s, c, R * 6, 0, 0, 0, 0.15, seed + i); }
+    else if (kind === 'saxaul') { gb.add(geo.cyl6, x, y, z, 0.03 * s, 0.12 * s, 0.03 * s, '#7a6a55', 0, 0, (R - 0.5) * 0.6); gb.add(geo.ico, x, y + 0.14 * s, z, 0.15 * s, 0.08 * s, 0.13 * s, c, R * 6, 0, 0, 0, 0.15, seed); }
+    else if (kind === 'tamarisk') { gb.add(geo.cyl6, x, y, z, 0.025 * s, 0.1 * s, 0.025 * s, '#7a5a44'); gb.add(geo.ico, x, y + 0.16 * s, z, 0.14 * s, 0.14 * s, 0.14 * s, R > 0.5 ? c : TAMA2, R * 6, 0, 0, 0, 0.15, seed); }
     else if (kind === 'reed') { for (let i = 0; i < 4; i++) { const a = i * 1.7 + R * 6; gb.add(geo.cone, x + Math.cos(a) * 0.07 * s, y, z + Math.sin(a) * 0.07 * s, 0.035 * s, (0.3 + ((i * 7 + R * 10) % 3) * 0.06) * s, 0.035 * s, i % 2 ? c : '#b3a774', 0, 0, (i - 1.5) * 0.12, 0, 0.12, seed + i); } }
     else if (kind === 'poplar') { gb.add(geo.cyl6, x, y, z, 0.035 * s, 0.16 * s, 0.035 * s, TRUNK); gb.add(geo.ico, x, y + 0.42 * s, z, 0.11 * s, 0.38 * s, 0.11 * s, c, R * 6, 0, 0, 0, 0.12, seed); }
     else if (kind === 'cactus') { gb.add(geo.cyl6, x, y, z, 0.035 * s, 0.42 * s, 0.035 * s, c); for (const q of [-1, 1]) { gb.add(geo.cyl6, x + q * 0.07 * s, y + (q > 0 ? 0.16 : 0.22) * s, z, 0.022 * s, 0.14 * s, 0.022 * s, c); gb.add(geo.box, x + q * 0.035 * s, y + (q > 0 ? 0.15 : 0.21) * s, z, 0.07 * s, 0.03 * s, 0.03 * s, c); } }
@@ -914,15 +921,27 @@ const V3 = (() => {
   let R0 = Math.random;
   function yurts(gb, x, y, z, s, R) { for (let k = 0; k < 3; k++) { const a = k * 2.1 + R(), px = x + Math.cos(a) * 0.3 * s, pz = z + Math.sin(a) * 0.3 * s; gb.add(geo.cyl, px, y, pz, 0.12 * s, 0.1 * s, 0.12 * s, '#ece4d0'); gb.add(geo.cone8, px, y + 0.1 * s, pz, 0.13 * s, 0.08 * s, 0.13 * s, '#d9cdb2'); } gb.add(geo.cone8, x, y, z, 0.05 * s, 0.03 * s, 0.05 * s, '#5a4a3a'); }
   function animals(gb, kind, x, y, z, s, R) {
-    const C = { buffalo: ['#3b3734', '#2f2b28'], bison: ['#4a3426', '#3a291e'], camel: ['#c2a070', '#b08c5c'], yak: ['#2f2a26', '#4a4038'] }[kind], n = kind === 'camel' ? 3 : 5, ry0 = R() * 6.28;
+    const C = { buffalo: ['#3b3734', '#2f2b28'], bison: ['#4a3426', '#3a291e'], camel: ['#c2a070', '#b08c5c'], gazelle: ['#c79a62', '#b88a55'], yak: ['#2f2a26', '#4a4038'] }[kind], n = kind === 'camel' ? 5 : 5, ry0 = R() * 6.28;
     for (let k = 0; k < n; k++) {
       const ry = kind === 'camel' ? ry0 : R() * 6.28, px = kind === 'camel' ? x + Math.cos(ry0) * (k - 1) * 0.24 * s : x + (R() - 0.5) * 0.8 * s, pz = kind === 'camel' ? z - Math.sin(ry0) * (k - 1) * 0.24 * s : z + (R() - 0.5) * 0.6 * s, c = C[k % 2];
+      if (kind === 'gazelle') { const g2 = 0.6; for (const q of [-1, 1]) gb.add(geo.box, px + Math.cos(ry) * q * 0.04 * s * g2, y, pz - Math.sin(ry) * q * 0.04 * s * g2, 0.012 * s, 0.08 * s, 0.03 * s, c, ry); gb.add(geo.box, px, y + 0.08 * s, pz, 0.12 * s, 0.045 * s, 0.045 * s, c, ry); gb.add(geo.box, px, y + 0.075 * s, pz, 0.1 * s, 0.012 * s, 0.047 * s, '#efe8d6', ry); gb.add(geo.box, px + Math.cos(ry) * 0.07 * s, y + 0.12 * s, pz - Math.sin(ry) * 0.07 * s, 0.035 * s, 0.03 * s, 0.025 * s, c, ry); for (const q of [-1, 1]) gb.add(geo.cone, px + Math.cos(ry) * 0.07 * s + Math.sin(ry) * q * 0.008 * s, y + 0.145 * s, pz - Math.sin(ry) * 0.07 * s + Math.cos(ry) * q * 0.008 * s, 0.005 * s, 0.05 * s, 0.005 * s, '#3a3128', ry, 0, 0, -0.3); continue; }
       const leg = kind === 'camel' ? 0.11 : 0.05, bh = kind === 'camel' ? 0.07 : 0.09;
       for (const q of [-1, 1]) gb.add(geo.box, px + Math.cos(ry) * q * 0.06 * s, y, pz - Math.sin(ry) * q * 0.06 * s, 0.025 * s, leg * s, 0.06 * s, c, ry);
       gb.add(geo.box, px, y + leg * s, pz, 0.2 * s, bh * s, 0.085 * s, c, ry);
-      if (kind === 'camel') { gb.add(geo.dome, px, y + (leg + bh) * s, pz, 0.06 * s, 0.07 * s, 0.04 * s, c); gb.add(geo.box, px + Math.cos(ry) * 0.12 * s, y + (leg + 0.04) * s, pz - Math.sin(ry) * 0.12 * s, 0.03 * s, 0.13 * s, 0.03 * s, c, ry); gb.add(geo.box, px + Math.cos(ry) * 0.14 * s, y + (leg + 0.16) * s, pz - Math.sin(ry) * 0.14 * s, 0.06 * s, 0.03 * s, 0.03 * s, c, ry); }
+      if (kind === 'camel' && MAPD.id === 'chn') for (const q of [-1, 1]) gb.add(geo.dome, px + Math.cos(ry) * q * 0.045 * s, y + (leg + bh) * s, pz - Math.sin(ry) * q * 0.045 * s, 0.04 * s, 0.06 * s, 0.035 * s, '#9a7448');
+      if (kind === 'camel' && k > 0) { for (const q of [-1, 1]) gb.add(geo.box, px + Math.sin(ry) * q * 0.06 * s, y + (leg + 0.01) * s, pz + Math.cos(ry) * q * 0.06 * s, 0.09 * s, 0.07 * s, 0.03 * s, ['#a8322a', '#2f5f8a', '#d9a23a'][k % 3], ry); }
+      if (kind === 'camel' && k === 0) { gb.add(geo.taper, px, y + (leg + bh) * s, pz, 0.03 * s, 0.1 * s, 0.03 * s, '#6b3a2a'); gb.add(geo.ico, px, y + (leg + bh + 0.12) * s, pz, 0.025 * s, 0.03 * s, 0.025 * s, SKIN); }
+      if (kind === 'camel' && MAPD.id === 'chn') { gb.add(geo.box, px + Math.cos(ry) * 0.12 * s, y + (leg + 0.04) * s, pz - Math.sin(ry) * 0.12 * s, 0.03 * s, 0.13 * s, 0.03 * s, c, ry); gb.add(geo.box, px + Math.cos(ry) * 0.14 * s, y + (leg + 0.16) * s, pz - Math.sin(ry) * 0.14 * s, 0.06 * s, 0.03 * s, 0.03 * s, c, ry); }
+      else if (kind === 'camel') { gb.add(geo.dome, px, y + (leg + bh) * s, pz, 0.06 * s, 0.07 * s, 0.04 * s, c); gb.add(geo.box, px + Math.cos(ry) * 0.12 * s, y + (leg + 0.04) * s, pz - Math.sin(ry) * 0.12 * s, 0.03 * s, 0.13 * s, 0.03 * s, c, ry); gb.add(geo.box, px + Math.cos(ry) * 0.14 * s, y + (leg + 0.16) * s, pz - Math.sin(ry) * 0.14 * s, 0.06 * s, 0.03 * s, 0.03 * s, c, ry); }
       else { if (kind === 'bison') gb.add(geo.ico, px + Math.cos(ry) * 0.05 * s, y + (leg + bh) * s, pz - Math.sin(ry) * 0.05 * s, 0.07 * s, 0.05 * s, 0.05 * s, c); gb.add(geo.box, px + Math.cos(ry) * 0.12 * s, y + (leg + 0.02) * s, pz - Math.sin(ry) * 0.12 * s, 0.06 * s, 0.06 * s, 0.06 * s, c, ry); if (kind === 'buffalo') gb.add(geo.box, px + Math.cos(ry) * 0.13 * s, y + (leg + 0.08) * s, pz - Math.sin(ry) * 0.13 * s, 0.015 * s, 0.015 * s, 0.14 * s, '#d9d0bc', ry); }
     }
+  }
+  // a Silk Road caravan inn: rammed earth walls round a yard, a gate tower, camels and bales inside
+  function caravanserai(gb, x, y, z, s, R) {
+    const ry = R() * 6.28, c = Math.cos(ry), sn = Math.sin(ry), L = 0.62 * s, W2 = '#c2a274', rot = (u, w) => [x + u * c - w * sn, z + u * sn + w * c];
+    for (const [u, w, len, q] of [[0, -L / 2, L, 0], [0, L / 2, L, 0], [-L / 2, 0, L, 1], [L / 2, 0, L, 1]]) { const [px, pz] = rot(u, w); gb.add(geo.box, px, y, pz, q ? 0.06 * s : len, 0.14 * s, q ? len : 0.06 * s, W2, -ry); }
+    const [gx, gz] = rot(0, L / 2); gb.add(geo.box, gx, y, gz, 0.18 * s, 0.24 * s, 0.1 * s, '#b99a6a', -ry); gb.add(geo.box, gx, y + 0.24 * s, gz, 0.24 * s, 0.02 * s, 0.14 * s, '#4b5059', -ry); gb.add(geo.pyr, gx, y + 0.25 * s, gz, 0.14 * s, 0.06 * s, 0.08 * s, '#4b5059', -ry);
+    for (let k = 0; k < 3; k++) { const [px, pz] = rot((k - 1) * 0.16 * s, -0.08 * s); gb.add(geo.box, px, y, pz, 0.08 * s, 0.06 * s, 0.08 * s, ['#a8322a', '#d9a23a', '#8a6a42'][k], -ry); }
   }
   function blackTents(gb, x, y, z, s, R) { for (let k = 0; k < 2; k++) { const a = k * 2.6 + R(), px = x + Math.cos(a) * 0.25 * s, pz = z + Math.sin(a) * 0.25 * s; gb.add(geo.wedge, px, y, pz, 0.34 * s, 0.13 * s, 0.22 * s, '#3a332d', a); } gb.add(geo.cone8, x, y, z, 0.05 * s, 0.03 * s, 0.05 * s, '#5a4a3a'); for (let k = 0; k < 4; k++) gb.add(geo.ico, x + (R() - 0.5) * 0.7 * s, y + 0.04 * s, z + 0.35 * s + (R() - 0.5) * 0.2 * s, 0.05 * s, 0.04 * s, 0.035 * s, k % 2 ? '#efe8d6' : '#3a3128'); }
   function oasis(gb, x, y, z, s, R, seed, tk = 'palm') { gb.add(geo.cyl, x, y - 0.005, z, 0.34 * s, 0.025 * s, 0.26 * s, '#3f8a96'); for (let k = 0; k < 5; k++) { const a = k * 1.3 + R(), r = 0.42 * s; addTree(gb, tk, x + Math.cos(a) * r, y, z + Math.sin(a) * r * 0.8, s * (0.6 + R() * 0.25), seed + k); } }
@@ -940,7 +959,7 @@ const V3 = (() => {
     // herders' camps: felt yurts on the Chinese steppe, black goat-hair tents from Anatolia to Balochistan
     const camp = cultOf().camp;
     if (camp && ['steppe', 'plateau', 'desert', 'grassland', 'gobi', 'arid'].includes(bio) && R() < (bio === 'arid' ? 0.3 : 0.55)) { const p = spot(I, i, R, occ, 0.6 * s, far); if (p) (camp === 'yurt' && P[i].n !== 'Tibet' ? yurts : blackTents)(gb, p.x, top, p.y, s, R); }
-    if (MAPD.id !== 'usa' && ['desert', 'arid', 'gobi'].includes(bio) && R() < 0.5) { const p = spot(I, i, R, occ, 0.7 * s, far); if (p) { oasis(gb, p.x, top, p.y, s, R, seed, bio === 'gobi' ? 'poplar' : 'palm'); occ[occ.length - 1].oasis = 1; } }
+    if (MAPD.id !== 'usa' && ['desert', 'arid', 'gobi'].includes(bio) && R() < (bio === 'gobi' ? 1 : 0.5)) { const p = spot(I, i, R, occ, 0.7 * s, far); if (p) { oasis(gb, p.x, top, p.y, s, R, seed, bio === 'gobi' ? 'poplar' : 'palm'); occ[occ.length - 1].oasis = 1; } }
     if (bio === 'drylands' && MAPD.id === 'usa') { const p = spot(I, i, R, occ, 0.8 * s, far); if (p) { paddock(gb, p.x, top, p.y, s, R, seed + 3, true); windmill(gb, B, cultOf(), p.x + 0.7 * s, top, p.y, s, R, seed); } } // a cattle ranch with its windpump
     if (['emerald', 'moor', 'temperate'].includes(bio) && (MAPD.id === 'irl' || MAPD.id === 'gbr')) { for (let k = 0; k < 2; k++) { const p = spot(I, i, R, occ, 0.8 * s, far); if (p) fieldWalls(gb, p.x, top, p.y, s, R); } }
     // carts and ox teams out on the roads
@@ -952,6 +971,13 @@ const V3 = (() => {
     }
     if (R() < 0.6) { const p = spot(I, i, R, occ, 0.2 * s, I.sr * 1.1, I.sr * 2.2); if (p) well(gb, p.x, top, p.y, s); }
     // the animals of the land: water buffalo in the marshes and paddies, bison on the prairie, camel strings in the deserts
+    // desert life: tumbleweed blowing across the sand, gazelles, a caravanserai on the Silk Road, and a second oasis in the big deserts
+    if (['desert', 'gobi', 'arid', 'drylands'].includes(bio)) {
+      for (let k = 0, nt = Math.min(14, Math.round(I.n / 12)); k < nt; k++) { const p = spot(I, i, R, occ, 0.12 * s, far, 1e9, 1); if (p) { const r2 = (0.05 + R() * 0.04) * s; gb.add(geo.ico, p.x, top + r2 * 0.8, p.y, r2, r2 * 0.85, r2, k % 2 ? '#a88a5a' : '#8f7448', R() * 6, 0, R(), R(), 0.15, seed + k); } }
+      if (MAPD.id !== 'usa' && R() < 0.8) { const p = spot(I, i, R, occ, 0.6 * s, far); if (p) animals(gb, 'gazelle', p.x, top, p.y, s, R); }
+      if (MAPD.id === 'chn' || bio === 'gobi') { const p = spot(I, i, R, occ, 0.8 * s, far); if (p) caravanserai(gb, p.x, top, p.y, s, R); }
+      if (MAPD.id !== 'usa' && I.n > 90) { const p = spot(I, i, R, occ, 0.7 * s, far); if (p) { oasis(gb, p.x, top, p.y, s, R, seed + 9, bio === 'gobi' ? 'poplar' : 'palm'); occ[occ.length - 1].oasis = 1; } }
+    }
     const herd = bio === 'marsh' || (bio === 'paddy' && MAPD.id === 'chn') ? 'buffalo' : bio === 'prairie' || (bio === 'highland' && MAPD.id === 'usa') ? 'bison' : ['desert', 'gobi'].includes(bio) || (bio === 'arid' && MAPD.id !== 'usa') ? 'camel' : bio === 'plateau' && MAPD.id === 'chn' ? 'yak' : null;
     if (herd && R() < 0.75) { const p = spot(I, i, R, occ, 0.6 * s, far); if (p) animals(gb, herd, p.x, top, p.y, s, R); }
     // the country's signature piece (a caravanserai, a spiral minaret, a stretch of the Great Wall...), sculpted only
@@ -1005,6 +1031,9 @@ const V3 = (() => {
         addTree(gb, 'broad', m.x, top + hh * 0.98, m.y, 0.9, I.seed);
       } else if (I.B.karst) { // a cluster of steep limestone towers, wooded to the top
         for (let k = 0; k < 3; k++) { const a = R() * 6.28, d = m.r * 0.35 * k, w = m.r * (0.42 - k * 0.08); gb.add(geo.ball, m.x + Math.cos(a) * d, top - 0.1, m.y + Math.sin(a) * d, w, (1.3 + R() * 0.8 - k * 0.25) * m.r * 0.7, w * 0.9, MUTE(k % 2 ? '#5f7e44' : '#4f6e3a'), R() * 6, 0, 0, 0, 0.1, I.seed + k); }
+      } else if (I.B.dunes) { // a crescent of dunes: long ridges across the wind, warm sand on the lit side
+        const ang = 0.4 + (R() - 0.5) * 0.3; for (let k = 0; k < 3; k++) { const off = (k - 1) * m.r * 0.55, px = m.x + Math.sin(ang) * off, pz = m.y - Math.cos(ang) * off * 0.6 + (k % 2) * 0.3, L2 = m.r * (1.1 - Math.abs(k - 1) * 0.3);
+          gb.add(geo.ball, px, top - 0.1, pz, L2, 0.18 + m.h * 0.3, L2 * 0.55, MUTE(k % 2 ? '#d6ad70' : '#c99a5e', 0.4), ang, 0, 0, 0, 0.05, I.seed + k); }
       } else gb.add(geo.ball, m.x, top - m.r * 0.62 * 0.5, m.y, m.r, m.r * 0.62 * (m.h + 0.4), m.r * 0.92, MUTE(ground, 0.5), R() * 6, 0, 0, 0, 0.08, I.seed);
     }
     // the countryside goes down first, so the woods leave room for it

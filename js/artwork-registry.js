@@ -161,6 +161,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:anthony-mcauliffe": {
+  "status": "final",
+  "alt": "Portrait of Anthony McAuliffe",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 23%",
+  "source": "anthony-mcauliffe.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/anthony-mcauliffe/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/anthony-mcauliffe/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:aristotle": {
   "status": "final",
   "alt": "Portrait of Aristotle",
@@ -205,6 +221,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/belisarius/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:ben-bernanke": {
+  "status": "final",
+  "alt": "Portrait of Ben Bernanke",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 27%",
+  "source": "ben-bernanke.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ben-bernanke/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ben-bernanke/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:benjamin-franklin": {
+  "status": "final",
+  "alt": "Portrait of Benjamin Franklin",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 30%",
+  "source": "benjamin-franklin.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/benjamin-franklin/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/benjamin-franklin/card.webp"
    }
   },
   "variants": {}
@@ -273,6 +321,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:dwight-d-eisenhower": {
+  "status": "final",
+  "alt": "Portrait of Dwight D. Eisenhower",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 27%",
+  "source": "dwight-d-eisenhower.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/dwight-d-eisenhower/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/dwight-d-eisenhower/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:epictetus": {
   "status": "concept",
   "source": "concepts/05-council-characters.png (right panel; painted title and caption cropped out)",
@@ -285,6 +349,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/epictetus/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:francis-marion": {
+  "status": "final",
+  "alt": "Portrait of Francis Marion",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "francis-marion.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/francis-marion/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/francis-marion/card.webp"
    }
   },
   "variants": {}
@@ -317,6 +397,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/genghis-khan/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:george-s-patton": {
+  "status": "final",
+  "alt": "Portrait of George S. Patton",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 28%",
+  "source": "george-s-patton.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/george-s-patton/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/george-s-patton/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:george-washington": {
+  "status": "final",
+  "alt": "Portrait of George Washington",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 27%",
+  "source": "george-washington.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/george-washington/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/george-washington/card.webp"
    }
   },
   "variants": {}
@@ -433,6 +545,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:henry-david-thoreau": {
+  "status": "final",
+  "alt": "Portrait of Henry David Thoreau",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "henry-david-thoreau.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/henry-david-thoreau/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/henry-david-thoreau/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:heraclitus": {
   "status": "final",
   "alt": "Portrait of Heraclitus",
@@ -481,6 +609,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:john-kenneth-galbraith": {
+  "status": "final",
+  "alt": "Portrait of John Kenneth Galbraith",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 30%",
+  "source": "john-kenneth-galbraith.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/john-kenneth-galbraith/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/john-kenneth-galbraith/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:john-maynard-keynes": {
   "status": "final",
   "alt": "Portrait of John Maynard Keynes",
@@ -493,6 +637,54 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/john-maynard-keynes/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:john-nash": {
+  "status": "final",
+  "alt": "Portrait of John Nash",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 32%",
+  "source": "john-nash.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/john-nash/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/john-nash/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:john-rawls": {
+  "status": "final",
+  "alt": "Portrait of John Rawls",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 30%",
+  "source": "john-rawls.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/john-rawls/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/john-rawls/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:joseph-stiglitz": {
+  "status": "final",
+  "alt": "Portrait of Joseph Stiglitz",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 32%",
+  "source": "joseph-stiglitz.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/joseph-stiglitz/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/joseph-stiglitz/card.webp"
    }
   },
   "variants": {}
@@ -573,6 +765,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/ma-yinchu/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:martin-luther-king-jr": {
+  "status": "final",
+  "alt": "Portrait of Martin Luther King Jr.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 30%",
+  "source": "martin-luther-king-jr.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/martin-luther-king-jr/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/martin-luther-king-jr/card.webp"
    }
   },
   "variants": {}
@@ -705,6 +913,38 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:paul-krugman": {
+  "status": "final",
+  "alt": "Portrait of Paul Krugman",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "paul-krugman.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/paul-krugman/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/paul-krugman/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:paul-samuelson": {
+  "status": "final",
+  "alt": "Portrait of Paul Samuelson",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "paul-samuelson.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/paul-samuelson/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/paul-samuelson/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:plato": {
   "status": "final",
   "alt": "Portrait of Plato",
@@ -733,6 +973,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/qi-jiguang/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:ralph-waldo-emerson": {
+  "status": "final",
+  "alt": "Portrait of Ralph Waldo Emerson",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 32%",
+  "source": "ralph-waldo-emerson.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ralph-waldo-emerson/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ralph-waldo-emerson/card.webp"
    }
   },
   "variants": {}
@@ -817,6 +1073,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:simon-kuznets": {
+  "status": "final",
+  "alt": "Portrait of Simon Kuznets",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "simon-kuznets.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/simon-kuznets/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/simon-kuznets/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:sun-tzu": {
   "status": "final",
   "alt": "Portrait of Sun Tzu",
@@ -881,6 +1153,38 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:theodore-roosevelt": {
+  "status": "final",
+  "alt": "Portrait of Theodore Roosevelt",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 33%",
+  "source": "theodore-roosevelt.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/theodore-roosevelt/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/theodore-roosevelt/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:thomas-jefferson": {
+  "status": "final",
+  "alt": "Portrait of Thomas Jefferson",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "thomas-jefferson.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/thomas-jefferson/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/thomas-jefferson/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:thomas-malthus": {
   "status": "final",
   "alt": "Portrait of Thomas Malthus",
@@ -893,6 +1197,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/thomas-malthus/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:thorstein-veblen": {
+  "status": "final",
+  "alt": "Portrait of Thorstein Veblen",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "55% 30%",
+  "source": "thorstein-veblen.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/thorstein-veblen/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/thorstein-veblen/card.webp"
    }
   },
   "variants": {}
@@ -913,6 +1233,38 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:ulysses-s-grant": {
+  "status": "final",
+  "alt": "Portrait of Ulysses S. Grant",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 33%",
+  "source": "ulysses-s-grant.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ulysses-s-grant/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ulysses-s-grant/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:w-e-b-du-bois": {
+  "status": "final",
+  "alt": "Portrait of W. E. B. Du Bois",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "w-e-b-du-bois.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/w-e-b-du-bois/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/w-e-b-du-bois/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:wang-anshi": {
   "status": "final",
   "alt": "Portrait of Wang Anshi",
@@ -925,6 +1277,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/wang-anshi/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:william-james": {
+  "status": "final",
+  "alt": "Portrait of William James",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "william-james.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/william-james/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/william-james/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:william-t-sherman": {
+  "status": "final",
+  "alt": "Portrait of William T. Sherman",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 33%",
+  "source": "william-t-sherman.png (United States council batch 5)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/william-t-sherman/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/william-t-sherman/card.webp"
    }
   },
   "variants": {}

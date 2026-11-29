@@ -20,6 +20,35 @@
 - Panels have double gilt frames with jewelled corners, the top bar has a gold-edged lacquer finish, and buttons, resource pills, portraits and painted headers are edged in the nation's gold. The national ornament band and pattern are stronger.
 - Capital labels on the board carry a small gold-rimmed shield.
 
+## United States council portraits (29 November 2026)
+
+### Added
+- **24 portraits by Will** of the United States council, made with ChatGPT: the 8 treasurers (Samuelson, Bernanke, Krugman, Veblen, Kuznets, Galbraith, Stiglitz, Nash), the 8 marshals (Washington, Marion, Grant, Sherman, Theodore Roosevelt, Patton, Eisenhower, McAuliffe) and the 8 chancellors (Jefferson, Franklin, Thoreau, William James, Du Bois, Emerson, Martin Luther King Jr., Rawls). Every seat on the United States choice screen now has a painting.
+
+## Carved stonework on the title harbour's towers (29 November 2026)
+
+### Changed
+- **The big towers on the main menu are no longer plain.** The bell tower, the cathedral tower, the slim onion-capped towers, the domed tower and the fortress keep now have:
+  - a stepped plinth, string courses at every stage, a two-step cornice, and long and short quoin stones up every corner;
+  - fine mortar joints with staggered upright joints, so the masonry reads as blocks;
+  - pilaster strips with a recessed panel between them, a slit window at each stage, and arched belfry openings with an iron rail;
+  - weathering streaks and a damp band near the ground, and ivy trailing up some faces.
+  - The bell tower and cathedral tower also have clock faces on all four sides. The cathedral tower, the domed tower and the keep have battlements, and the bell tower and keep fly flags.
+- **The cathedral** has buttresses with pinnacles, tall lancet windows and a rose window.
+- **The gold-domed hall** has a two-storey arcade, a ring of arched windows round its drum, white moulding bands, and four corner turrets with small gold onion domes.
+- **The pagoda** has windows and red railings on every tier, with gold bells at the eaves.
+- **The fortress** has battlements and arrow slits on every round tower, parapets on the curtain walls, and a battered base.
+## Clear markers and a living Silk Road desert (29 November 2026)
+
+### Fixed
+- **Mountains no longer hide the markers.** Peaks, ranges, hills, mesas and karst towers keep clear of every town's token, flag, shield and army ring, their own province's and their neighbours'. On the side nearer the camera they keep farther off, and the taller they are, the farther (`clearOfTown` in js/world3d.js). This fixes Qinghai's hidden "1" shield and similar cases on every board.
+
+### Changed
+- **Xinjiang and the other deserts are full of life:** red earth and ochre bands, stronger dune ripples, dune ridges instead of pale lumps, more Tian Shan foothills, pink tamarisk, saxaul and tumbleweed, gazelles, Bactrian camel caravans with packs and a rider, a Silk Road caravanserai, and poplar oases with green fields (two in the big deserts).
+- The land keeps a little more of its colour (`LAND_TONE` saturation 0.84, brightness 0.9).
+
+No rules changed: the engine fingerprint is still 7c47a663ab2a27939f4a0b41c844e8f39e4e9389.
+
 ## A more detailed harbour on the main menu (29 November 2026)
 
 ### Changed

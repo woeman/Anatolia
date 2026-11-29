@@ -9,7 +9,7 @@ const BIOMES = {
   steppe:    { a: '#b5a05c', b: '#cdb877', trees: { broad: .7, conifer: .3 }, dens: .07, hills: .35 },
   highland:  { a: '#8e8752', b: '#a99a66', trees: { conifer: .75, broad: .25 }, dens: .16, hills: .7 },
   arid:      { a: '#c0a066', b: '#d6b97f', trees: { palm: .5, olive: .5 }, dens: .06, hills: .3 },
-  desert:    { a: '#d3b682', b: '#e2c994', trees: { palm: 1 }, dens: .02, hills: .2, dunes: 1 },
+  desert:    { a: '#d3b682', b: '#e2c994', trees: { palm: .5, scrub: .3, tamarisk: .2 }, dens: .06, hills: .35, dunes: 1 },
   paddy:     { a: '#7ea24a', b: '#9cb65e', trees: { broad: .7, conifer: .3 }, dens: .28, hills: .25 },
   emerald:   { a: '#5e9545', b: '#83ae57', trees: { broad: .8, conifer: .2 }, dens: .26, hills: .35 },
   temperate: { a: '#6b8f43', b: '#8ea657', trees: { broad: .7, conifer: .3 }, dens: .38, hills: .3 },
@@ -33,10 +33,10 @@ const BIOMES = {
   bog:       { a: '#7c7a52', b: '#8f8a5e', trees: { broad: .5, conifer: .5 }, dens: .05, hills: .05, pools: .12, peat: 1 },
   loess:     { a: '#b9a06a', b: '#c9b27c', trees: { broad: .6, poplar: .4 }, dens: .06, hills: .6 },             // the yellow loess plateau
   grassland: { a: '#93a05a', b: '#a9b06a', trees: { broad: 1 }, dens: .02, hills: .4 },                           // the Mongolian steppe
-  gobi:      { a: '#c8ad7e', b: '#d9c193', trees: { poplar: 1 }, dens: .02, hills: .3, dunes: 1 },               // Taklamakan and Gobi, with poplar oases
+  gobi:      { a: '#cfa874', b: '#dcbd88', trees: { saxaul: .45, tamarisk: .35, poplar: .2 }, dens: .22, hills: .45, dunes: 1 },               // Taklamakan and Gobi, with poplar oases
 };
 // how much the painted land is toned down: sat is the colour kept (1 = as painted), dim the brightness kept
-const LAND_TONE = { sat: 0.74, dim: 0.88 };
+const LAND_TONE = { sat: 0.84, dim: 0.9 };
 function muteHex(h, k = 1) {
   const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16), l = 0.3 * r + 0.59 * g + 0.11 * b;
   const s = 1 - (1 - LAND_TONE.sat) * k, d = 1 - (1 - LAND_TONE.dim) * k, f = v => Math.max(0, Math.min(255, Math.round((l + (v - l) * s) * d))).toString(16).padStart(2, '0');
