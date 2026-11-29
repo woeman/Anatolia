@@ -1,5 +1,11 @@
 # Changelog
 
+## Ottoman house and Turkey title paintings (29 November 2026)
+
+### Changed
+- The Ottomans (house tur0, capital Bursa) now use Will's own painting of the sultan and court above Bursa, replacing the concept art. All 64 houses now have final paintings. The scene is centred on the sultan's face when cropped.
+- Turkey's campaign title is now Will's painting of an Anatolian harbour city at sunset, with no people in it, replacing the concept art. All 8 campaign titles are now final.
+
 ## Sculpted 3D landmarks made with Meshy (28 November 2026)
 
 ### Added
