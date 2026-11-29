@@ -1,5 +1,11 @@
 # Changelog
 
+## Japan council portraits (29 November 2026)
+
+### Added
+- **17 portraits by Will** of Japan's council, made with ChatGPT: Dōgen, Fukuzawa Yukichi, Joseph Schumpeter, Kaname Akamatsu, Katō Kiyomasa, Kūkai, Kusunoki Masashige, Minamoto no Yoshitsune, Miyamoto Musashi, Murakami Takeyoshi, Ninomiya Sontoku, Oda Nobunaga, Prince Shōtoku, Shibusawa Eiichi, Takahashi Korekiyo, Takeda Shingen and Toyotomi Hideyoshi.
+- Tōgō Heihachirō's painting was held back because it shows the Rising Sun naval flag, which is offensive to many in Korea and China. He keeps his emblem until a version without it arrives.
+
 ## A full day on the title screen in three minutes (29 November 2026)
 
 ### Changed

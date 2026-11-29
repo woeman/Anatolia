@@ -321,6 +321,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:dogen": {
+  "status": "final",
+  "alt": "Portrait of Dōgen",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 22%",
+  "source": "dogen.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/dogen/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/dogen/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:dwight-d-eisenhower": {
   "status": "final",
   "alt": "Portrait of Dwight D. Eisenhower",
@@ -365,6 +381,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/francis-marion/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:fukuzawa-yukichi": {
+  "status": "final",
+  "alt": "Portrait of Fukuzawa Yukichi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 25%",
+  "source": "fukuzawa-yukichi.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/fukuzawa-yukichi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/fukuzawa-yukichi/card.webp"
    }
   },
   "variants": {}
@@ -673,6 +705,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:joseph-schumpeter": {
+  "status": "final",
+  "alt": "Portrait of Joseph Schumpeter",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 22%",
+  "source": "joseph-schumpeter.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/joseph-schumpeter/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/joseph-schumpeter/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:joseph-stiglitz": {
   "status": "final",
   "alt": "Portrait of Joseph Stiglitz",
@@ -689,6 +737,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:kaname-akamatsu": {
+  "status": "final",
+  "alt": "Portrait of Kaname Akamatsu",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "kaname-akamatsu.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/kaname-akamatsu/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/kaname-akamatsu/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:karl-marx": {
   "status": "final",
   "alt": "Portrait of Karl Marx",
@@ -701,6 +765,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/karl-marx/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:kato-kiyomasa": {
+  "status": "final",
+  "alt": "Portrait of Katō Kiyomasa",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 27%",
+  "source": "kato-kiyomasa.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/kato-kiyomasa/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/kato-kiyomasa/card.webp"
    }
   },
   "variants": {}
@@ -733,6 +813,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/khalid-ibn-al-walid/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:kukai": {
+  "status": "final",
+  "alt": "Portrait of Kūkai",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 22%",
+  "source": "kukai.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/kukai/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/kukai/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:kusunoki-masashige": {
+  "status": "final",
+  "alt": "Portrait of Kusunoki Masashige",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 28%",
+  "source": "kusunoki-masashige.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/kusunoki-masashige/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/kusunoki-masashige/card.webp"
    }
   },
   "variants": {}
@@ -833,6 +945,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:minamoto-no-yoshitsune": {
+  "status": "final",
+  "alt": "Portrait of Minamoto no Yoshitsune",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "minamoto-no-yoshitsune.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/minamoto-no-yoshitsune/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/minamoto-no-yoshitsune/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:mithridates-vi": {
   "status": "final",
   "alt": "Portrait of Mithridates VI",
@@ -849,6 +977,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:miyamoto-musashi": {
+  "status": "final",
+  "alt": "Portrait of Miyamoto Musashi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 28%",
+  "source": "miyamoto-musashi.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/miyamoto-musashi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/miyamoto-musashi/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:mozi": {
   "status": "final",
   "alt": "Portrait of Mozi",
@@ -861,6 +1005,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/mozi/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:murakami-takeyoshi": {
+  "status": "final",
+  "alt": "Portrait of Murakami Takeyoshi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "murakami-takeyoshi.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/murakami-takeyoshi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/murakami-takeyoshi/card.webp"
    }
   },
   "variants": {}
@@ -893,6 +1053,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/niccolo-machiavelli/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:ninomiya-sontoku": {
+  "status": "final",
+  "alt": "Portrait of Ninomiya Sontoku",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "45% 25%",
+  "source": "ninomiya-sontoku.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ninomiya-sontoku/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ninomiya-sontoku/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:oda-nobunaga": {
+  "status": "final",
+  "alt": "Portrait of Oda Nobunaga",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 27%",
+  "source": "oda-nobunaga.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/oda-nobunaga/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/oda-nobunaga/card.webp"
    }
   },
   "variants": {}
@@ -957,6 +1149,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/plato/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:prince-shotoku": {
+  "status": "final",
+  "alt": "Portrait of Prince Shōtoku",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "prince-shotoku.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/prince-shotoku/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/prince-shotoku/card.webp"
    }
   },
   "variants": {}
@@ -1073,6 +1281,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:shibusawa-eiichi": {
+  "status": "final",
+  "alt": "Portrait of Shibusawa Eiichi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 30%",
+  "source": "shibusawa-eiichi.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/shibusawa-eiichi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/shibusawa-eiichi/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:simon-kuznets": {
   "status": "final",
   "alt": "Portrait of Simon Kuznets",
@@ -1101,6 +1325,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/sun-tzu/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:takahashi-korekiyo": {
+  "status": "final",
+  "alt": "Portrait of Takahashi Korekiyo",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "53% 28%",
+  "source": "takahashi-korekiyo.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/takahashi-korekiyo/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/takahashi-korekiyo/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:takeda-shingen": {
+  "status": "final",
+  "alt": "Portrait of Takeda Shingen",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 40%",
+  "source": "takeda-shingen.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/takeda-shingen/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/takeda-shingen/card.webp"
    }
   },
   "variants": {}
@@ -1229,6 +1485,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/tiglath-pileser-iii/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:toyotomi-hideyoshi": {
+  "status": "final",
+  "alt": "Portrait of Toyotomi Hideyoshi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 37%",
+  "source": "toyotomi-hideyoshi.png (Japan council batch 6)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/toyotomi-hideyoshi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/toyotomi-hideyoshi/card.webp"
    }
   },
   "variants": {}
