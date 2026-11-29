@@ -1,5 +1,16 @@
 # Changelog
 
+## A more detailed harbour on the main menu (29 November 2026)
+
+### Changed
+- **Buildings:** every house in the port city now has rows of windows on the faces you see from the harbour, many with white stone frames and painted shutters, plus a front door, flower boxes, iron-railed balconies (some spilling with plants), climbing vines and bougainvillea, chimneys on the pitched roofs and pot gardens on the flat ones. The warehouses have four windows a floor and coloured awnings over their loading doors. Windows, shutters and doors are tinted by the hour, so they stay readable on walls in shade, and a share of them light up at dusk.
+- **Greenery:** trees now fill the city's gardens and squares and line some streets: round-crowned trees, cypresses, palms and flowering trees. Flower beds sit at the feet of the palms, and bunting is strung between the quay lamps.
+- **Ships:** the hand-built ships now carry standing rigging (stays and shrouds), rails, deck cargo and crew. Tall ships and brigs show rows of gunports, and steamers have portholes, bridge windows and lifeboats.
+- The fine detail uses its own random stream, so the layout of the city and fleet is unchanged.
+
+### Performance
+- About 255 draw calls per pass, as before. On Medium quality there are about 500,000 triangles, up from 340,000.
+
 ## Portraits for the two new council members (29 November 2026)
 
 ### Added

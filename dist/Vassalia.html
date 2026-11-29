@@ -7513,6 +7513,8 @@ const TITLE3D = (() => {
   // ---------- noise (seeded, so the port is the same every visit) ----------
   const R = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(1981);
   const rr = (a, b) => a + R() * (b - a), pick = a => a[Math.floor(R() * a.length)];
+  // the fine detail (windows, balconies, vines, rigging) draws from its own stream, so the layout above never shifts
+  const R2 = (k => () => (k = (k * 48271) % 2147483647) / 2147483647)(8181), r2 = (a, b) => a + R2() * (b - a), p2 = a => a[Math.floor(R2() * a.length)];
   const perm = new Uint8Array(512); { const p = [...Array(256).keys()]; for (let i = 255; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) perm[i] = p[i & 255]; }
   const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
   const grad = (h, x, y) => { const g = h & 7, u = g < 4 ? x : y, v = g < 4 ? y : x; return ((g & 1) ? -u : u) + ((g & 2) ? -2 * v : 2 * v); };
@@ -7594,15 +7596,19 @@ const TITLE3D = (() => {
     cone: () => { const g = new T.ConeGeometry(1, 1, 7); g.translate(0, 0.5, 0); return g; },
     ball: () => { const g = new T.IcosahedronGeometry(1, 1); g.translate(0, 1, 0); return g; },
     rock: () => new T.DodecahedronGeometry(1, 0),
+    pane: () => new T.PlaneGeometry(1, 1),                                        // a window, shutter or door: faces +z
+    blob: () => new T.IcosahedronGeometry(1, 0),                                  // a clump of leaves or flowers
   };
-  const BATCH = {};
+  const BATCH = {}, PANEMAT = {};
   function put(shape, x, y, z, sx, sy, sz, color, ry = 0) {
     (BATCH[shape] = BATCH[shape] || []).push([x, y, z, sx, sy, sz, ry, typeof color === 'string' ? lin(color) : color]);
   }
   function flush(into) {
     const m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), s = new T.Vector3(), v = new T.Vector3();
     for (const k in BATCH) {
-      const L = BATCH[k], im = new T.InstancedMesh(SHAPES[k](), new T.MeshLambertMaterial({ color: 0xffffff }), L.length);
+      // windows, shutters and doors are unlit and tinted by the hour, so they read clearly on walls in shade
+      const mat = k === 'pane' ? (PANEMAT.m = PANEMAT.m || new T.MeshBasicMaterial({ color: 0xffffff, fog: true })) : new T.MeshLambertMaterial({ color: 0xffffff });
+      const L = BATCH[k], im = new T.InstancedMesh(SHAPES[k](), mat, L.length);
       L.forEach((b, i) => { v.set(b[0], b[1], b[2]); s.set(b[3], b[4], b[5]); q.setFromEuler(e.set(0, b[6], 0)); m.compose(v, q, s); im.setMatrixAt(i, m); im.setColorAt(i, b[7]); });
       im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; into.add(im);
       delete BATCH[k];
@@ -7622,13 +7628,47 @@ const TITLE3D = (() => {
     if (kind === 'hip') put('hip', x, top, z, w * 1.08, Math.min(w, d) * rr(0.35, 0.55), d * 1.08, rc, ry);
     else if (kind === 'gable') put('gable', x, top, z, w * 1.08, Math.min(w, d) * rr(0.4, 0.6), d * 1.06, rc, ry);
     else { put('box', x, top, z, w + 0.3, 0.45, d + 0.3, wc, ry); if (R() < 0.35) put('box', x + rr(-0.3, 0.3) * w, top + 0.45, z, w * 0.4, 1.4, d * 0.4, wc, ry); }
-    // lit windows: one to four per house, on its faces
-    const n = 1 + Math.floor(R() * Math.min(4, h / 2.2)), c = Math.cos(ry), s = Math.sin(ry);
-    for (let i = 0; i < n; i++) {
-      const side = Math.floor(R() * 4), u = rr(-0.38, 0.38), lx = side < 2 ? (side ? 1 : -1) * (w / 2 + 0.06) : u * w, lz = side < 2 ? u * d : (side === 2 ? 1 : -1) * (d / 2 + 0.06);
-      if (R() < 0.8) lights.push([x + lx * c + lz * s, y + rr(1.2, Math.max(1.4, h - 0.8)), z - lx * s + lz * c]);
-    }
+    if (opts.far) { const c = Math.cos(ry), sn = Math.sin(ry); for (let i = 0; i < 2; i++) if (R2() < 0.7) lights.push([x - (w / 2 + 0.1) * c + r2(-0.3, 0.3) * d * sn, y + r2(1.2, Math.max(1.4, h - 0.8)), z + (w / 2 + 0.1) * sn + r2(-0.3, 0.3) * d * c]); return top; }
+    facade(x, y, z, w, d, h, ry, wc, kind, top);
     return top;
+  }
+  // the faces you see from the harbour (west, towards the water, and south, towards the camera): rows of windows
+  // with frames, shutters and flower boxes, a door, balconies with iron rails, climbing vines and bougainvillea,
+  // chimneys on the pitched roofs and pot gardens on the flat ones. Each piece is a few triangles in a shared batch.
+  const SHUT = ['#3e6b5a', '#2f5f8f', '#6b3a2e', '#4a5a3a', '#7a8a6a', '#5a7a8a', '#8a5a3a', '#2f4a4a'], FRAME = '#f2ece0', GLASS = '#33475a';
+  const LEAF = ['#3e5a2c', '#4a6a30', '#35502a', '#56723a', '#2f4a26'], BLOOM = ['#b8327a', '#c94a8a', '#d8642a', '#e0b23a', '#a83246', '#e9dfca'];
+  function facade(x, y, z, w, d, h, ry, wc, kind, top) {
+    const c = Math.cos(ry), sn = Math.sin(ry), W = (lx, ly, lz) => [x + lx * c + lz * sn, y + ly, z - lx * sn + lz * c];
+    const floors = Math.max(1, Math.floor((h - 0.2) / 2.3)), shut = R2() < 0.55 ? p2(SHUT) : null, framed = R2() < 0.6, boxes = R2() < 0.3, lit = r2(0.2, 0.5);
+    // faces: [normal yaw, along-face length, half depth to the face]
+    for (const [yaw, len, off, lx0, lz0] of [[-Math.PI / 2, d, w / 2, -1, 0], [0, w, d / 2, 0, 1]]) {
+      const cols = Math.max(1, Math.floor((len - 0.4) / 1.4)), step = (len - 0.4) / cols, fy = ry + yaw, door = Math.floor(R2() * cols);
+      const at = (u, ly, out) => lx0 ? W(-(off + out), ly, u) : W(u, ly, off + out);
+      for (let f = 0; f < floors; f++) for (let k = 0; k < cols; k++) {
+        const u = -len / 2 + 0.2 + step * (k + 0.5), ly = 1.35 + f * 2.3;
+        if (f === 0 && k === door) { const p = at(u, 1.05, 0.06); put('pane', p[0], p[1], p[2], 1.0, 2.1, 1, p2(['#4a3324', '#5a3a2a', '#2f4a5a', '#6b3a2e']), fy); continue; }
+        if (R2() < 0.08) continue;
+        if (framed) { const p = at(u, ly, 0.05); put('pane', p[0], p[1], p[2], 1.08, 1.7, 1, FRAME, fy); }
+        const p = at(u, ly, 0.08); put('pane', p[0], p[1], p[2], 0.8, 1.38, 1, GLASS, fy);
+        if (shut) for (const sd of [-0.6, 0.6]) { const q = at(u + sd, ly, 0.07); put('pane', q[0], q[1], q[2], 0.36, 1.4, 1, shut, fy); }
+        if (boxes && f > 0) { const q = at(u, ly - 0.72, 0.22); put('box', q[0], q[1] - 0.25, q[2], 1.1, 0.4, 0.5, p2(BLOOM), fy); }
+        if (R2() < lit) { const q = at(u, ly, 0.2); lights.push(q); }
+      }
+      // a balcony across part of the face on the first floor, its rail dark iron, sometimes spilling with plants
+      if (floors > 1 && R2() < 0.38) {
+        const u = r2(-len * 0.15, len * 0.15), bl = Math.min(len * 0.6, r2(2.2, 4)), ly = 2.55 + 2.6 * Math.floor(R2() * (floors - 1));
+        const sl = at(u, ly, 0.5), rl = at(u, ly + 0.45, 1.0); put('box', sl[0], sl[1], sl[2], lx0 ? 1.0 : bl, 0.16, lx0 ? bl : 1.0, '#cdbf9f', ry);
+        put('box', rl[0], rl[1], rl[2], lx0 ? 0.08 : bl, 0.75, lx0 ? bl : 0.08, '#2a2522', ry);
+        if (R2() < 0.6) for (let i = 0; i < 3; i++) { const q = at(u + r2(-bl / 2, bl / 2), ly + 0.6, 0.85); const sc = r2(0.35, 0.6); put('blob', q[0], q[1], q[2], sc, sc * 0.8, sc, R2() < 0.5 ? p2(BLOOM) : p2(LEAF)); }
+      }
+      // climbing vines: a column of leafy clumps up the wall, some flowering
+      if (R2() < 0.36) {
+        const u = r2(-len * 0.4, len * 0.4), hi = h * r2(0.45, 0.95), flower = R2() < 0.4;
+        for (let ly = 0.4; ly < hi; ly += r2(0.55, 0.9)) { const sp = 0.4 + ly / hi * 0.9, q = at(u + r2(-sp, sp), ly, 0.12); const sc = r2(0.6, 1.1); put('blob', q[0], q[1], q[2], lx0 ? sc * 0.35 : sc, sc, lx0 ? sc : sc * 0.35, flower && R2() < 0.55 ? p2(BLOOM) : p2(LEAF), ry); }
+      }
+    }
+    if (kind !== 'flat' && R2() < 0.5) { const q = W(r2(-w * 0.3, w * 0.3), h + 0.2, r2(-d * 0.3, d * 0.3)); put('box', q[0], q[1], q[2], 0.6, 1.9, 0.6, R2() < 0.5 ? wc : '#8a5040', ry); }
+    if (kind === 'flat' && R2() < 0.55) for (let i = 0; i < 3; i++) { const q = W(r2(-w * 0.35, w * 0.35), h + 0.45, r2(-d * 0.35, d * 0.35)); put('cyl', q[0], q[1], q[2], 0.5, 0.5, 0.5, '#a8603e'); const sc = r2(0.4, 0.8); put('blob', q[0], q[1] + 0.5 + sc * 0.7, q[2], sc, sc, sc, R2() < 0.3 ? p2(BLOOM) : p2(LEAF)); }
   }
   function tower(x, z, w, h, cap, wall, capC) {
     const y = height(x, z) - 0.3; put('box', x, y - 4, z, w, h + 4, w, wall);
@@ -7641,15 +7681,24 @@ const TITLE3D = (() => {
     return y + h;
   }
 
+  // a tree in a garden or street: a round crown on a trunk, a dark cypress, a palm or a flowering tree
+  function cityTree(x, z, k) {
+    if (inCity(x, z) < 0.5) return; const y = height(x, z) - 0.2, r = R2();
+    if (r < 0.4) { const s = r2(1.4, 2.4) * k; put('cyl', x, y, z, 0.35, 2.2 * k, 0.35, '#5a4634'); put('blob', x, y + 2.2 * k + s * 0.7, z, s, s * 0.85, s, p2(LEAF)); if (R2() < 0.5) put('blob', x + s * 0.5, y + 2.2 * k + s * 1.1, z - s * 0.3, s * 0.7, s * 0.6, s * 0.7, p2(LEAF)); }
+    else if (r < 0.7) { const s = r2(0.8, 1.2) * k; put('cone', x, y - 0.3, z, 1.1 * s, 7 * s, 1.1 * s, '#203a22'); }
+    else if (r < 0.85) PALMS.push([x, y, z, r2(0.7, 1) * k, r2(-0.25, 0.25), R2() * 6.28]);
+    else { const s = r2(1.2, 1.9) * k; put('cyl', x, y, z, 0.3, 1.8 * k, 0.3, '#5a4634'); put('blob', x, y + 1.8 * k + s * 0.6, z, s, s * 0.8, s, p2(['#c94a8a', '#e0b23a', '#d9a5c0', '#b8327a'])); }
+  }
+
   // the city: streets on a loose grid climbing the hill, taller merchants' houses along the waterfront
   function city() {
     const S = 7.2;
     for (let ix = 0; ix < 40; ix++) for (let iz = 0; iz < 50; iz++) {
       const bx = QX + 18 + ix * S, bz = 26 - iz * S;
-      if (ix % 4 === 3 || iz % 5 === 4) continue;                                            // streets
+      if (ix % 4 === 3 || iz % 5 === 4) { if (R2() < 0.3) cityTree(bx + r2(-1, 1), bz + r2(-1, 1), 0.7); continue; }   // streets, some lined with trees
       const x = bx + rr(-0.9, 0.9) + Math.sin(bz * 0.03) * 4, z = bz + rr(-0.9, 0.9), k = inCity(x, z);
       if (k < 0.5 || R() > 0.25 + 0.75 * k * sm(340, 140, x)) continue;
-      if (fbm(x * 0.03 + 1.7, z * 0.03) > 0.22) continue;                                    // gardens and squares
+      if (fbm(x * 0.03 + 1.7, z * 0.03) > 0.22) { for (let i = 0, n = 1 + Math.floor(R2() * 3); i < n; i++) cityTree(x + r2(-3, 3), z + r2(-3, 3), 1); continue; }   // gardens and squares
       const hgt = height(x, z); if (hgt > 95) continue;
       const nearQ = sm(QX + 60, QX + 20, x), w = rr(4.2, 6.4), d = rr(4.2, 6.4), h = rr(3.4, 6.5) + nearQ * rr(2, 6);
       house(x, z, w, d, h, rr(-0.08, 0.08) + (R() < 0.1 ? 0.4 : 0));
@@ -7658,7 +7707,7 @@ const TITLE3D = (() => {
     for (let i = 0; i < 260; i++) {
       const x = rr(-40, 380), dz = rr(4, 75), z = northZ(x) - dz;
       if (inFar(x, z) < 0.4 || height(x, z) > 60) continue;
-      house(x, z, rr(3.5, 6), rr(3.5, 6), rr(3, 6.5), rr(-0.3, 0.3));
+      house(x, z, rr(3.5, 6), rr(3.5, 6), rr(3, 6.5), rr(-0.3, 0.3), { far: true });
     }
     for (const [x, c] of [[40, 'spire'], [120, 'dome'], [210, 'hip'], [300, 'spire']]) { const z = northZ(x) - 26; tower(x, z, 3, rr(12, 18), c, '#d9ccb0', c === 'dome' ? '#6aa894' : '#7a5040'); }
   }
@@ -7721,6 +7770,8 @@ const TITLE3D = (() => {
       put('box', x, -2, z, 7, h + 2 + APRON, d, pick(['#b86a45', '#c98f55', '#9c5a3c', '#d9b98a', '#a6b9c0', '#e4d2ad', '#8a5a44']));
       put('gable', x, APRON + h, z, 7.6, 3, d + 0.5, pick(ROOFS));
       put('box', x - 3.55, APRON + 1.6, z, 0.1, 3.2, d * 0.35, '#3a2a20');
+      for (let f = 0; f < Math.floor((h - 1.5) / 2.6); f++) for (let k = 0; k < 4; k++) { const wz = z + (k - 1.5) * d * 0.22; if (f === 0 && Math.abs(k - 1.5) < 1) continue; put('pane', x - 3.56, APRON + 4.4 + f * 2.6, wz, 1.1, 1.7, 1, FRAME, -Math.PI / 2); put('pane', x - 3.6, APRON + 4.4 + f * 2.6, wz, 0.8, 1.4, 1, GLASS, -Math.PI / 2); if (R2() < 0.4) lights.push([x - 3.7, APRON + 4.4 + f * 2.6, wz]); }
+      if (R2() < 0.6) put('box', x - 4.4, APRON + 3.4, z, 1.8, 0.12, d * 0.4, p2(['#c0392b', '#2f6f8f', '#3e7d4f', '#d6a43a']));
       lights.push([x - 3.6, APRON + h * 0.7, z + d * 0.3]);
     }
     // market stalls with striped awnings near the jetty and the bell tower square
@@ -7737,6 +7788,17 @@ const TITLE3D = (() => {
     for (let z = 32; z > -300; z -= 15) { put('cyl', QX + 1.6, APRON, z, 0.22, 5, 0.22, '#25221f'); lights.push([QX + 1.6, APRON + 5.3, z]); }
     // palms and plane trees along the waterfront promenade
     for (let z = 28; z > -295; z -= rr(9, 16)) palm(QX + rr(9.5, 10.5), APRON, z, rr(0.8, 1.15));
+    // flower beds at the palms' feet, and bunting strung between the quay lamps
+    for (const p of PALMS) for (let i = 0; i < 3; i++) { const sc = r2(0.5, 0.9); put('blob', p[0] + r2(-1.2, 1.2), p[1] + sc * 0.5, p[2] + r2(-1.2, 1.2), sc, sc * 0.7, sc, R2() < 0.5 ? p2(BLOOM) : p2(LEAF)); }
+    { const v = [], c = [], col = ['#c0392b', '#e0b23a', '#2f6f8f', '#e9dfca', '#3e7d4f', '#b8327a'].map(lin), line = [];
+      for (let z0 = 32; z0 - 15 > -300; z0 -= 15) for (let i = 0; i < 12; i++) {
+        const k = (i + 0.5) / 12, z = z0 - 15 * k, y = APRON + 5.2 - Math.sin(k * Math.PI) * 1.3, x = QX + 1.6, cc = col[((i + Math.round(z0 / 15)) % 6 + 6) % 6];
+        v.push(x, y, z - 0.45, x, y, z + 0.45, x, y - 0.9, z); c.push(cc.r, cc.g, cc.b, cc.r, cc.g, cc.b, cc.r, cc.g, cc.b);
+        if (i < 11) { const k2 = (i + 1.5) / 12; line.push(x, y, z, x, APRON + 5.2 - Math.sin(k2 * Math.PI) * 1.3, z0 - 15 * k2); }
+      }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.computeVertexNormals();
+      world.add(new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })));
+      const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(line, 3)); world.add(new T.LineSegments(lg, new T.LineBasicMaterial({ color: lin('#2a221c'), fog: true }))); }
   }
   const PALMS = [];
   function palm(x, y, z, s) { PALMS.push([x, y, z, s, rr(-0.25, 0.25), R() * 6.28]); }
@@ -7836,7 +7898,9 @@ const TITLE3D = (() => {
     const bandM = new T.Mesh(hullGeo(kind === 'junk' ? 'junk' : 'std'), new T.MeshLambertMaterial({ color: lin(band) })); bandM.scale.set(beam * 1.02, depth * 0.18, len * 0.985); bandM.position.y = depth * 0.42; g.add(bandM);
     const deck = new T.Mesh(new T.BoxGeometry(beam * 0.8, 0.15, len * 0.78), new T.MeshLambertMaterial({ color: lin('#8a6c4a') })); deck.position.set(0, depth * 0.68, -len * 0.04); g.add(deck);
     const top = depth * 0.72, sc = pick(SAILC), mast = '#4a3524';
+    const tops = [];
     const addMast = (z, h, sails) => {
+      tops.push([z, top + h]);
       const m = spar(h, len * 0.009 + 0.05, mast); m.position.set(0, top + h / 2, z); g.add(m);
       sails(z, h); const f = flag(pick(FLAGS)); f.position.set(0, top + h + 0.4, z); f.scale.setScalar(len / 26); g.add(f);
     };
@@ -7868,10 +7932,43 @@ const TITLE3D = (() => {
       g.userData.funnel = new T.Vector3(0, top + depth * 1.1 + len * 0.21, -len * 0.05);
       for (const z of [0.3, -0.32]) { const m = spar(len * 0.3, 0.1, mast); m.position.set(0, top + len * 0.15, z * len); g.add(m); }
     }
+    shipDetail(g, kind, len, beam, depth, top, band);
     bakeGroup(g);
+    rigging(g, kind, len, beam, top, tops);
     if (kind !== 'row' && kind !== 'steamer') g.userData.lantern = new T.Vector3(0, top + 1.5, -len * 0.47);
     if (kind === 'steamer') g.userData.lantern = new T.Vector3(0, top + depth * 1.2, len * 0.1);
     return g;
+  }
+
+  // the finer work on a hand-built ship: gunports, rails, deck cargo, crew, and on a steamer portholes and lifeboats
+  function shipDetail(g, kind, len, beam, depth, top, band) {
+    const M = (geo, col, x, y, z, sx, sy, sz) => { const m = new T.Mesh(geo, new T.MeshLambertMaterial({ color: lin(col) })); m.position.set(x, y, z); m.scale.set(sx, sy, sz); g.add(m); return m; };
+    const B = new T.BoxGeometry(1, 1, 1), hx = (zf, yf) => beam * 0.5 * (zf > 0 ? Math.sqrt(Math.max(0, 1 - (2 * zf) ** 2.2)) : 1 - (2 * -zf) ** 6 * 0.25) * (0.45 + 0.55 * (yf + 0.5));
+    if (kind === 'row') return;
+    if (kind === 'tall' || kind === 'brig') for (const sd of [-1, 1]) for (let zf = -0.3; zf <= 0.3; zf += 0.075) { const y = depth * (0.2 + 0.22 + (2 * zf) ** 2 * 0.14); M(B, '#1a1512', sd * (hx(zf, 0.22) + 0.03), y, zf * len, 0.12, len * 0.022, len * 0.028); }
+    if (kind === 'steamer') {
+      for (const sd of [-1, 1]) { for (let zf = -0.36; zf <= 0.36; zf += 0.06) M(B, '#1a1512', sd * (hx(zf, 0.1) + 0.03), depth * 0.42, zf * len, 0.1, len * 0.014, len * 0.014);
+        M(B, '#efe9dc', sd * beam * 0.33, top + depth * 1.18, -len * 0.06, beam * 0.16, len * 0.025, len * 0.12); }
+      for (const sd of [-1, 1]) for (let zf = -0.15; zf <= 0.08; zf += 0.045) M(B, '#29323c', sd * beam * 0.405, top + depth * 0.75, zf * len, 0.06, depth * 0.22, len * 0.022);
+    }
+    // rails along both sides
+    for (const sd of [-1, 1]) M(B, band, sd * beam * 0.4, top + 0.45, -len * 0.04, 0.08, 0.08, len * 0.72);
+    // deck cargo and a few hands at work
+    for (let i = 0; i < 3; i++) { const z = r2(-0.25, 0.25) * len; M(R2() < 0.5 ? new T.CylinderGeometry(0.5, 0.5, 1, 8) : B, p2(['#6b4a2e', '#8a6a48', '#5f6f7a']), r2(-0.2, 0.2) * beam, top + 0.35, z, len * 0.03, len * 0.03, len * 0.03); }
+    for (let i = 0, n = kind === 'sloop' || kind === 'dhow' ? 1 : 3; i < n; i++) { const f = person(p2(CLOTH)); f.scale.setScalar(Math.min(0.9, len / 28)); f.position.set(r2(-0.25, 0.25) * beam, top, r2(-0.3, 0.3) * len); g.add(f); }
+  }
+  // standing rigging: stays from each masthead to the bow and stern, shrouds down to the sides; thin dark lines
+  const RIGMAT = {};
+  function rigging(g, kind, len, beam, top, tops) {
+    if (!tops.length) return;
+    const v = [], bow = kind === 'tall' || kind === 'brig' ? len * 0.72 : len * 0.58;
+    tops.forEach(([z, y], i) => {
+      v.push(0, y, z, 0, top + 0.8, i === 0 ? bow : tops[i - 1][0]);
+      v.push(0, y, z, 0, top + 0.8, i === tops.length - 1 ? -len * 0.47 : tops[i + 1][0]);
+      for (const sd of [-1, 1]) for (const dz of [-0.04, 0.03]) v.push(0, y * 0.97, z, sd * beam * 0.45, top + 0.4, z + dz * len);
+    });
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(v, 3));
+    g.add(new T.LineSegments(geo, RIGMAT.m = RIGMAT.m || new T.LineBasicMaterial({ color: lin('#2a221c'), transparent: true, opacity: 0.7, fog: true })));
   }
 
   // fold a hand-built ship's many parts into one mesh with a colour per vertex, so each ship is one draw call
@@ -8195,6 +8292,7 @@ const TITLE3D = (() => {
     sun.position.copy(dir).multiplyScalar(500); sun.color.copy(L('sunL')); sun.intensity = 0.5 + 1.7 * k;
     hemi.color.copy(L('hemiS')); hemi.groundColor.copy(L('hemiG')); hemi.intensity = 0.7 + 0.35 * k;
     const night = sm(0.6, 0.12, k); lamps.material.opacity = night;
+    if (PANEMAT.m) PANEMAT.m.color.setScalar(0.3 + 0.55 * k);
     for (const [m, max] of nightMats) m.opacity = night * max;
     const sc = mixC(lin('#6b6170'), lin('#d9cfc4'), k), sd = mixC(lin('#3a3438'), lin('#8a817a'), k);
     for (const [m, dark] of smokeCol) m.color.copy(dark ? sd : sc);
@@ -8210,7 +8308,7 @@ const TITLE3D = (() => {
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, hi ? 1.5 : 1));
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); st.failed = true; stop(); if (typeof renderTitle === 'function' && !$('#title').hidden) renderTitle(); });
     scene = new T.Scene(); scene.fog = new T.Fog(0xffffff, 90, 1350);
-    camera = new T.PerspectiveCamera(40, 16 / 9, 0.5, 4000); world = new T.Group(); surf = new T.Group(); scene.add(world, surf);
+    camera = new T.PerspectiveCamera(40, 16 / 9, 1.5, 4000); world = new T.Group(); surf = new T.Group(); scene.add(world, surf);
     rt = new T.WebGLRenderTarget(512, 256);
     hemi = new T.HemisphereLight(0xffffff, 0x444444, 0.7); sun = new T.DirectionalLight(0xffffff, 1.5); scene.add(hemi, sun);
     GLOW = softTex('rgba(255,236,190,1)', 'rgba(255,180,90,.5)'); PUFF = softTex('rgba(255,255,255,.55)', 'rgba(255,255,255,.18)'); WAKE = wakeTex();
@@ -8255,6 +8353,7 @@ const TITLE3D = (() => {
     const cx = -40 + Math.sin(t * 0.021) * 8 + px * 6, cy = 19 + Math.sin(t * 0.033) * 1.2 - py * 2;
     camera.position.set(cx, cy, 78 + Math.sin(t * 0.017) * 5);
     look.set(cx + 46 + Math.sin(t * 0.013) * 5, 20 - py * 4, -230); camera.lookAt(look);
+    if (st.cam) { camera.position.fromArray(st.cam.p); look.fromArray(st.cam.l); camera.lookAt(look); }   // a fixed view, for close-up checks
     for (const f of anim) f(t, dt, night);
     world.updateMatrixWorld();
     for (const f of SMOKE) f(t);
