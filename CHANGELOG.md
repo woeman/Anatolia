@@ -5,6 +5,11 @@
 - Until a banner arrives, each panel shows a strip of the campaign's title painting as before. The Chronicle and How to play panels now get that painted header too.
 - ChatGPT prompts for all 40 banners are in docs/art/UI-BANNER-PROMPTS.md.
 
+## Richer, less bright 3D board (29 November 2026)
+
+### Changed
+- The 3D board's lighting is turned down a little (exposure 1.05 to 0.9, softer sky light), so fields, roofs and seas read deeper and richer instead of washed out.
+
 ## Painted coats of arms (29 November 2026)
 
 ### Added
