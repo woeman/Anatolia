@@ -6,7 +6,7 @@ The game has **184 unique historical characters** across **224 council roster en
 
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
-| character | 184 | 57 | 3 | 124 |
+| character | 184 | 59 | 3 | 122 |
 | house | 64 | 64 | 0 | 0 |
 | campaign | 8 | 8 | 0 | 0 |
 | event | 32 | 0 | 0 | 32 |
@@ -82,7 +82,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `grace-o-malley` | Grace O’Malley | irl | fallback | – |
 | `guan-zhong` | Guan Zhong | chn | final | avatar, card |
 | `guru-nanak` | Guru Nanak | pak | fallback | – |
-| `hammurabi` | Hammurabi | irq | fallback | – |
+| `hammurabi` | Hammurabi | irq | final | avatar, card |
 | `han-feizi` | Han Feizi | chn | final | avatar, card |
 | `han-xin` | Han Xin | chn | final | avatar, card |
 | `hannah-arendt` | Hannah Arendt | usa | fallback | – |
@@ -131,7 +131,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `mencius` | Mencius | chn | final | avatar, card |
 | `milton-friedman` | Milton Friedman | irq, chn, usa, irl | fallback | – |
 | `minamoto-no-yoshitsune` | Minamoto no Yoshitsune | jpn | fallback | – |
-| `mithridates-vi` | Mithridates VI | tur | fallback | – |
+| `mithridates-vi` | Mithridates VI | tur | final | avatar, card |
 | `miyamoto-musashi` | Miyamoto Musashi | jpn | fallback | – |
 | `mozi` | Mozi | chn | final | avatar, card |
 | `muhammad-bin-qasim` | Muhammad bin Qasim | pak | fallback | – |

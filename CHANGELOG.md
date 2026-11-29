@@ -1,5 +1,10 @@
 # Changelog
 
+## Portraits for the two new council members (29 November 2026)
+
+### Added
+- **Hammurabi** (Iraq treasurer) and **Mithridates VI** (Turkey marshal), painted by Will with ChatGPT. Every seat on the Turkey and Iraq choice screens now has a portrait.
+
 ## China council portraits (29 November 2026)
 
 ### Added
