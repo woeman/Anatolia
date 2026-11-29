@@ -1,5 +1,14 @@
 # Changelog
 
+## A smaller file and a smoother harbour and board (29 November 2026)
+
+### Changed
+- **The single file is 71 MB instead of 82 MB.** The landmark models are gzipped inside it (6.1 MB down to 1.8 MB) and unpacked in the page; portrait cards are embedded at 640×480 (they never show above 150 px tall) and painted coats of arms at 256 px (the largest on screen is 84 px). Music and the wide paintings are unchanged.
+- **The title harbour draws 386 times a frame instead of 2,043**, with 71% fewer triangles: all the smoke is drawn as one sorted batch, the gulls and the starling flock as instanced meshes, the ground skips triangles hidden under the sea, and the reflection uses a quarter-detail copy of the ground. It is capped at 60 frames a second, which halves the work on 120 Hz screens.
+- **The 3D board no longer draws behind the main menu.** It used to draw a full frame with shadows once a second, which made the harbour stutter.
+- **The board's shadow map is drawn again only when something that casts a shadow moves** (a tile lifting or popping, or a province being redressed), not every frame. Turkey's board drops from 1,291 to 712 draw calls a frame, the United Kingdom's from 1,829 to 1,095, the United States' from 936 to 524. Shadows are pixel-for-pixel the same.
+- **Dynamic resolution with Auto quality:** if the board or the harbour keeps running much slower than 60 frames a second (laptop integrated graphics on a high-density screen), the pixel ratio steps down a quarter at a time, never below 1. It resets when the board is rebuilt, the window moves to another screen or the quality changes. Choosing Low, Medium or High in Settings turns it off.
+- Rules are untouched: `node tests/engine-sim.js js` still gives 7c47a663ab2a27939f4a0b41c844e8f39e4e9389. Before and after screenshots of the title and the United Kingdom board differ in under 0.25% of pixels (the reflection's far hill edges): `screenshots/17-speed-before-after.jpg`.
 ## Overnight playtest polish (29 November 2026)
 
 16 full games (2 per campaign, 20 rounds) through the real interface at 1366 × 768 ran clean. An eyes-on pass of every intro, tour step, drawer and all 48 historical moments found these, now fixed:

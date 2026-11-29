@@ -292,6 +292,9 @@ const V3 = (() => {
     renderer = new T.WebGLRenderer({ canvas: el, antialias: true, powerPreference: 'high-performance' });
     renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
+    // the sun never moves and nothing that casts a shadow moves on its own, so the shadow map is drawn again only
+    // when a tile lifts, pops or is redressed (see shadowDirty), instead of every frame: about a third fewer draw calls
+    renderer.shadowMap.autoUpdate = false;
     scene = new T.Scene();
     const fogC = C('#9db1b0'); scene.background = fogC; scene.fog = new T.Fog(fogC, 200, 600);
     camera = new T.PerspectiveCamera(34, 1.6, 1, 3000);
@@ -319,11 +322,30 @@ const V3 = (() => {
     applyQuality();
   }
   function applyQuality() {
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.dpr));
+    shadowDirty = true; DR.reset();
+    renderer.setPixelRatio(DR.ratio());
     const sh = !!Q.shadow; renderer.shadowMap.enabled = sh; sun.castShadow = sh;
     if (sh) { sun.shadow.mapSize.set(Q.shadow, Q.shadow); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
     U_WAVE.value = reduce ? 0 : 1;
   }
+  // dynamic resolution, for "Auto" quality only: when the board keeps missing its frame budget (laptop integrated
+  // graphics on a high-density screen), the pixel ratio steps down a quarter at a time, never below 1. It is set
+  // again from the top whenever the board is rebuilt, resized or the quality changes. Uses the median frame
+  // interval, so a busy computer turn (a few long frames) does not count as a slow graphics card.
+  const DR = (() => {
+    const d = { k: 1, iv: [], hold: 0 };
+    const base = () => Math.min(devicePixelRatio || 1, Q.dpr);
+    d.ratio = () => Math.max(Math.min(1, base()), base() * d.k);
+    d.reset = () => { d.k = 1; d.iv.length = 0; d.hold = performance.now() + 2500; d.dpr = devicePixelRatio; };
+    d.sample = (ms, now, budget) => {
+      if (CFG.quality !== 'auto' || now < d.hold || ms > 250) return;
+      d.iv.push(ms); if (d.iv.length < 90) return;
+      const med = d.iv.slice().sort((a, b) => a - b)[45]; d.iv.length = 0;
+      if (med > budget * 1.45 && d.ratio() > Math.min(1, base()) + 0.01) { d.k = Math.max(0, d.k - 0.25 / base()); renderer.setPixelRatio(d.ratio()); resize(); d.hold = now + 1500; }
+    };
+    return d;
+  })();
+  let shadowDirty = true;
   const ray = new T.Raycaster(), ndc = new T.Vector2();
   let pickList = [];
   function pick(e) {
@@ -1443,7 +1465,7 @@ const V3 = (() => {
     Object.assign(sun.shadow.camera, { left: -S2 * 0.72, right: S2 * 0.72, top: S2 * 0.72, bottom: -S2 * 0.72, near: 1, far: S2 * 2.4 }); sun.shadow.camera.updateProjectionMatrix();
     scene.fog.near = S2 * 1.15; scene.fog.far = S2 * 3.4; waterMat.uniforms.uFogNear.value = scene.fog.near; waterMat.uniforms.uFogFar.value = scene.fog.far;
     controls.maxDistance = S2 * 2; controls.minDistance = S2 * 0.08;
-    st.built = MAPD.id; st.builtQ = Q; home = null; resize(); reset();
+    st.built = MAPD.id; st.builtQ = Q; home = null; shadowDirty = true; DR.reset(); renderer.setPixelRatio(DR.ratio()); resize(); reset();
     st.buildMs = Math.round(performance.now() - t0);
     if (window.LBL) LBL.build();
     applyViewFlags();
@@ -1457,6 +1479,7 @@ const V3 = (() => {
     home = dist; focusAnim = null;
   }
   function applyViewFlags() {
+    shadowDirty = true;
     const pol = st.view === 'political' || showKnow;
     U_DETK.value = pol ? 0.45 : 1;
     for (const t of tiles) { if (t.deco) t.deco.visible = !pol; }
@@ -1469,6 +1492,7 @@ const V3 = (() => {
   const ONE = new T.Color(1, 1, 1);
   function sync() {
     if (!st.on || !S) return;
+    shadowDirty = true;
     if (st.built !== MAPD.id || st.builtQ !== Q) build();
     const hmap = hatchMap(), fl = flash && Date.now() < flash.until ? flash.t : -1, pol = st.view === 'political' || showKnow;
     for (let i = 0; i < NP; i++) {
@@ -1527,8 +1551,14 @@ const V3 = (() => {
   let lastDraw = 0, smokeT = 0;
   function frame(now) {
     // behind an opaque menu (the main menu has its own living landscape) the board barely needs drawing
-    const gap = document.querySelector('#title:not([hidden]):not(.see-through)') ? 1000 : document.querySelector('.modal:not([hidden]):not(.see-through)') ? 250 : Q.gap;
-    if (now - lastDraw < gap) return; lastDraw = now;
+    // the main menu covers the whole screen, so behind it the board is not drawn at all (it used to draw once a
+    // second, a full frame with shadows that made the harbour stutter); it draws again the moment the menu closes
+    if (document.querySelector('#title:not([hidden]):not(.see-through)')) { lastDraw = 0; return; }
+    const modal = document.querySelector('.modal:not([hidden]):not(.see-through)'), gap = modal ? 250 : Q.gap;
+    if (now - lastDraw < gap) return;
+    if (lastDraw && !modal) DR.sample(now - lastDraw, now, Math.max(Q.gap, 1000 / 60));
+    lastDraw = now;
+    let moving = false;
     const dt = Math.min(0.05, (now - (frameT || now)) / 1000); frameT = now;
     const pulse = 0.6 + 0.4 * Math.sin(now / 260);
     for (const t of tiles) {
@@ -1536,8 +1566,9 @@ const V3 = (() => {
       const g = t.glow, e = g ? g[0] : null, k = g ? g[1] * (g[2] ? pulse : 1) : 0;
       t.topM.emissive.lerp(e ? _c.copy(e).multiplyScalar(k) : BLACK, 0.25); t.side.emissive.copy(t.topM.emissive).multiplyScalar(0.5);
       t.rbm.color.lerp(t.rc, 0.25); const ro = t.ro * (t.rp ? 0.65 + 0.35 * pulse : 1); t.rbm.opacity += (ro - t.rbm.opacity) * 0.25; t.rb.visible = t.rbm.opacity > 0.01;
-      t.y += ((t.lift || 0) - t.y) * Math.min(1, dt * 12);
-      if (t.pop > 0) t.pop = Math.max(0, t.pop - dt * 2.0);
+      const dy = (t.lift || 0) - t.y;
+      if (dy) { moving = true; t.y = Math.abs(dy) < 0.002 ? t.lift || 0 : t.y + dy * Math.min(1, dt * 12); }
+      if (t.pop > 0) { moving = true; t.pop = Math.max(0, t.pop - dt * 2.0); }
       const bounce = t.pop > 0 ? Math.sin((1 - t.pop) * Math.PI) * 0.7 : 0;
       t.mesh.position.y = t.y + bounce;
       if (t.inst) liftInstances(t);
@@ -1555,7 +1586,9 @@ const V3 = (() => {
     for (const sh of ships) { if (!reduce) sh.a += sh.w * dt; const x = sh.cx + Math.cos(sh.a) * sh.r, z = sh.cz + Math.sin(sh.a) * sh.r; sh.m.position.set(x, 0.06 + Math.sin(now / 700 + sh.cx) * 0.04, z); sh.m.rotation.y = -sh.a + (sh.w > 0 ? -Math.PI / 2 : Math.PI / 2); }
     if (focusAnim) { const a = Math.min(1, (now - focusAnim.t0) / focusAnim.dur), e = a * a * (3 - 2 * a); const t = controls.target; const nx = focusAnim.from[0] + (focusAnim.to[0] - focusAnim.from[0]) * e, nz = focusAnim.from[1] + (focusAnim.to[1] - focusAnim.from[1]) * e; camera.position.x += nx - t.x; camera.position.z += nz - t.z; t.x = nx; t.z = nz; if (a >= 1) focusAnim = null; }
     U_TIME.value = now / 1000; waterMat.uniforms.uTime.value = now / 1000;
-    controls.update(); renderer.render(scene, camera);
+    controls.update();
+    if (moving || shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
+    renderer.render(scene, camera);
     const sig = camera.matrixWorld.elements.map(x => x.toFixed(3)).join(',') + camera.aspect;
     if (sig !== camSig || needLabels) { camSig = sig; needLabels = false; if (window.LBL) LBL.place(project, zoomFactor()); if (window.MINI) MINI.view(); }
     if (home) { const z = (Math.round(zoomFactor() * 10) / 10) + '×'; if (z !== st.zl) { st.zl = z; const zl = $('#zLbl'); if (zl) zl.textContent = z; } }
@@ -1581,6 +1614,7 @@ const V3 = (() => {
   }
   function resize() {
     if (!renderer) return;
+    if (DR.dpr !== devicePixelRatio) { DR.reset(); renderer.setPixelRatio(DR.ratio()); }   // moved to another screen
     const wrap = $('#mapwrap'), w = wrap.clientWidth || innerWidth, h = wrap.clientHeight || innerHeight;
     renderer.setSize(w, h, false); el.style.width = w + 'px'; el.style.height = h + 'px';
     camera.aspect = w / h; camera.updateProjectionMatrix(); needLabels = true;

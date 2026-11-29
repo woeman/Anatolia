@@ -7,7 +7,7 @@ Stylesheets, fonts, scripts, the soundtrack and every image the game references 
 base64 data: URLs), so the single file works offline from anywhere, like the original did.
 The multi-file build in the project folder remains the source of truth; this script only copies it.
 """
-import base64, os, re, sys
+import base64, gzip, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'Vassalia.html')
@@ -17,8 +17,10 @@ def read(p):
     with open(os.path.join(ROOT, p), encoding='utf-8') as f: return f.read()
 
 # The single file must stay under GitHub's 100 MB limit, so it carries lighter copies of the paintings: wide paintings
-# at 1440 px instead of 1920, portrait cards at 800x600 and avatars at 256. The multi-file build keeps the full sizes.
-SHRINK = [(r'-1920\.webp$', 1440, 70), (r'/card\.webp$', 800, 78), (r'/avatar\.webp$', 256, 80), (r'/full\.webp$', 600, 78)]
+# at 1440 px instead of 1920, portrait cards at 640x480 (they show at most 150 px tall, in the council choices),
+# avatars at 256, and painted coats of arms at 256 (the largest crest on screen is 84 px). The multi-file build keeps
+# the full sizes.
+SHRINK = [(r'-1920\.webp$', 1440, 70), (r'/card\.webp$', 640, 80), (r'/avatar\.webp$', 256, 80), (r'/full\.webp$', 600, 78), (r'/crest-384\.webp$', 256, 85)]
 
 def shrink(p, b):
     for pat, w, q in SHRINK:
@@ -36,6 +38,9 @@ def data_url(rel):
     p = os.path.normpath(os.path.join(ROOT, rel))
     with open(p, 'rb') as f: b = f.read()
     if p.endswith('.webp'): b = shrink(p, b)
+    # the landmark models are mostly repeated 16-bit vertex data, which gzip cuts by about 70%; js/models3d.js
+    # unpacks them with DecompressionStream (the 3D tour guides already ship this way)
+    if p.endswith('.glb'): b = gzip.compress(b, 9, mtime=0); p += '.gz'
     return 'data:%s;base64,%s' % (MIME[os.path.splitext(p)[1]], base64.b64encode(b).decode())
 
 def inline_css(rel):
