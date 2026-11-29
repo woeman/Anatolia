@@ -1,5 +1,19 @@
 # Changelog
 
+## A great sight in every province (29 November 2026)
+
+### Added
+- **Every province in all eight campaigns now has its own landmark** (js/sights.js), built by hand from simple shapes, so no Meshy credits were used. There are about 230 different sights. Each one is built well above town size and grows with the province, and it stands in open country clear of every town ring, so armies, camps and markets keep their room. Shore sights face the sea, and a few stand out on the water. Big rural provinces get a second, working sight as well.
+  - Iraq: the Ziggurat of Ur, Babylon's blue Ishtar Gate, the spiral minaret of Samarra, the Arch of Ctesiphon, the Erbil citadel, reed mudhif halls in the marshes, Kirkuk's oil fires, the Nineveh lamassu gate, Hatra, the Haditha water wheels and al-Ukhaidir.
+  - United States: a New York skyline with the Statue of Liberty, Texas ranches, oil derricks and the Alamo, the Golden Gate and the redwoods, the Grand Canyon, the Gateway Arch, the Space Needle, Chicago towers, Hoover Dam, a Florida launch pad, Mississippi riverboats, Vermont covered bridges, Kansas grain elevators, Devils Tower and Old Faithful, Crater Lake, Mesa Verde and a Taos pueblo with balloons.
+  - Britain: Big Ben, Westminster and Tower Bridge on the Thames, Stonehenge, Edinburgh and Stirling on their crags, Hadrian's Wall, the Forth Bridge, Blackpool Tower, the Liver Building, Welsh castles, Cornish engine houses, the white cliffs, Durdle Door, Highland distilleries, the Kelpies and the Falkirk Wheel.
+  - Ireland: the Giant's Causeway, Newgrange, the Rock of Cashel, the Cliffs of Moher, Skellig's beehive huts, round towers, high crosses, dolmens, crannogs and the Ha'penny Bridge.
+  - China: the Temple of Heaven, the Great Wall and Jiayuguan, the Potala Palace, the Terracotta Army, the Leshan Buddha, Fujian round houses, the Pearl Tower and the Hong Kong skyline, Guilin's karst river, Zhangjiajie's pillars, the Yellow Crane Tower and the Three Pagodas of Dali.
+  - Japan: Mount Fuji, the floating torii, Himeji and a castle in each castle town, Nara's Great Buddha hall, Kyoto's Golden Pavilion and torii tunnel, Shirakawa-go farmhouses, Tokyo Tower and the Kintai Bridge.
+  - Turkey: Cappadocia's fairy chimneys and balloons, Pamukkale, the Library of Celsus, the Troy horse, Nemrut's stone heads, Göbekli Tepe, Galata Tower, Sumela, the Rize tea slopes, Aspendos and the Maiden's Castle.
+  - Pakistan: Mohenjo-daro, Lahore Fort, the Taxila stupa, the Khyber gate, Baltit Fort, K2, Multan's blue-tiled tomb, Derawar Fort, the Makli tombs, Hyderabad's windcatchers and the Faisal Mosque.
+- Nothing tied to a modern public figure is shown, and disputed areas get only neutral scenery.
+
 ## Ireland council portraits (29 November 2026)
 
 ### Added
