@@ -6,7 +6,7 @@ The game has **184 unique historical characters** across **224 council roster en
 
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
-| character | 184 | 25 | 3 | 156 |
+| character | 184 | 40 | 3 | 141 |
 | house | 64 | 64 | 0 | 0 |
 | campaign | 8 | 8 | 0 | 0 |
 | event | 32 | 0 | 0 | 32 |
@@ -19,16 +19,16 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 
 | id | Name | Campaigns | Status | Images |
 | --- | --- | --- | --- | --- |
-| `abu-ubayd` | Abu Ubayd | irq | fallback | – |
-| `abu-yusuf` | Abu Yusuf | irq | fallback | – |
+| `abu-ubayd` | Abu Ubayd | irq | final | avatar, card |
+| `abu-yusuf` | Abu Yusuf | irq | final | avatar, card |
 | `adam-smith` | Adam Smith | tur, irq, chn, jpn, gbr, pak | concept | avatar, card |
 | `ahmad-shah-durrani` | Ahmad Shah Durrani | pak | fallback | – |
 | `akhtar-hameed-khan` | Akhtar Hameed Khan | pak | fallback | – |
 | `al-biruni` | Al-Biruni | pak | fallback | – |
-| `al-farabi` | Al-Farabi | irq | fallback | – |
-| `al-ghazali` | Al-Ghazali | irq | fallback | – |
+| `al-farabi` | Al-Farabi | irq | final | avatar, card |
+| `al-ghazali` | Al-Ghazali | irq | final | avatar, card |
 | `al-hujwiri` | Al-Hujwiri | pak | fallback | – |
-| `al-kindi` | Al-Kindi | irq | fallback | – |
+| `al-kindi` | Al-Kindi | irq | final | avatar, card |
 | `alexander-the-great` | Alexander the Great | tur, irq | concept | avatar, card |
 | `alfred-marshall` | Alfred Marshall | gbr | fallback | – |
 | `alp-arslan` | Alp Arslan | tur | final | avatar, card |
@@ -77,7 +77,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `george-boole` | George Boole | irl | fallback | – |
 | `george-s-patton` | George S. Patton | usa | fallback | – |
 | `george-washington` | George Washington | usa | fallback | – |
-| `gilgamesh` | Gilgamesh | irq | fallback | – |
+| `gilgamesh` | Gilgamesh | irq | final | avatar, card |
 | `grace-o-malley` | Grace O’Malley | irl | fallback | – |
 | `guan-zhong` | Guan Zhong | chn | fallback | – |
 | `guru-nanak` | Guru Nanak | pak | fallback | – |
@@ -91,7 +91,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `hirofumi-uzawa` | Hirofumi Uzawa | jpn | fallback | – |
 | `horatio-nelson` | Horatio Nelson | gbr | fallback | – |
 | `hugh-o-neill` | Hugh O’Neill | irl | fallback | – |
-| `hulagu-khan` | Hulagu Khan | irq | fallback | – |
+| `hulagu-khan` | Hulagu Khan | irq | final | avatar, card |
 | `ibn-al-haytham` | Ibn al-Haytham | irq | fallback | – |
 | `ibn-khaldun` | Ibn Khaldun | tur, irq, pak | final | avatar, card |
 | `iris-murdoch` | Iris Murdoch | irl | fallback | – |
@@ -112,7 +112,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `kato-kiyomasa` | Katō Kiyomasa | jpn | fallback | – |
 | `kautilya` | Kautilya | pak | fallback | – |
 | `kemal-dervis` | Kemal Derviş | tur | final | avatar, card |
-| `khalid-ibn-al-walid` | Khalid ibn al-Walid | irq | fallback | – |
+| `khalid-ibn-al-walid` | Khalid ibn al-Walid | irq | final | avatar, card |
 | `khushal-khan-khattak` | Khushal Khan Khattak | pak | fallback | – |
 | `kukai` | Kūkai | jpn | fallback | – |
 | `kusunoki-masashige` | Kusunoki Masashige | jpn | fallback | – |
@@ -132,13 +132,13 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `minamoto-no-yoshitsune` | Minamoto no Yoshitsune | jpn | fallback | – |
 | `miyamoto-musashi` | Miyamoto Musashi | jpn | fallback | – |
 | `mozi` | Mozi | chn | fallback | – |
-| `muhammad-baqir-al-sadr` | Muhammad Baqir al-Sadr | irq | fallback | – |
+| `muhammad-baqir-al-sadr` | Muhammad Baqir al-Sadr | irq | final | avatar, card |
 | `muhammad-bin-qasim` | Muhammad bin Qasim | pak | fallback | – |
 | `muhammad-iqbal` | Muhammad Iqbal | pak | fallback | – |
 | `murakami-takeyoshi` | Murakami Takeyoshi | jpn | fallback | – |
 | `mustafa-kemal-ataturk` | Mustafa Kemal Atatürk | tur | fallback | – |
-| `nebuchadnezzar-ii` | Nebuchadnezzar II | irq | fallback | – |
-| `niccolo-machiavelli` | Niccolò Machiavelli | irq | fallback | – |
+| `nebuchadnezzar-ii` | Nebuchadnezzar II | irq | final | avatar, card |
+| `niccolo-machiavelli` | Niccolò Machiavelli | irq | final | avatar, card |
 | `ninomiya-sontoku` | Ninomiya Sontoku | jpn | fallback | – |
 | `nishida-kitaro` | Nishida Kitarō | jpn | fallback | – |
 | `oda-nobunaga` | Oda Nobunaga | jpn | fallback | – |
@@ -149,7 +149,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `patrick-sarsfield` | Patrick Sarsfield | irl | fallback | – |
 | `paul-krugman` | Paul Krugman | usa | fallback | – |
 | `paul-samuelson` | Paul Samuelson | usa | fallback | – |
-| `plato` | Plato | irq | fallback | – |
+| `plato` | Plato | irq | final | avatar, card |
 | `porus` | Porus | pak | fallback | – |
 | `prince-shotoku` | Prince Shōtoku | jpn | fallback | – |
 | `qi-jiguang` | Qi Jiguang | chn | fallback | – |
@@ -161,9 +161,9 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `robert-the-bruce` | Robert the Bruce | gbr | fallback | – |
 | `ronald-coase` | Ronald Coase | chn | fallback | – |
 | `rumi` | Rumi | tur, pak | final | avatar, card |
-| `saladin` | Saladin | irq | fallback | – |
+| `saladin` | Saladin | irq | final | avatar, card |
 | `sang-hongyang` | Sang Hongyang | chn | fallback | – |
-| `sargon-of-akkad` | Sargon of Akkad | irq | fallback | – |
+| `sargon-of-akkad` | Sargon of Akkad | irq | final | avatar, card |
 | `shang-yang` | Shang Yang | chn | fallback | – |
 | `sher-shah-suri` | Sher Shah Suri | pak | fallback | – |
 | `shibusawa-eiichi` | Shibusawa Eiichi | jpn | fallback | – |
@@ -184,7 +184,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `thomas-more` | Thomas More | gbr | fallback | – |
 | `thomas-paine` | Thomas Paine | usa | fallback | – |
 | `thorstein-veblen` | Thorstein Veblen | usa | fallback | – |
-| `tiglath-pileser-iii` | Tiglath-Pileser III | irq | fallback | – |
+| `tiglath-pileser-iii` | Tiglath-Pileser III | irq | final | avatar, card |
 | `togo-heihachiro` | Tōgō Heihachirō | jpn | fallback | – |
 | `toyotomi-hideyoshi` | Toyotomi Hideyoshi | jpn | fallback | – |
 | `ulysses-s-grant` | Ulysses S. Grant | usa | fallback | – |

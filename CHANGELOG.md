@@ -1,5 +1,10 @@
 # Changelog
 
+## Iraq council portraits (29 November 2026)
+
+### Added
+- **15 portraits by Will** of Iraq's council, made with ChatGPT: Abu Ubayd, Abu Yusuf, Al-Farabi, Al-Ghazali, Al-Kindi, Gilgamesh, Hulagu Khan, Khalid ibn al-Walid, Muhammad Baqir al-Sadr, Nebuchadnezzar II, Machiavelli, Plato, Saladin, Sargon of Akkad and Tiglath-Pileser III. With the shared advisers, every Iraq seat on the choice screen now has a painting except the Brethren of Purity, whose image came back as a modern photo and was left out.
+
 ## The first council portraits (29 November 2026)
 
 ### Added
