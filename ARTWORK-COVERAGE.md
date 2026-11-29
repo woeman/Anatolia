@@ -6,7 +6,7 @@ The game has **184 unique historical characters** across **224 council roster en
 
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
-| character | 184 | 119 | 3 | 62 |
+| character | 184 | 139 | 3 | 42 |
 | house | 64 | 64 | 0 | 0 |
 | campaign | 8 | 8 | 0 | 0 |
 | event | 32 | 0 | 0 | 32 |
@@ -30,22 +30,22 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `al-hujwiri` | Al-Hujwiri | pak | fallback | – |
 | `al-kindi` | Al-Kindi | irq | final | avatar, card |
 | `alexander-the-great` | Alexander the Great | tur, irq | concept | avatar, card |
-| `alfred-marshall` | Alfred Marshall | gbr | fallback | – |
+| `alfred-marshall` | Alfred Marshall | gbr | final | avatar, card |
 | `alp-arslan` | Alp Arslan | tur | final | avatar, card |
 | `amartya-sen` | Amartya Sen | irq, chn, irl, pak | final | avatar, card |
 | `anaxagoras` | Anaxagoras | tur | final | avatar, card |
 | `anaximander` | Anaximander | tur | fallback | – |
 | `anthony-mcauliffe` | Anthony McAuliffe | usa | final | avatar, card |
 | `aristotle` | Aristotle | tur, irq | final | avatar, card |
-| `arthur-cecil-pigou` | Arthur Cecil Pigou | gbr | fallback | – |
+| `arthur-cecil-pigou` | Arthur Cecil Pigou | gbr | final | avatar, card |
 | `atif-mian` | Atif Mian | pak | fallback | – |
 | `babur` | Babur | pak | fallback | – |
 | `bai-qi` | Bai Qi | chn | final | avatar, card |
 | `belisarius` | Belisarius | tur | final | avatar, card |
 | `ben-bernanke` | Ben Bernanke | usa | final | avatar, card |
 | `benjamin-franklin` | Benjamin Franklin | usa | final | avatar, card |
-| `bertrand-russell` | Bertrand Russell | gbr | fallback | – |
-| `boudica` | Boudica | gbr | fallback | – |
+| `bertrand-russell` | Bertrand Russell | gbr | final | avatar, card |
+| `boudica` | Boudica | gbr | final | avatar, card |
 | `brian-boru` | Brian Boru | irl | final | avatar, card |
 | `bulleh-shah` | Bulleh Shah | pak | fallback | – |
 | `c-s-lewis` | C. S. Lewis | irl | final | avatar, card |
@@ -55,18 +55,18 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `dani-rodrik` | Dani Rodrik | tur | fallback | – |
 | `daniel-kahneman` | Daniel Kahneman | usa | fallback | – |
 | `daron-acemoglu` | Daron Acemoğlu | tur | fallback | – |
-| `david-hume` | David Hume | gbr | fallback | – |
+| `david-hume` | David Hume | gbr | final | avatar, card |
 | `david-ricardo` | David Ricardo | tur, irq, jpn, gbr, pak | final | avatar, card |
 | `diogenes-of-sinope` | Diogenes of Sinope | tur | final | avatar, card |
 | `dogen` | Dōgen | jpn | final | avatar, card |
-| `duke-of-wellington` | Duke of Wellington | gbr | fallback | – |
+| `duke-of-wellington` | Duke of Wellington | gbr | final | avatar, card |
 | `dwight-d-eisenhower` | Dwight D. Eisenhower | usa | final | avatar, card |
 | `edmund-burke` | Edmund Burke | irl | final | avatar, card |
-| `edward-i` | Edward I | gbr | fallback | – |
+| `edward-i` | Edward I | gbr | final | avatar, card |
 | `epictetus` | Epictetus | tur | concept | avatar, card |
 | `fiach-mchugh-o-byrne` | Fiach McHugh O’Byrne | irl | fallback | – |
-| `francis-bacon` | Francis Bacon | gbr | fallback | – |
-| `francis-drake` | Francis Drake | gbr | fallback | – |
+| `francis-bacon` | Francis Bacon | gbr | final | avatar, card |
+| `francis-drake` | Francis Drake | gbr | final | avatar, card |
 | `francis-hutcheson` | Francis Hutcheson | irl | final | avatar, card |
 | `francis-marion` | Francis Marion | usa | final | avatar, card |
 | `francis-ysidro-edgeworth` | Francis Ysidro Edgeworth | irl | final | avatar, card |
@@ -91,16 +91,16 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `henry-david-thoreau` | Henry David Thoreau | usa | final | avatar, card |
 | `heraclitus` | Heraclitus | tur | final | avatar, card |
 | `hirofumi-uzawa` | Hirofumi Uzawa | jpn | fallback | – |
-| `horatio-nelson` | Horatio Nelson | gbr | fallback | – |
+| `horatio-nelson` | Horatio Nelson | gbr | final | avatar, card |
 | `hugh-o-neill` | Hugh O’Neill | irl | final | avatar, card |
 | `hulagu-khan` | Hulagu Khan | irq | final | avatar, card |
 | `ibn-al-haytham` | Ibn al-Haytham | irq | fallback | – |
 | `ibn-khaldun` | Ibn Khaldun | tur, irq, pak | final | avatar, card |
 | `iris-murdoch` | Iris Murdoch | irl | final | avatar, card |
 | `jean-jacques-rousseau` | Jean-Jacques Rousseau | irq, pak | fallback | – |
-| `jeremy-bentham` | Jeremy Bentham | gbr | fallback | – |
+| `jeremy-bentham` | Jeremy Bentham | gbr | final | avatar, card |
 | `john-kenneth-galbraith` | John Kenneth Galbraith | usa | final | avatar, card |
-| `john-locke` | John Locke | gbr | fallback | – |
+| `john-locke` | John Locke | gbr | final | avatar, card |
 | `john-maynard-keynes` | John Maynard Keynes | tur, irq, chn, irl, gbr, pak | final | avatar, card |
 | `john-nash` | John Nash | usa | final | avatar, card |
 | `john-rawls` | John Rawls | usa | final | avatar, card |
@@ -142,9 +142,9 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `ninomiya-sontoku` | Ninomiya Sontoku | jpn | final | avatar, card |
 | `nishida-kitaro` | Nishida Kitarō | jpn | fallback | – |
 | `oda-nobunaga` | Oda Nobunaga | jpn | final | avatar, card |
-| `oliver-cromwell` | Oliver Cromwell | gbr | fallback | – |
+| `oliver-cromwell` | Oliver Cromwell | gbr | final | avatar, card |
 | `osman-pasha` | Osman Pasha | tur | final | avatar, card |
-| `owain-glyndwr` | Owain Glyndŵr | gbr | fallback | – |
+| `owain-glyndwr` | Owain Glyndŵr | gbr | final | avatar, card |
 | `owen-roe-o-neill` | Owen Roe O’Neill | irl | final | avatar, card |
 | `patrick-sarsfield` | Patrick Sarsfield | irl | final | avatar, card |
 | `paul-krugman` | Paul Krugman | usa | final | avatar, card |
@@ -158,7 +158,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `red-hugh-o-donnell` | Red Hugh O’Donnell | irl | final | avatar, card |
 | `richard-cantillon` | Richard Cantillon | irl | final | avatar, card |
 | `robert-boyle` | Robert Boyle | irl | fallback | – |
-| `robert-the-bruce` | Robert the Bruce | gbr | fallback | – |
+| `robert-the-bruce` | Robert the Bruce | gbr | final | avatar, card |
 | `ronald-coase` | Ronald Coase | chn | fallback | – |
 | `rumi` | Rumi | tur, pak | final | avatar, card |
 | `saladin` | Saladin | irq | final | avatar, card |
@@ -178,10 +178,10 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `the-brethren-of-purity` | The Brethren of Purity | irq | final | avatar, card |
 | `the-buddha` | The Buddha | chn, jpn, pak | final | avatar, card |
 | `theodore-roosevelt` | Theodore Roosevelt | usa | final | avatar, card |
-| `thomas-hobbes` | Thomas Hobbes | gbr | fallback | – |
+| `thomas-hobbes` | Thomas Hobbes | gbr | final | avatar, card |
 | `thomas-jefferson` | Thomas Jefferson | usa | final | avatar, card |
 | `thomas-malthus` | Thomas Malthus | tur, irq, jpn, irl, gbr, pak | final | avatar, card |
-| `thomas-more` | Thomas More | gbr | fallback | – |
+| `thomas-more` | Thomas More | gbr | final | avatar, card |
 | `thomas-paine` | Thomas Paine | usa | fallback | – |
 | `thorstein-veblen` | Thorstein Veblen | usa | final | avatar, card |
 | `tiglath-pileser-iii` | Tiglath-Pileser III | irq | final | avatar, card |
@@ -190,11 +190,11 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `ulysses-s-grant` | Ulysses S. Grant | usa | final | avatar, card |
 | `vasubandhu` | Vasubandhu | pak | fallback | – |
 | `w-e-b-du-bois` | W. E. B. Du Bois | usa | final | avatar, card |
-| `walter-bagehot` | Walter Bagehot | gbr | fallback | – |
+| `walter-bagehot` | Walter Bagehot | gbr | final | avatar, card |
 | `wang-anshi` | Wang Anshi | chn | final | avatar, card |
-| `william-beveridge` | William Beveridge | gbr | fallback | – |
+| `william-beveridge` | William Beveridge | gbr | final | avatar, card |
 | `william-james` | William James | usa | final | avatar, card |
-| `william-of-ockham` | William of Ockham | gbr | fallback | – |
+| `william-of-ockham` | William of Ockham | gbr | final | avatar, card |
 | `william-petty` | William Petty | irl | final | avatar, card |
 | `william-t-sherman` | William T. Sherman | usa | final | avatar, card |
 | `xenophon` | Xenophon | tur | final | avatar, card |

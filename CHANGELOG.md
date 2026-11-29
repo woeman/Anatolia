@@ -1,5 +1,10 @@
 # Changelog
 
+## United Kingdom council portraits (29 November 2026)
+
+### Added
+- **20 portraits by Will** of the United Kingdom's council, made with ChatGPT. The treasurers are Pigou, Bagehot, Marshall and Beveridge. The marshals are Boudica, Edward I, Robert the Bruce, Owain Glyndŵr, Drake, Cromwell, Nelson and Wellington. The chancellors are Hobbes, More, Locke, Bentham, Bacon, William of Ockham, Hume and Russell. Every seat on the UK choice screen now has a painting.
+
 ## A great sight in every province (29 November 2026)
 
 ### Added
