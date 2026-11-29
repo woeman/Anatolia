@@ -9,6 +9,25 @@
 - The single-file build now carries lighter copies of the paintings (wide paintings at 1440 px, portrait cards at 800×600, avatars at 256), so it stays under GitHub's 100 MB file limit when all 184 portraits are in. It drops from 82.5 MB to 57.4 MB. The multi-file build keeps the full sizes.
 - `tests/artwork-pipeline.js` no longer assumes particular people are still without art.
 
+## A living harbour on the main menu, and the name Vassalia (29 November 2026)
+
+### Changed
+- **The main menu is now a great port of no one country** (`js/title3d.js`), built on the lake valley from before: the same painted sky, day-to-dusk light, reflections and drifting camera.
+  - **The city** climbs the hill behind a long stone quay, with hundreds of houses in mixed styles: tiled hips, gables and flat terraces, copper and gold domes, onion-capped towers, a cathedral spire, a five-tier pagoda, a bell tower, a fortress on the crest and three windmills turning on the skyline. A smaller town sits across the bay under blue ranges.
+  - **The waterfront** has warehouses, five cranes that swing and hoist their loads, two stone moles, two timber jetties, market stalls with striped awnings, stacks of crates and barrels, palms, bollards, quay lamps, a harbour hall and a foundry chimney.
+  - **Boats:** nine ships (tall ships, steamers, a brig, a junk, a schooner and a dhow) sail a shipping lane in from the horizon, past the lighthouse, up the harbour and out again, each leaving a wake. Ten small sailing and rowing boats loop around the harbour, fifteen ships are tied up along the quay and moles, two fishing boats bob near the camera, and far sails drift along the horizon.
+  - **Life:** about 300 people walk the quay, the moles and the jetties. 37 gulls glide and flap over the harbour, and a starling flock wheels over the upper town. An airship circles overhead and a hot-air balloon drifts over the hills. Smoke rises from chimneys, the foundry and the steamers' funnels.
+  - **At dusk** the windows, quay lamps, ship lanterns, the airship's lights, red and green harbour lights and buoys come on, and the lighthouse beam starts turning.
+  - The open sea fills the left of the screen, so the menu stays over calm water and sky.
+- **The title screen now reads "Vassalia"**, the game's new name. The rest of the game will be renamed separately.
+
+### Added
+- **4 Meshy models for the port**, 120 credits: a three-masted tall ship, a coastal steamer, a lighthouse and a harbour hall with a dome and clock tower. Their prompts are in `tools/meshy-landmarks.json` under `port-*`. They are baked into `assets/models/port-*.glb` and embedded in `js/port-models.js` (`python3 tools/build-port-models.py`), so they also load when the game is opened straight from disk. If they can't be read, hand-built stand-ins take their place.
+
+### Performance
+- Each hand-built ship is merged into one mesh, so the port takes about 250 draw calls per pass. On Medium quality it has about 340,000 triangles. Low quality still shows the engraved chart.
+- The single-file build is 83.1 MB, up 0.6 MB.
+
 ## Victory and defeat paintings for every campaign (29 November 2026)
 
 ### Added
