@@ -709,7 +709,7 @@ function begin() {
   try { localStorage.setItem('anatolia81.map', opt.map); } catch (e) { }
   $('#setup').hidden = true; $('#over').hidden = true; $('#title').hidden = true;
   resize(); renderAll(); if (V3.on) { V3.reset(); V3.zoomBy(0.62); } centreOn(S.f[S.hi].cap);
-  if (CFG.intro) { busy = true; renderHeader(); showIntro(); } else runTurn();
+  if (CFG.intro) { busy = true; renderHeader(); showIntro(); } else { runTurn(); GUIDE.auto(); }
 }
 // ---------- campaign introduction (skippable; off in Settings) ----------
 function showIntro() {
@@ -747,7 +747,7 @@ function renderSettings() {
   <p class="small mut">Sound effects are synthesised in the browser. The soundtrack is seven recorded pieces (${MUSIC.available()} of ${MUSIC.total} available)${MUSIC.nowPlaying() ? `; now playing <i>${esc(MUSIC.nowPlaying())}</i>` : ''}. Press M to mute or unmute the music. Nothing plays until you click or press a key.</p>
   <h3 class="orn">Play</h3>
   <label class="srow"><span>Bots</span><span class="seg"><button class="chip" data-act="cfgfast" aria-pressed="${fast}">Fast bots</button></span></label>
-  <label class="srow"><span>Introduction</span><span class="seg"><button class="chip" data-act="cfgb" data-k="intro" aria-pressed="${CFG.intro}">Show the campaign introduction</button></span></label>
+  <label class="srow"><span>Introduction</span><span class="seg"><button class="chip" data-act="cfgb" data-k="intro" aria-pressed="${CFG.intro}">Show the campaign introduction</button><button class="chip" data-act="cfgb" data-k="guide" aria-pressed="${CFG.guide}">Guided tour in each new country</button></span></label>
   <h3 class="orn">Artwork</h3>${(() => { const c = artCoverage(), N = { character: 'Characters', house: 'Houses', campaign: 'Campaigns', event: 'Events', research: 'Research', resource: 'Resources' };
     return `<p class="small mut">${c.by.character.total} historical characters across ${c.roster} council places. Painted art is used wherever it exists; everything else shows the game's drawn emblems and banners, which are marked as drawn.</p><table class="artcov"><thead><tr><th>Kind</th><th class="n">Final</th><th class="n">Concept</th><th class="n">Drawn only</th></tr></thead><tbody>${Object.entries(c.by).map(([k, b]) => `<tr><td>${N[k] || k}${b.broken ? ` <span class="badge">${b.broken} file${b.broken > 1 ? 's' : ''} failed to load</span>` : ''}<details><summary class="small">Still drawn (${b.missing.length})</summary><ul class="artmiss">${b.missing.map(n => `<li>${esc(n)}</li>`).join('')}</ul></details></td><td class="n">${b.final}</td><td class="n">${b.concept}</td><td class="n">${b.fallback}</td></tr>`).join('')}</tbody></table>`; })()}
   ${dbg ? `<p class="small mut diag">Diagnostics: ${dbg.calls} draw calls, ${(dbg.tris / 1000).toFixed(0)}k triangles, board built in ${dbg.buildMs} ms, ${dbg.ships} ships, pixel ratio ${dbg.renderer.getPixelRatio()}.</p>` : ''}`;
@@ -894,6 +894,7 @@ document.addEventListener('click', e => {
   // new screens and controls
   else if (a === 'menu') showTitle();
   else if (a === 'tclose') $('#title').hidden = true;
+  else if (a === 'tutor') { if (S && !TITLE_PREVIEW) { sideTab = null; renderTabs(); GUIDE.start(); } else toast('Start or resume a campaign, then take the tour.'); }
   else if (a === 'thelp') { if (TITLE_PREVIEW) { $('#title').hidden = true; } sideTab = 'help'; renderTabs(); }
   else if (a === 'setupback') { $('#setup').hidden = true; showTitle(); }
   else if (a === 'settings') { renderSettings(); $('#settings').hidden = false; }
@@ -901,7 +902,7 @@ document.addEventListener('click', e => {
   else if (a === 'cfg') setCfg(b.dataset.k, b.dataset.v);
   else if (a === 'cfgb') setCfg(b.dataset.k, !CFG[b.dataset.k]);
   else if (a === 'cfgfast') { fast = !fast; try { localStorage.setItem('anatolia81.fast', fast ? '1' : '0'); } catch (err) { } $('#tFast').setAttribute('aria-pressed', fast); renderSettings(); }
-  else if (a === 'introgo') { const sk = $('#introSkip'); if (sk) { CFG.intro = !sk.checked; cfgSave(); } $('#intro').hidden = true; busy = false; runTurn(); }
+  else if (a === 'introgo') { const sk = $('#introSkip'); if (sk) { CFG.intro = !sk.checked; cfgSave(); } $('#intro').hidden = true; busy = false; runTurn(); GUIDE.auto(); }
   else if (a === 'opencouncil') { if (sideTab !== 'realm') openTab('realm'); }
   else if (a === 'drawerclose') { sideTab = null; try { localStorage.setItem('anatolia81.drawer', 'null'); } catch (err) { } renderTabs(); }
   else if (a === 'eventsopen') { openTab('stand'); }

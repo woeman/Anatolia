@@ -1,5 +1,15 @@
 # Changelog
 
+## A 3D guided tour in every country (29 November 2026)
+
+### Added
+- **A short guided tour for new players**, led by an animated 3D philosopher who differs per country: Heraclitus (Turkey), Avicenna (Iraq), Confucius (China), Zhuangzi (Japan), the Buddha (Pakistan), Thomas Hobbes (United Kingdom), George Berkeley (Ireland) and John Locke (United States). Ten steps cover your capital and the territory card, settling, the dice, your goods, armies and battles, the council, the command panels and ending a turn. A gold ring points at each part of the screen. The guide bows, talks, points and cheers.
+- The tour opens by itself on the first campaign in each country, after the introduction. "Don't show again" in the tour, or "Guided tour in each new country" in Settings, turns that off. "Take the guided tour" in How to play replays it at any time. Escape or the close button ends it.
+- The figures are from Will's AGORA philosopher pack (Meshy-made, rigged and animated). `tools/guide-compress.mjs` keeps only the five clips used, shrinks the texture to 768 px WebP, simplifies and meshopt-compresses the mesh, and the result is gzipped into `assets/guides/<id>.glb.gz` (5 MB each before, 330 to 510 KB after; 3.3 MB for all eight). The single-file build grows from 77.4 MB to 81.9 MB.
+- `js/vendor/gltf-meshopt.js` adds three.js r147's GLTFLoader and meshoptimizer's decoder (both MIT), used only by the tour.
+- If WebGL or the model is unavailable (for example the multi-file build opened straight from disk), the guide's painted portrait stands in.
+- Test: `node tests/guide-tests.js [url]` checks every country (the tour opens once, the model loads with its clips and draws, every step stays on screen, How to play replays it, Escape closes it).
+
 ## Painted coats of arms (29 November 2026)
 
 ### Added
