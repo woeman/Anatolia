@@ -1,5 +1,16 @@
 # Changelog
 
+## Cunning rivals (29 November 2026)
+
+### Added
+- **Smarter computer houses**, on by default as the new "Cunning rivals" rule on the setup screen. Switching it off brings back the original bots exactly (the engine-sim fingerprint is unchanged with it off).
+  - **They remember.** A house you attack holds a grudge that fades over a few rounds. While it lasts it won't sign a pact with you (unless you clearly outmatch it on that border) and it is readier to strike back. Breaking a pact earns a grudge too. Pacts that run their full course build trust, which makes the next one easier.
+  - **They gang up on a runaway leader.** When one house leads the next by a quarter and at least 5 points, the others make peace with each other, refuse the leader's pacts, and aim their armies at it. The chronicle and a herald say when this starts and ends.
+  - **They watch their borders.** Threat counts every hostile stack next to a province, so rivals reinforce where armies are massing and seek a pact on a second front.
+  - **Betrayal with a warning.** An ambitious rival may break a pact with a weak or leading partner, at most once a game (twice with Machiavelli), and only after "massing troops on the border" has appeared at least a round earlier. If it is your border, a herald tells you.
+  - **Reasons.** Refused offers say why, such as "they have not forgotten what you did at Eskişehir".
+  - On **Relaxed**, rivals never gang up on you or betray you.
+- `tests/rivals-checks.js` (behaviour checks) and `tests/rivals-sim.js` (balance across all 8 campaigns, classic vs cunning).
 ## Painted panel banners, ready for art (29 November 2026)
 - The Research, Diplomacy, Standings, Chronicle and How to play panels can each show a nation's own painted banner (new campaign slots `research`, `diplomacy`, `standings`, `chronicle` and `help`, 1536×512).
 - Until a banner arrives, each panel shows a strip of the campaign's title painting as before. The Chronicle and How to play panels now get that painted header too.

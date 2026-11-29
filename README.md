@@ -16,7 +16,7 @@ This is the **Soundtrack Edition**: the original game's rules, maps, AI and onli
 
 ## What's in here
 
-- `index.html`, `js/`, `css/`: the game. `js/maps.js` and `js/engine.js` are the original rules, copied verbatim and never edited.
+- `index.html`, `js/`, `css/`: the game. `js/maps.js` and `js/engine.js` are the original rules. `engine.js` now adds the "cunning rivals" bots; with that rule off, the rules and bots are exactly the original's.
 - `assets/`, `concepts/`, `fonts/`: artwork, the six concept paintings and the bundled fonts. `assets/models/` holds the 24 sculpted 3D landmarks (see `tools/meshy-landmarks.json`).
 - `audio/music/` is the soundtrack as played; `audio/originals/` is the supplied recordings, untouched.
 - `dist/`: the single-file build. Rebuild it with `python3 tools/build-standalone.py`.
@@ -29,7 +29,9 @@ For the full file map, artwork workflow and controls, see [PROJECT-GUIDE.md](PRO
 ## Testing
 
 ```bash
-node tests/engine-sim.js js       # rules check: must match the original's fingerprint
+node tests/engine-sim.js js       # rules check (classic rivals): must match the original's fingerprint
+node tests/rivals-checks.js       # cunning rivals: grudges, ganging up, signalled betrayals
+node tests/rivals-sim.js 80       # rival balance across all 8 campaigns, classic vs cunning
 node tests/artwork-pipeline.js    # artwork resolver and manifest
 node tests/music-tests.js         # soundtrack behaviour
 node tests/browser-tests.js tests/out   # full Playwright browser suite (slow)
