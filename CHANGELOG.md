@@ -1,5 +1,18 @@
 # Changelog
 
+## A full day on the title screen in three minutes (29 November 2026)
+
+### Changed
+- **The main menu's harbour now runs through a whole day in about three minutes**, instead of drifting slowly between golden hour and dusk:
+  - golden hour as the menu opens (about 25 seconds);
+  - a red dusk, when the windows, lamps, lanterns and lighthouse beam come on;
+  - a starry, moonlit night, with a moon in the sky, moonlight on the water and the city lit up;
+  - a red dawn;
+  - a bright blue midday, with the sun swinging higher across the sky;
+  - a warm afternoon that turns back into golden hour.
+- **Changing weather:** the cloud cover now thickens and thins as the day goes on, so no two passes look quite the same.
+- Reduced-motion and screenshot modes still hold the golden-hour view.
+
 ## Regal coats of arms and a national look for each campaign (29 November 2026)
 
 ### Added

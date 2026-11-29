@@ -9130,12 +9130,12 @@ const TITLE3D = (() => {
     float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
       return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
     float fbm4(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * vn(p); p = p * 2.07 + vec2(1.7, 9.2); a *= 0.5; } return s; }`;
-  const SKY_U = () => ({ uZen: { value: new T.Color() }, uHor: { value: new T.Color() }, uGlow: { value: new T.Color() }, uSunC: { value: new T.Color() }, uCloudD: { value: new T.Color() }, uSun: { value: new T.Vector3() }, uTime: { value: 0 }, uNight: { value: 0 }, uMir: { value: 1 } });
+  const SKY_U = () => ({ uZen: { value: new T.Color() }, uHor: { value: new T.Color() }, uGlow: { value: new T.Color() }, uSunC: { value: new T.Color() }, uCloudD: { value: new T.Color() }, uSun: { value: new T.Vector3() }, uTime: { value: 0 }, uNight: { value: 0 }, uMir: { value: 1 }, uMoon: { value: new T.Vector3(0, 1, 0) }, uMoonA: { value: 0 }, uCov: { value: 0.52 } });
   function makeSky() {
     const mat = new T.ShaderMaterial({
       uniforms: SKY_U(), side: T.BackSide, depthWrite: false, fog: false,
       vertexShader: `varying vec3 vDir; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vDir = w.xyz - cameraPosition; gl_Position = projectionMatrix * viewMatrix * w; gl_Position.z = gl_Position.w; }`,
-      fragmentShader: `uniform vec3 uZen, uHor, uGlow, uSunC, uCloudD, uSun; uniform float uTime, uNight, uMir; varying vec3 vDir; ${NOISE_GLSL}
+      fragmentShader: `uniform vec3 uZen, uHor, uGlow, uSunC, uCloudD, uSun, uMoon; uniform float uTime, uNight, uMir, uMoonA, uCov; varying vec3 vDir; ${NOISE_GLSL}
         void main() {
           vec3 d = normalize(vDir * vec3(1.0, uMir, 1.0)); float e = d.y;
           float hz = pow(1.0 - clamp(e, 0.0, 1.0), 5.0);
@@ -9147,12 +9147,17 @@ const TITLE3D = (() => {
           vec2 su = vec2(atan(d.z, d.x), asin(clamp(e, -1.0, 1.0))) * 260.0; vec2 cell = floor(su); float hs = h21(cell);
           float star = step(0.993, hs) * smoothstep(0.45, 0.0, length(fract(su) - 0.5)) * (0.55 + 0.45 * sin(uTime * (1.5 + hs * 3.0) + hs * 60.0));
           col += vec3(1.0, 0.95, 0.85) * star * uNight * smoothstep(0.04, 0.35, e) * 1.6;
+          // the moon: a pale disc with soft grey seas and a halo
+          float md = max(dot(d, uMoon), 0.0);
+          float disc = smoothstep(0.99955, 0.99975, md);
+          vec2 mp = (d.xy - uMoon.xy) * 900.0; float seas = vn(mp * 0.12 + 3.0) * 0.35;
+          col += uMoonA * (vec3(0.92, 0.93, 1.0) * disc * (1.25 - seas) + vec3(0.35, 0.42, 0.6) * pow(md, 400.0) * 0.6 + vec3(0.12, 0.15, 0.25) * pow(md, 30.0) * 0.4);
           if (e > 0.0) {
             vec2 uv = d.xz / (e + 0.1) * vec2(0.55, 1.25);
             float c = fbm4(uv * 0.9 + vec2(uTime * 0.0045, uTime * 0.0012));
             float c2 = fbm4(uv * 2.3 - vec2(uTime * 0.007, 0.0));
-            float m = smoothstep(0.52, 0.82, c * 0.75 + c2 * 0.35) * smoothstep(0.0, 0.1, e) * (1.0 - smoothstep(0.55, 0.9, e));
-            vec3 lit = mix(uCloudD, uGlow * 1.25 + uHor * 0.3, clamp(pow(sd, 2.5) * 1.1 + (1.0 - hz) * 0.05, 0.0, 1.0));
+            float m = smoothstep(uCov, uCov + 0.3, c * 0.75 + c2 * 0.35) * smoothstep(0.0, 0.1, e) * (1.0 - smoothstep(0.55, 0.9, e));
+            vec3 lit = mix(uCloudD, uGlow * 1.25 + uHor * 0.3, clamp(pow(sd, 2.5) * 1.1 + (1.0 - hz) * 0.05, 0.0, 1.0)) + vec3(0.5, 0.55, 0.7) * pow(md, 12.0) * uMoonA * 0.35;
             lit = mix(lit, uHor * 1.1, smoothstep(0.75, 0.55, c2) * 0.35);
             col = mix(col, lit, m * 0.85);
           }
@@ -9193,28 +9198,45 @@ const TITLE3D = (() => {
   }
 
   // ---------- light through the hours: golden afternoon, sinking to a red dusk and lamplight, then back ----------
+  // four keys through the day, picked by the sun's height: night, dusk (or dawn), golden hour and bright midday
   const P = {
-    zen: [lin('#101a3a'), lin('#2a63a6')], hor: [lin('#d9653a'), lin('#ffd59a')], glow: [lin('#ff5f22'), lin('#ffb85e')], sunC: [lin('#ff7b3a'), lin('#fff0d0')],
-    cloud: [lin('#2a2333'), lin('#a8949a')], sunL: [lin('#ff8a4a'), lin('#ffe4b8')], hemiS: [lin('#6a6a9a'), lin('#c4d2dc')], hemiG: [lin('#3a2e2a'), lin('#5a4a2e')],
-    deep: [lin('#0a1a1f'), lin('#163a44')],
+    zen: ['#0a1534', '#101a3a', '#2a63a6', '#2f72c4'], hor: ['#2c3658', '#d9653a', '#ffd59a', '#c4dcec'], glow: ['#0c1428', '#ff5f22', '#ffb85e', '#fff1d6'],
+    sunC: ['#000000', '#ff7b3a', '#fff0d0', '#ffffff'], cloud: ['#1a2036', '#2a2333', '#a8949a', '#eef0f2'], sunL: ['#8a9ed0', '#ff8a4a', '#ffe4b8', '#fff7ea'],
+    hemiS: ['#40528a', '#6a6a9a', '#c4d2dc', '#dbe8f2'], hemiG: ['#1a1c26', '#3a2e2a', '#5a4a2e', '#6a5a3e'], deep: ['#03080e', '#0a1a1f', '#163a44', '#1f4e5c'],
   };
-  const CYCLE = 200;
+  for (const k in P) P[k] = P[k].map(lin);
+  const KEYS = [-0.13, -0.005, 0.13, 0.4];
+  function pal(key, el) {
+    const c = P[key]; if (el <= KEYS[0]) return c[0].clone(); if (el >= KEYS[3]) return c[3].clone();
+    let i = 0; while (el > KEYS[i + 1]) i++; const k = sm(KEYS[i], KEYS[i + 1], el); return mixC(c[i], c[i + 1], k);
+  }
+  // a whole day in three minutes: golden hour as the menu opens, dusk, a starry moonlit night, dawn, a bright
+  // midday, and back to golden hour; the clouds thicken and thin as the day turns
+  const CYCLE = 180, MOON = new T.Vector3(0.5, 0.2, -0.84).normalize();
+  st.cycle = CYCLE;
+  // the sun's height through the cycle, in seconds from the menu opening: golden hour, dusk, night, dawn, midday, afternoon
+  const SUN = [[0, 0.12], [24, 0.075], [44, 0.015], [62, -0.07], [76, -0.12], [92, -0.06], [104, 0.01], [118, 0.12], [138, 0.36], [152, 0.38], [168, 0.22], [180, 0.12]];
+  function sunAt(s) { let i = 0; while (s > SUN[i + 1][0]) i++; const [t0, a] = SUN[i], [t1, b] = SUN[i + 1], k = (s - t0) / (t1 - t0); return a + (b - a) * (0.5 - 0.5 * Math.cos(k * Math.PI)); }
   function light(t) {
-    const ph = (t / CYCLE) % 1, el = 0.095 + 0.1 * Math.cos(ph * Math.PI * 2 - 0.25);
-    const k = sm(-0.012, 0.16, el), az = 0.42;
+    const ph = ((t - 12) / CYCLE % 1 + 1) % 1, el = sunAt(ph * CYCLE);
+    const az = 0.42 - 0.6 * sm(0.12, 0.42, el) * (ph < 0.75 ? 1 : 1 - (ph - 0.75) * 4) * 0.5;   // the sun swings across the sky as it climbs
     const dir = new T.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)).normalize();
-    const L = key => mixC(P[key][0], P[key][1], k);
+    const L = key => pal(key, el), b = sm(-0.1, 0.22, el), moon = sm(0.02, -0.1, el);
     const su = sky.material.uniforms;
-    su.uZen.value.copy(L('zen')); su.uHor.value.copy(L('hor')); su.uGlow.value.copy(L('glow')); su.uSunC.value.copy(L('sunC')); su.uCloudD.value.copy(L('cloud')); su.uSun.value.copy(dir); su.uTime.value = t; su.uNight.value = sm(0.32, 0.02, k);
+    su.uZen.value.copy(L('zen')); su.uHor.value.copy(L('hor')); su.uGlow.value.copy(L('glow')); su.uSunC.value.copy(L('sunC')); su.uCloudD.value.copy(L('cloud')); su.uSun.value.copy(dir); su.uTime.value = t;
+    su.uNight.value = sm(0.04, -0.07, el); su.uMoon.value.copy(MOON); su.uMoonA.value = moon; su.uCov.value = 0.5 + 0.09 * Math.sin(t * Math.PI * 2 / (CYCLE * 0.62) + 1.3) + 0.05 * Math.sin(t * 0.09);
     const fog = mixC(L('hor'), L('zen'), 0.22).multiplyScalar(0.92);
     scene.fog.color.copy(fog);
-    const wu = water.material.uniforms; wu.uTime.value = t; wu.uSun.value.copy(dir); wu.uSunC.value.copy(L('sunC')); wu.uDeep.value.copy(L('deep')); wu.uFog.value.copy(fog);
-    sun.position.copy(dir).multiplyScalar(500); sun.color.copy(L('sunL')); sun.intensity = 0.5 + 1.7 * k;
-    hemi.color.copy(L('hemiS')); hemi.groundColor.copy(L('hemiG')); hemi.intensity = 0.7 + 0.35 * k;
-    const night = sm(0.6, 0.12, k); lamps.material.opacity = night;
-    if (PANEMAT.m) PANEMAT.m.color.setScalar(0.3 + 0.55 * k);
+    // the water catches the sun by day and the moon by night
+    const wu = water.material.uniforms; wu.uTime.value = t; wu.uDeep.value.copy(L('deep')); wu.uFog.value.copy(fog);
+    if (moon > 0.5) { wu.uSun.value.copy(MOON); wu.uSunC.value.copy(lin('#c8d4f0')).multiplyScalar(moon * 0.5); } else { wu.uSun.value.copy(dir); wu.uSunC.value.copy(L('sunC')).multiplyScalar(1 - moon * 2); }
+    sun.position.copy(moon > 0.5 ? MOON : dir).multiplyScalar(500); sun.color.copy(L('sunL'));
+    sun.intensity = moon > 0.5 ? 0.7 * moon : 0.5 + 1.8 * b;
+    hemi.color.copy(L('hemiS')); hemi.groundColor.copy(L('hemiG')); hemi.intensity = 0.62 + 0.45 * b;
+    const night = sm(0.09, -0.01, el); lamps.material.opacity = night;
+    if (PANEMAT.m) PANEMAT.m.color.setScalar(0.22 + 0.68 * b);
     for (const [m, max] of nightMats) m.opacity = night * max;
-    const sc = mixC(lin('#6b6170'), lin('#d9cfc4'), k), sd = mixC(lin('#3a3438'), lin('#8a817a'), k);
+    const sc = mixC(lin('#4b4b5a'), lin('#e2dbd2'), b), sd = mixC(lin('#2a2a30'), lin('#8f8780'), b);
     for (const [m, dark] of smokeCol) m.color.copy(dark ? sd : sc);
     return night;
   }
