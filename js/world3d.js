@@ -986,10 +986,52 @@ const V3 = (() => {
     if (MD && MD.geo[MAPD.id + '-shrine'] && big > 1.1 && R() < 0.5) { const p = spot(I, i, R, occ, 0.7 * s, far); if (p) sculpt('shrine', p.x, top, p.y, s * 0.9, R() * 6.28); }
   }
   // the province's countryside, in order of importance, until its share of the scenery budget is spent
+  function sightSpot(I, i, R, occ, r, h, where, tight) {
+    // tight: a small city province, where the sight may stand closer in, just outside the ring the pieces use
+    const clear = tight ? (x, y) => info.every((J, j) => Math.hypot(x - J.ax, y - J.ay) > (j === i ? J.sr * (tight > 1 ? 0.85 : 1.0) + r * (tight > 1 ? 0.4 : 0.55) : J.sr * 1.15 + r * 0.85) + (y > J.ay - 0.5 ? h * 0.7 + 0.4 : 0)) : (x, y) => clearOfTown(I, x, y, r, h);
+    const far = tight ? I.sr * (tight > 1 ? 0.85 : 1.0) + r * (tight > 1 ? 0.4 : 0.55) : I.sr * 1.35 + r * 0.6, ok = (x, y) => clear(x, y) && !I.hills.some(m => Math.hypot(x - m.x, y - m.y) < m.r * 0.8 + r * 0.7) && !(I.salt && Math.hypot(x - I.salt.x, y - I.salt.y) < I.salt.r + r)
+      && !I.mts.some(m => Math.hypot(x - m.x, y - m.y) < m.r * 1.05 + r) && !occ.some(o => Math.hypot(x - o.x, y - o.y) < o.r + r);
+    if (where === 'coast' || where === 'sea') { // the shore, or a little way out to sea off it
+      const cs = I.cells.filter(k => dsea[k] === 1); for (let t = 0; t < 40 && cs.length; t++) {
+        const k = cs[Math.floor(R() * cs.length)], bx = k % W, by = (k / W) | 0; let dx = 0, dz = 0;
+        for (const [ox, oz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = bx + ox, ny = by + oz; if (nx >= 0 && ny >= 0 && nx < W && ny < H && G[ny * W + nx] === 0) { dx += ox; dz += oz; } }
+        const l = Math.hypot(dx, dz); if (!l) continue; dx /= l; dz /= l;
+        const off = where === 'sea' ? r + 0.9 : -r * 0.95, x = bx + 0.5 + dx * off, y = by + 0.5 + dz * off;
+        if (where === 'sea') { const gx = x | 0, gy = y | 0; if (gx < 0 || gy < 0 || gx >= W || gy >= H || G[gy * W + gx] !== 0 || dsea[gy * W + gx] > 2) continue; if (!clear(x, y) || occ.some(o => Math.hypot(x - o.x, y - o.y) < o.r + r)) continue; return { x, y, sea: 1, ry: Math.atan2(dx, dz) }; }
+        if (Math.hypot(x - I.ax, y - I.ay) < far || G[(y | 0) * W + (x | 0)] !== i + 1 || !ok(x, y)) continue;
+        return { x, y, ry: Math.atan2(dx, dz) };
+      }
+    }
+    for (let t = 0; t < 60; t++) {
+      const k = I.cells[Math.floor(R() * I.cells.length)]; if (dins[k] < (tight ? 1 : 1.5)) continue;
+      const x = (k % W) + 0.2 + R() * 0.6, y = ((k / W) | 0) + 0.2 + R() * 0.6;
+      if (Math.hypot(x - I.ax, y - I.ay) < far || dins[k] < r * (tight > 1 ? 0.25 : tight ? 0.45 : 0.9) || !ok(x, y)) continue;
+      return { x, y };
+    }
+    return null;
+  }
+  function placeSight(gb, I, i, top, s, R, occ, kind, j) {
+    const M = SIGHTS.meta(kind), name = P[i].n, big = Math.min(1.7, Math.max(1, Math.sqrt(I.n / Math.max(1, landA)) * 0.95)); // the wide provinces get grander sights
+    for (const [sc, tight] of [[1.3, 0], [1.05, 0], [0.82, 0], [0.62, 0], [0.8, 1], [0.62, 1], [0.48, 1], [0.5, 2], [0.4, 2]]) {
+      const k = s * sc * big * 1.45, r = M.r * k, p = sightSpot(I, i, R, occ, r, M.h * k, M.where, tight) || (M.where && sightSpot(I, i, R, occ, r, M.h * k, null, tight));
+      if (!p) continue;
+      occ.push({ x: p.x, y: p.y, r: r * 1.05 });
+      // face the viewer (the camera sits to the south), turned a little so no two look alike; a shore sight faces the sea
+      const ry = (p.ry != null ? p.ry : (R() - 0.5) * 0.7) + (M.turn ? Math.PI / 2 : 0);
+      (window.__sights || (window.__sights = [])).push([MAPD.id, name, kind, +(sc * big).toFixed(2), p.x, p.y]);
+      SIGHTS.build(kind, { gb, geo, tree: (t, x, y, z, k2, sd) => addTree(gb, t, x, y, z, k2, sd), map: MAPD.id, name }, p.x, p.sea ? 0 : top, p.y, k, ry, R, I.seed + 300 + j * 17);
+      return true;
+    }
+    (window.__sightsMissed || (window.__sightsMissed = [])).push([MAPD.id, name, kind]);
+    return false;
+  }
   function countryside(gb, I, i, top, R, occ) {
     const d = Q.deco; if (d < 0.3) return;
     const B = BUILD[TH.build] || BUILD.terracotta, C = cultOf(), s = Math.max(1.1, ms * 0.44) * (0.85 + I.tz * 0.15) * 1.15, fx = I.fx, kind = fieldKind(I), pr = P[i].pr || '';
     const far = I.sr * 1.35, seed = I.seed + 900;
+    // the province's great sight (sometimes two): a ziggurat, a skyline, a ranch. They go down first, at a
+    // generous size, in open country clear of every town ring, shrinking only where the province is small
+    if (typeof SIGHTS !== 'undefined') { const list = SIGHTS.at(MAPD.id, P[i].n, I.biome); if (list) list.forEach((k, j) => placeSight(gb, I, i, top, s, R, occ, k, j)); }
     // a castle on high ground, or guarding a big province
     if (P[i].h || I.hills.length > 1 || (I.n > landA * 1.25 && R() < 0.5)) {
       const h = I.hills.length ? I.hills[Math.floor(R() * I.hills.length)] : null;
