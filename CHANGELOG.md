@@ -1,5 +1,10 @@
 # Changelog
 
+## Pakistan council portraits (29 November 2026)
+
+### Added
+- **16 portraits by Will** of Pakistan's council, made with ChatGPT: Ahmad Shah Durrani, Al-Hujwiri, Atif Mian, Babur, Bulleh Shah, Guru Nanak, Kautilya, Khushal Khan Khattak, Mahbub ul Haq, Mahmud of Ghazni, Muhammad bin Qasim, Muhammad Iqbal, Porus, Ranjit Singh, Sher Shah Suri and Vasubandhu. Every seat on the Pakistan choice screen now has a painting. All eight campaigns are painted except two seats, Tōgō (Japan) and Fiach McHugh O’Byrne (Ireland).
+
 ## United Kingdom council portraits (29 November 2026)
 
 ### Added

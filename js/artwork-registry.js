@@ -49,6 +49,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:ahmad-shah-durrani": {
+  "status": "final",
+  "alt": "Portrait of Ahmad Shah Durrani",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "ahmad-shah-durrani.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ahmad-shah-durrani/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ahmad-shah-durrani/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:al-farabi": {
   "status": "final",
   "alt": "Portrait of Al-Farabi",
@@ -77,6 +93,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/al-ghazali/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:al-hujwiri": {
+  "status": "final",
+  "alt": "Portrait of Al-Hujwiri",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 25%",
+  "source": "al-hujwiri.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/al-hujwiri/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/al-hujwiri/card.webp"
    }
   },
   "variants": {}
@@ -225,6 +257,38 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:atif-mian": {
+  "status": "final",
+  "alt": "Portrait of Atif Mian",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 22%",
+  "source": "atif-mian.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/atif-mian/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/atif-mian/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:babur": {
+  "status": "final",
+  "alt": "Portrait of Babur",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 33%",
+  "source": "babur.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/babur/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/babur/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:bai-qi": {
   "status": "final",
   "alt": "Portrait of Bai Qi",
@@ -333,6 +397,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/brian-boru/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:bulleh-shah": {
+  "status": "final",
+  "alt": "Portrait of Bulleh Shah",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 25%",
+  "source": "bulleh-shah.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/bulleh-shah/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/bulleh-shah/card.webp"
    }
   },
   "variants": {}
@@ -769,6 +849,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:guru-nanak": {
+  "status": "final",
+  "alt": "Portrait of Guru Nanak",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 30%",
+  "source": "guru-nanak.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/guru-nanak/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/guru-nanak/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:hammurabi": {
   "status": "final",
   "alt": "Portrait of Hammurabi",
@@ -1153,6 +1249,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:kautilya": {
+  "status": "final",
+  "alt": "Portrait of Kautilya",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "kautilya.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/kautilya/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/kautilya/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:kemal-dervis": {
   "status": "final",
   "alt": "Portrait of Kemal Derviş",
@@ -1181,6 +1293,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/khalid-ibn-al-walid/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:khushal-khan-khattak": {
+  "status": "final",
+  "alt": "Portrait of Khushal Khan Khattak",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "khushal-khan-khattak.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/khushal-khan-khattak/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/khushal-khan-khattak/card.webp"
    }
   },
   "variants": {}
@@ -1261,6 +1389,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/ma-yinchu/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:mahbub-ul-haq": {
+  "status": "final",
+  "alt": "Portrait of Mahbub ul Haq",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "mahbub-ul-haq.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/mahbub-ul-haq/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/mahbub-ul-haq/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:mahmud-of-ghazni": {
+  "status": "final",
+  "alt": "Portrait of Mahmud of Ghazni",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 38%",
+  "source": "mahmud-of-ghazni.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/mahmud-of-ghazni/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/mahmud-of-ghazni/card.webp"
    }
   },
   "variants": {}
@@ -1389,6 +1549,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/mozi/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:muhammad-bin-qasim": {
+  "status": "final",
+  "alt": "Portrait of Muhammad bin Qasim",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "muhammad-bin-qasim.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/muhammad-bin-qasim/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/muhammad-bin-qasim/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:muhammad-iqbal": {
+  "status": "final",
+  "alt": "Portrait of Muhammad Iqbal",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 35%",
+  "source": "muhammad-iqbal.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/muhammad-iqbal/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/muhammad-iqbal/card.webp"
    }
   },
   "variants": {}
@@ -1601,6 +1793,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:porus": {
+  "status": "final",
+  "alt": "Portrait of Porus",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 37%",
+  "source": "porus.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/porus/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/porus/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:prince-shotoku": {
   "status": "final",
   "alt": "Portrait of Prince Shōtoku",
@@ -1645,6 +1853,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/ralph-waldo-emerson/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:ranjit-singh": {
+  "status": "final",
+  "alt": "Portrait of Ranjit Singh",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 38%",
+  "source": "ranjit-singh.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ranjit-singh/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ranjit-singh/card.webp"
    }
   },
   "variants": {}
@@ -1773,6 +1997,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/shang-yang/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:sher-shah-suri": {
+  "status": "final",
+  "alt": "Portrait of Sher Shah Suri",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 40%",
+  "source": "sher-shah-suri.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/sher-shah-suri/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/sher-shah-suri/card.webp"
    }
   },
   "variants": {}
@@ -2077,6 +2317,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/ulysses-s-grant/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:vasubandhu": {
+  "status": "final",
+  "alt": "Portrait of Vasubandhu",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 35%",
+  "source": "vasubandhu.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/vasubandhu/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/vasubandhu/card.webp"
    }
   },
   "variants": {}
