@@ -3,5 +3,11 @@
  "alt": "Dutch burghers and Lenape traders meet at the harbour of New Amsterdam.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "usa0.png",
- "focus": "43% 38%"
+ "focus": "43% 38%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the New Netherland: a windmill in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

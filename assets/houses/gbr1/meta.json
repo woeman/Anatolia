@@ -3,5 +3,11 @@
  "alt": "A king of Mercia and warriors with Anglo-Saxon gold treasure on a hillside.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "gbr1.png",
- "focus": "51% 30%"
+ "focus": "51% 30%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Mercia: a saltire in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

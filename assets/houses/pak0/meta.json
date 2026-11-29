@@ -3,5 +3,11 @@
  "alt": "Harappan townspeople beside a great brick bath and granary in the Indus valley.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "pak0.png",
- "focus": "29% 27%"
+ "focus": "29% 27%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Harappans: an Indus seal with a bull in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

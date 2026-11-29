@@ -3,5 +3,11 @@
  "alt": "Californios on horseback before a Spanish mission in Alta California.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "usa5.png",
- "focus": "47% 33%"
+ "focus": "47% 33%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Alta California: a grizzly bear in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

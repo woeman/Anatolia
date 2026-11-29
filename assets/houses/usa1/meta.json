@@ -3,5 +3,11 @@
  "alt": "Virginia colonists and Powhatan people meet by a palisaded fort on the James River.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "usa1.png",
- "focus": "41% 38%"
+ "focus": "41% 38%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Virginia Colony: a tobacco leaf in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

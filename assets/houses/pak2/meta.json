@@ -3,5 +3,11 @@
  "alt": "A Kushan emperor with monks and traders before a great stupa near Peshawar.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "pak2.png",
- "focus": "51% 35%"
+ "focus": "51% 35%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Kushans: a Kushan coin in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

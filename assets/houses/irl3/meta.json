@@ -3,5 +3,11 @@
  "alt": "A MacMurrough king on a white horse with his warband in Wexford.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irl3.png",
- "focus": "46% 17%"
+ "focus": "46% 17%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the MacMurroughs: an ancient crown in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

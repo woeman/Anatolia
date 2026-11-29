@@ -3,5 +3,11 @@
  "alt": "A Cahokian chief and his people below the great earthen mound beside the Mississippi.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "usa7.png",
- "focus": "38% 27%"
+ "focus": "38% 27%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Cahokia: a platform mound with a temple in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

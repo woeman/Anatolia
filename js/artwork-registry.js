@@ -49,6 +49,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:ahmad-shah-durrani": {
+  "status": "final",
+  "alt": "Portrait of Ahmad Shah Durrani",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "ahmad-shah-durrani.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ahmad-shah-durrani/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ahmad-shah-durrani/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:al-farabi": {
   "status": "final",
   "alt": "Portrait of Al-Farabi",
@@ -77,6 +93,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/al-ghazali/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:al-hujwiri": {
+  "status": "final",
+  "alt": "Portrait of Al-Hujwiri",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 25%",
+  "source": "al-hujwiri.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/al-hujwiri/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/al-hujwiri/card.webp"
    }
   },
   "variants": {}
@@ -225,6 +257,38 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:atif-mian": {
+  "status": "final",
+  "alt": "Portrait of Atif Mian",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 22%",
+  "source": "atif-mian.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/atif-mian/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/atif-mian/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:babur": {
+  "status": "final",
+  "alt": "Portrait of Babur",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 33%",
+  "source": "babur.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/babur/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/babur/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:bai-qi": {
   "status": "final",
   "alt": "Portrait of Bai Qi",
@@ -333,6 +397,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/brian-boru/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:bulleh-shah": {
+  "status": "final",
+  "alt": "Portrait of Bulleh Shah",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 25%",
+  "source": "bulleh-shah.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/bulleh-shah/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/bulleh-shah/card.webp"
    }
   },
   "variants": {}
@@ -769,6 +849,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:guru-nanak": {
+  "status": "final",
+  "alt": "Portrait of Guru Nanak",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 30%",
+  "source": "guru-nanak.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/guru-nanak/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/guru-nanak/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:hammurabi": {
   "status": "final",
   "alt": "Portrait of Hammurabi",
@@ -1153,6 +1249,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:kautilya": {
+  "status": "final",
+  "alt": "Portrait of Kautilya",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "kautilya.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/kautilya/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/kautilya/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:kemal-dervis": {
   "status": "final",
   "alt": "Portrait of Kemal Derviş",
@@ -1181,6 +1293,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/khalid-ibn-al-walid/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:khushal-khan-khattak": {
+  "status": "final",
+  "alt": "Portrait of Khushal Khan Khattak",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "khushal-khan-khattak.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/khushal-khan-khattak/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/khushal-khan-khattak/card.webp"
    }
   },
   "variants": {}
@@ -1261,6 +1389,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/ma-yinchu/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:mahbub-ul-haq": {
+  "status": "final",
+  "alt": "Portrait of Mahbub ul Haq",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "mahbub-ul-haq.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/mahbub-ul-haq/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/mahbub-ul-haq/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:mahmud-of-ghazni": {
+  "status": "final",
+  "alt": "Portrait of Mahmud of Ghazni",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 38%",
+  "source": "mahmud-of-ghazni.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/mahmud-of-ghazni/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/mahmud-of-ghazni/card.webp"
    }
   },
   "variants": {}
@@ -1389,6 +1549,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/mozi/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:muhammad-bin-qasim": {
+  "status": "final",
+  "alt": "Portrait of Muhammad bin Qasim",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "muhammad-bin-qasim.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/muhammad-bin-qasim/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/muhammad-bin-qasim/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:muhammad-iqbal": {
+  "status": "final",
+  "alt": "Portrait of Muhammad Iqbal",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 35%",
+  "source": "muhammad-iqbal.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/muhammad-iqbal/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/muhammad-iqbal/card.webp"
    }
   },
   "variants": {}
@@ -1601,6 +1793,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:porus": {
+  "status": "final",
+  "alt": "Portrait of Porus",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 37%",
+  "source": "porus.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/porus/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/porus/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:prince-shotoku": {
   "status": "final",
   "alt": "Portrait of Prince Shōtoku",
@@ -1645,6 +1853,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/ralph-waldo-emerson/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:ranjit-singh": {
+  "status": "final",
+  "alt": "Portrait of Ranjit Singh",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 38%",
+  "source": "ranjit-singh.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ranjit-singh/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ranjit-singh/card.webp"
    }
   },
   "variants": {}
@@ -1773,6 +1997,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/shang-yang/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:sher-shah-suri": {
+  "status": "final",
+  "alt": "Portrait of Sher Shah Suri",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 40%",
+  "source": "sher-shah-suri.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/sher-shah-suri/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/sher-shah-suri/card.webp"
    }
   },
   "variants": {}
@@ -2077,6 +2317,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/ulysses-s-grant/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:vasubandhu": {
+  "status": "final",
+  "alt": "Portrait of Vasubandhu",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 35%",
+  "source": "vasubandhu.png (Pakistan council batch 9)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/vasubandhu/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/vasubandhu/card.webp"
    }
   },
   "variants": {}
@@ -2471,7 +2727,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr0.png",
   "focus": "53% 17%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Wessex: a jewelled aestel in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/gbr0/crest-384.webp",
+    "srcset": "assets/houses/gbr0/crest-192.webp 192w, assets/houses/gbr0/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/gbr0/scene-1920.webp",
     "srcset": "assets/houses/gbr0/scene-1024.webp 1024w, assets/houses/gbr0/scene-1920.webp 1920w"
@@ -2485,7 +2751,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr1.png",
   "focus": "51% 30%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Mercia: a saltire in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/gbr1/crest-384.webp",
+    "srcset": "assets/houses/gbr1/crest-192.webp 192w, assets/houses/gbr1/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/gbr1/scene-1920.webp",
     "srcset": "assets/houses/gbr1/scene-1024.webp 1024w, assets/houses/gbr1/scene-1920.webp 1920w"
@@ -2499,7 +2775,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr2.png",
   "focus": "38% 24%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Northumbria: striped banner in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/gbr2/crest-384.webp",
+    "srcset": "assets/houses/gbr2/crest-192.webp 192w, assets/houses/gbr2/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/gbr2/scene-1920.webp",
     "srcset": "assets/houses/gbr2/scene-1024.webp 1024w, assets/houses/gbr2/scene-1920.webp 1920w"
@@ -2513,7 +2799,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr3.png",
   "focus": "51% 16%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Alba: a thistle in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/gbr3/crest-384.webp",
+    "srcset": "assets/houses/gbr3/crest-192.webp 192w, assets/houses/gbr3/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/gbr3/scene-1920.webp",
     "srcset": "assets/houses/gbr3/scene-1024.webp 1024w, assets/houses/gbr3/scene-1920.webp 1920w"
@@ -2527,7 +2823,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr4.png",
   "focus": "49% 17%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Gwynedd: a dragon in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/gbr4/crest-384.webp",
+    "srcset": "assets/houses/gbr4/crest-192.webp 192w, assets/houses/gbr4/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/gbr4/scene-1920.webp",
     "srcset": "assets/houses/gbr4/scene-1024.webp 1024w, assets/houses/gbr4/scene-1920.webp 1920w"
@@ -2541,7 +2847,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr5.png",
   "focus": "46% 21%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the East Anglia: an Anglo-Saxon helmet in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/gbr5/crest-384.webp",
+    "srcset": "assets/houses/gbr5/crest-192.webp 192w, assets/houses/gbr5/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/gbr5/scene-1920.webp",
     "srcset": "assets/houses/gbr5/scene-1024.webp 1024w, assets/houses/gbr5/scene-1920.webp 1920w"
@@ -2555,7 +2871,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr6.png",
   "focus": "46% 19%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Dumnonia: a pyramid of bezants in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/gbr6/crest-384.webp",
+    "srcset": "assets/houses/gbr6/crest-192.webp 192w, assets/houses/gbr6/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/gbr6/scene-1920.webp",
     "srcset": "assets/houses/gbr6/scene-1024.webp 1024w, assets/houses/gbr6/scene-1920.webp 1920w"
@@ -2569,7 +2895,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr7.png",
   "focus": "48% 22%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Dál Riata: a boar on waves in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/gbr7/crest-384.webp",
+    "srcset": "assets/houses/gbr7/crest-192.webp 192w, assets/houses/gbr7/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/gbr7/scene-1920.webp",
     "srcset": "assets/houses/gbr7/scene-1024.webp 1024w, assets/houses/gbr7/scene-1920.webp 1920w"
@@ -2583,7 +2919,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl0.png",
   "focus": "45% 35%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the O’Neills: an open hand in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irl0/crest-384.webp",
+    "srcset": "assets/houses/irl0/crest-192.webp 192w, assets/houses/irl0/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irl0/scene-1920.webp",
     "srcset": "assets/houses/irl0/scene-1024.webp 1024w, assets/houses/irl0/scene-1920.webp 1920w"
@@ -2597,7 +2943,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl1.png",
   "focus": "48% 24%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the O’Briens: a sun with a face in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irl1/crest-384.webp",
+    "srcset": "assets/houses/irl1/crest-192.webp 192w, assets/houses/irl1/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irl1/scene-1920.webp",
     "srcset": "assets/houses/irl1/scene-1024.webp 1024w, assets/houses/irl1/scene-1920.webp 1920w"
@@ -2611,7 +2967,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl2.png",
   "focus": "46% 29%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the MacCarthys: a stag's head in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irl2/crest-384.webp",
+    "srcset": "assets/houses/irl2/crest-192.webp 192w, assets/houses/irl2/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irl2/scene-1920.webp",
     "srcset": "assets/houses/irl2/scene-1024.webp 1024w, assets/houses/irl2/scene-1920.webp 1920w"
@@ -2625,7 +2991,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl3.png",
   "focus": "46% 17%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the MacMurroughs: an ancient crown in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irl3/crest-384.webp",
+    "srcset": "assets/houses/irl3/crest-192.webp 192w, assets/houses/irl3/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irl3/scene-1920.webp",
     "srcset": "assets/houses/irl3/scene-1024.webp 1024w, assets/houses/irl3/scene-1920.webp 1920w"
@@ -2639,7 +3015,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl4.png",
   "focus": "54% 35%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the O’Connors: an oak tree in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irl4/crest-384.webp",
+    "srcset": "assets/houses/irl4/crest-192.webp 192w, assets/houses/irl4/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irl4/scene-1920.webp",
     "srcset": "assets/houses/irl4/scene-1024.webp 1024w, assets/houses/irl4/scene-1920.webp 1920w"
@@ -2653,7 +3039,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl5.png",
   "focus": "49% 35%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Norse Dublin: a longship on waves in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irl5/crest-384.webp",
+    "srcset": "assets/houses/irl5/crest-192.webp 192w, assets/houses/irl5/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irl5/scene-1920.webp",
     "srcset": "assets/houses/irl5/scene-1024.webp 1024w, assets/houses/irl5/scene-1920.webp 1920w"
@@ -2667,7 +3063,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl6.png",
   "focus": "47% 22%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the O’Donnells: a high cross in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irl6/crest-384.webp",
+    "srcset": "assets/houses/irl6/crest-192.webp 192w, assets/houses/irl6/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irl6/scene-1920.webp",
     "srcset": "assets/houses/irl6/scene-1024.webp 1024w, assets/houses/irl6/scene-1920.webp 1920w"
@@ -2681,7 +3087,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl7.png",
   "focus": "43% 37%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Butlers of Ormond: a covered cup in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/irl7/crest-384.webp",
+    "srcset": "assets/houses/irl7/crest-192.webp 192w, assets/houses/irl7/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/irl7/scene-1920.webp",
     "srcset": "assets/houses/irl7/scene-1024.webp 1024w, assets/houses/irl7/scene-1920.webp 1920w"
@@ -2887,7 +3303,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn0.png",
   "focus": "41% 21%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Oda: a five-petal mokko flower in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/jpn0/crest-384.webp",
+    "srcset": "assets/houses/jpn0/crest-192.webp 192w, assets/houses/jpn0/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/jpn0/scene-1920.webp",
     "srcset": "assets/houses/jpn0/scene-1024.webp 1024w, assets/houses/jpn0/scene-1920.webp 1920w"
@@ -2901,7 +3327,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn1.png",
   "focus": "51% 37%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Tokugawa: three hollyhock leaves in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/jpn1/crest-384.webp",
+    "srcset": "assets/houses/jpn1/crest-192.webp 192w, assets/houses/jpn1/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/jpn1/scene-1920.webp",
     "srcset": "assets/houses/jpn1/scene-1024.webp 1024w, assets/houses/jpn1/scene-1920.webp 1920w"
@@ -3059,7 +3495,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak0.png",
   "focus": "29% 27%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Harappans: an Indus seal with a bull in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/pak0/crest-384.webp",
+    "srcset": "assets/houses/pak0/crest-192.webp 192w, assets/houses/pak0/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/pak0/scene-1920.webp",
     "srcset": "assets/houses/pak0/scene-1024.webp 1024w, assets/houses/pak0/scene-1920.webp 1920w"
@@ -3073,7 +3519,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak1.png",
   "focus": "40% 41%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Gandhara: a stupa in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/pak1/crest-384.webp",
+    "srcset": "assets/houses/pak1/crest-192.webp 192w, assets/houses/pak1/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/pak1/scene-1920.webp",
     "srcset": "assets/houses/pak1/scene-1024.webp 1024w, assets/houses/pak1/scene-1920.webp 1920w"
@@ -3087,7 +3543,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak2.png",
   "focus": "51% 35%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Kushans: a Kushan coin in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/pak2/crest-384.webp",
+    "srcset": "assets/houses/pak2/crest-192.webp 192w, assets/houses/pak2/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/pak2/scene-1920.webp",
     "srcset": "assets/houses/pak2/scene-1024.webp 1024w, assets/houses/pak2/scene-1920.webp 1920w"
@@ -3101,7 +3567,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak3.png",
   "focus": "48% 43%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Mughals: a jewelled turban plume in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/pak3/crest-384.webp",
+    "srcset": "assets/houses/pak3/crest-192.webp 192w, assets/houses/pak3/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/pak3/scene-1920.webp",
     "srcset": "assets/houses/pak3/scene-1024.webp 1024w, assets/houses/pak3/scene-1920.webp 1920w"
@@ -3115,7 +3591,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak4.png",
   "focus": "52% 49%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Talpurs: a curved talwar in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/pak4/crest-384.webp",
+    "srcset": "assets/houses/pak4/crest-192.webp 192w, assets/houses/pak4/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/pak4/scene-1920.webp",
     "srcset": "assets/houses/pak4/scene-1024.webp 1024w, assets/houses/pak4/scene-1920.webp 1920w"
@@ -3129,7 +3615,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak5.png",
   "focus": "51% 27%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Khanate of Kalat: a camel in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/pak5/crest-384.webp",
+    "srcset": "assets/houses/pak5/crest-192.webp 192w, assets/houses/pak5/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/pak5/scene-1920.webp",
     "srcset": "assets/houses/pak5/scene-1024.webp 1024w, assets/houses/pak5/scene-1920.webp 1920w"
@@ -3143,7 +3639,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak6.png",
   "focus": "40% 41%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Nawabs of Bahawalpur: a domed palace in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/pak6/crest-384.webp",
+    "srcset": "assets/houses/pak6/crest-192.webp 192w, assets/houses/pak6/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/pak6/scene-1920.webp",
     "srcset": "assets/houses/pak6/scene-1024.webp 1024w, assets/houses/pak6/scene-1920.webp 1920w"
@@ -3157,7 +3663,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak7.png",
   "focus": "60% 37%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Hunza: a snow peak in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/pak7/crest-384.webp",
+    "srcset": "assets/houses/pak7/crest-192.webp 192w, assets/houses/pak7/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/pak7/scene-1920.webp",
     "srcset": "assets/houses/pak7/scene-1024.webp 1024w, assets/houses/pak7/scene-1920.webp 1920w"
@@ -3171,7 +3687,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur0.png",
   "focus": "36% 27%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Ottomans: a tulip in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/tur0/crest-384.webp",
+    "srcset": "assets/houses/tur0/crest-192.webp 192w, assets/houses/tur0/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/tur0/scene-1920.webp",
     "srcset": "assets/houses/tur0/scene-1024.webp 1024w, assets/houses/tur0/scene-1920.webp 1920w"
@@ -3185,7 +3711,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur1.png",
   "focus": "47% 30%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Byzantines: a double-headed eagle in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/tur1/crest-384.webp",
+    "srcset": "assets/houses/tur1/crest-192.webp 192w, assets/houses/tur1/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/tur1/scene-1920.webp",
     "srcset": "assets/houses/tur1/scene-1024.webp 1024w, assets/houses/tur1/scene-1920.webp 1920w"
@@ -3343,7 +3879,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa0.png",
   "focus": "43% 38%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the New Netherland: a windmill in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/usa0/crest-384.webp",
+    "srcset": "assets/houses/usa0/crest-192.webp 192w, assets/houses/usa0/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/usa0/scene-1920.webp",
     "srcset": "assets/houses/usa0/scene-1024.webp 1024w, assets/houses/usa0/scene-1920.webp 1920w"
@@ -3357,7 +3903,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa1.png",
   "focus": "41% 38%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Virginia Colony: a tobacco leaf in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/usa1/crest-384.webp",
+    "srcset": "assets/houses/usa1/crest-192.webp 192w, assets/houses/usa1/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/usa1/scene-1920.webp",
     "srcset": "assets/houses/usa1/scene-1024.webp 1024w, assets/houses/usa1/scene-1920.webp 1920w"
@@ -3371,7 +3927,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa2.png",
   "focus": "46% 27%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Massachusetts Bay: a pine tree in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/usa2/crest-384.webp",
+    "srcset": "assets/houses/usa2/crest-192.webp 192w, assets/houses/usa2/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/usa2/scene-1920.webp",
     "srcset": "assets/houses/usa2/scene-1024.webp 1024w, assets/houses/usa2/scene-1920.webp 1920w"
@@ -3385,7 +3951,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa3.png",
   "focus": "45% 46%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the New Spain: a mission bell in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/usa3/crest-384.webp",
+    "srcset": "assets/houses/usa3/crest-192.webp 192w, assets/houses/usa3/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/usa3/scene-1920.webp",
     "srcset": "assets/houses/usa3/scene-1024.webp 1024w, assets/houses/usa3/scene-1920.webp 1920w"
@@ -3399,7 +3975,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa4.png",
   "focus": "40% 38%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the French Louisiana: a fleur-de-lis in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/usa4/crest-384.webp",
+    "srcset": "assets/houses/usa4/crest-192.webp 192w, assets/houses/usa4/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/usa4/scene-1920.webp",
     "srcset": "assets/houses/usa4/scene-1024.webp 1024w, assets/houses/usa4/scene-1920.webp 1920w"
@@ -3413,7 +3999,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa5.png",
   "focus": "47% 33%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Alta California: a grizzly bear in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/usa5/crest-384.webp",
+    "srcset": "assets/houses/usa5/crest-192.webp 192w, assets/houses/usa5/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/usa5/scene-1920.webp",
     "srcset": "assets/houses/usa5/scene-1024.webp 1024w, assets/houses/usa5/scene-1920.webp 1920w"
@@ -3427,7 +4023,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa6.png",
   "focus": "45% 40%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Republic of Texas: a star in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/usa6/crest-384.webp",
+    "srcset": "assets/houses/usa6/crest-192.webp 192w, assets/houses/usa6/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/usa6/scene-1920.webp",
     "srcset": "assets/houses/usa6/scene-1024.webp 1024w, assets/houses/usa6/scene-1920.webp 1920w"
@@ -3441,7 +4047,17 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa7.png",
   "focus": "38% 27%",
+  "perSlot": {
+   "crest": {
+    "alt": "Coat of arms of the Cahokia: a platform mound with a temple in gold.",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "crest": {
+    "src": "assets/houses/usa7/crest-384.webp",
+    "srcset": "assets/houses/usa7/crest-192.webp 192w, assets/houses/usa7/crest-384.webp 384w"
+   },
    "scene": {
     "src": "assets/houses/usa7/scene-1920.webp",
     "srcset": "assets/houses/usa7/scene-1024.webp 1024w, assets/houses/usa7/scene-1920.webp 1920w"

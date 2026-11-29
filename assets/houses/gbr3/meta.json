@@ -3,5 +3,11 @@
  "alt": "A king of Alba and his people on a carved stone above a Highland loch.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "gbr3.png",
- "focus": "51% 16%"
+ "focus": "51% 16%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Alba: a thistle in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }
