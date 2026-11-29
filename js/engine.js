@@ -129,7 +129,7 @@ function signPact(a, b, kind) {
 }
 function breakPact(fi, other) {
   if (!relOf(fi, other)) return false;
-  setRel(fi, other, 0); S.stats.broken++;
+  setRel(fi, other, 0); S.stats.broken++; noteAttack(other, fi, -1, false);
   const f = S.f[fi]; f.dis = S.round + (f.ch === 'machiavelli' ? 2 : 5);
   S.cool = S.cool || {}; S.cool[coolKey(fi, other)] = S.round + 3;
   S.offers = (S.offers || []).filter(o => !((o.from === fi && o.to === other) || (o.from === other && o.to === fi)));
@@ -140,6 +140,7 @@ function wantsPact(b, x, kind) {
   if (!S.f[b].alive || !S.f[x].alive) return { ok: false, why: 'they are gone' };
   if (distrusted(x)) return { ok: false, why: 'nobody trusts you since you broke a pact' };
   if (cooling(b, x)) return { ok: false, why: 'it is too soon after the last broken pact' };
+  if (cun(b)) { const c = judgePact(b, x); if (c) return c; }
   const lead = leader();
   if (lead === x && scoreOf(x).total > scoreOf(b).total * 1.25) return { ok: false, why: 'you are too far ahead' };
   const [mine, theirs] = borderArms(b, x), fronts = S.f.filter((f, j) => j !== b && j !== x && f.alive && relOf(b, j) === 0 && borders(b, j)).length;
@@ -201,7 +202,7 @@ const DIFF = {
 
 // ---------- helpers ----------
 let S = null;
-const RULES = ['unrest', 'research', 'diplo', 'events', 'crises'];
+const RULES = ['unrest', 'research', 'diplo', 'events', 'cunning', 'crises'];
 const R = k => !S || !S.rules || S.rules[k] !== false;
 let RNG = Math.random;
 const d6 = () => 1 + Math.floor(RNG() * 6);
@@ -383,7 +384,7 @@ function beginTurn() {
   afterChange(fi); if (S.over) return 0;
   f.bp = 'diplo'; f.bc = {};
   S.offers = (S.offers || []).filter(o => S.round - o.r <= 2 && S.f[o.from].alive && S.f[o.to].alive);
-  for (let j = 0; j < S.f.length; j++) if (j !== fi && relOf(fi, j) && S.round - ((S.since || {})[coolKey(fi, j)] || 0) >= pactLen(fi, j)) { setRel(fi, j, 0); log(fi, `The pact between §f${fi}§ and §f${j}§ has lapsed.`); }
+  for (let j = 0; j < S.f.length; j++) if (j !== fi && relOf(fi, j) && S.round - ((S.since || {})[coolKey(fi, j)] || 0) >= pactLen(fi, j)) { setRel(fi, j, 0); keptPact(fi, j); log(fi, `The pact between §f${fi}§ and §f${j}§ has lapsed.`); }
   const d = [d6(), d6()]; S.roll = d; const t = d[0] + d[1];
   let gain, ev = null;
   if (t === 7) {
@@ -482,7 +483,114 @@ function doAttack(fi, a, b) {
     B.a = y;
     log(fi, `§f${fi}§ attacked §p${b}§ from §p${a}§ but §f${def}§ held (${k} lost, ${y0 - y} destroyed).`);
   }
+  noteAttack(def, fi, b, y === 0);
   afterChange(fi); return res;
+}
+
+// ---------- cunning rivals ----------
+// With the 'cunning' rule on (the default), computer houses remember who attacked them, trust houses that kept
+// their pacts, band together against a house that runs away with the game, watch their borders, and may break
+// a pact, though only after warning signs a turn ahead. With it off, the bots are exactly the original ones.
+const cun = fi => R('cunning') && !S.f[fi].human && !S.f[fi].classic;
+// on Relaxed the rivals stay cunning among themselves but go easy on the player: no ganging up on them and no betrayals
+// ('classic' marks the house a balance test plays in the player's place)
+const spare = j => S.diff === 'relaxed' && (S.f[j].human || S.f[j].classic);
+function grudgeOf(a, b) { const g = S.grudge && S.grudge[a + '>' + b]; return g ? Math.max(0, g.v - 0.8 * (S.round - g.r)) : 0; }
+function noteAttack(victim, by, p, took) {
+  if (!R('cunning') || victim < 0 || by < 0 || victim === by) return;
+  S.grudge = S.grudge || {};
+  const v = grudgeOf(victim, by) + (p < 0 ? 2.5 : took ? (capOf(p) === victim ? 5 : 3) : 1.5);
+  S.grudge[victim + '>' + by] = { v: Math.min(8, v), r: S.round, p: took || p < 0 ? p : ((S.grudge[victim + '>' + by] || {}).p ?? p) };
+}
+const trustOf = (a, b) => (S.trust && S.trust[coolKey(a, b)]) || 0;
+function keptPact(a, b) { if (!R('cunning')) return; S.trust = S.trust || {}; S.trust[coolKey(a, b)] = trustOf(a, b) + 1; }
+// a house so far ahead that the others start working together against it (cached for the turn)
+function runaway() {
+  const key = S.round * 100 + S.turn; if (S.rw && S.rw.k === key) return S.rw.v;
+  let v = -1; const r = ranking().filter(x => S.f[x.i].alive);
+  if (r.length >= 3 && S.round >= 5 && !spare(r[0].i)) { const a = r[0].s.total, b = r[1].s.total; if (a >= b * 1.25 && a - b >= 5) v = r[0].i; }
+  S.rw = { k: key, v }; return v;
+}
+function coalition() {
+  const L = runaway(), was = S.coal ?? -1; if (L === was) return L;
+  if (L >= 0) log(L, `The other houses grow uneasy at the rise of §f${L}§ and begin to stand together.`);
+  else if (was >= 0 && S.f[was].alive) log(was, `Fears of §f${was}§ ease, and the other houses go their own ways.`);
+  S.coal = L; return L;
+}
+// the cunning side of judging a pact offer; returns an answer, or null to carry on with the usual judgement
+function judgePact(b, x) {
+  const g = grudgeOf(b, x), L = runaway();
+  const [bm, bt] = borderArms(b, x); if (g >= 3 && bm >= bt * 0.8) { const p = S.grudge[b + '>' + x].p; return { ok: false, why: p >= 0 ? `they have not forgotten what you did at ${P[p].n}` : 'they have not forgotten how you broke your word' }; }
+  if (L === x) return { ok: false, why: 'the other houses are standing together against you' };
+  if (S.f[x].plot && S.f[x].plot.t === b) return { ok: false, why: 'they have seen your troops massing on their border' };
+  if (L >= 0 && L !== b && (borders(b, L) || borders(x, L))) return { ok: true };
+  if (trustOf(b, x) && RNG() < 0.5) return { ok: true };
+  return null;
+}
+// armies that could strike a province: the biggest neighbouring stack, plus part of the others; pact partners
+// count for little, unless they have been seen massing troops on this border
+function threatC(fi, p) {
+  let m = 0, sum = 0;
+  for (const q of enemyAdj(fi, p)) {
+    const o = S.pv[q].o, w = relOf(fi, o) && !(S.f[o].plot && S.f[o].plot.t === fi) ? 0.4 : 1 + Math.min(2, grudgeOf(o, fi)) * 0.1;
+    const t = S.pv[q].a * w; sum += t; m = Math.max(m, t);
+  }
+  return m + (sum - m) * 0.4 - S.pv[p].a;
+}
+// an ambitious house may plan to break a pact with a weak or leading partner; the troops massing are public
+function plot(fi) {
+  const f = S.f[fi];
+  if (f.plot && (S.round - f.plot.r > 2 || !S.f[f.plot.t].alive || !relOf(fi, f.plot.t))) f.plot = null;
+  if (f.plot || distrusted(fi) || (f.betrayals || 0) >= (f.ch === 'machiavelli' ? 2 : 1) || f.aggr < 0.35 || S.round < 4) return;
+  const L = runaway();
+  for (const j of S.f.map((g, j) => j).filter(j => j !== fi && S.f[j].alive && relOf(fi, j) > 0 && borders(fi, j) && !spare(j))) {
+    const [m, t] = borderArms(fi, j);
+    if ((m >= Math.max(4, t * 1.5) && RNG() < 0.35 + f.aggr * 0.4) || (j === L && m >= t && RNG() < 0.5)) {
+      f.plot = { t: j, r: S.round }; log(fi, `§f${fi}§ are massing troops on the border with §f${j}§.`); return;
+    }
+  }
+}
+function botDiploC(fi) {
+  if (!R('diplo') || cnt(fi, 'dip') >= 2 || S.round < 2) return null; inc(fi, 'dip');
+  const L = coalition(); if (cnt(fi, 'dip') === 1) plot(fi);
+  const f = S.f[fi], others = S.f.map((g, j) => j).filter(j => j !== fi && S.f[j].alive && !cooling(fi, j) && !distrusted(j));
+  if (distrusted(fi)) return null;
+  const ask = (j, kind) => propose(fi, j, kind).ok ? f.cap : null;
+  // stand together against a runaway leader: make peace with the other neighbours
+  if (L >= 0 && L !== fi) for (const j of shuffle(others.filter(j => j !== L && !relOf(fi, j) && borders(fi, j) && grudgeOf(fi, j) < 2))) { const r = ask(j, 'nap'); if (r !== null) return r; }
+  // the most dangerous open border, unless they wronged us or lead the field
+  const press = j => { const [m, t] = borderArms(fi, j); return t - m; };
+  const fronts = others.filter(j => !relOf(fi, j) && borders(fi, j)).sort((a, b) => press(b) - press(a));
+  if (fronts.length && (fronts.length >= 2 || press(fronts[0]) > 0) && RNG() < 0.7) {
+    const j = fronts.find(j => j !== L && j !== leader() && grudgeOf(fi, j) < 2 && !(f.plot && f.plot.t === j));
+    if (j !== undefined) { const r = ask(j, 'nap'); if (r !== null) return r; }
+  }
+  // turn a pact that has held into a trade pact
+  for (const j of others) if (relOf(fi, j) === 1 && j !== L && !(f.plot && f.plot.t === j) && RNG() < 0.35 + 0.15 * Math.min(2, trustOf(fi, j))) { const r = ask(j, 'trade'); if (r !== null) return r; }
+  return null;
+}
+function botAttackC(fi) {
+  if (S.round < DIFF[S.diff].start || cnt(fi, 'atk') >= 6) return null;
+  const f = S.f[fi], lead = leader(), L = runaway(), base = DIFF[S.diff].thr - f.aggr * 0.08;
+  let best = null, bv = -1e9;
+  for (const p of ownList(fi)) {
+    const k = ready(p); if (k < 1) continue;
+    for (const q of enemyAdj(fi, p)) {
+      const o = S.pv[q].o, ally = relOf(fi, o) > 0, betray = ally && f.plot && f.plot.t === o && f.plot.r < S.round;
+      if (ally && !betray) continue;
+      const g = Math.min(5, grudgeOf(fi, o));
+      let thr = base - g * 0.02 - (o === L ? 0.07 : 0); if (betray) thr = Math.max(0.75, thr);
+      const [ab, db] = bonuses(fi, q), pr = winProb(k, S.pv[q].a, ab, db);
+      if (pr < thr) continue;
+      let v = pr * (2 + pips(S.pv[q].num) + (isCap(q) ? 5 : 0) + (isKey(q) ? 4 : 0) + (o === lead ? 2 : 0) + (o === L ? 4 : 0) + g * 0.6) - (1 - pr) * k * 0.5;
+      if (L >= 0 && L !== fi && o !== L) v -= 1.5; // while someone runs away with the game, squabbling with the others can wait
+      if (v > bv) { bv = v; best = [p, q]; }
+    }
+  }
+  if (!best) return null;
+  const o = S.pv[best[1]].o;
+  if (relOf(fi, o) > 0) { breakPact(fi, o); f.betrayals = (f.betrayals || 0) + 1; f.plot = null; }
+  inc(fi, 'atk'); doAttack(fi, best[0], best[1]); return best[1];
 }
 
 // ---------- bots ----------
@@ -500,7 +608,7 @@ function tryAfford(fi, cost) {
   return true;
 }
 function leader() { const r = ranking().filter(x => S.f[x.i].alive); return r.length ? r[0].i : -1; }
-function threatAt(fi, p) { let m = 0; for (const q of enemyAdj(fi, p)) m = Math.max(m, S.pv[q].a * (relOf(fi, S.pv[q].o) ? 0.4 : 1)); return m - S.pv[p].a; }
+function threatAt(fi, p) { if (cun(fi)) return threatC(fi, p); let m = 0; for (const q of enemyAdj(fi, p)) m = Math.max(m, S.pv[q].a * (relOf(fi, S.pv[q].o) ? 0.4 : 1)); return m - S.pv[p].a; }
 function lowIncome(fi) {
   const inc = { F: 0, M: 0, G: 0 };
   for (const p of ownList(fi)) inc[P[p].res] += pips(S.pv[p].num);
@@ -520,7 +628,7 @@ function botStep(fi) {
 }
 const cnt = (fi, k) => S.f[fi].bc[k] || 0, inc = (fi, k) => S.f[fi].bc[k] = cnt(fi, k) + 1;
 function botDefend(fi) {
-  if (cnt(fi, 'def') >= 3) return null;
+  if (cnt(fi, 'def') >= (cun(fi) ? 4 : 3)) return null;
   let best = -1, bt = 0;
   for (const p of ownList(fi)) { const t = threatAt(fi, p) + (isCap(p) || isKey(p) ? 1 : 0); if (t > bt) { bt = t; best = p; } }
   if (best < 0 || bt < 2) return null;
@@ -528,6 +636,7 @@ function botDefend(fi) {
   doRecruit(fi, best); inc(fi, 'def'); return best;
 }
 function botDiplo(fi) {
+  if (cun(fi)) return botDiploC(fi);
   if (!R('diplo') || cnt(fi, 'dip') >= 1 || S.round < 2) return null; inc(fi, 'dip');
   if (RNG() > 0.35) return null;
   const others = S.f.map((f, j) => j).filter(j => j !== fi && S.f[j].alive && !cooling(fi, j) && !distrusted(j));
@@ -576,10 +685,11 @@ function botRecruit(fi) {
   const neutral = ownList(fi).some(p => P[p].adj.some(q => S.pv[q].o === -1));
   if (neutral && total(fi) < 9) return null;
   let best = -1, bv = -1e9;
+  const C = cun(fi), L = C ? runaway() : -1;
   for (const p of ownList(fi)) {
     const en = hostileAdj(fi, p); if (!en.length) continue;
     let v = -1e9;
-    for (const q of en) v = Math.max(v, pips(S.pv[q].num) + (isCap(q) ? 5 : 0) + (isKey(q) ? 4 : 0) - S.pv[q].a * 1.2);
+    for (const q of en) v = Math.max(v, pips(S.pv[q].num) + (isCap(q) ? 5 : 0) + (isKey(q) ? 4 : 0) - S.pv[q].a * 1.2 + (C ? (S.pv[q].o === L ? 2 : 0) + Math.min(4, grudgeOf(fi, S.pv[q].o)) * 0.5 : 0));
     v += S.pv[p].a * 0.4;
     if (v > bv) { bv = v; best = p; }
   }
@@ -588,6 +698,7 @@ function botRecruit(fi) {
   doRecruit(fi, best); inc(fi, 'rec'); return best;
 }
 function botAttack(fi) {
+  if (cun(fi)) return botAttackC(fi);
   if (S.round < DIFF[S.diff].start || cnt(fi, 'atk') >= 6) return null;
   const f = S.f[fi], thr = DIFF[S.diff].thr - f.aggr * 0.08, lead = leader();
   let best = null, bv = -1e9;
@@ -759,7 +870,7 @@ function renderLobby() {
   const taken = {}; SEATS.forEach(s => { if (!taken[s.fid]) taken[s.fid] = s.uid; });
   const total = Math.max(SEATS.length, M.bots + 1);
   box.innerHTML = `<h2>${esc(M.name)} online game</h2>
-  <p class="mut">Hosted by ${host ? 'you' : esc(NAMES[g.host] || 'a player')} · ${g.rules && RULES.some(k => g.rules[k] === false) ? 'switched off: ' + RULES.filter(k => g.rules[k] === false).map(k => ({ unrest: 'unrest', research: 'research', diplo: 'diplomacy', events: 'events', crises: 'historical moments' }[k])).join(', ') + ' · ' : ''}${g.rounds || 20} rounds · ${esc(DIFF[g.diff] ? DIFF[g.diff].name : 'Normal')} bots · ${total} houses, ${Math.max(0, total - SEATS.length)} of them bots</p>
+  <p class="mut">Hosted by ${host ? 'you' : esc(NAMES[g.host] || 'a player')} · ${g.rules && RULES.some(k => g.rules[k] === false) ? 'switched off: ' + RULES.filter(k => g.rules[k] === false).map(k => ({ unrest: 'unrest', research: 'research', diplo: 'diplomacy', events: 'events', cunning: 'cunning rivals', crises: 'historical moments' }[k])).join(', ') + ' · ' : ''}${g.rounds || 20} rounds · ${esc(DIFF[g.diff] ? DIFF[g.diff].name : 'Normal')} bots · ${total} houses, ${Math.max(0, total - SEATS.length)} of them bots</p>
   <h3>Players</h3>${SEATS.map(s => { const h = house(s.fid); return `<div class="row"><span><span class="fn"><i style="background:${h.col}"></i>${esc(h.name)}</span> <span class="mut">${s.uid === MYID ? 'you' : esc(NAMES[s.uid] || 'a player')}${s.uid === g.host ? ' · host' : ''}</span></span><span class="mut small">${esc((findP(TR, s.treas) || TR[0]).sh)}, ${esc((gens.find(x => x.id === s.marsh) || gens[0]).name)}, ${esc((findP(CH, s.ch) || CH[0]).sh)}</span></div>`; }).join('') || '<p class="mut">Joining…</p>'}
   ${me ? `<h3>Your house</h3><div class="opts">${M.houses.map(h => `<button class="opt" data-act="lhouse" data-id="${h.id}" aria-pressed="${me.fid === h.id}" ${taken[h.id] && taken[h.id] !== MYID ? 'disabled' : ''}><b><i class="sw" style="background:${h.col}"></i>${esc(h.name)}</b><span class="mut">Capital ${esc(h.cap)}</span></button>`).join('')}</div>
   <h3>Your council</h3><div class="seg">

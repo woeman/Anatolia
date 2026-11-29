@@ -30,7 +30,7 @@ const driver = `
   return function run(map, seed, opts) {
     let s = seed >>> 0;
     RNG = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-    newGame({ map, bots: Math.min(MAPS[map].houses.length, opts.bots || MAPS[map].bots + 1), rounds: opts.rounds || 20, diff: opts.diff || 'normal', rules: opts.rules });
+    newGame({ map, bots: Math.min(MAPS[map].houses.length, opts.bots || MAPS[map].bots + 1), rounds: opts.rounds || 20, diff: opts.diff || 'normal', rules: Object.assign({ cunning: false }, opts.rules) });
     advance(true); let guard = 0;
     while (!S.over && guard++ < 5000) advance(false);
     const issues = [];

@@ -10,7 +10,7 @@ let bx, img, OTH, CO, ED, SC_;
 const SAVE = 'anatolia81.v1'; // the original save slot: saves move freely between the original and this build
 let rtab = 'pro', breakArm = -1, swapF = { to: -1, gn: 1, gr: 'F', wn: 1, wr: 'G' }, Sc = 4, zoom = 1, showNames = false, showNums = false, fast = false, busy = false, hoverP = -1, botFlash = -1, flash = null, trGive = 'F', trGet = 'M', toastT = 0;
 const ZL = [1, 1.5, 2, 3];
-const opt = { map: 'tur', fid: 'tur0', treas: 'smith', marsh: 'alex', chan: 'locke', rounds: 20, diff: 'normal', rules: { unrest: true, research: true, diplo: true, events: true, crises: true } };
+const opt = { map: 'tur', fid: 'tur0', treas: 'smith', marsh: 'alex', chan: 'locke', rounds: 20, diff: 'normal', rules: { unrest: true, research: true, diplo: true, events: true, cunning: true, crises: true } };
 try { const r = JSON.parse(localStorage.getItem('anatolia81.rules') || 'null'); if (r) for (const k of RULES) if (typeof r[k] === 'boolean') opt.rules[k] = r[k]; } catch (e) { }
 try { const m = localStorage.getItem('anatolia81.map'); if (m && MAPS[m]) { opt.map = m; opt.fid = m + '0'; } } catch (e) { }
 try { fast = localStorage.getItem('anatolia81.fast') === '1'; } catch (e) { }
@@ -56,11 +56,12 @@ function renderHelp() {
     `Conquered ${MAPD.units} are unsettled for 3 turns: they pay nothing, and if only 1 army holds one when a 7 is rolled, it may revolt and go free. ${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)} you settle peacefully are loyal from the start. Your Chancellor changes these rules.`,
     `Research: each turn you earn Innovation (from markets and key ${MAPD.units}) and Influence (from settled land and capitals). Spend them on the Progress and Ideas trees; Banking unlocks loans and Insurance protects you from disasters and raiders.`,
     `Diplomacy: offer other houses a non-aggression pact (no attacks either way) or a trade pact (also Gold each turn and the 2-for-1 bank rate). Pacts last ${PACT_LEN} rounds. Breaking one makes every house distrust you for a while and your unsettled land revolts more easily. You can also swap goods with other houses.`,
+    `Cunning rivals: computer houses remember who attacked them and trust houses that kept their pacts. If one house pulls far ahead, the others make peace with each other and turn on it. An ambitious rival may break a pact, but you will see it massing troops on your border a turn before. On Relaxed they never gang up on you or betray you.`,
     `A 7 pays nobody and brings an event: ${esc(EV.dis[0].replace(/ (in|strikes|floods|batters)$/, '')).toLowerCase()}, raiders who take half from anyone holding more than 10, a harvest, or a trade boom.`,
     `Historical moments: now and then a 7 brings a moment from the history of ${esc(MAPD.name)} instead, such as a plague, a flood or an army at the gates. The house that rolled chooses how to answer, and every answer has its price.`,
     `Score: 1 per ${MAPD.unit} and per market, +2 per capital, +3 per key ${MAPD.unit}, +3 per complete region (${Object.values(REG).join(', ')}), +1 per research step and +3 per finished tree. Highest score after the last round wins. Hold every capital, settled, to win at once.`,
     'Keys: E ends your turn, Escape clears the selection or closes a panel, 1 to 7 open the command panels, arrow keys pan, + and − zoom, P switches the political view. Your game saves itself in this browser.'
-  ].filter(t => (R('unrest') || !t.startsWith('Conquered')) && (R('research') || !t.startsWith('Research')) && (R('diplo') || !t.startsWith('Diplomacy')) && (R('events') || !t.startsWith('A 7')) && (R('events') && R('crises') || !t.startsWith('Historical'))).map(t => `<li>${t}</li>`).join('');
+  ].filter(t => (R('unrest') || !t.startsWith('Conquered')) && (R('research') || !t.startsWith('Research')) && (R('diplo') || !t.startsWith('Diplomacy')) && (R('events') || !t.startsWith('A 7')) && (R('cunning') || !t.startsWith('Cunning')) && (R('events') && R('crises') || !t.startsWith('Historical'))).map(t => `<li>${t}</li>`).join('');
 }
 const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t | 0, a[1] + (b[1] - a[1]) * t | 0, a[2] + (b[2] - a[2]) * t | 0];
@@ -479,6 +480,8 @@ function feedback() {
     else if (l.fi === me && /built a market/.test(s)) SFX.play('build');
     else if (l.fi === me && /raised an army/.test(s)) SFX.play('recruit');
     else if (l.fi === me && /broke their pact/.test(s)) SFX.play('deny');
+    else if (/massing troops on the border with/.test(s)) { if (fs[1] === me && S.f[fs[0]]) { SFX.play('deny'); herald('Troops on your border', `The ${S.f[fs[0]].name} are massing armies. Their pact may not hold`, S.f[fs[0]].col, 'war bad'); } }
+    else if (/begin to stand together/.test(s)) { if (fs[0] === me) herald('Your rivals unite', 'Your rise has the other houses making peace with each other', '#7a1f1f', 'dip bad'); }
   }
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -698,7 +701,7 @@ function renderSetup() {
   $('#oT').innerHTML = grouped(CO.treas, 'pt', opt.treas, 'treas');
   $('#oM').innerHTML = CO.marsh.map(m => `<button class="opt" data-act="pm" data-id="${m.id}" aria-pressed="${opt.marsh === m.id}">${art('marsh', m)}<b>${esc(m.name)}</b><span class="mut small">${m.ab}</span><span class="more"><b>${m.tx}</b><br>${esc(m.bio)}</span></button>`).join('');
   $('#oC').innerHTML = grouped(CO.ch, 'pc', opt.chan, 'ch');
-  $('#oR').innerHTML = `<div class="seg"><button class="chip" data-act="rscholar" aria-pressed="${scholarOn}">Scholar mode: questions as you play</button>${[['unrest', 'Unrest and revolts'], ['research', 'Research trees'], ['diplo', 'Diplomacy'], ['events', 'Events on a 7'], ['crises', 'Historical moments']].map(([k, l]) => `<button class="chip" data-act="rtog" data-k="${k}" aria-pressed="${opt.rules[k]}">${l}</button>`).join('')}</div>`;
+  $('#oR').innerHTML = `<div class="seg"><button class="chip" data-act="rscholar" aria-pressed="${scholarOn}">Scholar mode: questions as you play</button>${[['unrest', 'Unrest and revolts'], ['research', 'Research trees'], ['diplo', 'Diplomacy'], ['events', 'Events on a 7'], ['cunning', 'Cunning rivals'], ['crises', 'Historical moments']].map(([k, l]) => `<button class="chip" data-act="rtog" data-k="${k}" aria-pressed="${opt.rules[k]}">${l}</button>`).join('')}</div>`;
   $('#oG').innerHTML = `<div class="seg"><span class="lbl">Length</span>${[[12, 'Short · 12 rounds'], [20, 'Standard · 20 rounds']].map(([n, l]) => `<button class="chip" data-act="len" data-n="${n}" aria-pressed="${opt.rounds === n}">${l}</button>`).join('')}</div>
   <div class="seg"><span class="lbl">Rival bots</span>${Object.entries(DIFF).map(([k, d]) => `<button class="chip" data-act="dif" data-id="${k}" aria-pressed="${opt.diff === k}">${d.name}</button>`).join('')}</div>`;
 }
