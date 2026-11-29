@@ -4,7 +4,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path');
 const R = path.resolve(__dirname, '..');
 const ctx = { window: {}, document: { addEventListener() {}, querySelector() { return null; } }, localStorage: { getItem() { return null; }, setItem() {} }, console, setTimeout, clearTimeout, atob: s => Buffer.from(s, 'base64').toString('binary') };
 ctx.$ = () => null; ctx.esc = s => s; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(R + '/js/maps.js', 'utf8') + '\n;this.__MAPS = MAPS;', ctx);
+vm.runInContext(fs.readFileSync(R + '/js/maps.js', 'utf8') + '\n' + fs.readFileSync(R + '/js/roster.js', 'utf8') + '\n;this.__MAPS = MAPS;', ctx);
 const eng = fs.readFileSync(R + '/js/engine.js', 'utf8');
 const cut = eng.indexOf('// ---------- online'); // rules and data only; no online/DOM code needed here
 vm.runInContext((cut > 0 ? eng.slice(0, cut) : eng) + '\n;this.__E = { council, slug, TECH: typeof TECH !== "undefined" ? TECH : [], RES, RN };', ctx);

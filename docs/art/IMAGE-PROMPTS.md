@@ -867,10 +867,10 @@ Portrait: Mehmed Cavid Bey, treasurer. Ottoman finance minister of the early 190
 Portrait: Mehmed II, marshal. Ottoman sultan, conqueror of Constantinople in 1453. Hooked nose, trimmed beard, large white turban, rich brocade kaftan, smelling a rose as in his famous portrait. The great cannon and the walls of Constantinople behind.
 ```
 
-**`mustafa-kemal-ataturk.png`** · Mustafa Kemal Atatürk, Marshal.
+**`mithridates-vi.png`** · Mithridates VI, Marshal.
 
 ```text
-Portrait: Mustafa Kemal Atatürk, marshal. Founder of the Turkish Republic, early 1920s. Pale blue eyes, swept-back fair hair, clean-shaven, military greatcoat with fur kalpak hat. Anatolian hills and soldiers of the War of Independence behind.
+Portrait: Mithridates VI, marshal. King of Pontus on the Black Sea coast of Anatolia, about 88 BC, in his forties. Strong clean-shaven face, thick wavy dark hair swept back, Hellenistic bronze cuirass, purple cloak, a royal diadem ribbon in his hair. Pontic cavalry and Black Sea cliffs in haze behind.
 ```
 
 **`osman-pasha.png`** · Osman Pasha, Marshal.
@@ -953,10 +953,10 @@ Portrait: Ibn al-Haytham, chancellor. Arab scientist of the 11th century, father
 Portrait: Khalid ibn al-Walid, marshal. Arab commander of the 7th century. Shown in three-quarter view with his face partly in shadow under a mail coif and helmet with a turban wrap, dark beard, mail armour, sword. Desert dunes and cavalry behind.
 ```
 
-**`muhammad-baqir-al-sadr.png`** · Muhammad Baqir al-Sadr, Treasurer.
+**`hammurabi.png`** · Hammurabi, Treasurer.
 
 ```text
-Portrait: Muhammad Baqir al-Sadr, treasurer. Iraqi scholar and economist (1935–1980). Black turban of a sayyid, black beard, dark cloak, gentle intelligent face. Najaf's golden dome faint behind.
+Portrait: Hammurabi, treasurer. King of Babylon, about 1750 BC. Dignified older face, long square-cut dark beard in tight rows of curls, rounded brimmed royal cap, fringed wool robe over one shoulder. A blank clay tablet and a set of bronze balance weights before him; ziggurat and date palms of Babylon behind.
 ```
 
 **`nebuchadnezzar-ii.png`** · Nebuchadnezzar II, Marshal.
@@ -1501,10 +1501,10 @@ Portrait: John Toland, chancellor. Freethinker about 1700. Long wig, coat, books
 Portrait: Ludwig Wittgenstein, chancellor. Philosopher who worked in Ireland in the 1940s. Intense eyes, open-necked shirt. Connemara cottage and sea behind.
 ```
 
-**`michael-collins.png`** · Michael Collins, Marshal.
+**`fiach-mchugh-o-byrne.png`** · Fiach McHugh O’Byrne, Marshal.
 
 ```text
-Portrait: Michael Collins, marshal. Revolutionary leader in 1922. Young, dark hair, Free State army uniform. Dublin's General Post Office behind.
+Portrait: Fiach McHugh O’Byrne, marshal. Irish chieftain of the Wicklow mountains, 1580. Weathered face, long dark moustache and fringe of hair, saffron léine shirt under a heavy wool mantle with a ringed brooch, a long spear. A misty wooded glen and Gaelic kerns in the haze behind.
 ```
 
 **`owen-roe-o-neill.png`** · Owen Roe O'Neill, Marshal.

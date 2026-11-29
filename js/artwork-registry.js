@@ -625,22 +625,6 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
- "character:muhammad-baqir-al-sadr": {
-  "status": "final",
-  "alt": "Portrait of Muhammad Baqir al-Sadr",
-  "credit": "Made by Will with ChatGPT image generation, 2026",
-  "focus": "47% 37%",
-  "source": "muhammad-baqir-al-sadr.png (Iraq council batch 3)",
-  "slots": {
-   "avatar": {
-    "src": "assets/characters/muhammad-baqir-al-sadr/avatar.webp"
-   },
-   "card": {
-    "src": "assets/characters/muhammad-baqir-al-sadr/card.webp"
-   }
-  },
-  "variants": {}
- },
  "character:nebuchadnezzar-ii": {
   "status": "final",
   "alt": "Portrait of Nebuchadnezzar II",

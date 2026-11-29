@@ -7,6 +7,11 @@
 - **The Brethren of Purity**, redone by Will as a group of four scholars around a lamp and an armillary sphere, so every Iraq seat has a painting too.
 
 ### Changed
+- **Three council members swapped out**, at Will's request, so the hobby game steers clear of 20th-century political and militant figures whose memory is still contested. Each replacement keeps the same seat and ability, so the game plays exactly the same (the rules fingerprint is unchanged):
+  - Turkey marshal: Mustafa Kemal Atatürk → **Mithridates VI** of Pontus (Momentum).
+  - Iraq treasurer: Muhammad Baqir al-Sadr → **Hammurabi** of Babylon (the invisible-hand ability, renamed The law of prices).
+  - Ireland marshal: Michael Collins → **Fiach McHugh O’Byrne**, victor of Glenmalure (Momentum).
+- The swaps live in `js/roster.js`, which patches the names and bios right after `js/maps.js` loads, so the original rules data stays untouched. The census, artwork scanner, artwork test and rules harness all load it.
 - The portrait preamble in `docs/art/IMAGE-PROMPTS.md` names the game Vassalia and insists on an oil painting, never a photograph.
 
 ## Iraq council portraits (29 November 2026)

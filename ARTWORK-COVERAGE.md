@@ -6,7 +6,7 @@ The game has **184 unique historical characters** across **224 council roster en
 
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
-| character | 184 | 58 | 3 | 123 |
+| character | 184 | 57 | 3 | 124 |
 | house | 64 | 64 | 0 | 0 |
 | campaign | 8 | 8 | 0 | 0 |
 | event | 32 | 0 | 0 | 32 |
@@ -64,6 +64,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `edmund-burke` | Edmund Burke | irl | fallback | – |
 | `edward-i` | Edward I | gbr | fallback | – |
 | `epictetus` | Epictetus | tur | concept | avatar, card |
+| `fiach-mchugh-o-byrne` | Fiach McHugh O’Byrne | irl | fallback | – |
 | `francis-bacon` | Francis Bacon | gbr | fallback | – |
 | `francis-drake` | Francis Drake | gbr | fallback | – |
 | `francis-hutcheson` | Francis Hutcheson | irl | fallback | – |
@@ -81,6 +82,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `grace-o-malley` | Grace O’Malley | irl | fallback | – |
 | `guan-zhong` | Guan Zhong | chn | final | avatar, card |
 | `guru-nanak` | Guru Nanak | pak | fallback | – |
+| `hammurabi` | Hammurabi | irq | fallback | – |
 | `han-feizi` | Han Feizi | chn | final | avatar, card |
 | `han-xin` | Han Xin | chn | final | avatar, card |
 | `hannah-arendt` | Hannah Arendt | usa | fallback | – |
@@ -127,16 +129,14 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `mehmed-cavid-bey` | Mehmed Cavid Bey | tur | final | avatar, card |
 | `mehmed-ii` | Mehmed II | tur | final | avatar, card |
 | `mencius` | Mencius | chn | final | avatar, card |
-| `michael-collins` | Michael Collins | irl | fallback | – |
 | `milton-friedman` | Milton Friedman | irq, chn, usa, irl | fallback | – |
 | `minamoto-no-yoshitsune` | Minamoto no Yoshitsune | jpn | fallback | – |
+| `mithridates-vi` | Mithridates VI | tur | fallback | – |
 | `miyamoto-musashi` | Miyamoto Musashi | jpn | fallback | – |
 | `mozi` | Mozi | chn | final | avatar, card |
-| `muhammad-baqir-al-sadr` | Muhammad Baqir al-Sadr | irq | final | avatar, card |
 | `muhammad-bin-qasim` | Muhammad bin Qasim | pak | fallback | – |
 | `muhammad-iqbal` | Muhammad Iqbal | pak | fallback | – |
 | `murakami-takeyoshi` | Murakami Takeyoshi | jpn | fallback | – |
-| `mustafa-kemal-ataturk` | Mustafa Kemal Atatürk | tur | fallback | – |
 | `nebuchadnezzar-ii` | Nebuchadnezzar II | irq | final | avatar, card |
 | `niccolo-machiavelli` | Niccolò Machiavelli | irq | final | avatar, card |
 | `ninomiya-sontoku` | Ninomiya Sontoku | jpn | fallback | – |
