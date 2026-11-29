@@ -1,5 +1,10 @@
 # Changelog
 
+## Painted panel banners, ready for art (29 November 2026)
+- The Research, Diplomacy, Standings, Chronicle and How to play panels can each show a nation's own painted banner (new campaign slots `research`, `diplomacy`, `standings`, `chronicle` and `help`, 1536×512).
+- Until a banner arrives, each panel shows a strip of the campaign's title painting as before. The Chronicle and How to play panels now get that painted header too.
+- ChatGPT prompts for all 40 banners are in docs/art/UI-BANNER-PROMPTS.md.
+
 ## Richer, less bright 3D board (29 November 2026)
 
 ### Changed

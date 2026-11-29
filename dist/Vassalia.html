@@ -601,10 +601,10 @@ html[data-campaign] .drawer, html[data-campaign] .inspector { scrollbar-color: v
   <div class="page" data-page="realm" hidden><section class="panel orn-panel" id="treasury" aria-label="Your house"></section><section class="panel" id="trade"></section></div>
   <div class="page" data-page="research" hidden><section class="panel" id="research"></section></div>
   <div class="page" data-page="diplo" hidden><section class="panel" id="diplo"></section></div>
-  <div class="page" data-page="stand" hidden><section class="panel" id="rivals"></section><section class="panel"><h2>Chronicle</h2><ol id="log"></ol></section></div>
+  <div class="page" data-page="stand" hidden><section class="panel" id="rivals"></section><section class="panel"><div id="chronHero"><h2>Chronicle</h2></div><ol id="log"></ol></section></div>
   <div class="page" data-page="scholar" hidden><section class="panel" id="scholarPanel" hidden></section></div>
   <div class="page" data-page="online" hidden><section class="panel" id="onlinePanel" hidden></section></div>
-  <div class="page" data-page="help" hidden><section class="panel" id="help"><h2>How to play</h2><ul id="helpList"></ul>
+  <div class="page" data-page="help" hidden><section class="panel" id="help"><div id="helpHero"><h2>How to play</h2></div><ul id="helpList"></ul>
     <div class="legend l3"><span><i style="background:#2fe0a8"></i>Green ribbon: you can settle</span><span><i style="background:#ff3b22"></i>Red ribbon: you can attack</span><span><i style="background:#38b6ff"></i>Blue ribbon: you can march</span><span><i style="background:#ffc21a"></i>Gold ribbon: selected</span><span><i style="background:#f5e7c8;border-radius:50%"></i>Disc: dice number of an empty territory</span><span><i style="background:#c9a65b"></i>Shield: armies, in the owner's colours</span><span><i style="background:#ff7a2e;border-radius:50%"></i>Smoke and fire: unsettled, may revolt</span></div>
     <div class="legend l2"><span><i style="background:repeating-linear-gradient(45deg,#fff 0 3px,#d8c69a 3px 9px)"></i>You can settle</span><span><i style="background:repeating-linear-gradient(45deg,#d6452f 0 3px,#d8c69a 3px 9px)"></i>You can attack from the selected territory</span><span><i style="background:#f5e7c8;box-shadow:0 0 0 2px #5a4523"></i>Dice number of an empty territory</span><span><i style="background:#e9c46a"></i>Crown: capital · Stall: market</span><span><i style="background:#ff7a2e"></i>Flame: unsettled</span></div>
   </section></div>
@@ -3815,6 +3815,11 @@ const ART_SPEC = {
         title: { size: '1920×1080 (16:9), plus title-1024.webp; left third kept calm for the menu', aspect: 16 / 9 },
         victory: { size: '1920×1080 (16:9), optional', aspect: 16 / 9 },
         defeat: { size: '1920×1080 (16:9), optional', aspect: 16 / 9 },
+        research: { size: '1536×512 (3:1) banner for the Research panel, optional; subject in the middle band', aspect: 3 },
+        diplomacy: { size: '1536×512 (3:1) banner for the Diplomacy panel, optional', aspect: 3 },
+        standings: { size: '1536×512 (3:1) banner for the Standings panel, optional', aspect: 3 },
+        chronicle: { size: '1536×512 (3:1) banner for the Chronicle, optional', aspect: 3 },
+        help: { size: '1536×512 (3:1) banner for How to play, optional', aspect: 3 },
       },
       fallback: 'The original drawn campaign scene (art.js mapArt).',
     },
@@ -11802,6 +11807,7 @@ function setMap(id) {
   renderHelp(); LBL.build(); MINI.reset();
 }
 function renderHelp() {
+  $('#helpHero').innerHTML = pageHero('How to play', '40% 55%', 'help');
   const keys = KEYC.map(k => P[k].n);
   $('#helpList').innerHTML = [
     `Every turn opens with two dice. Each ${MAPD.unit} showing that number pays its owner one of its product. Key ${MAPD.units} (${keys.join(', ')}) pay two; a market adds one.`,
@@ -12125,7 +12131,7 @@ function renderDiplo() {
   const others = S.f.map((x, j) => j).filter(j => j !== me && S.f[j].alive);
   const left = j => { const k = Math.min(me, j) + '-' + Math.max(me, j); return Math.max(0, pactLen(me, j) - (S.round - ((S.since || {})[k] || 0))); };
   const scene = j => houseThumb(j);
-  el.innerHTML = `${pageHero(`Diplomacy${inc.length ? ` <span class="badge">${inc.length} offer${inc.length > 1 ? 's' : ''}</span>` : ''}`, '52% 38%')}
+  el.innerHTML = `${pageHero(`Diplomacy${inc.length ? ` <span class="badge">${inc.length} offer${inc.length > 1 ? 's' : ''}</span>` : ''}`, '52% 38%', 'diplomacy')}
   ${distrusted(me) ? `<p class="small warn">You broke a pact. Houses refuse deals until round ${f.dis + 1}, and your unsettled land revolts more easily.</p>` : ''}
   ${inc.map(o => `<div class="row offer"><span class="small">${fn(o.from)} ${o.kind === 'swap' ? `offer ${goods(o.give)} for your ${goods(o.get)}` : `offer a ${o.kind === 'trade' ? 'trade pact' : 'non-aggression pact'}`}</span><span class="btns"><button data-act="oyes" data-id="${o.id}" ${can ? '' : `disabled title="${waitWhy()}"`}>Accept</button><button class="ghost" data-act="ono" data-id="${o.id}" ${can ? '' : `disabled title="${waitWhy()}"`}>Decline</button></span></div>`).join('')}
   ${out.length ? `<p class="small mut">Waiting for answers from ${out.map(o => esc(S.f[o.to].name)).join(', ')}.</p>` : ''}
@@ -12140,11 +12146,12 @@ function renderDiplo() {
     <button data-act="pswap" ${can ? '' : `disabled title="${waitWhy()}"`}>Offer swap</button></div></details>
   <p class="small mut">Pacts stop both sides attacking and last ${PACT_LEN} rounds. Trade pacts also pay you Gold each turn and give you the 2-for-1 bank rate. Breaking one costs you trust.</p>`;
 }
-// a painted header for a drawer page: a strip of the campaign's title painting, each page showing a different part
-// of it (the focus point picks which), fading into the panel under the page title
-function pageHero(title, focus) {
-  const a = campaignArt(MAPD.id, 'title');
-  return a ? `<div class="pagehero">${artImg({ ...a, focus }, { cls: 'scene', alt: false })}<h2>${title}</h2></div>` : `<h2>${title}</h2>`;
+// a painted header for a drawer page. Each nation can have its own painting for the page (campaign slots research,
+// diplomacy, standings, chronicle, help: see docs/art/UI-BANNER-PROMPTS.md); until one exists the page shows a strip of
+// the campaign's title painting, each page a different part of it (the focus point picks which)
+function pageHero(title, focus, slot) {
+  const own = slot ? campaignArt(MAPD.id, slot) : null, a = own || campaignArt(MAPD.id, 'title');
+  return a ? `<div class="pagehero${own ? ' own' : ''}">${artImg(own ? a : { ...a, focus }, { cls: 'scene', alt: false })}<h2>${title}</h2></div>` : `<h2>${title}</h2>`;
 }
 // a small square of a house's painting, beside its name in lists
 const houseThumb = (j, sz = 30) => { const a = sceneFor(MAPD.id, S.f[j].fid); return `<span class="dthumb">${a ? artImg(a, { fallback: crest(S.f[j], sz), alt: false }) : crest(S.f[j], sz)}</span>`; };
@@ -12155,7 +12162,7 @@ function renderResearch() {
   const me = S.hi, f = S.f[me], inc = researchIncome(me), can = myTurn();
   const pool = rtab === 'pro' ? (f.pin || 0) : (f.pif || 0), pname = rtab === 'pro' ? 'Innovation' : 'Influence';
   const nodes = TECH.filter(t => t.t === rtab);
-  el.innerHTML = `${pageHero('Research', '18% 40%')}
+  el.innerHTML = `${pageHero('Research', '18% 40%', 'research')}
   <div class="pools"><div>${icon('IN', 26)}<b>${f.pin || 0}</b><span>Innovation</span><span class="mut">+${inc.IN} a turn</span></div><div>${icon('IF', 26)}<b>${f.pif || 0}</b><span>Influence</span><span class="mut">+${inc.IF} a turn</span></div></div>
   <p class="small mut">Innovation comes from markets and key ${MAPD.units}; Influence from settled land and capitals.</p>
   <div class="tabs" role="tablist"><button class="chip" role="tab" data-act="rtab" data-t="pro" aria-pressed="${rtab === 'pro'}">Progress</button><button class="chip" role="tab" data-act="rtab" data-t="ide" aria-pressed="${rtab === 'ide'}">Ideas</button></div>
@@ -12167,7 +12174,8 @@ function renderResearch() {
 }
 function renderRivals() {
   const rk = ranking();
-  $('#rivals').innerHTML = `${pageHero('Standings', '86% 40%')}<table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1, 4)}.</th><th class="n">Armies</th><th class="n">Goods</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => { const f = S.f[i]; const ar = ownList(i).reduce((a, p) => a + S.pv[p].a, 0); return `<tr class="${f.alive ? '' : 'dead'}"><td><div class="sthouse">${houseThumb(i, 24)}<div>${fn(i)}${S.hi >= 0 && i !== S.hi && relOf(S.hi, i) ? ` <span class="small pact">${relOf(S.hi, i) === 2 ? 'trade pact' : 'pact'}</span>` : ''}<br><span class="mut small">${esc(P[f.cap].n)} · ${esc(personOf(f, 'treas').sh)}, ${esc((MARSH.find(m => m.id === f.marsh) || MARSH[0]).name)}, ${esc(personOf(f, 'ch').sh)}</span></div></div></td><td class="n">${s.prov}</td><td class="n">${ar}</td><td class="n">${total(i)}</td><td class="n"><b>${s.total}</b></td></tr>`; }).join('')}</tbody></table><p class="small mut">Research steps: ${rk.map(({ i, s }) => `${esc(S.f[i].name)} ${s.tech}`).join(' · ')}</p>`;
+  $('#rivals').innerHTML = `${pageHero('Standings', '86% 40%', 'standings')}<table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1, 4)}.</th><th class="n">Armies</th><th class="n">Goods</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => { const f = S.f[i]; const ar = ownList(i).reduce((a, p) => a + S.pv[p].a, 0); return `<tr class="${f.alive ? '' : 'dead'}"><td><div class="sthouse">${houseThumb(i, 24)}<div>${fn(i)}${S.hi >= 0 && i !== S.hi && relOf(S.hi, i) ? ` <span class="small pact">${relOf(S.hi, i) === 2 ? 'trade pact' : 'pact'}</span>` : ''}<br><span class="mut small">${esc(P[f.cap].n)} · ${esc(personOf(f, 'treas').sh)}, ${esc((MARSH.find(m => m.id === f.marsh) || MARSH[0]).name)}, ${esc(personOf(f, 'ch').sh)}</span></div></div></td><td class="n">${s.prov}</td><td class="n">${ar}</td><td class="n">${total(i)}</td><td class="n"><b>${s.total}</b></td></tr>`; }).join('')}</tbody></table><p class="small mut">Research steps: ${rk.map(({ i, s }) => `${esc(S.f[i].name)} ${s.tech}`).join(' · ')}</p>`;
+  const ch = $('#chronHero'), chk = MAPD.id; if (ch.dataset.k !== chk) { ch.dataset.k = chk; ch.innerHTML = pageHero('Chronicle', '30% 62%', 'chronicle'); }
 }
 function renderLog() {
   $('#log').innerHTML = S.log.slice(0, 40).map(l => `<li class="${logKind(l.s)}"><span class="rd">R${l.r}</span><span>${md(l.s)}</span></li>`).join('');
