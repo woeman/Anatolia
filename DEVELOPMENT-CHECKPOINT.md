@@ -1,10 +1,10 @@
-# Anatolia 81: development checkpoint (Soundtrack Edition)
+# Vassalia: development checkpoint (Soundtrack Edition)
 
-> **In this repository:** the standalone file is `dist/Anatolia-81-Soundtrack-Edition.html` and the multi-file source is the repository root. The backups mentioned below stay in the project files; the Git history now serves the same purpose.
+> **In this repository:** the standalone file is `dist/Vassalia.html` and the multi-file source is the repository root. The backups mentioned below stay in the project files; the Git history now serves the same purpose.
 
 28 November 2026. This is a stable, playable release, meant to be kept and built on in a later session.
 
-**Play it:** open `Anatolia-81-Soundtrack-Edition.html`. It is one file of about 31 MB with everything inside, and it works offline. The multi-file source is in `Anatolia-81-enhanced/`; open its `index.html` directly.
+**Play it:** open `dist/Vassalia.html`. It is one file of about 31 MB with everything inside, and it works offline. The multi-file source is in `Anatolia-81-enhanced/`; open its `index.html` directly.
 
 **Backups in project files › `Anatolia-81-backups/`:**
 
@@ -41,7 +41,7 @@ The game is plain HTML, CSS and JavaScript, with no build step and no server. Th
 | --- | --- |
 | `node tools/scan-artwork.js` | Regenerates the artwork registry, manifest and coverage report |
 | `node tools/census.js` | Prints the content counts from the game data |
-| `python3 tools/build-standalone.py` | Builds `dist/Anatolia-81-Soundtrack-Edition.html` |
+| `python3 tools/build-standalone.py` | Builds `dist/Vassalia.html` |
 
 ## 2. Implemented features
 

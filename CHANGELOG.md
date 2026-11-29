@@ -1,13 +1,23 @@
 # Changelog
 
-## The first council portraits: shared advisers (29 November 2026)
+## The first council portraits (29 November 2026)
 
 ### Added
-- **11 portraits by Will**, made with ChatGPT, of the advisers who sit on more than one country's council: Amartya Sen, Aristotle, Confucius, David Ricardo, Ibn Khaldun, John Maynard Keynes, Karl Marx, Rumi, Sun Tzu, the Buddha and Thomas Malthus. Each gives a 1200×900 card and a 512×512 avatar, and appears in every campaign that person serves.
+- **25 portraits by Will**, made with ChatGPT. Batch 1 is the 11 advisers who sit on more than one country's council: Amartya Sen, Aristotle, Confucius, David Ricardo, Ibn Khaldun, John Maynard Keynes, Karl Marx, Rumi, Sun Tzu, the Buddha and Thomas Malthus. Batch 2 is 14 of Turkey's council (all but Atatürk). Each gives a 1200×900 card and a 512×512 avatar.
+- Each portrait appears in every campaign that person serves, on the choice screen, the introduction and the council.
 
 ### Changed
-- The single-file build now carries lighter copies of the paintings (wide paintings at 1440 px, portrait cards at 800×600, avatars at 256), so it stays under GitHub's 100 MB file limit when all 184 portraits are in. It drops from 82.5 MB to 57.4 MB. The multi-file build keeps the full sizes.
+- The single-file build now carries lighter copies of the paintings (wide paintings at 1440 px, portrait cards at 800×600, avatars at 256), so it stays under GitHub's 100 MB file limit when all 184 portraits are in. With 25 portraits in it is 59.3 MB, against 82.5 MB before. The multi-file build keeps the full sizes.
 - `tests/artwork-pipeline.js` no longer assumes particular people are still without art.
+
+## The game is now called Vassalia (29 November 2026)
+
+### Changed
+- **The whole game is renamed Vassalia**, after vassals fighting each other for control. The browser tab reads "Vassalia · <campaign>", and the header, the no-JavaScript notice, the README and the guides use the new name.
+- **The single-file build is now `dist/Vassalia.html`** (`python3 tools/build-standalone.py` writes it there). The old `dist/Anatolia-81-Soundtrack-Edition.html` is now a small page that points to the new file, so old links still lead somewhere.
+- The Turkey campaign keeps its title, *Anatolia 81*, because that is the campaign's name in the original rules (`js/maps.js`, never edited).
+- Saves and settings keep their `anatolia81.*` storage keys, so games saved before the rename still load.
+- History below, the development briefs and the project-file folder names keep the old name, because they record what happened at the time.
 
 ## A living harbour on the main menu, and the name Vassalia (29 November 2026)
 

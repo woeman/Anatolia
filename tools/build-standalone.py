@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bundle the enhanced build into one self-contained HTML file.
 
-Usage: python3 tools/build-standalone.py   ->  dist/Anatolia-81-Soundtrack-Edition.html
+Usage: python3 tools/build-standalone.py   ->  dist/Vassalia.html
 
 Stylesheets, fonts, scripts, the soundtrack and every image the game references are inlined (fonts and images as
 base64 data: URLs), so the single file works offline from anywhere, like the original did.
@@ -10,7 +10,7 @@ The multi-file build in the project folder remains the source of truth; this scr
 import base64, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'dist', 'Anatolia-81-Soundtrack-Edition.html')
+OUT = os.path.join(ROOT, 'dist', 'Vassalia.html')
 MIME = {'.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary'}
 
 def read(p):

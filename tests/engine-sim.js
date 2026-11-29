@@ -1,4 +1,4 @@
-// Headless rules regression harness for Anatolia 81.
+// Headless rules regression harness for Vassalia (the rules are the original Anatolia 81's).
 // Runs seeded all-bot campaigns on every map through the game's own rules code and prints a
 // fingerprint of each final state. Run it against the original HTML and the enhanced build:
 //   node tests/engine-sim.js original/Anatolia-81-original.html

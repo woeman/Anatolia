@@ -38,7 +38,7 @@ function buildStatic() {
 }
 function setMap(id) {
   loadMap(id); buildStatic();
-  $('#brand').textContent = MAPD.title;
+  $('#brand').textContent = MAPD.title; document.title = 'Vassalia · ' + MAPD.title;
   find.innerHTML = `<option value="">Find a ${MAPD.unit}…</option>` + P.map((p, i) => [p.n, i]).sort((a, b) => a[0].localeCompare(b[0])).map(([n, i]) => `<option value="${i}">${esc(n)}</option>`).join('');
   find.setAttribute('aria-label', `Find a ${MAPD.unit}`);
   cv.setAttribute('aria-label', `Flat atlas of ${MAPD.name}'s ${NP} ${MAPD.units}. Use Find to choose one.`);
