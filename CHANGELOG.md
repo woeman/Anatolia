@@ -1,5 +1,16 @@
 # Changelog
 
+## Army camps, country markets and livelier land (29 November 2026)
+
+### Added
+- **Army camps that go up as you raise armies:** one tent per army (up to six) behind the garrison, with a campfire and a spear rack. Each country has its own tents: Ottoman pavilions, Mesopotamian reed-and-cloth shelters, Mughal shamiana canopies, East Asian tents (with nobori banners in Japan), American wall tents, and British and Irish bell tents with pennants.
+- **Markets in each country's style:** a domed bazaar in Turkey and Iraq, tiled stalls with red lanterns in China and Japan, a market cross with canvas stalls in Britain and Ireland, a general store and covered wagon in America, and bright canopies in Pakistan.
+- **Livelier barren land:** low ranges in dry interiors, salt lakes in the big basins, dry riverbeds, ochre and gravel plains, boulder fields and outcrops, flocks of sheep and goats with a shepherd, and green irrigated plots round the oases.
+- **Richer colour:** golden grass and green swales across open country, wildflower speckles in the meadows, and autumn and fresh-green broadleaves among the trees.
+- **More farming and building:** rice paddies around East Asian towns, pastures in grassland, moor and plateau, up to 7 hamlets per province (was 5), and villages on hilltops.
+
+The ring round each town stays clear for its flag, garrison, camp and market. No rules changed: the engine fingerprint is still 7c47a663ab2a27939f4a0b41c844e8f39e4e9389.
+
 ## China council portraits (29 November 2026)
 
 ### Added
