@@ -46,6 +46,7 @@ function setMap(id) {
   renderHelp(); LBL.build(); MINI.reset();
 }
 function renderHelp() {
+  $('#helpHero').innerHTML = pageHero('How to play', '40% 55%', 'help');
   const keys = KEYC.map(k => P[k].n);
   $('#helpList').innerHTML = [
     `Every turn opens with two dice. Each ${MAPD.unit} showing that number pays its owner one of its product. Key ${MAPD.units} (${keys.join(', ')}) pay two; a market adds one.`,
@@ -370,7 +371,7 @@ function renderDiplo() {
   const others = S.f.map((x, j) => j).filter(j => j !== me && S.f[j].alive);
   const left = j => { const k = Math.min(me, j) + '-' + Math.max(me, j); return Math.max(0, pactLen(me, j) - (S.round - ((S.since || {})[k] || 0))); };
   const scene = j => houseThumb(j);
-  el.innerHTML = `${pageHero(`Diplomacy${inc.length ? ` <span class="badge">${inc.length} offer${inc.length > 1 ? 's' : ''}</span>` : ''}`, '52% 38%')}
+  el.innerHTML = `${pageHero(`Diplomacy${inc.length ? ` <span class="badge">${inc.length} offer${inc.length > 1 ? 's' : ''}</span>` : ''}`, '52% 38%', 'diplomacy')}
   ${distrusted(me) ? `<p class="small warn">You broke a pact. Houses refuse deals until round ${f.dis + 1}, and your unsettled land revolts more easily.</p>` : ''}
   ${inc.map(o => `<div class="row offer"><span class="small">${fn(o.from)} ${o.kind === 'swap' ? `offer ${goods(o.give)} for your ${goods(o.get)}` : `offer a ${o.kind === 'trade' ? 'trade pact' : 'non-aggression pact'}`}</span><span class="btns"><button data-act="oyes" data-id="${o.id}" ${can ? '' : `disabled title="${waitWhy()}"`}>Accept</button><button class="ghost" data-act="ono" data-id="${o.id}" ${can ? '' : `disabled title="${waitWhy()}"`}>Decline</button></span></div>`).join('')}
   ${out.length ? `<p class="small mut">Waiting for answers from ${out.map(o => esc(S.f[o.to].name)).join(', ')}.</p>` : ''}
@@ -385,11 +386,12 @@ function renderDiplo() {
     <button data-act="pswap" ${can ? '' : `disabled title="${waitWhy()}"`}>Offer swap</button></div></details>
   <p class="small mut">Pacts stop both sides attacking and last ${PACT_LEN} rounds. Trade pacts also pay you Gold each turn and give you the 2-for-1 bank rate. Breaking one costs you trust.</p>`;
 }
-// a painted header for a drawer page: a strip of the campaign's title painting, each page showing a different part
-// of it (the focus point picks which), fading into the panel under the page title
-function pageHero(title, focus) {
-  const a = campaignArt(MAPD.id, 'title');
-  return a ? `<div class="pagehero">${artImg({ ...a, focus }, { cls: 'scene', alt: false })}<h2>${title}</h2></div>` : `<h2>${title}</h2>`;
+// a painted header for a drawer page. Each nation can have its own painting for the page (campaign slots research,
+// diplomacy, standings, chronicle, help: see docs/art/UI-BANNER-PROMPTS.md); until one exists the page shows a strip of
+// the campaign's title painting, each page a different part of it (the focus point picks which)
+function pageHero(title, focus, slot) {
+  const own = slot ? campaignArt(MAPD.id, slot) : null, a = own || campaignArt(MAPD.id, 'title');
+  return a ? `<div class="pagehero${own ? ' own' : ''}">${artImg(own ? a : { ...a, focus }, { cls: 'scene', alt: false })}<h2>${title}</h2></div>` : `<h2>${title}</h2>`;
 }
 // a small square of a house's painting, beside its name in lists
 const houseThumb = (j, sz = 30) => { const a = sceneFor(MAPD.id, S.f[j].fid); return `<span class="dthumb">${a ? artImg(a, { fallback: crest(S.f[j], sz), alt: false }) : crest(S.f[j], sz)}</span>`; };
@@ -400,7 +402,7 @@ function renderResearch() {
   const me = S.hi, f = S.f[me], inc = researchIncome(me), can = myTurn();
   const pool = rtab === 'pro' ? (f.pin || 0) : (f.pif || 0), pname = rtab === 'pro' ? 'Innovation' : 'Influence';
   const nodes = TECH.filter(t => t.t === rtab);
-  el.innerHTML = `${pageHero('Research', '18% 40%')}
+  el.innerHTML = `${pageHero('Research', '18% 40%', 'research')}
   <div class="pools"><div>${icon('IN', 26)}<b>${f.pin || 0}</b><span>Innovation</span><span class="mut">+${inc.IN} a turn</span></div><div>${icon('IF', 26)}<b>${f.pif || 0}</b><span>Influence</span><span class="mut">+${inc.IF} a turn</span></div></div>
   <p class="small mut">Innovation comes from markets and key ${MAPD.units}; Influence from settled land and capitals.</p>
   <div class="tabs" role="tablist"><button class="chip" role="tab" data-act="rtab" data-t="pro" aria-pressed="${rtab === 'pro'}">Progress</button><button class="chip" role="tab" data-act="rtab" data-t="ide" aria-pressed="${rtab === 'ide'}">Ideas</button></div>
@@ -412,7 +414,8 @@ function renderResearch() {
 }
 function renderRivals() {
   const rk = ranking();
-  $('#rivals').innerHTML = `${pageHero('Standings', '86% 40%')}<table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1, 4)}.</th><th class="n">Armies</th><th class="n">Goods</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => { const f = S.f[i]; const ar = ownList(i).reduce((a, p) => a + S.pv[p].a, 0); return `<tr class="${f.alive ? '' : 'dead'}"><td><div class="sthouse">${houseThumb(i, 24)}<div>${fn(i)}${S.hi >= 0 && i !== S.hi && relOf(S.hi, i) ? ` <span class="small pact">${relOf(S.hi, i) === 2 ? 'trade pact' : 'pact'}</span>` : ''}<br><span class="mut small">${esc(P[f.cap].n)} · ${esc(personOf(f, 'treas').sh)}, ${esc((MARSH.find(m => m.id === f.marsh) || MARSH[0]).name)}, ${esc(personOf(f, 'ch').sh)}</span></div></div></td><td class="n">${s.prov}</td><td class="n">${ar}</td><td class="n">${total(i)}</td><td class="n"><b>${s.total}</b></td></tr>`; }).join('')}</tbody></table><p class="small mut">Research steps: ${rk.map(({ i, s }) => `${esc(S.f[i].name)} ${s.tech}`).join(' · ')}</p>`;
+  $('#rivals').innerHTML = `${pageHero('Standings', '86% 40%', 'standings')}<table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1, 4)}.</th><th class="n">Armies</th><th class="n">Goods</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => { const f = S.f[i]; const ar = ownList(i).reduce((a, p) => a + S.pv[p].a, 0); return `<tr class="${f.alive ? '' : 'dead'}"><td><div class="sthouse">${houseThumb(i, 24)}<div>${fn(i)}${S.hi >= 0 && i !== S.hi && relOf(S.hi, i) ? ` <span class="small pact">${relOf(S.hi, i) === 2 ? 'trade pact' : 'pact'}</span>` : ''}<br><span class="mut small">${esc(P[f.cap].n)} · ${esc(personOf(f, 'treas').sh)}, ${esc((MARSH.find(m => m.id === f.marsh) || MARSH[0]).name)}, ${esc(personOf(f, 'ch').sh)}</span></div></div></td><td class="n">${s.prov}</td><td class="n">${ar}</td><td class="n">${total(i)}</td><td class="n"><b>${s.total}</b></td></tr>`; }).join('')}</tbody></table><p class="small mut">Research steps: ${rk.map(({ i, s }) => `${esc(S.f[i].name)} ${s.tech}`).join(' · ')}</p>`;
+  const ch = $('#chronHero'), chk = MAPD.id; if (ch.dataset.k !== chk) { ch.dataset.k = chk; ch.innerHTML = pageHero('Chronicle', '30% 62%', 'chronicle'); }
 }
 function renderLog() {
   $('#log').innerHTML = S.log.slice(0, 40).map(l => `<li class="${logKind(l.s)}"><span class="rd">R${l.r}</span><span>${md(l.s)}</span></li>`).join('');

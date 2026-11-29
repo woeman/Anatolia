@@ -277,7 +277,7 @@ Folder: `assets/houses/<id>/`. Images: `scene` (1920×1080 (16:9), plus scene-10
 
 ## Campaigns
 
-Folder: `assets/campaigns/<id>/`. Images: `title` (1920×1080 (16:9), plus title-1024.webp; left third kept calm for the menu), `victory` (1920×1080 (16:9), optional), `defeat` (1920×1080 (16:9), optional).
+Folder: `assets/campaigns/<id>/`. Images: `title` (1920×1080 (16:9), plus title-1024.webp; left third kept calm for the menu), `victory` (1920×1080 (16:9), optional), `defeat` (1920×1080 (16:9), optional), `research` (1536×512 (3:1) banner for the Research panel, optional; subject in the middle band), `diplomacy` (1536×512 (3:1) banner for the Diplomacy panel, optional), `standings` (1536×512 (3:1) banner for the Standings panel, optional), `chronicle` (1536×512 (3:1) banner for the Chronicle, optional), `help` (1536×512 (3:1) banner for How to play, optional).
 
 | id | Name | Campaigns | Status | Images |
 | --- | --- | --- | --- | --- |

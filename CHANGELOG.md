@@ -13,6 +13,15 @@
 ### How it is built
 - The moments and their rules are in `js/chronicle.js`. `js/engine.js` gets five small hooks: the new `crises` rule key, the call on a 7, a sweep at the start of each turn, a bot answer when a player is replaced by a bot, and a check on online states.
 - `tests/engine-sim.js` runs the classic rule sets with the moments off, and still prints the original fingerprint `7c47a663ab2a27939f4a0b41c844e8f39e4e9389`. It now also plays 32 campaigns with the moments on to check invariants.
+## Painted panel banners, ready for art (29 November 2026)
+- The Research, Diplomacy, Standings, Chronicle and How to play panels can each show a nation's own painted banner (new campaign slots `research`, `diplomacy`, `standings`, `chronicle` and `help`, 1536×512).
+- Until a banner arrives, each panel shows a strip of the campaign's title painting as before. The Chronicle and How to play panels now get that painted header too.
+- ChatGPT prompts for all 40 banners are in docs/art/UI-BANNER-PROMPTS.md.
+
+## Richer, less bright 3D board (29 November 2026)
+
+### Changed
+- The 3D board's lighting is turned down a little (exposure 1.05 to 0.9, softer sky light), so fields, roofs and seas read deeper and richer instead of washed out.
 
 ## Painted coats of arms (29 November 2026)
 
