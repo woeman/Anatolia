@@ -13,5 +13,215 @@
   "name": "3D board is on by default where WebGL exists",
   "status": "PASS",
   "note": ""
+ },
+ {
+  "name": "Setup screen: portraits on matching council cards, Ottoman art for the Ottomans",
+  "status": "PASS",
+  "note": "Adam Smith=card.webp, Alexander the Great=card.webp, Epictetus=card.webp"
+ },
+ {
+  "name": "Each campaign shows only its own scenes, and every portrait shown is that person's own",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Begin campaign, introduction, take command",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Top bar shows stores, next-turn tribute and score",
+  "status": "PASS",
+  "note": "tribute preview F +1"
+ },
+ {
+  "name": "Settle an empty neighbouring territory from the inspector",
+  "status": "PASS",
+  "note": "resources topped up for the test"
+ },
+ {
+  "name": "Raise an army and build a market",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Disabled actions say why",
+  "status": "PASS",
+  "note": "Army: Need 1 Food, 1 Materials, 1 Gold"
+ },
+ {
+  "name": "Move armies between your territories",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Attack a rival (dice battle) from the inspector",
+  "status": "PASS",
+  "note": "rival army placed next to the capital for the test"
+ },
+ {
+  "name": "Bank trade",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Research a technology",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Diplomacy: propose a pact",
+  "status": "PASS",
+  "note": "Seljuks of Rûm refused: you are too far ahead."
+ },
+ {
+  "name": "Standings and chronicle panel",
+  "status": "PASS",
+  "note": "4:7"
+ },
+ {
+  "name": "End turn: bots play and the turn comes back",
+  "status": "PASS",
+  "note": "round 2"
+ },
+ {
+  "name": "Keyboard: E ends the turn, Escape clears selection",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Save, reload and continue",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Erase saved progress asks first, then starts fresh",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Original save format is read unchanged (same storage key)",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Political view and back",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Zoom extremes keep labels and picking working",
+  "status": "PASS",
+  "note": "labels shown: zoomed in 2, zoomed out 7"
+ },
+ {
+  "name": "Labels never overlap",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Minimap click moves the view",
+  "status": "FAIL",
+  "note": "no move"
+ },
+ {
+  "name": "Mouse click on the 3D board selects the territory under the cursor",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Settings: quality presets rebuild the board",
+  "status": "PASS",
+  "note": "low 846 calls/263k tris, medium 852 calls/315k tris, high 857 calls/420k tris"
+ },
+ {
+  "name": "Settings: reduced motion",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Settings: sound mute and volume",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Flat atlas (2D) and back, same selection",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Scholar mode: question appears and can be answered",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Image fallback: a missing painting is replaced by drawn art",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "New game asks before abandoning, then shows setup",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Campaign tur: board builds, every visible territory picks correctly in 3D and 2D",
+  "status": "PASS",
+  "note": "81 territories; 3D 57/57 picked (others under panels), 2D 58/58; 854 draw calls, 420k triangles in SwiftShader"
+ },
+ {
+  "name": "Campaign irq: board builds, every visible territory picks correctly in 3D and 2D",
+  "status": "PASS",
+  "note": "19 territories; 3D 19/19 picked (others under panels), 2D 19/19; 195 draw calls, 141k triangles in SwiftShader"
+ },
+ {
+  "name": "Campaign chn: board builds, every visible territory picks correctly in 3D and 2D",
+  "status": "PASS",
+  "note": "34 territories; 3D 33/33 picked (others under panels), 2D 32/32; 399 draw calls, 296k triangles in SwiftShader"
+ },
+ {
+  "name": "Campaign usa: board builds, every visible territory picks correctly in 3D and 2D",
+  "status": "PASS",
+  "note": "50 territories; 3D 33/33 picked (others under panels), 2D 41/41; 650 draw calls, 334k triangles in SwiftShader"
+ },
+ {
+  "name": "Campaign jpn: board builds, every visible territory picks correctly in 3D and 2D",
+  "status": "PASS",
+  "note": "47 territories; 3D 39/39 picked (others under panels), 2D 41/41; 615 draw calls, 203k triangles in SwiftShader"
+ },
+ {
+  "name": "Campaign irl: board builds, every visible territory picks correctly in 3D and 2D",
+  "status": "PASS",
+  "note": "32 territories; 3D 31/31 picked (others under panels), 2D 32/32; 403 draw calls, 274k triangles in SwiftShader"
+ },
+ {
+  "name": "Campaign gbr: board builds, every visible territory picks correctly in 3D and 2D",
+  "status": "PASS",
+  "note": "93 territories; 3D 89/89 picked (others under panels), 2D 93/93; 1126 draw calls, 325k triangles in SwiftShader"
+ },
+ {
+  "name": "Campaign pak: board builds, every visible territory picks correctly in 3D and 2D",
+  "status": "PASS",
+  "note": "35 territories; 3D 31/31 picked (others under panels), 2D 34/34; 353 draw calls, 219k triangles in SwiftShader"
+ },
+ {
+  "name": "A 12-round campaign plays through to the result screen",
+  "status": "PASS",
+  "note": "Your house has fallen"
+ },
+ {
+  "name": "Layout at laptop 1366×768",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Layout at desktop 1920×1080",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "name": "Layout at phone 390×844",
+  "status": "PASS",
+  "note": ""
  }
 ]
