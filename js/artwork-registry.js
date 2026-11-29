@@ -177,6 +177,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:bai-qi": {
+  "status": "final",
+  "alt": "Portrait of Bai Qi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "bai-qi.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/bai-qi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/bai-qi/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:belisarius": {
   "status": "final",
   "alt": "Portrait of Belisarius",
@@ -189,6 +205,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/belisarius/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:ching-shih": {
+  "status": "final",
+  "alt": "Portrait of Ching Shih",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "ching-shih.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ching-shih/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ching-shih/card.webp"
    }
   },
   "variants": {}
@@ -273,6 +305,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:genghis-khan": {
+  "status": "final",
+  "alt": "Portrait of Genghis Khan",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "genghis-khan.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/genghis-khan/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/genghis-khan/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:gilgamesh": {
   "status": "final",
   "alt": "Portrait of Gilgamesh",
@@ -285,6 +333,54 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/gilgamesh/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:guan-zhong": {
+  "status": "final",
+  "alt": "Portrait of Guan Zhong",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "55% 25%",
+  "source": "guan-zhong.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/guan-zhong/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/guan-zhong/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:han-feizi": {
+  "status": "final",
+  "alt": "Portrait of Han Feizi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 43%",
+  "source": "han-feizi.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/han-feizi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/han-feizi/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:han-xin": {
+  "status": "final",
+  "alt": "Portrait of Han Xin",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 40%",
+  "source": "han-xin.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/han-xin/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/han-xin/card.webp"
    }
   },
   "variants": {}
@@ -433,6 +529,38 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:laozi": {
+  "status": "final",
+  "alt": "Portrait of Laozi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "laozi.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/laozi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/laozi/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:ma-yinchu": {
+  "status": "final",
+  "alt": "Portrait of Ma Yinchu",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "55% 28%",
+  "source": "ma-yinchu.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ma-yinchu/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ma-yinchu/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:mehmed-cavid-bey": {
   "status": "final",
   "alt": "Portrait of Mehmed Cavid Bey",
@@ -461,6 +589,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/mehmed-ii/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:mencius": {
+  "status": "final",
+  "alt": "Portrait of Mencius",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 38%",
+  "source": "mencius.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/mencius/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/mencius/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:mozi": {
+  "status": "final",
+  "alt": "Portrait of Mozi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 38%",
+  "source": "mozi.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/mozi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/mozi/card.webp"
    }
   },
   "variants": {}
@@ -545,6 +705,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:qi-jiguang": {
+  "status": "final",
+  "alt": "Portrait of Qi Jiguang",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 40%",
+  "source": "qi-jiguang.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/qi-jiguang/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/qi-jiguang/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:rumi": {
   "status": "final",
   "alt": "Portrait of Rumi",
@@ -577,6 +753,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:sang-hongyang": {
+  "status": "final",
+  "alt": "Portrait of Sang Hongyang",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "55% 32%",
+  "source": "sang-hongyang.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/sang-hongyang/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/sang-hongyang/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:sargon-of-akkad": {
   "status": "final",
   "alt": "Portrait of Sargon of Akkad",
@@ -589,6 +781,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/sargon-of-akkad/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:shang-yang": {
+  "status": "final",
+  "alt": "Portrait of Shang Yang",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 42%",
+  "source": "shang-yang.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/shang-yang/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/shang-yang/card.webp"
    }
   },
   "variants": {}
@@ -673,6 +881,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:wang-anshi": {
+  "status": "final",
+  "alt": "Portrait of Wang Anshi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 42%",
+  "source": "wang-anshi.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/wang-anshi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/wang-anshi/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:xenophon": {
   "status": "final",
   "alt": "Portrait of Xenophon",
@@ -685,6 +909,54 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/xenophon/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:xiang-yu": {
+  "status": "final",
+  "alt": "Portrait of Xiang Yu",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 35%",
+  "source": "xiang-yu.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/xiang-yu/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/xiang-yu/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:xunzi": {
+  "status": "final",
+  "alt": "Portrait of Xunzi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "xunzi.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/xunzi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/xunzi/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:zhuge-liang": {
+  "status": "final",
+  "alt": "Portrait of Zhuge Liang",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "45% 33%",
+  "source": "zhuge-liang.png (China council batch 4)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/zhuge-liang/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/zhuge-liang/card.webp"
    }
   },
   "variants": {}

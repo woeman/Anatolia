@@ -6,7 +6,7 @@ The game has **184 unique historical characters** across **224 council roster en
 
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
-| character | 184 | 40 | 3 | 141 |
+| character | 184 | 57 | 3 | 124 |
 | house | 64 | 64 | 0 | 0 |
 | campaign | 8 | 8 | 0 | 0 |
 | event | 32 | 0 | 0 | 32 |
@@ -40,7 +40,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `arthur-cecil-pigou` | Arthur Cecil Pigou | gbr | fallback | – |
 | `atif-mian` | Atif Mian | pak | fallback | – |
 | `babur` | Babur | pak | fallback | – |
-| `bai-qi` | Bai Qi | chn | fallback | – |
+| `bai-qi` | Bai Qi | chn | final | avatar, card |
 | `belisarius` | Belisarius | tur | final | avatar, card |
 | `ben-bernanke` | Ben Bernanke | usa | fallback | – |
 | `benjamin-franklin` | Benjamin Franklin | usa | fallback | – |
@@ -49,7 +49,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `brian-boru` | Brian Boru | irl | fallback | – |
 | `bulleh-shah` | Bulleh Shah | pak | fallback | – |
 | `c-s-lewis` | C. S. Lewis | irl | fallback | – |
-| `ching-shih` | Ching Shih | chn | fallback | – |
+| `ching-shih` | Ching Shih | chn | final | avatar, card |
 | `confucius` | Confucius | chn, jpn | final | avatar, card |
 | `d-t-suzuki` | D. T. Suzuki | jpn | fallback | – |
 | `dani-rodrik` | Dani Rodrik | tur | fallback | – |
@@ -72,17 +72,17 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `friedrich-hayek` | Friedrich Hayek | irq, irl, gbr, pak | fallback | – |
 | `fukuzawa-yukichi` | Fukuzawa Yukichi | jpn | fallback | – |
 | `galen` | Galen | tur | final | avatar, card |
-| `genghis-khan` | Genghis Khan | chn | fallback | – |
+| `genghis-khan` | Genghis Khan | chn | final | avatar, card |
 | `george-berkeley` | George Berkeley | irl | fallback | – |
 | `george-boole` | George Boole | irl | fallback | – |
 | `george-s-patton` | George S. Patton | usa | fallback | – |
 | `george-washington` | George Washington | usa | fallback | – |
 | `gilgamesh` | Gilgamesh | irq | final | avatar, card |
 | `grace-o-malley` | Grace O’Malley | irl | fallback | – |
-| `guan-zhong` | Guan Zhong | chn | fallback | – |
+| `guan-zhong` | Guan Zhong | chn | final | avatar, card |
 | `guru-nanak` | Guru Nanak | pak | fallback | – |
-| `han-feizi` | Han Feizi | chn | fallback | – |
-| `han-xin` | Han Xin | chn | fallback | – |
+| `han-feizi` | Han Feizi | chn | final | avatar, card |
+| `han-xin` | Han Xin | chn | final | avatar, card |
 | `hannah-arendt` | Hannah Arendt | usa | fallback | – |
 | `hannibal` | Hannibal | tur | final | avatar, card |
 | `hayreddin-barbarossa` | Hayreddin Barbarossa | tur | final | avatar, card |
@@ -116,9 +116,9 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `khushal-khan-khattak` | Khushal Khan Khattak | pak | fallback | – |
 | `kukai` | Kūkai | jpn | fallback | – |
 | `kusunoki-masashige` | Kusunoki Masashige | jpn | fallback | – |
-| `laozi` | Laozi | chn | fallback | – |
+| `laozi` | Laozi | chn | final | avatar, card |
 | `ludwig-wittgenstein` | Ludwig Wittgenstein | irl | fallback | – |
-| `ma-yinchu` | Ma Yinchu | chn | fallback | – |
+| `ma-yinchu` | Ma Yinchu | chn | final | avatar, card |
 | `mahbub-ul-haq` | Mahbub ul Haq | pak | fallback | – |
 | `mahmud-of-ghazni` | Mahmud of Ghazni | pak | fallback | – |
 | `martin-luther-king-jr` | Martin Luther King Jr. | usa | fallback | – |
@@ -126,12 +126,12 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `matsukata-masayoshi` | Matsukata Masayoshi | jpn | fallback | – |
 | `mehmed-cavid-bey` | Mehmed Cavid Bey | tur | final | avatar, card |
 | `mehmed-ii` | Mehmed II | tur | final | avatar, card |
-| `mencius` | Mencius | chn | fallback | – |
+| `mencius` | Mencius | chn | final | avatar, card |
 | `michael-collins` | Michael Collins | irl | fallback | – |
 | `milton-friedman` | Milton Friedman | irq, chn, usa, irl | fallback | – |
 | `minamoto-no-yoshitsune` | Minamoto no Yoshitsune | jpn | fallback | – |
 | `miyamoto-musashi` | Miyamoto Musashi | jpn | fallback | – |
-| `mozi` | Mozi | chn | fallback | – |
+| `mozi` | Mozi | chn | final | avatar, card |
 | `muhammad-baqir-al-sadr` | Muhammad Baqir al-Sadr | irq | final | avatar, card |
 | `muhammad-bin-qasim` | Muhammad bin Qasim | pak | fallback | – |
 | `muhammad-iqbal` | Muhammad Iqbal | pak | fallback | – |
@@ -152,7 +152,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `plato` | Plato | irq | final | avatar, card |
 | `porus` | Porus | pak | fallback | – |
 | `prince-shotoku` | Prince Shōtoku | jpn | fallback | – |
-| `qi-jiguang` | Qi Jiguang | chn | fallback | – |
+| `qi-jiguang` | Qi Jiguang | chn | final | avatar, card |
 | `ralph-waldo-emerson` | Ralph Waldo Emerson | usa | fallback | – |
 | `ranjit-singh` | Ranjit Singh | pak | fallback | – |
 | `red-hugh-o-donnell` | Red Hugh O’Donnell | irl | fallback | – |
@@ -162,9 +162,9 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `ronald-coase` | Ronald Coase | chn | fallback | – |
 | `rumi` | Rumi | tur, pak | final | avatar, card |
 | `saladin` | Saladin | irq | final | avatar, card |
-| `sang-hongyang` | Sang Hongyang | chn | fallback | – |
+| `sang-hongyang` | Sang Hongyang | chn | final | avatar, card |
 | `sargon-of-akkad` | Sargon of Akkad | irq | final | avatar, card |
-| `shang-yang` | Shang Yang | chn | fallback | – |
+| `shang-yang` | Shang Yang | chn | final | avatar, card |
 | `sher-shah-suri` | Sher Shah Suri | pak | fallback | – |
 | `shibusawa-eiichi` | Shibusawa Eiichi | jpn | fallback | – |
 | `simon-kuznets` | Simon Kuznets | usa | fallback | – |
@@ -191,18 +191,18 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `vasubandhu` | Vasubandhu | pak | fallback | – |
 | `w-e-b-du-bois` | W. E. B. Du Bois | usa | fallback | – |
 | `walter-bagehot` | Walter Bagehot | gbr | fallback | – |
-| `wang-anshi` | Wang Anshi | chn | fallback | – |
+| `wang-anshi` | Wang Anshi | chn | final | avatar, card |
 | `william-beveridge` | William Beveridge | gbr | fallback | – |
 | `william-james` | William James | usa | fallback | – |
 | `william-of-ockham` | William of Ockham | gbr | fallback | – |
 | `william-petty` | William Petty | irl | fallback | – |
 | `william-t-sherman` | William T. Sherman | usa | fallback | – |
 | `xenophon` | Xenophon | tur | final | avatar, card |
-| `xiang-yu` | Xiang Yu | chn | fallback | – |
-| `xunzi` | Xunzi | chn | fallback | – |
+| `xiang-yu` | Xiang Yu | chn | final | avatar, card |
+| `xunzi` | Xunzi | chn | final | avatar, card |
 | `yunus-emre` | Yunus Emre | tur | fallback | – |
 | `zhuangzi` | Zhuangzi | chn | fallback | – |
-| `zhuge-liang` | Zhuge Liang | chn | fallback | – |
+| `zhuge-liang` | Zhuge Liang | chn | final | avatar, card |
 
 ## Houses (factions)
 
