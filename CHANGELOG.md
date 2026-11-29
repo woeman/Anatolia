@@ -1,5 +1,19 @@
 # Changelog
 
+## Overnight playtest polish (29 November 2026)
+
+16 full games (2 per campaign, 20 rounds) through the real interface at 1366 × 768 ran clean. An eyes-on pass of every intro, tour step, drawer and all 48 historical moments found these, now fixed:
+
+### Fixed
+- **Guided tour:** the highlight ring is a bright dashed line with a wider glow, so it shows on gold-edged panels; settle and army prices come from the rules (Marshal discounts show); the council step says to click a portrait; the Chronicle hides while the tour runs; the tour waits for your turn and for an opening historical moment to be answered, instead of opening under its card.
+- **Map toolbar:** the hidden Fast bots button no longer shows as an empty square.
+- **Diplomacy:** house names no longer run under the pact buttons. **Standings:** the Score column fits.
+- **Wording:** "every capital on the map once each one has settled"; "The Ottomans of Bursa" but plain "Wessex" or "Oda" (intro and battle banners); a tie on points says how it was broken.
+- **Historical moments:** "The choice is yours"; US and Frost Fair texts read right for any state or county; a wrecked market you don't have says why an army is lost instead.
+
+### Added
+- `tests/review-shots.js`: captures every screen above per campaign and flags covered tour targets, clipped cards and odd text. `tests/campaign-playtest.js` takes `BOARD=2d` (about 10× faster on a software renderer) and `URL`.
+
 ## Soldiers and market folk in each country's dress (29 November 2026)
 
 ### Added

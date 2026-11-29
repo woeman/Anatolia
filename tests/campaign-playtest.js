@@ -3,11 +3,12 @@
 // begins, and on each of your turns clicks random enabled buttons in the province card and the drawers,
 // lets the bot logic make the rest of your moves, then presses End turn. It reports page errors,
 // console errors, turns that never come back, layout problems (tests/lib/layout-audit.js) and 3D frame rate.
+// BOARD=2d plays on the flat atlas (much faster on a software renderer).
 // Usage: node tests/campaign-playtest.js [maps=tur,irq,...] [games=1] [rounds=10]
 'use strict';
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const URL = 'file://' + ROOT + '/' + (process.env.PAGE || 'index.html');
+const URL = process.env.URL || ('file://' + ROOT + '/' + (process.env.PAGE || 'index.html'));
 const OUT = path.resolve(process.env.OUT || path.join(__dirname, 'out')); fs.mkdirSync(OUT, { recursive: true });
 const AUD = fs.readFileSync(path.join(__dirname, 'lib/layout-audit.js'), 'utf8');
 const MAPS = (process.argv[2] || 'tur,irq,chn,usa,jpn,irl,gbr,pak').split(',');
@@ -26,7 +27,7 @@ const SKIP = new Set(['newgame', 'again', 'erase', 'eraseno', 'resume', 'setting
     page.on('pageerror', e => r.pageErrors.push(e.message.slice(0, 300)));
     page.on('console', m => { if (m.type() === 'error') r.consoleErrors.push(m.text().slice(0, 300)); });
     await page.addInitScript(AUD);
-    await page.addInitScript(() => { try { localStorage.clear(); } catch (e) { } });
+    await page.addInitScript(flat => { try { localStorage.clear(); if (flat) localStorage.setItem('anatolia81.view', 'flat'); } catch (e) { } }, process.env.BOARD === '2d');
     const t0 = Date.now();
     await page.goto(URL); await page.waitForTimeout(2000);
     const ev = (f, a) => page.evaluate(f, a);
