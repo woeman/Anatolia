@@ -1030,11 +1030,11 @@ const ART_REGISTRY = {
   "variants": {}
  },
  "campaign:tur": {
-  "status": "concept",
-  "source": "concepts/01-title-splash.png",
-  "alt": "A painted Anatolian panorama: an Ottoman court before a walled harbour city, fields and snowy mountains.",
-  "credit": "Concept art from the Anatolia 81 art-direction pack",
-  "focus": "32% 14%",
+  "status": "final",
+  "alt": "A painted Anatolian harbour at sunset: galleys on the sea, a walled city of domes and minarets, olive groves and a snowy mountain behind.",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "source": "tur-title.png",
+  "focus": "60% 45%",
   "slots": {
    "title": {
     "src": "assets/campaigns/tur/title-1920.webp",
