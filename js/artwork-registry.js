@@ -113,6 +113,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:alfred-marshall": {
+  "status": "final",
+  "alt": "Portrait of Alfred Marshall",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "alfred-marshall.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/alfred-marshall/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/alfred-marshall/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:alp-arslan": {
   "status": "final",
   "alt": "Portrait of Alp Arslan",
@@ -193,6 +209,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:arthur-cecil-pigou": {
+  "status": "final",
+  "alt": "Portrait of Arthur Cecil Pigou",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 22%",
+  "source": "arthur-cecil-pigou.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/arthur-cecil-pigou/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/arthur-cecil-pigou/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:bai-qi": {
   "status": "final",
   "alt": "Portrait of Bai Qi",
@@ -253,6 +285,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/benjamin-franklin/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:bertrand-russell": {
+  "status": "final",
+  "alt": "Portrait of Bertrand Russell",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 25%",
+  "source": "bertrand-russell.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/bertrand-russell/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/bertrand-russell/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:boudica": {
+  "status": "final",
+  "alt": "Portrait of Boudica",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 22%",
+  "source": "boudica.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/boudica/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/boudica/card.webp"
    }
   },
   "variants": {}
@@ -321,6 +385,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:david-hume": {
+  "status": "final",
+  "alt": "Portrait of David Hume",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "55% 22%",
+  "source": "david-hume.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/david-hume/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/david-hume/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:david-ricardo": {
   "status": "final",
   "alt": "Portrait of David Ricardo",
@@ -369,6 +449,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:duke-of-wellington": {
+  "status": "final",
+  "alt": "Portrait of Duke of Wellington",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 25%",
+  "source": "duke-of-wellington.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/duke-of-wellington/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/duke-of-wellington/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:dwight-d-eisenhower": {
   "status": "final",
   "alt": "Portrait of Dwight D. Eisenhower",
@@ -401,6 +497,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:edward-i": {
+  "status": "final",
+  "alt": "Portrait of Edward I",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 30%",
+  "source": "edward-i.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/edward-i/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/edward-i/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:epictetus": {
   "status": "concept",
   "source": "concepts/05-council-characters.png (right panel; painted title and caption cropped out)",
@@ -413,6 +525,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/epictetus/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:francis-bacon": {
+  "status": "final",
+  "alt": "Portrait of Francis Bacon",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "francis-bacon.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/francis-bacon/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/francis-bacon/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:francis-drake": {
+  "status": "final",
+  "alt": "Portrait of Francis Drake",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 27%",
+  "source": "francis-drake.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/francis-drake/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/francis-drake/card.webp"
    }
   },
   "variants": {}
@@ -737,6 +881,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:horatio-nelson": {
+  "status": "final",
+  "alt": "Portrait of Horatio Nelson",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "53% 25%",
+  "source": "horatio-nelson.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/horatio-nelson/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/horatio-nelson/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:hugh-o-neill": {
   "status": "final",
   "alt": "Portrait of Hugh O’Neill",
@@ -801,6 +961,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:jeremy-bentham": {
+  "status": "final",
+  "alt": "Portrait of Jeremy Bentham",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 33%",
+  "source": "jeremy-bentham.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/jeremy-bentham/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/jeremy-bentham/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:john-kenneth-galbraith": {
   "status": "final",
   "alt": "Portrait of John Kenneth Galbraith",
@@ -813,6 +989,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/john-kenneth-galbraith/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:john-locke": {
+  "status": "final",
+  "alt": "Portrait of John Locke",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "john-locke.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/john-locke/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/john-locke/card.webp"
    }
   },
   "variants": {}
@@ -1281,6 +1473,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:oliver-cromwell": {
+  "status": "final",
+  "alt": "Portrait of Oliver Cromwell",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "oliver-cromwell.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/oliver-cromwell/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/oliver-cromwell/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:osman-pasha": {
   "status": "final",
   "alt": "Portrait of Osman Pasha",
@@ -1293,6 +1501,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/osman-pasha/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:owain-glyndwr": {
+  "status": "final",
+  "alt": "Portrait of Owain Glyndŵr",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "owain-glyndwr.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/owain-glyndwr/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/owain-glyndwr/card.webp"
    }
   },
   "variants": {}
@@ -1453,6 +1677,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/richard-cantillon/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:robert-the-bruce": {
+  "status": "final",
+  "alt": "Portrait of Robert the Bruce",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 33%",
+  "source": "robert-the-bruce.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/robert-the-bruce/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/robert-the-bruce/card.webp"
    }
   },
   "variants": {}
@@ -1713,6 +1953,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:thomas-hobbes": {
+  "status": "final",
+  "alt": "Portrait of Thomas Hobbes",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "thomas-hobbes.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/thomas-hobbes/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/thomas-hobbes/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:thomas-jefferson": {
   "status": "final",
   "alt": "Portrait of Thomas Jefferson",
@@ -1741,6 +1997,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/thomas-malthus/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:thomas-more": {
+  "status": "final",
+  "alt": "Portrait of Thomas More",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "thomas-more.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/thomas-more/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/thomas-more/card.webp"
    }
   },
   "variants": {}
@@ -1825,6 +2097,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:walter-bagehot": {
+  "status": "final",
+  "alt": "Portrait of Walter Bagehot",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "walter-bagehot.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/walter-bagehot/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/walter-bagehot/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:wang-anshi": {
   "status": "final",
   "alt": "Portrait of Wang Anshi",
@@ -1841,6 +2129,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:william-beveridge": {
+  "status": "final",
+  "alt": "Portrait of William Beveridge",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "william-beveridge.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/william-beveridge/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/william-beveridge/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:william-james": {
   "status": "final",
   "alt": "Portrait of William James",
@@ -1853,6 +2157,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/william-james/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:william-of-ockham": {
+  "status": "final",
+  "alt": "Portrait of William of Ockham",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 28%",
+  "source": "william-of-ockham.png (United Kingdom council batch 8)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/william-of-ockham/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/william-of-ockham/card.webp"
    }
   },
   "variants": {}
