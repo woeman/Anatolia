@@ -616,8 +616,9 @@ const V3 = (() => {
     }
     return null;
   }
-  function hamlet(gb, B, x, y, z, s, R, seed, n) {
+  function hamlet(gb, B, x, y, z, s, R, seed, n, carved) {
     const a0 = R() * 6.28;
+    if (carved && sculpt('village', x, y, z, s * 0.95, a0)) return;
     for (let k = 0; k < n; k++) { const a = a0 + k / n * 6.28 + (R() - 0.5) * 0.5, rr = (0.2 + R() * 0.16) * s; house(gb, B, x + Math.cos(a) * rr, y, z + Math.sin(a) * rr, s * (0.68 + R() * 0.16), a + Math.PI / 2, seed + k, false); }
     if (R() < 0.6) { gb.add(geo.cone8, x + (R() - 0.5) * 0.2 * s, y, z + (R() - 0.5) * 0.2 * s, 0.07 * s, 0.13 * s, 0.07 * s, HAY); }
     if (R() < 0.5) addTree(gb, 'broad', x + 0.55 * s * (R() < 0.5 ? -1 : 1), y, z + (R() - 0.5) * 0.5 * s, s * 0.55, seed);
@@ -628,8 +629,9 @@ const V3 = (() => {
     gb.add(geo.wedge, x, y + h, z, w * 1.08, d * 1.1, d * 1.12, B.flat ? B.roof : B.roof2, ry + Math.PI / 2, 0, 0, 0, 0.06, seed);
     gb.add(geo.box, x + Math.cos(ry) * w * 0.02, y, z - Math.sin(ry) * w * 0.02, w * 0.3, h * 0.7, d * 1.02, DARK, ry);
   }
-  function farmstead(gb, B, C, x, y, z, s, R, seed, kind) {
+  function farmstead(gb, B, C, x, y, z, s, R, seed, kind, carved) {
     const ry = R() * 6.28;
+    if (carved && sculpt('farm', x, y, z, s, ry)) return;
     if (C.mill === 2) { const sx = x - Math.cos(ry) * 0.45 * s, sz = z + Math.sin(ry) * 0.45 * s; gb.add(geo.cyl, sx, y, sz, 0.09 * s, 0.5 * s, 0.09 * s, '#c9c4b8'); gb.add(geo.dome, sx, y + 0.5 * s, sz, 0.09 * s, 0.07 * s, 0.09 * s, '#8a8f94'); }
     house(gb, B, x, y, z, s * 0.75, ry, seed, false);
     barn(gb, B, x + Math.cos(ry) * 0.55 * s, y, z - Math.sin(ry) * 0.55 * s, s * 0.85, ry, kind === 'paddy' || kind === 'tea' ? B.wall : C.barn, seed + 1);
@@ -708,6 +710,8 @@ const V3 = (() => {
     return 'mine';
   }
   function workings(gb, kind, x, y, z, s, R, seed) {
+    // the sculpted pit head (an oil field in Iraq, where the oil is what comes out of the ground)
+    if ((kind === 'mine' || (kind === 'oil' && MAPD.id === 'irq')) && sculpt('mine', x, y, z, s, R() * 6.28)) return;
     if (kind === 'oil') {
       for (let k = 0; k < 2; k++) { const px = x + (k - 0.5) * 0.7 * s, pz = z + (R() - 0.5) * 0.3 * s; gb.add(geo.cone, px, y, pz, 0.16 * s, 0.72 * s, 0.16 * s, IRON); gb.add(geo.box, px, y, pz, 0.26 * s, 0.04 * s, 0.26 * s, DARK); }
       for (let k = 0; k < 3; k++) gb.add(geo.cyl, x + (k - 1) * 0.26 * s, y, z + 0.5 * s, 0.1 * s, 0.16 * s, 0.1 * s, k % 2 ? '#d7d2c6' : '#c8c2b4');
@@ -849,15 +853,15 @@ const V3 = (() => {
     // mines and quarries where the product comes out of the ground
     if (fx.has('quarry')) { const mk = mineKind(pr), p = I.quarry ? { x: I.quarry.x + I.quarry.r * 0.9, y: I.quarry.y } : spot(I, i, R, occ, 0.8 * s, far); if (p && G[(p.y | 0) * W + (p.x | 0)] === i + 1) { occ.push({ x: p.x, y: p.y, r: 0.8 }); workings(gb, mk, p.x, top, p.y, s, R, seed); } }
     // farmsteads among the fields, with a windmill where the country builds them
-    if (kind && kind !== 'pasture') { const n = Math.max(1, Math.min(3, Math.round(I.n / 70 * d))); for (let k = 0; k < n; k++) { const p = spot(I, i, R, occ, 0.7 * s, I.sr * 1.1, I.sr * 1.1 + 7); if (p) farmstead(gb, B, C, p.x, top, p.y, s, R, seed + k * 13, kind); } if (C.mill && kind === 'fields') { const p = spot(I, i, R, occ, 0.4 * s, far); if (p) windmill(gb, B, C, p.x, top, p.y, s, R, seed); } }
+    if (kind && kind !== 'pasture') { const n = Math.max(1, Math.min(3, Math.round(I.n / 70 * d))); for (let k = 0; k < n; k++) { const p = spot(I, i, R, occ, 0.7 * s, I.sr * 1.1, I.sr * 1.1 + 7); if (p) farmstead(gb, B, C, p.x, top, p.y, s, R, seed + k * 13, kind, k === 0 && d >= 0.6); } if (C.mill && kind === 'fields') { const p = spot(I, i, R, occ, 0.4 * s, far); if (p) windmill(gb, B, C, p.x, top, p.y, s, R, seed); } }
     if (fx.has('pasture') || kind === 'pasture') { const cattle = /cattle|beef|dairy|milk|cheese|butter|cream|yak|racehorse/i.test(pr); const n = Math.max(1, Math.min(2, Math.round(I.n / 90))); for (let k = 0; k < n; k++) { const p = spot(I, i, R, occ, 0.7 * s, far); if (p) { paddock(gb, p.x, top, p.y, s, R, seed + k, cattle); if (k === 0) house(gb, B, p.x + 0.75 * s, top, p.y - 0.3 * s, s * 0.6, R() * 6, seed + 5, false); } } }
     if (fx.has('forest')) { const p = spot(I, i, R, occ, 0.6 * s, far); if (p) lumberCamp(gb, B, p.x, top, p.y, s, R, seed); }
     if (fx.has('fish') || (I.n > 8 && R() < 0.22)) harbour(gb, I, i, top, s, R, occ);
     // an industrial or market quarter on the edge of a busy town
-    if (fx.has('urban')) { const p = spot(I, i, R, occ, 0.9 * s, I.sr * 1.15, I.sr * 2.6); if (p) { hamlet(gb, B, p.x, top, p.y, s, R, seed + 50, 5); gb.add(geo.cyl, p.x + 0.4 * s, top, p.y - 0.3 * s, 0.05 * s, 0.62 * s, 0.05 * s, '#8a5a40'); gb.add(geo.box, p.x + 0.4 * s, top, p.y - 0.15 * s, 0.4 * s, 0.26 * s, 0.26 * s, B.stone); } }
+    if (fx.has('urban')) { const p = spot(I, i, R, occ, 0.9 * s, I.sr * 1.15, I.sr * 2.6); if (p && !sculpt('town', p.x, top, p.y, s * 1.1, R() * 6.28)) { hamlet(gb, B, p.x, top, p.y, s, R, seed + 50, 5); gb.add(geo.cyl, p.x + 0.4 * s, top, p.y - 0.3 * s, 0.05 * s, 0.62 * s, 0.05 * s, '#8a5a40'); gb.add(geo.box, p.x + 0.4 * s, top, p.y - 0.15 * s, 0.4 * s, 0.26 * s, 0.26 * s, B.stone); } }
     // hamlets scattered over the rest of the land
     const nH = Math.max(1, Math.min(5, Math.round(I.n / 45 * d)));
-    for (let k = 0; k < nH; k++) { const p = (k < 3 && roadSpot(I, i, R, occ, 0.6 * s, far)) || spot(I, i, R, occ, 0.6 * s, far); if (p) hamlet(gb, B, p.x, top, p.y, s, R, seed + 100 + k * 7, 2 + Math.floor(R() * 3)); }
+    for (let k = 0; k < nH; k++) { const p = (k < 3 && roadSpot(I, i, R, occ, 0.6 * s, far)) || spot(I, i, R, occ, 0.6 * s, far); if (p) hamlet(gb, B, p.x, top, p.y, s, R, seed + 100 + k * 7, 2 + Math.floor(R() * 3), k < 2 && d >= 0.6); }
     moreLife(gb, I, i, top, R, occ);
   }
   function decorate(i, top) {

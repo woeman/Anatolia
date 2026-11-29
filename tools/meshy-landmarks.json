@@ -145,6 +145,231 @@
    "h": 0.45,
    "prompt": "a prehistoric stone circle like Stonehenge: tall grey standing stones in a ring with lintels on top",
    "texture": "lichen covered grey stone"
+  },
+  "tur-town": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "compact Ottoman Anatolian town block: a tight cluster of six two storey houses with white plaster walls, dark timber frames, overhanging wooden upper floors and red terracotta tile roofs, with a small grey lead mosque dome and one slim minaret in the middle",
+   "texture": "white plaster, dark brown timber, red terracotta roof tiles, grey lead dome"
+  },
+  "tur-village": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "small Anatolian village: three low cubic stone houses with flat earthen roofs and a wooden balcony, a stone water fountain and a conical haystack, all close together",
+   "texture": "warm grey stone, brown earth roofs, golden hay"
+  },
+  "tur-farm": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Turkish farmstead: a stone farmhouse with a red tile roof, a timber barn with a hay loft, two round haystacks and a low dry stone wall",
+   "texture": "honey stone, red roof tiles, weathered timber, golden hay"
+  },
+  "tur-mine": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Anatolian copper mine: a timber framed mine entrance in a small rocky outcrop, a wooden headframe with a winding wheel, a mine cart on short rails and a heap of green ore",
+   "texture": "grey brown rock, dark timber, rusty iron, green copper ore"
+  },
+  "irq-town": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "old Baghdad town block: a dense cluster of flat roofed sand coloured brick houses of two and three storeys with dark wooden enclosed shanasheel balconies and roof parapets, and one small turquoise dome",
+   "texture": "sand coloured brick, dark carved wood balconies, turquoise tiles"
+  },
+  "irq-village": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Iraqi village by the river: three flat roofed mud brick houses with small windows, a reed mudhif hall with a barrel shaped arched reed roof, and one date palm",
+   "texture": "ochre mud brick, golden reed, green palm fronds"
+  },
+  "irq-farm": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Mesopotamian farm: a flat roofed mud brick farmhouse, a large wooden water wheel on a stone channel, stacked grain sacks and a reed fence",
+   "texture": "ochre mud brick, dark wet timber, pale sacks, golden reeds"
+  },
+  "irq-mine": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "desert oil works on one compact square pad: a sturdy steel oil derrick tower, a big nodding donkey pumpjack and two fat round white oil storage tanks, close together",
+   "texture": "dark grey steel, rust red, white tanks, sandy ground pad"
+  },
+  "pak-town": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "old Lahore town block: four chunky three storey houses of warm red brick packed together, each with a carved wooden balcony, flat roofs with low parapets, and a small white marble mosque with one onion dome",
+   "texture": "warm red brick, honey carved wood balconies, white marble dome"
+  },
+  "pak-village": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Punjabi village: three flat roofed mud plastered houses close together, a wooden charpai bed on one roof, a round brick well and a tall haystack",
+   "texture": "light brown mud plaster, golden straw, red brick well"
+  },
+  "pak-farm": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Punjab farmstead: a flat roofed mud brick farmhouse, a cattle shed with a thatched roof, a Persian water wheel with clay pots on a wooden gear, and stacked wheat sheaves",
+   "texture": "brown mud brick, golden thatch, terracotta pots, dark timber"
+  },
+  "pak-mine": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "mountain salt mine: a chunky pink rock hill with a big arched tunnel entrance framed in timber, a short rail track with two small ore wagons coming out, and a small wooden shed with a tin roof beside it",
+   "texture": "pink and salmon rock salt, brown timber, rusty iron, grey tin roof"
+  },
+  "chn-town": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Chinese town block: a tight cluster of whitewashed houses with dark grey curved tile roofs, upturned eaves and stepped horse head gable walls, around a small two storey wooden drum tower",
+   "texture": "white plaster, dark grey roof tiles, red lacquered wood"
+  },
+  "chn-village": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Chinese rural village: three single storey grey brick courtyard houses with dark tile roofs and red doors, a stone well and red lanterns over the gate",
+   "texture": "grey brick, dark roof tiles, red doors and lanterns"
+  },
+  "chn-farm": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Chinese farmstead: a mud brick farmhouse with a thatched roof, a threshing floor with grain piles, a bamboo fence and wooden drying racks",
+   "texture": "yellow earth brick, golden thatch, green bamboo, golden grain"
+  },
+  "chn-mine": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "traditional Chinese coal mine: a timber framed tunnel entrance in a dark rocky slope, a wooden winch tower, woven baskets and a black coal heap",
+   "texture": "dark grey rock, brown timber, black coal"
+  },
+  "jpn-town": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Edo period Japanese town block: a row of two storey wooden machiya townhouses with dark tile roofs and latticed fronts, a white plaster kura storehouse and a small wooden fire watch tower",
+   "texture": "dark brown wood, charcoal grey roof tiles, white plaster"
+  },
+  "jpn-village": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Japanese mountain village: three gassho zukuri farmhouses with very steep thick thatched A frame roofs, standing close together",
+   "texture": "golden brown thatch, dark wooden walls, white paper windows"
+  },
+  "jpn-farm": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Japanese farmhouse: a minka with a thick thatched hip roof and dark wooden walls, a small white storehouse, and rice straw drying on a wooden rack",
+   "texture": "golden thatch, dark brown wood, white plaster, straw"
+  },
+  "jpn-mine": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Japanese silver mine: a stone and timber mine tunnel entrance in a rock face, a small wooden ore hut with a dark tiled roof, and a wooden mine cart",
+   "texture": "grey rock, dark wood, charcoal roof tiles"
+  },
+  "usa-town": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "American frontier main street: a short row of wooden false front stores with porches and signboards, a red brick bank, and a wooden water tower on stilts",
+   "texture": "weathered painted wood in cream, red and teal, red brick, grey shingle"
+  },
+  "usa-village": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "small American hamlet: three white clapboard houses with front porches and gabled grey shingle roofs, a white picket fence",
+   "texture": "white clapboard, grey shingles, dark green shutters"
+  },
+  "usa-farm": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Midwest farmstead: a white two storey clapboard farmhouse with a porch, a metal windmill water pump on a lattice tower, a wooden corn crib and a stack of hay bales",
+   "texture": "white clapboard, grey steel windmill, weathered wood, golden hay"
+  },
+  "usa-mine": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Old West gold mine: a tall wooden headframe over the shaft, a timber stamp mill building stepping down a slope, and ore carts on a wooden trestle",
+   "texture": "weathered grey brown timber, rusty corrugated iron roofs"
+  },
+  "irl-town": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Irish market town street: a terrace of brightly painted two storey Georgian houses in red, blue and yellow with slate roofs and chimneys, and a stone market house with an arched ground floor",
+   "texture": "painted plaster in red, blue, yellow, grey slate, grey stone"
+  },
+  "irl-village": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Irish village: three small whitewashed stone cottages close together, one with a golden thatched roof and two with slate roofs, a stone pub with a painted front and low dry stone walls",
+   "texture": "white wash, golden thatch, grey slate, green painted pub front"
+  },
+  "irl-farm": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Irish farmyard: a long single storey whitewashed farmhouse with a grey slate roof and a chimney, a red barn with a curved corrugated roof full of golden hay beside it, and a stack of brown turf",
+   "texture": "bright white wash, grey slate, red barn roof, golden hay, dark brown turf"
+  },
+  "irl-mine": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Cornish style copper mine engine house: a tall grey stone building with arched windows and a tall round stone chimney stack beside it, on a small rocky knoll",
+   "texture": "grey granite, dark slate, brown earth"
+  },
+  "gbr-town": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "English market town: a row of black and white Tudor timber framed houses with overhanging upper storeys and steep tiled roofs, a red brick shop and a stone market cross",
+   "texture": "black timber, white plaster, red brick, brown roof tiles"
+  },
+  "gbr-village": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "English Cotswold village: three honey coloured stone cottages close together, two with stone tiled roofs and one with a thatched roof, a red telephone box and a low stone wall",
+   "texture": "honey limestone, grey stone tiles, golden thatch, red phone box"
+  },
+  "gbr-farm": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "English farmstead: a red brick farmhouse, an oast house with a round brick kiln and a white conical cowl, a weatherboarded timber barn and round hay bales",
+   "texture": "red brick, white cowl, black weatherboard, golden hay"
+  },
+  "gbr-mine": {
+   "w": 1.0,
+   "h": 0.7,
+   "group": true,
+   "prompt": "Welsh coal mine pithead: a tall steel winding headframe with two large wheels on top, a red brick engine house with a tall chimney, and a black coal tip",
+   "texture": "black steel, red brick, black coal, grey slate roof"
   }
- }
+ },
+ "style_group": "stylized low-poly miniature for a tabletop strategy board game, chunky simple readable shapes, hand-painted look, warm golden-hour colours, a compact group of buildings on one small footprint, no ground plane, no people"
 }
