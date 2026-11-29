@@ -116,7 +116,7 @@ let b;
     return 'menu silent; war cue keeps the peace music going';
   });
   await test('Standalone file, network blocked: the soundtrack plays from embedded data', async () => {
-    await open('dist/Anatolia-81-Soundtrack-Edition.html', true); await page.mouse.click(5, 400); await sleep(3800); const m = await dbg();
+    await open('dist/Vassalia.html', true); await page.mouse.click(5, 400); await sleep(3800); const m = await dbg();
     await startCampaign('tur'); await sleep(4200); const d = await dbg(); await page.close();
     if (m.cue !== 'menu' || playing(m).length !== 1 || m.voices[0].t < 1 || d.cue !== 'peace' || playing(d).length !== 1 || d.bad.length) throw Error(JSON.stringify({ m, d }));
     return `menu at ${m.voices[0].t}s, then ${d.voices[0].id}`;

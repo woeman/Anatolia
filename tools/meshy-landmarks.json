@@ -369,7 +369,36 @@
    "group": true,
    "prompt": "Welsh coal mine pithead: a tall steel winding headframe with two large wheels on top, a red brick engine house with a tall chimney, and a black coal tip",
    "texture": "black steel, red brick, black coal, grey slate roof"
+  },
+  "port-tallship": {
+   "w": 1.0,
+   "h": 1.0,
+   "port": true,
+   "prompt": "a three masted wooden tall ship merchant sailing vessel under full square sails, dark tarred hull with a gold stripe, cream canvas sails, raised stern castle, bowsprit, side view",
+   "texture": "dark brown tarred wooden hull, gold trim stripe, cream white canvas sails, light rope rigging"
+  },
+  "port-steamer": {
+   "w": 1.0,
+   "h": 0.6,
+   "port": true,
+   "prompt": "an old coastal cargo steamship with a long black hull, a white wooden deck house in the middle, one tall red funnel with a black top, two short masts with cargo booms",
+   "texture": "black hull with red waterline, white deck house, red funnel with black band, brown wooden deck"
+  },
+  "port-lighthouse": {
+   "w": 0.5,
+   "h": 1.0,
+   "port": true,
+   "prompt": "a tall round stone lighthouse tower with red and white bands, a black iron lantern room with glass windows and a domed cap, a small keeper's cottage at its foot on a rocky base",
+   "texture": "white and brick red painted stone bands, black iron lantern gallery, warm yellow glass, grey rocks"
+  },
+  "port-customs": {
+   "w": 1.0,
+   "h": 0.9,
+   "port": true,
+   "prompt": "a grand harbour customs house: a long arcaded stone hall with a central copper green dome and a tall clock tower, mixing classical columns, arched windows and a small pagoda style roof on one corner pavilion",
+   "texture": "warm cream sandstone, verdigris green copper dome, terracotta roofs, white clock face"
   }
  },
- "style_group": "stylized low-poly miniature for a tabletop strategy board game, chunky simple readable shapes, hand-painted look, warm golden-hour colours, a compact group of buildings on one small footprint, no ground plane, no people"
+ "style_group": "stylized low-poly miniature for a tabletop strategy board game, chunky simple readable shapes, hand-painted look, warm golden-hour colours, a compact group of buildings on one small footprint, no ground plane, no people",
+ "style_port": "stylized low-poly miniature for a painted strategy game title scene, chunky simple readable shapes, hand-painted look, warm golden-hour colours, no ground plane, no water, no people"
 }

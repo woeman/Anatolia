@@ -1,4 +1,4 @@
-# Anatolia 81: Suno Audio Candidate Catalog
+# Vassalia: Suno Audio Candidate Catalog
 
 **Prepared:** 28 November 2026  
 **Purpose:** candidate library and Claude integration handoff  

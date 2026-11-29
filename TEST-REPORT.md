@@ -1,4 +1,4 @@
-# Test report: Anatolia 81 enhanced edition
+# Test report: Vassalia enhanced edition
 
 Tested on 27 and 28 November 2026, in a Linux cloud container, with headless Chromium 158 driven by Playwright 1.63. That machine has no graphics card, so WebGL ran on SwiftShader, Chrome's software renderer.
 
@@ -198,7 +198,7 @@ All 16 images in `screenshots/` are captures of the running game at 2× pixel de
 - **Concept art used as reference only:** of the six concept paintings, 01 (title) and 04 (Ottoman court) are shipped as art and 05 (council) as portraits. 02 (board target), 03 (terrain atlas) and 06 (interface sheet) were used as direction for the 3D look and the interface, not as runtime images, because painted sprites do not fit a lit, rotating 3D board.
 - **Ottoman painting on the Ottoman house only:** the Ottoman court painting appears only for the Ottoman house. The other Turkey houses use the original drawn house art.
 - **Bot turns in tests:** a round took about 25 seconds under software rendering with fast bots. This is only an observation from the test machine, not a performance figure.
-- **Standalone file:** `dist/Anatolia-81-Soundtrack-Edition.html` is about 31 MB, because the paintings and the seven music pieces are inlined (each once). The multi-file build is the source; rebuild the standalone with `python3 tools/build-standalone.py`.
+- **Standalone file:** `dist/Vassalia.html` is about 31 MB, because the paintings and the seven music pieces are inlined (each once). The multi-file build is the source; rebuild the standalone with `python3 tools/build-standalone.py`.
 
 ## How to reproduce
 
