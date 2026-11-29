@@ -3,5 +3,11 @@
  "alt": "Texian leaders and settlers under the Lone Star flag before the Alamo.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "usa6.png",
- "focus": "45% 40%"
+ "focus": "45% 40%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Republic of Texas: a star in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

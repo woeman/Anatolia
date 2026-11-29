@@ -3,5 +3,11 @@
  "alt": "A Talpur mir and his court beside a river fort in Sindh.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "pak4.png",
- "focus": "52% 49%"
+ "focus": "52% 49%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Talpurs: a curved talwar in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

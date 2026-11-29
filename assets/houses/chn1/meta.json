@@ -3,5 +3,11 @@
  "alt": "Southern Song court officials gather in a lakeside pavilion beside West Lake.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "chn1.png",
- "focus": "53% 40%"
+ "focus": "53% 40%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Southern Song: a mariner's compass rose in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

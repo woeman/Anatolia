@@ -1,5 +1,12 @@
 # Changelog
 
+## Painted coats of arms (29 November 2026)
+
+### Added
+- Will's painted coats of arms (made with ChatGPT image generation) for all 64 houses in the eight campaigns. (jpn0 and jpn1 came with a painted-in checkerboard instead of transparency; it was cut away.) They are saved as `assets/houses/<id>/crest-384.webp` and `crest-192.webp`, using the house "crest" slot.
+- Wherever a house shield appears (top bar, House panel, introduction, results, setup cards and the house preview), the painted arms now show. The drawn arms from js/heraldry.js remain the fallback if an image fails to load. The 3D army shields stay drawn.
+- The prompts used are in docs/art/HOUSE-ARMS-PROMPTS.md.
+
 ## Pakistan council portraits (29 November 2026)
 
 ### Added
@@ -87,6 +94,7 @@
 - **The gold-domed hall** has a two-storey arcade, a ring of arched windows round its drum, white moulding bands, and four corner turrets with small gold onion domes.
 - **The pagoda** has windows and red railings on every tier, with gold bells at the eaves.
 - **The fortress** has battlements and arrow slits on every round tower, parapets on the curtain walls, and a battered base.
+
 ## Clear markers and a living Silk Road desert (29 November 2026)
 
 ### Fixed
@@ -181,6 +189,7 @@ The ring round each town stays clear for its flag, garrison, camp and market. No
 ### Performance
 - Each hand-built ship is merged into one mesh, so the port takes about 250 draw calls per pass. On Medium quality it has about 340,000 triangles. Low quality still shows the engraved chart.
 - The single-file build is 83.1 MB, up 0.6 MB.
+
 ## Each country's own land, buildings and panel skyline (29 November 2026)
 
 ### Changed

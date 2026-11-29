@@ -3,5 +3,11 @@
  "alt": "An O’Neill chieftain under the red hand banner with his household on the hills of Tyrone.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irl0.png",
- "focus": "45% 35%"
+ "focus": "45% 35%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the O’Neills: an open hand in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

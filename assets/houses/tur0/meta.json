@@ -3,5 +3,11 @@
  "alt": "An early Ottoman sultan and his court on a terrace above Bursa, with the Green Mosque, mulberry orchards, silk-winders and snowy Mount Uludag behind.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "tur0.png",
- "focus": "36% 27%"
+ "focus": "36% 27%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Ottomans: a tulip in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

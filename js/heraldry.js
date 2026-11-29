@@ -245,7 +245,16 @@ const HERALD = (() => {
     }
     const vb = full ? '0 0 100 124' : small ? '13 0 74 104' : '9 0 82 106';
     const [, , vw, vh] = vb.split(' ').map(Number), w = Math.round(s * vw / 64), h = Math.round(w * vh / vw);
-    return `<svg class="crest crest-${nid}${full ? ' full' : ''}" viewBox="${vb}" width="${w}" height="${h}" aria-hidden="true">${body}</svg>`;
+    // a painted coat of arms (assets/houses/<id>/crest-*.webp, made by Will) wins wherever one exists; the drawn arms stay as its fallback
+    const hid = f.fid || f.id, art = !o.drawn && hid && typeof artFor === 'function' ? artFor('house', hid, 'crest', mid) : null;
+    if (o.box) { // inside another SVG (the setup house cards)
+      const [bx, by, bw, bh] = o.box;
+      return art ? `<image href="${art.src}" x="${bx}" y="${by}" width="${bw}" height="${bh}" preserveAspectRatio="xMidYMid meet"/>` : `<svg class="crest crest-${nid}" viewBox="${vb}" x="${bx}" y="${by}" width="${bw}" height="${bh}" aria-hidden="true">${body}</svg>`;
+    }
+    const svg = `<svg class="crest crest-${nid}${full ? ' full' : ''}" viewBox="${vb}" width="${w}" height="${h}" aria-hidden="true">${body}</svg>`;
+    if (!art || typeof artImg !== 'function') return svg;
+    const pw = Math.round(s * (small ? 1.3 : 1.45));
+    return `<span class="crest painted" style="width:${pw}px;height:${pw}px">${artImg(art, { cls: 'crestimg', fallback: svg, alt: false })}</span>`;
   }
   return { crest, NATION, H, defs };
 })();

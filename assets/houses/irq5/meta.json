@@ -3,5 +3,11 @@
  "alt": "Characene merchants trade pearls and spices at a busy harbour on the Gulf.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irq5.png",
- "focus": "53% 32%"
+ "focus": "53% 32%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Characene: a trading ship on waves in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

@@ -3,5 +3,11 @@
  "alt": "An Urartian king and shield-bearing warriors on a rock above Lake Van and its fortress.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "tur7.png",
- "focus": "35% 22%"
+ "focus": "35% 22%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Urartu: a rampant lion in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

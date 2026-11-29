@@ -3,5 +3,11 @@
  "alt": "A king of East Anglia in a helmet beside a longship on the river.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "gbr5.png",
- "focus": "46% 21%"
+ "focus": "46% 21%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the East Anglia: an Anglo-Saxon helmet in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

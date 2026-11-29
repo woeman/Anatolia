@@ -3,5 +3,11 @@
  "alt": "An O’Donnell chieftain and his kin on a Donegal hillside by the sea.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irl6.png",
- "focus": "47% 22%"
+ "focus": "47% 22%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the O’Donnells: a high cross in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

@@ -3,5 +3,11 @@
  "alt": "A Later Jin general in armour rides through snow at the head of banner troops.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "chn5.png",
- "focus": "45% 10%"
+ "focus": "45% 10%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Later Jin: a bow and arrow in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

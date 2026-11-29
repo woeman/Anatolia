@@ -3,5 +3,11 @@
  "alt": "A Gandharan court with Buddhist monks and carved stone figures near Taxila.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "pak1.png",
- "focus": "40% 41%"
+ "focus": "40% 41%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Gandhara: a stupa in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

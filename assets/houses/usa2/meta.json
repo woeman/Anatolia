@@ -3,5 +3,11 @@
  "alt": "Puritan settlers gather by a meeting house in Massachusetts Bay.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "usa2.png",
- "focus": "46% 27%"
+ "focus": "46% 27%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Massachusetts Bay: a pine tree in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

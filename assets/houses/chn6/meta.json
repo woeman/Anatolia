@@ -3,5 +3,11 @@
  "alt": "A Shang king with bronze ritual vessels and oracle bones before a rammed-earth palace.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "chn6.png",
- "focus": "46% 17%"
+ "focus": "46% 17%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Shang: an oracle bone in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

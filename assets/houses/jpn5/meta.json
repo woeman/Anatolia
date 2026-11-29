@@ -3,5 +3,11 @@
  "alt": "A Date lord in black armour with a crescent helmet among his retainers.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "jpn5.png",
- "focus": "55% 27%"
+ "focus": "55% 27%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Date: a crescent moon in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

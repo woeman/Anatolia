@@ -3,5 +3,11 @@
  "alt": "A Chōsokabe lord and his farmer-soldiers on the coast of Tosa.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "jpn7.png",
- "focus": "53% 24%"
+ "focus": "53% 24%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Chōsokabe: a wood-sorrel leaf in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

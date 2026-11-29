@@ -3,5 +3,11 @@
  "alt": "A king of Dumnonia with warriors and a monk above a fortified town in Devon.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "gbr6.png",
- "focus": "46% 19%"
+ "focus": "46% 19%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Dumnonia: a pyramid of bezants in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

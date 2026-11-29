@@ -3,5 +3,11 @@
  "alt": "A prince of Gwynedd under the red dragon banner beside a Welsh castle and mountains.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "gbr4.png",
- "focus": "49% 17%"
+ "focus": "49% 17%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Gwynedd: a dragon in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

@@ -3,5 +3,11 @@
  "alt": "A Spanish governor, friars and Pueblo people before an adobe palace in New Mexico.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "usa3.png",
- "focus": "45% 46%"
+ "focus": "45% 46%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the New Spain: a mission bell in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

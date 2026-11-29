@@ -410,7 +410,7 @@ function houseArt(f, mid) {
     <defs><linearGradient id="hb-${f.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${dk}"/><stop offset=".7" stop-color="#07080a"/></linearGradient><radialGradient id="hr-${f.id}" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>
     <rect width="240" height="72" fill="url(#hb-${f.id})"/>${rays}<ellipse cx="120" cy="34" rx="64" ry="40" fill="url(#hr-${f.id})"/>
     <path d="M0 64h86M154 64h86" stroke="${col}" stroke-opacity=".35" stroke-width=".7"/><path d="M0 67h70M170 67h70" stroke="${col}" stroke-opacity=".18" stroke-width=".7"/>
-    ${typeof HERALD !== 'undefined' ? HERALD.crest(f, 46, mid, { full: true, ribbon: false }).replace(/ width="\d+" height="\d+"/, ' x="84" y="1" width="72" height="70"') : `${pole}<path d="${B[0]}" fill="${col}" stroke="#fff" stroke-opacity=".3" stroke-width=".8" filter="url(#a81gw)"/><use href="#gl-${emblemOf(f.name)}" x="${B[1]}" y="${B[2]}" width="${B[3]}" height="${B[3]}" style="color:#07090c"/>`}</svg>`;
+    ${typeof HERALD !== 'undefined' ? HERALD.crest(f, 46, mid, { full: true, ribbon: false, box: [84, 1, 72, 70] }) : `${pole}<path d="${B[0]}" fill="${col}" stroke="#fff" stroke-opacity=".3" stroke-width=".8" filter="url(#a81gw)"/><use href="#gl-${emblemOf(f.name)}" x="${B[1]}" y="${B[2]}" width="${B[3]}" height="${B[3]}" style="color:#07090c"/>`}</svg>`;
 }
 // a small emblem for the House panel
 const emblemIcon = (name, c) => { GL.sprite(); return `<svg class="emb" viewBox="0 0 48 48" aria-hidden="true" style="color:${c}"><use href="#gl-${emblemOf(name)}"/></svg>`; };

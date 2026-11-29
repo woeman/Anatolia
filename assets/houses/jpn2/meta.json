@@ -3,5 +3,11 @@
  "alt": "An Uesugi general in white on horseback leads his army through snow in Echigo.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "jpn2.png",
- "focus": "48% 35%"
+ "focus": "48% 35%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Uesugi: a coiling dragon in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

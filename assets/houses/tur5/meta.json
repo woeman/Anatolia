@@ -3,5 +3,11 @@
  "alt": "Aydınid emirs and sailors on the Aegean shore above the harbour of İzmir.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "tur5.png",
- "focus": "51% 27%"
+ "focus": "51% 27%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Aydınids: a galley on waves in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

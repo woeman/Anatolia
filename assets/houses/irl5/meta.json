@@ -3,5 +3,11 @@
  "alt": "Norse jarls of Dublin with longships and a church by the Liffey.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irl5.png",
- "focus": "49% 35%"
+ "focus": "49% 35%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Norse Dublin: a longship on waves in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

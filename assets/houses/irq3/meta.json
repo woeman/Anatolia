@@ -3,5 +3,11 @@
  "alt": "An Abbasid caliph with scholars, books and astrolabes on a terrace above Baghdad.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irq3.png",
- "focus": "50% 44%"
+ "focus": "50% 44%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Abbasids: the round city of Baghdad in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

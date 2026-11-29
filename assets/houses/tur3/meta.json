@@ -3,5 +3,11 @@
  "alt": "The emperor of Trebizond with a bishop and guards above the Black Sea coast.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "tur3.png",
- "focus": "46% 30%"
+ "focus": "46% 30%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Trebizond: a single-headed eagle in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

@@ -3,5 +3,11 @@
  "alt": "A Hittite king and chariots before the Lion Gate of Hattusa.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "tur6.png",
- "focus": "54% 40%"
+ "focus": "54% 40%",
+ "perSlot": {
+  "crest": {
+   "alt": "Coat of arms of the Hittites: a rayed sun disc in gold.",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }
