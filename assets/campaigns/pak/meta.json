@@ -3,5 +3,19 @@
  "alt": "A painted Pakistani river valley: a red fort and domed mosque beside the Indus, wheat fields and snowy mountains.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "pak-title.png",
- "focus": "72% 40%"
+ "focus": "72% 40%",
+ "perSlot": {
+  "defeat": {
+   "alt": "The fort and mosque under a dust storm after defeat: brown haze over the domes, smoke over the old city and dry garden fountains.",
+   "focus": "45% 40%",
+   "source": "pak-defeat.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  },
+  "victory": {
+   "alt": "The Lahore Fort and Badshahi Mosque at a golden dusk of triumph: green and white banners, fireworks over the domes and lamps along the Mughal gardens.",
+   "focus": "50% 40%",
+   "source": "pak-victory.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

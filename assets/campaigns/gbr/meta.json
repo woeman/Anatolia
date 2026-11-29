@@ -3,5 +3,19 @@
  "alt": "A painted British coastline at sunset: green hills, a castle on a headland, a market town and ships in the harbour.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "gbr-title.png",
- "focus": "60% 45%"
+ "focus": "60% 45%",
+ "perSlot": {
+  "defeat": {
+   "alt": "The cathedral town in fog and rain after defeat: smoke over the spires, soaked banners and tall ships at anchor with furled sails.",
+   "focus": "60% 40%",
+   "source": "gbr-defeat.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  },
+  "victory": {
+   "alt": "A Gothic cathedral town on the day of victory: banners on the towers, tall ships firing a salute, crowds on the bridge and white cliffs beyond.",
+   "focus": "60% 40%",
+   "source": "gbr-victory.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

@@ -3,5 +3,19 @@
  "alt": "A painted Chinese landscape: misty mountains, the Great Wall, a golden palace and pagoda above a river with junks and rice terraces.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "chn-title.png",
- "focus": "62% 42%"
+ "focus": "62% 42%",
+ "perSlot": {
+  "defeat": {
+   "alt": "The imperial palace in cold rain after defeat: smoke from a far tower, lowered red banners and an empty junk drifting on a grey, misty river.",
+   "focus": "65% 40%",
+   "source": "chn-defeat.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  },
+  "victory": {
+   "alt": "An imperial palace at a festival of triumph: fireworks over golden roofs, red banners and lanterns, a marble bridge and junks on the river below the Great Wall.",
+   "focus": "60% 40%",
+   "source": "chn-victory.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

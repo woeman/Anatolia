@@ -951,10 +951,32 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "chn-title.png",
   "focus": "62% 42%",
+  "perSlot": {
+   "defeat": {
+    "alt": "The imperial palace in cold rain after defeat: smoke from a far tower, lowered red banners and an empty junk drifting on a grey, misty river.",
+    "focus": "65% 40%",
+    "source": "chn-defeat.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   },
+   "victory": {
+    "alt": "An imperial palace at a festival of triumph: fireworks over golden roofs, red banners and lanterns, a marble bridge and junks on the river below the Great Wall.",
+    "focus": "60% 40%",
+    "source": "chn-victory.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "defeat": {
+    "src": "assets/campaigns/chn/defeat-1920.webp",
+    "srcset": "assets/campaigns/chn/defeat-1024.webp 1024w, assets/campaigns/chn/defeat-1920.webp 1920w"
+   },
    "title": {
     "src": "assets/campaigns/chn/title-1920.webp",
     "srcset": "assets/campaigns/chn/title-1024.webp 1024w, assets/campaigns/chn/title-1920.webp 1920w"
+   },
+   "victory": {
+    "src": "assets/campaigns/chn/victory-1920.webp",
+    "srcset": "assets/campaigns/chn/victory-1024.webp 1024w, assets/campaigns/chn/victory-1920.webp 1920w"
    }
   },
   "variants": {}
@@ -965,10 +987,32 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "gbr-title.png",
   "focus": "60% 45%",
+  "perSlot": {
+   "defeat": {
+    "alt": "The cathedral town in fog and rain after defeat: smoke over the spires, soaked banners and tall ships at anchor with furled sails.",
+    "focus": "60% 40%",
+    "source": "gbr-defeat.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   },
+   "victory": {
+    "alt": "A Gothic cathedral town on the day of victory: banners on the towers, tall ships firing a salute, crowds on the bridge and white cliffs beyond.",
+    "focus": "60% 40%",
+    "source": "gbr-victory.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "defeat": {
+    "src": "assets/campaigns/gbr/defeat-1920.webp",
+    "srcset": "assets/campaigns/gbr/defeat-1024.webp 1024w, assets/campaigns/gbr/defeat-1920.webp 1920w"
+   },
    "title": {
     "src": "assets/campaigns/gbr/title-1920.webp",
     "srcset": "assets/campaigns/gbr/title-1024.webp 1024w, assets/campaigns/gbr/title-1920.webp 1920w"
+   },
+   "victory": {
+    "src": "assets/campaigns/gbr/victory-1920.webp",
+    "srcset": "assets/campaigns/gbr/victory-1024.webp 1024w, assets/campaigns/gbr/victory-1920.webp 1920w"
    }
   },
   "variants": {}
@@ -979,10 +1023,32 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irl-title.png",
   "focus": "68% 38%",
+  "perSlot": {
+   "defeat": {
+    "alt": "The hill and round tower in driving rain after defeat: smoke from a burnt cottage, a dark tower house and a lone boat on a stormy lough.",
+    "focus": "60% 45%",
+    "source": "irl-defeat.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   },
+   "victory": {
+    "alt": "A green hill with a round tower and high cross at a bright evening of triumph: a rainbow, bonfires on the hills and banners raised on a tower house.",
+    "focus": "60% 45%",
+    "source": "irl-victory.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "defeat": {
+    "src": "assets/campaigns/irl/defeat-1920.webp",
+    "srcset": "assets/campaigns/irl/defeat-1024.webp 1024w, assets/campaigns/irl/defeat-1920.webp 1920w"
+   },
    "title": {
     "src": "assets/campaigns/irl/title-1920.webp",
     "srcset": "assets/campaigns/irl/title-1024.webp 1024w, assets/campaigns/irl/title-1920.webp 1920w"
+   },
+   "victory": {
+    "src": "assets/campaigns/irl/victory-1920.webp",
+    "srcset": "assets/campaigns/irl/victory-1024.webp 1024w, assets/campaigns/irl/victory-1920.webp 1920w"
    }
   },
   "variants": {}
@@ -993,10 +1059,32 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "irq-title.png",
   "focus": "50% 40%",
+  "perSlot": {
+   "defeat": {
+    "alt": "Babylon in a dust storm at dusk after defeat: the Ishtar Gate dimmed by blowing sand, tattered banners and a broken chariot wheel by abandoned reed boats.",
+    "focus": "60% 45%",
+    "source": "irq-defeat.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   },
+   "victory": {
+    "alt": "Babylon on the Euphrates at a golden evening of triumph: the blue Ishtar Gate and ziggurat lit by torches, banners raised and garlanded reed boats on the river.",
+    "focus": "65% 45%",
+    "source": "irq-victory.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "defeat": {
+    "src": "assets/campaigns/irq/defeat-1920.webp",
+    "srcset": "assets/campaigns/irq/defeat-1024.webp 1024w, assets/campaigns/irq/defeat-1920.webp 1920w"
+   },
    "title": {
     "src": "assets/campaigns/irq/title-1920.webp",
     "srcset": "assets/campaigns/irq/title-1024.webp 1024w, assets/campaigns/irq/title-1920.webp 1920w"
+   },
+   "victory": {
+    "src": "assets/campaigns/irq/victory-1920.webp",
+    "srcset": "assets/campaigns/irq/victory-1024.webp 1024w, assets/campaigns/irq/victory-1920.webp 1920w"
    }
   },
   "variants": {}
@@ -1007,10 +1095,32 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "jpn-title.png",
   "focus": "72% 38%",
+  "perSlot": {
+   "defeat": {
+    "alt": "The castle at a smoky autumn dusk after defeat: falling red maple leaves, smoke over the town, a lone torii gate and empty boats on dark water.",
+    "focus": "40% 45%",
+    "source": "jpn-defeat.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   },
+   "victory": {
+    "alt": "A white castle in spring triumph: cherry blossom, indigo and vermilion banners on the walls, crowds on the bridge and ships in the bay below Mount Fuji.",
+    "focus": "40% 40%",
+    "source": "jpn-victory.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "defeat": {
+    "src": "assets/campaigns/jpn/defeat-1920.webp",
+    "srcset": "assets/campaigns/jpn/defeat-1024.webp 1024w, assets/campaigns/jpn/defeat-1920.webp 1920w"
+   },
    "title": {
     "src": "assets/campaigns/jpn/title-1920.webp",
     "srcset": "assets/campaigns/jpn/title-1024.webp 1024w, assets/campaigns/jpn/title-1920.webp 1920w"
+   },
+   "victory": {
+    "src": "assets/campaigns/jpn/victory-1920.webp",
+    "srcset": "assets/campaigns/jpn/victory-1024.webp 1024w, assets/campaigns/jpn/victory-1920.webp 1920w"
    }
   },
   "variants": {}
@@ -1021,10 +1131,32 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "pak-title.png",
   "focus": "72% 40%",
+  "perSlot": {
+   "defeat": {
+    "alt": "The fort and mosque under a dust storm after defeat: brown haze over the domes, smoke over the old city and dry garden fountains.",
+    "focus": "45% 40%",
+    "source": "pak-defeat.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   },
+   "victory": {
+    "alt": "The Lahore Fort and Badshahi Mosque at a golden dusk of triumph: green and white banners, fireworks over the domes and lamps along the Mughal gardens.",
+    "focus": "50% 40%",
+    "source": "pak-victory.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "defeat": {
+    "src": "assets/campaigns/pak/defeat-1920.webp",
+    "srcset": "assets/campaigns/pak/defeat-1024.webp 1024w, assets/campaigns/pak/defeat-1920.webp 1920w"
+   },
    "title": {
     "src": "assets/campaigns/pak/title-1920.webp",
     "srcset": "assets/campaigns/pak/title-1024.webp 1024w, assets/campaigns/pak/title-1920.webp 1920w"
+   },
+   "victory": {
+    "src": "assets/campaigns/pak/victory-1920.webp",
+    "srcset": "assets/campaigns/pak/victory-1024.webp 1024w, assets/campaigns/pak/victory-1920.webp 1920w"
    }
   },
   "variants": {}
@@ -1035,10 +1167,32 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "tur-title.png",
   "focus": "60% 45%",
+  "perSlot": {
+   "defeat": {
+    "alt": "Istanbul under a stormy dusk after defeat: smoke over the domes and minarets, torn crimson banners on the sea walls and empty galleys on dark water.",
+    "focus": "60% 40%",
+    "source": "tur-defeat.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   },
+   "victory": {
+    "alt": "Istanbul at a golden sunset of triumph: crimson banners on the sea walls, galleys dressed with pennants and doves over the domes of the Hagia Sophia.",
+    "focus": "55% 40%",
+    "source": "tur-victory.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "defeat": {
+    "src": "assets/campaigns/tur/defeat-1920.webp",
+    "srcset": "assets/campaigns/tur/defeat-1024.webp 1024w, assets/campaigns/tur/defeat-1920.webp 1920w"
+   },
    "title": {
     "src": "assets/campaigns/tur/title-1920.webp",
     "srcset": "assets/campaigns/tur/title-1024.webp 1024w, assets/campaigns/tur/title-1920.webp 1920w"
+   },
+   "victory": {
+    "src": "assets/campaigns/tur/victory-1920.webp",
+    "srcset": "assets/campaigns/tur/victory-1024.webp 1024w, assets/campaigns/tur/victory-1920.webp 1920w"
    }
   },
   "variants": {}
@@ -1049,10 +1203,32 @@ const ART_REGISTRY = {
   "credit": "Made by Will with ChatGPT image generation, 2026",
   "source": "usa-title.png",
   "focus": "72% 45%",
+  "perSlot": {
+   "defeat": {
+    "alt": "The river town under a thundery dusk after defeat: smoke over the white dome, a burnt trestle bridge and an abandoned covered wagon by the road.",
+    "focus": "50% 50%",
+    "source": "usa-defeat.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   },
+   "victory": {
+    "alt": "A 19th-century river town on the day of victory: flags on every building, crowds on the main street, a paddle steamer on the river and the Rockies beyond.",
+    "focus": "60% 45%",
+    "source": "usa-victory.png",
+    "credit": "Made by Will with ChatGPT image generation, 2026"
+   }
+  },
   "slots": {
+   "defeat": {
+    "src": "assets/campaigns/usa/defeat-1920.webp",
+    "srcset": "assets/campaigns/usa/defeat-1024.webp 1024w, assets/campaigns/usa/defeat-1920.webp 1920w"
+   },
    "title": {
     "src": "assets/campaigns/usa/title-1920.webp",
     "srcset": "assets/campaigns/usa/title-1024.webp 1024w, assets/campaigns/usa/title-1920.webp 1920w"
+   },
+   "victory": {
+    "src": "assets/campaigns/usa/victory-1920.webp",
+    "srcset": "assets/campaigns/usa/victory-1024.webp 1024w, assets/campaigns/usa/victory-1920.webp 1920w"
    }
   },
   "variants": {}

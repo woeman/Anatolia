@@ -3,5 +3,19 @@
  "alt": "A painted American valley at sunset: a river town with a domed capitol, a steam train on a bridge and a paddle steamer.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "usa-title.png",
- "focus": "72% 45%"
+ "focus": "72% 45%",
+ "perSlot": {
+  "defeat": {
+   "alt": "The river town under a thundery dusk after defeat: smoke over the white dome, a burnt trestle bridge and an abandoned covered wagon by the road.",
+   "focus": "50% 50%",
+   "source": "usa-defeat.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  },
+  "victory": {
+   "alt": "A 19th-century river town on the day of victory: flags on every building, crowds on the main street, a paddle steamer on the river and the Rockies beyond.",
+   "focus": "60% 45%",
+   "source": "usa-victory.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

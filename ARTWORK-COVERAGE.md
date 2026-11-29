@@ -281,14 +281,14 @@ Folder: `assets/campaigns/<id>/`. Images: `title` (1920×1080 (16:9), plus title
 
 | id | Name | Campaigns | Status | Images |
 | --- | --- | --- | --- | --- |
-| `tur` | Turkey <br><small>Anatolia 81</small> | tur | final | title |
-| `irq` | Iraq <br><small>Mesopotamia 19</small> | irq | final | title |
-| `chn` | China <br><small>China 34</small> | chn | final | title |
-| `usa` | United States <br><small>United States 50</small> | usa | final | title |
-| `jpn` | Japan <br><small>Japan 47</small> | jpn | final | title |
-| `irl` | Ireland <br><small>Ireland 32</small> | irl | final | title |
-| `gbr` | United Kingdom <br><small>United Kingdom 93</small> | gbr | final | title |
-| `pak` | Pakistan <br><small>Pakistan 35</small> | pak | final | title |
+| `tur` | Turkey <br><small>Anatolia 81</small> | tur | final | defeat, title, victory |
+| `irq` | Iraq <br><small>Mesopotamia 19</small> | irq | final | defeat, title, victory |
+| `chn` | China <br><small>China 34</small> | chn | final | defeat, title, victory |
+| `usa` | United States <br><small>United States 50</small> | usa | final | defeat, title, victory |
+| `jpn` | Japan <br><small>Japan 47</small> | jpn | final | defeat, title, victory |
+| `irl` | Ireland <br><small>Ireland 32</small> | irl | final | defeat, title, victory |
+| `gbr` | United Kingdom <br><small>United Kingdom 93</small> | gbr | final | defeat, title, victory |
+| `pak` | Pakistan <br><small>Pakistan 35</small> | pak | final | defeat, title, victory |
 
 ## Events (on a 7)
 

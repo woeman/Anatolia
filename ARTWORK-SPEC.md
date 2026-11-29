@@ -51,6 +51,7 @@ To use a different painting of the same subject in one campaign, put it in a sub
 - `alt` is read by screen readers; describe the picture, not the person's biography.
 - `credit`, `source` and `note` are for the team and appear in the manifest.
 - `focus` (house scenes and other cropped paintings, optional): `"x% y%"`, where the main figure's face is in the painting. Wherever the frame crops the painting, the crop is centred on this point, so the face is never cut off.
+- `perSlot` (optional): per-image overrides when one folder holds several images, for example a campaign's `victory` and `defeat` paintings beside its `title`: `"perSlot": { "victory": { "alt": "…", "focus": "60% 45%", "credit": "…" } }`. Anything not given falls back to the folder's own fields.
 
 ## What happens when art is missing
 

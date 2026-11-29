@@ -22,7 +22,7 @@ function artFor(kind, id, slot, campaign = artCampaign()) {
   const e = ART_REGISTRY[kind + ':' + id]; if (!e) return null;
   const v = campaign && e.variants && e.variants[campaign], s = (v && v.slots[slot]) || e.slots[slot];
   if (!s) return null;
-  const meta = v && v.slots[slot] ? { ...e, ...v } : e;
+  const base = v && v.slots[slot] ? { ...e, ...v } : e, meta = { ...base, ...((base.perSlot || {})[slot] || {}) }; // meta.json "perSlot" gives one image its own alt, focus and credit
   return { key: `${kind}:${id}:${slot}${v && v.slots[slot] ? ':' + campaign : ''}`, kind, id, slot, src: s.src, srcset: s.srcset || '', alt: meta.alt || '', status: meta.status || 'final', credit: meta.credit || '', focus: meta.focus || '', variant: v && v.slots[slot] ? campaign : null };
 }
 // the best image of a person for a round medallion or a card; only ever that person's own images

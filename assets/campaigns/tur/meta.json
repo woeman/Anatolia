@@ -3,5 +3,19 @@
  "alt": "A painted Anatolian harbour at sunset: galleys on the sea, a walled city of domes and minarets, olive groves and a snowy mountain behind.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "tur-title.png",
- "focus": "60% 45%"
+ "focus": "60% 45%",
+ "perSlot": {
+  "defeat": {
+   "alt": "Istanbul under a stormy dusk after defeat: smoke over the domes and minarets, torn crimson banners on the sea walls and empty galleys on dark water.",
+   "focus": "60% 40%",
+   "source": "tur-defeat.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  },
+  "victory": {
+   "alt": "Istanbul at a golden sunset of triumph: crimson banners on the sea walls, galleys dressed with pennants and doves over the domes of the Hagia Sophia.",
+   "focus": "55% 40%",
+   "source": "tur-victory.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }
