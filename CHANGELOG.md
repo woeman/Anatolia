@@ -11,6 +11,15 @@
   - **Reasons.** Refused offers say why, such as "they have not forgotten what you did at Eskişehir".
   - On **Relaxed**, rivals never gang up on you or betray you.
 - `tests/rivals-checks.js` (behaviour checks) and `tests/rivals-sim.js` (balance across all 8 campaigns, classic vs cunning).
+## Painted panel banners, ready for art (29 November 2026)
+- The Research, Diplomacy, Standings, Chronicle and How to play panels can each show a nation's own painted banner (new campaign slots `research`, `diplomacy`, `standings`, `chronicle` and `help`, 1536×512).
+- Until a banner arrives, each panel shows a strip of the campaign's title painting as before. The Chronicle and How to play panels now get that painted header too.
+- ChatGPT prompts for all 40 banners are in docs/art/UI-BANNER-PROMPTS.md.
+
+## Richer, less bright 3D board (29 November 2026)
+
+### Changed
+- The 3D board's lighting is turned down a little (exposure 1.05 to 0.9, softer sky light), so fields, roofs and seas read deeper and richer instead of washed out.
 
 ## Painted coats of arms (29 November 2026)
 
