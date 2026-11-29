@@ -6,7 +6,7 @@ The game has **184 unique historical characters** across **224 council roster en
 
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
-| character | 184 | 139 | 3 | 42 |
+| character | 184 | 155 | 3 | 26 |
 | house | 64 | 64 | 0 | 0 |
 | campaign | 8 | 8 | 0 | 0 |
 | event | 32 | 0 | 0 | 32 |
@@ -22,12 +22,12 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `abu-ubayd` | Abu Ubayd | irq | final | avatar, card |
 | `abu-yusuf` | Abu Yusuf | irq | final | avatar, card |
 | `adam-smith` | Adam Smith | tur, irq, chn, jpn, gbr, pak | concept | avatar, card |
-| `ahmad-shah-durrani` | Ahmad Shah Durrani | pak | fallback | – |
+| `ahmad-shah-durrani` | Ahmad Shah Durrani | pak | final | avatar, card |
 | `akhtar-hameed-khan` | Akhtar Hameed Khan | pak | fallback | – |
 | `al-biruni` | Al-Biruni | pak | fallback | – |
 | `al-farabi` | Al-Farabi | irq | final | avatar, card |
 | `al-ghazali` | Al-Ghazali | irq | final | avatar, card |
-| `al-hujwiri` | Al-Hujwiri | pak | fallback | – |
+| `al-hujwiri` | Al-Hujwiri | pak | final | avatar, card |
 | `al-kindi` | Al-Kindi | irq | final | avatar, card |
 | `alexander-the-great` | Alexander the Great | tur, irq | concept | avatar, card |
 | `alfred-marshall` | Alfred Marshall | gbr | final | avatar, card |
@@ -38,8 +38,8 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `anthony-mcauliffe` | Anthony McAuliffe | usa | final | avatar, card |
 | `aristotle` | Aristotle | tur, irq | final | avatar, card |
 | `arthur-cecil-pigou` | Arthur Cecil Pigou | gbr | final | avatar, card |
-| `atif-mian` | Atif Mian | pak | fallback | – |
-| `babur` | Babur | pak | fallback | – |
+| `atif-mian` | Atif Mian | pak | final | avatar, card |
+| `babur` | Babur | pak | final | avatar, card |
 | `bai-qi` | Bai Qi | chn | final | avatar, card |
 | `belisarius` | Belisarius | tur | final | avatar, card |
 | `ben-bernanke` | Ben Bernanke | usa | final | avatar, card |
@@ -47,7 +47,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `bertrand-russell` | Bertrand Russell | gbr | final | avatar, card |
 | `boudica` | Boudica | gbr | final | avatar, card |
 | `brian-boru` | Brian Boru | irl | final | avatar, card |
-| `bulleh-shah` | Bulleh Shah | pak | fallback | – |
+| `bulleh-shah` | Bulleh Shah | pak | final | avatar, card |
 | `c-s-lewis` | C. S. Lewis | irl | final | avatar, card |
 | `ching-shih` | Ching Shih | chn | final | avatar, card |
 | `confucius` | Confucius | chn, jpn | final | avatar, card |
@@ -81,7 +81,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `gilgamesh` | Gilgamesh | irq | final | avatar, card |
 | `grace-o-malley` | Grace O’Malley | irl | final | avatar, card |
 | `guan-zhong` | Guan Zhong | chn | final | avatar, card |
-| `guru-nanak` | Guru Nanak | pak | fallback | – |
+| `guru-nanak` | Guru Nanak | pak | final | avatar, card |
 | `hammurabi` | Hammurabi | irq | final | avatar, card |
 | `han-feizi` | Han Feizi | chn | final | avatar, card |
 | `han-xin` | Han Xin | chn | final | avatar, card |
@@ -112,17 +112,17 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `kaname-akamatsu` | Kaname Akamatsu | jpn | final | avatar, card |
 | `karl-marx` | Karl Marx | chn, irl, gbr | final | avatar, card |
 | `kato-kiyomasa` | Katō Kiyomasa | jpn | final | avatar, card |
-| `kautilya` | Kautilya | pak | fallback | – |
+| `kautilya` | Kautilya | pak | final | avatar, card |
 | `kemal-dervis` | Kemal Derviş | tur | final | avatar, card |
 | `khalid-ibn-al-walid` | Khalid ibn al-Walid | irq | final | avatar, card |
-| `khushal-khan-khattak` | Khushal Khan Khattak | pak | fallback | – |
+| `khushal-khan-khattak` | Khushal Khan Khattak | pak | final | avatar, card |
 | `kukai` | Kūkai | jpn | final | avatar, card |
 | `kusunoki-masashige` | Kusunoki Masashige | jpn | final | avatar, card |
 | `laozi` | Laozi | chn | final | avatar, card |
 | `ludwig-wittgenstein` | Ludwig Wittgenstein | irl | final | avatar, card |
 | `ma-yinchu` | Ma Yinchu | chn | final | avatar, card |
-| `mahbub-ul-haq` | Mahbub ul Haq | pak | fallback | – |
-| `mahmud-of-ghazni` | Mahmud of Ghazni | pak | fallback | – |
+| `mahbub-ul-haq` | Mahbub ul Haq | pak | final | avatar, card |
+| `mahmud-of-ghazni` | Mahmud of Ghazni | pak | final | avatar, card |
 | `martin-luther-king-jr` | Martin Luther King Jr. | usa | final | avatar, card |
 | `mary-wollstonecraft` | Mary Wollstonecraft | gbr | fallback | – |
 | `matsukata-masayoshi` | Matsukata Masayoshi | jpn | fallback | – |
@@ -134,8 +134,8 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `mithridates-vi` | Mithridates VI | tur | final | avatar, card |
 | `miyamoto-musashi` | Miyamoto Musashi | jpn | final | avatar, card |
 | `mozi` | Mozi | chn | final | avatar, card |
-| `muhammad-bin-qasim` | Muhammad bin Qasim | pak | fallback | – |
-| `muhammad-iqbal` | Muhammad Iqbal | pak | fallback | – |
+| `muhammad-bin-qasim` | Muhammad bin Qasim | pak | final | avatar, card |
+| `muhammad-iqbal` | Muhammad Iqbal | pak | final | avatar, card |
 | `murakami-takeyoshi` | Murakami Takeyoshi | jpn | final | avatar, card |
 | `nebuchadnezzar-ii` | Nebuchadnezzar II | irq | final | avatar, card |
 | `niccolo-machiavelli` | Niccolò Machiavelli | irq | final | avatar, card |
@@ -150,11 +150,11 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `paul-krugman` | Paul Krugman | usa | final | avatar, card |
 | `paul-samuelson` | Paul Samuelson | usa | final | avatar, card |
 | `plato` | Plato | irq | final | avatar, card |
-| `porus` | Porus | pak | fallback | – |
+| `porus` | Porus | pak | final | avatar, card |
 | `prince-shotoku` | Prince Shōtoku | jpn | final | avatar, card |
 | `qi-jiguang` | Qi Jiguang | chn | final | avatar, card |
 | `ralph-waldo-emerson` | Ralph Waldo Emerson | usa | final | avatar, card |
-| `ranjit-singh` | Ranjit Singh | pak | fallback | – |
+| `ranjit-singh` | Ranjit Singh | pak | final | avatar, card |
 | `red-hugh-o-donnell` | Red Hugh O’Donnell | irl | final | avatar, card |
 | `richard-cantillon` | Richard Cantillon | irl | final | avatar, card |
 | `robert-boyle` | Robert Boyle | irl | fallback | – |
@@ -165,7 +165,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `sang-hongyang` | Sang Hongyang | chn | final | avatar, card |
 | `sargon-of-akkad` | Sargon of Akkad | irq | final | avatar, card |
 | `shang-yang` | Shang Yang | chn | final | avatar, card |
-| `sher-shah-suri` | Sher Shah Suri | pak | fallback | – |
+| `sher-shah-suri` | Sher Shah Suri | pak | final | avatar, card |
 | `shibusawa-eiichi` | Shibusawa Eiichi | jpn | final | avatar, card |
 | `simon-kuznets` | Simon Kuznets | usa | final | avatar, card |
 | `strongbow` | Strongbow | irl | final | avatar, card |
@@ -188,7 +188,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `togo-heihachiro` | Tōgō Heihachirō | jpn | fallback | – |
 | `toyotomi-hideyoshi` | Toyotomi Hideyoshi | jpn | final | avatar, card |
 | `ulysses-s-grant` | Ulysses S. Grant | usa | final | avatar, card |
-| `vasubandhu` | Vasubandhu | pak | fallback | – |
+| `vasubandhu` | Vasubandhu | pak | final | avatar, card |
 | `w-e-b-du-bois` | W. E. B. Du Bois | usa | final | avatar, card |
 | `walter-bagehot` | Walter Bagehot | gbr | final | avatar, card |
 | `wang-anshi` | Wang Anshi | chn | final | avatar, card |
