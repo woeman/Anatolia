@@ -122,7 +122,7 @@ function applyMotifs(id) {
   R.setProperty('--m-pat', svgURL(pw, pw, pat)); R.setProperty('--m-pat-w', pw + 'px');
   R.setProperty('--m-emb', svgURL(64, 64, m.emblem));
   // faint versions for panel backgrounds and watermarks, so they never compete with the text
-  R.setProperty('--m-pat-faint', svgURL(pw, pw, `<g opacity=".055">${pat}</g>`));
+  R.setProperty("--m-pat-faint", svgURL(pw, pw, `<g opacity=".075">${pat}</g>`));
   R.setProperty('--m-emb-faint', svgURL(64, 64, `<g opacity=".1">${m.emblem}</g>`));
   // the corner is drawn for the top left; the other three are mirror images
   const c = (sx, sy) => svgURL(64, 64, `<g transform="translate(${sx < 0 ? 64 : 0} ${sy < 0 ? 64 : 0}) scale(${sx} ${sy})">${m.corner}</g>`);

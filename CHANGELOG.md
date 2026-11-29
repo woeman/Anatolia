@@ -1,5 +1,25 @@
 # Changelog
 
+## Regal coats of arms and a national look for each campaign (29 November 2026)
+
+### Added
+- **A coat of arms for every house** (js/heraldry.js), used wherever a house's shield appears: the top bar, the House panel, the introduction, the results screen, the setup cards and the house preview. Each country frames its arms in its own tradition:
+  - Turkey: an Ottoman kalkan shield under a tulip finial, with an İznik turquoise border, saz-leaf scrolls and tassels.
+  - Iraq: a round shield ringed with Ishtar Gate rosettes, under a winged sun disc, between date palms.
+  - China: a cinnabar plaque with cloud corners and a key-fret border, under the flaming pearl, with a knotted tassel.
+  - Japan: a lacquered mon roundel in a ring of waves, under golden helmet horns, with cords and blossom.
+  - America: a shield with a starred chief, under an eagle and a glory of thirteen stars, in laurel and olive.
+  - Britain: a heater shield with an ermine border, under a jewelled crown, in leafy mantling.
+  - Ireland: a shield bordered in Celtic interlace, under a golden torc and triskele, in shamrock sprays.
+  - Pakistan: a cusped Mughal arch inlaid with flowers, under a domed kiosk, between cypresses.
+- Each shield has a beaded, bevelled gold rim set with jewels, a damask-textured field in the house's colour, a second tincture and a heraldic division chosen for that house (chief, pale, bend, chevron, quarterly, saltire, wavy base and so on), scattered small charges, and the house's emblem embossed in gold. The larger versions add a ribbon with the house's name. Small shields drop the fine detail and thicken the emblem so it stays readable.
+- **The 3D army shields** on the board are gilded and crowned, with beading, a lattice field and a gold-edged number, in the country's own shield shape.
+
+### Changed
+- **Each campaign's interface takes its nation's colours** in place of the shared jade: cinnabar red and imperial gold for China, Ottoman crimson with turquoise for Turkey, lapis and gold for Iraq, black lacquer with vermilion for Japan, navy, gold and red for America, royal purple and ermine for Britain, emerald and gold for Ireland, and Mughal green with ivory for Pakistan. The main menu keeps the neutral jade.
+- Panels have double gilt frames with jewelled corners, the top bar has a gold-edged lacquer finish, and buttons, resource pills, portraits and painted headers are edged in the nation's gold. The national ornament band and pattern are stronger.
+- Capital labels on the board carry a small gold-rimmed shield.
+
 ## A more detailed harbour on the main menu (29 November 2026)
 
 ### Changed

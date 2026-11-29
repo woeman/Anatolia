@@ -194,7 +194,7 @@ const need = (fi, c) => { const m = RES.filter(r => S.f[fi].res[r] < (c[r] || 0)
 function pct(x) { return Math.round(x * 100) + '%'; }
 const waitWhy = () => S.over ? 'The campaign is over.' : busy ? 'Wait for the dice and the other houses.' : 'Wait for your turn.';
 // a heraldic shield in a house's colours, with its emblem
-const crest = (f, s = 34) => { GL.sprite(); return `<svg class="crest" viewBox="0 0 40 46" width="${s}" height="${s * 46 / 40}" aria-hidden="true"><path d="M3 3h34v19c0 12-9 18-17 21C12 40 3 34 3 22z" fill="${f.dk}" stroke="#c9a65b" stroke-width="2.2"/><path d="M7 7h26v15c0 9-7 14-13 16-6-2-13-7-13-16z" fill="${f.col}"/><use href="#gl-${emblemOf(f.name)}" x="9" y="9" width="22" height="22" style="color:#fff7e6"/></svg>`; };
+const crest = (f, s = 34, mid = MAPD.id, o) => HERALD.crest(f, s, mid, o);
 
 // what you will receive at the start of your next turn if nothing changes: the real tribute() run on a copy of the state
 function tributePreview(fi) {
@@ -300,7 +300,7 @@ function renderTreasury() {
   const me = S.hi, f = S.f[me], sc = scoreOf(me), T = personOf(f, 'treas'), M = MARSH.find(m => m.id === f.marsh) || MARSH[0], C = personOf(f, 'ch');
   const scene = houseScene(f.fid, MAPD.id), fb = fallbackArt(`<span class="svgart">${houseArt(f, MAPD.id)}</span>`, 'house', f.name);
   const row = (seat, x, txt) => { const a = portraitOf(x.name); return `<div class="councilrow">${medal(x, seat, 56)}<div><span class="seat">${SEATN[seat]}</span><b>${esc(x.name)}</b><span class="ab">${esc(x.ab)}</span><span class="mut small">${txt}</span>${x.bio ? `<span class="bio">${esc(x.bio)}</span>` : ''}</div></div>`; };
-  $('#treasury').innerHTML = `<div class="housebanner">${scene ? artImg(scene, { cls: 'scene', fallback: fb }) : fb}<div class="hb">${crest(f, 40)}<div><h2>${esc(f.name)}</h2><span class="mut">${esc(f.blurb || '')}</span></div></div></div>
+  $('#treasury').innerHTML = `<div class="housebanner">${scene ? artImg(scene, { cls: 'scene', fallback: fb }) : fb}<div class="hb">${crest(f, 56)}<div><h2>${esc(f.name)}</h2><span class="mut">${esc(f.blurb || '')}</span></div></div></div>
   <p class="score">${icon('SC', 18)} Score <b>${sc.total}</b> <span class="mut">${sc.prov} ${sc.prov === 1 ? MAPD.unit : MAPD.units}${sc.mk ? ` · ${sc.mk} markets` : ''}${sc.key ? ` · ${sc.key} key ${sc.key > 1 ? MAPD.units : MAPD.unit}` : ''}${sc.cap ? ` · ${sc.cap} capital${sc.cap > 1 ? 's' : ''}` : ''}${sc.regions.length ? ` · ${sc.regions.map(r => REG[r]).join(', ')}` : ''}${sc.tech ? ` · ${sc.tech} researched` : ''}${sc.trees ? ` · ${sc.trees} tree${sc.trees > 1 ? 's' : ''} complete` : ''}</span></p>
   ${(f.loans || []).length || loanOK(me) ? `<div class="row"><span class="small">${(f.loans || []).length ? `Debt: ${f.loans.length} loan${f.loans.length > 1 ? 's' : ''}, ${f.loans.reduce((a, b) => a + b, 0)} Gold left to repay` : 'No debts'}${f.insured ? ' · insured this turn' : ''}</span>${loanOK(me) ? `<button class="ghost" data-act="loan" ${myTurn() ? '' : `disabled title="${waitWhy()}"`}>Borrow 5 Gold</button>` : ''}</div>` : f.insured ? '<p class="small mut">Insured this turn.</p>' : ''}
   <h3 class="orn">Your council</h3>
@@ -526,7 +526,7 @@ function finish() {
   else { const w = rk[0].i; won = w === me; head = w === me ? 'Victory on points' : `${S.f[w].name} win on points`; sub = `After ${S.maxRounds} rounds, the highest score takes it.`; }
   const meF = me >= 0 ? S.f[me] : null, scene = campaignArt(MAPD.id, won ? 'victory' : 'defeat') || (won && meF ? houseScene(meF.fid, MAPD.id) : null) || (won ? campaignArt(MAPD.id, 'title') : null);
   const own = !!campaignArt(MAPD.id, won ? 'victory' : 'defeat');
-  $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 54) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
+  $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
   <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th><th class="n">Research</th><th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td><td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td><td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
   <p class="mut">${S.stats.claim} ${MAPD.units} settled and ${S.stats.atk} battles fought, ${S.stats.cap} of them won by the attacker, and ${S.stats.rev} revolts.</p>
   <div class="btns"><button data-act="again">Play again</button><button class="ghost" data-act="close">Look at the map</button></div>`;
@@ -680,7 +680,7 @@ function renderSetup() {
   $('#oMap').innerHTML = Object.values(MAPS).map(m => `<button class="opt mapopt" data-act="pmap" data-id="${m.id}" aria-pressed="${opt.map === m.id}"><span class="art" aria-hidden="true">${mapArt(m.id)}</span><b>${esc(m.name)}</b><span class="mut small">${m.p.length} ${m.units} · ${m.bots} rival${m.bots > 1 ? 's' : ''}</span><span class="more">${esc(m.blurb)}</span></button>`).join('');
   $('#oF').innerHTML = MAPS[opt.map].houses.map(f => `<button class="opt" data-act="pf" data-id="${f.id}" aria-pressed="${opt.fid === f.id}"><span class="art" aria-hidden="true">${houseArt(f, opt.map)}</span><b><i class="sw" style="background:${f.col};color:${f.col}"></i>${esc(f.name)}</b><span class="mut small">${esc(f.cap)}</span><span class="more">${esc(f.blurb)}</span></button>`).join('');
   const hf = MAPS[opt.map].houses.find(h => h.id === opt.fid) || MAPS[opt.map].houses[0], ha = sceneFor(opt.map, hf.id);
-  $('#houseShow').innerHTML = `<div class="hsart">${ha ? artImg(ha, { cls: 'scene', fallback: `<span class="svgart">${houseArt(hf, opt.map)}</span>` }) : `<span class="svgart">${houseArt(hf, opt.map)}</span>`}</div><div class="hstext">${crest(hf, 44)}<div><h4>${esc(hf.name)}</h4><span class="mut">Capital ${esc(hf.cap)}</span><p>${esc(hf.blurb)}</p></div></div>`;
+  $('#houseShow').innerHTML = `<div class="hsart">${ha ? artImg(ha, { cls: 'scene', fallback: `<span class="svgart">${houseArt(hf, opt.map)}</span>` }) : `<span class="svgart">${houseArt(hf, opt.map)}</span>`}</div><div class="hstext">${crest(hf, 60, opt.map)}<div><h4>${esc(hf.name)}</h4><span class="mut">Capital ${esc(hf.cap)}</span><p>${esc(hf.blurb)}</p></div></div>`;
   $('#setupIntro').textContent = `Every ${MAPS[opt.map].unit} pays out its real product, so you learn the map by playing it. ${matchMedia('(hover: none)').matches ? 'Tap' : 'Hover over'} a card for details.`;
   const CO = council(opt.map);
   const khal = `+1 to attack and defence while you hold ${Math.max(5, Math.round(MAPS[opt.map].p.length / 6))} or fewer ${MAPS[opt.map].units}.`;
@@ -716,7 +716,7 @@ function showIntro() {
   const f = S.f[S.hi], a = houseScene(f.fid, MAPD.id) || campaignArt(MAPD.id, 'title'), cap = P[f.cap].n, keys = KEYC.map(k => P[k].n);
   const box = $('#intro .box');
   box.innerHTML = `<div class="introart">${a ? artImg(a, { cls: 'scene', fallback: `<span class="svgart">${houseArt(f, MAPD.id)}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'i')}</span>`}</div>
-  <div class="introbody"><div class="ih">${crest(f, 52)}<div><span class="kicker">${esc(MAPD.title)} · ${S.maxRounds} rounds</span><h2>The ${esc(f.name)} of ${esc(cap)}</h2></div></div>
+  <div class="introbody"><div class="ih">${crest(f, 84)}<div><span class="kicker">${esc(MAPD.title)} · ${S.maxRounds} rounds</span><h2>The ${esc(f.name)} of ${esc(cap)}</h2></div></div>
   <p>${esc(f.blurb)}</p>
   <p class="mut">Rivals: ${S.f.filter((x, i) => i !== S.hi).map(x => `<span class="fn"><i style="background:${x.col}"></i>${esc(x.name)}</span>`).join(' ')}</p>
   <p class="mut">Win by holding every capital, settled, or by leading on points after round ${S.maxRounds}. Key ${MAPD.units}: ${esc(keys.join(', '))}.</p>
