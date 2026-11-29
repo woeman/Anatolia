@@ -257,6 +257,38 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:brian-boru": {
+  "status": "final",
+  "alt": "Portrait of Brian Boru",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 22%",
+  "source": "brian-boru.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/brian-boru/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/brian-boru/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:c-s-lewis": {
+  "status": "final",
+  "alt": "Portrait of C. S. Lewis",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "c-s-lewis.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/c-s-lewis/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/c-s-lewis/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:ching-shih": {
   "status": "final",
   "alt": "Portrait of Ching Shih",
@@ -353,6 +385,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:edmund-burke": {
+  "status": "final",
+  "alt": "Portrait of Edmund Burke",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 22%",
+  "source": "edmund-burke.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/edmund-burke/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/edmund-burke/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:epictetus": {
   "status": "concept",
   "source": "concepts/05-council-characters.png (right panel; painted title and caption cropped out)",
@@ -369,6 +417,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:francis-hutcheson": {
+  "status": "final",
+  "alt": "Portrait of Francis Hutcheson",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "francis-hutcheson.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/francis-hutcheson/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/francis-hutcheson/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:francis-marion": {
   "status": "final",
   "alt": "Portrait of Francis Marion",
@@ -381,6 +445,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/francis-marion/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:francis-ysidro-edgeworth": {
+  "status": "final",
+  "alt": "Portrait of Francis Ysidro Edgeworth",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 22%",
+  "source": "francis-ysidro-edgeworth.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/francis-ysidro-edgeworth/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/francis-ysidro-edgeworth/card.webp"
    }
   },
   "variants": {}
@@ -433,6 +513,38 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:george-berkeley": {
+  "status": "final",
+  "alt": "Portrait of George Berkeley",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "george-berkeley.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/george-berkeley/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/george-berkeley/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:george-boole": {
+  "status": "final",
+  "alt": "Portrait of George Boole",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "george-boole.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/george-boole/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/george-boole/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:george-s-patton": {
   "status": "final",
   "alt": "Portrait of George S. Patton",
@@ -477,6 +589,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/gilgamesh/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:grace-o-malley": {
+  "status": "final",
+  "alt": "Portrait of Grace O’Malley",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "grace-o-malley.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/grace-o-malley/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/grace-o-malley/card.webp"
    }
   },
   "variants": {}
@@ -609,6 +737,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:hugh-o-neill": {
+  "status": "final",
+  "alt": "Portrait of Hugh O’Neill",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 27%",
+  "source": "hugh-o-neill.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/hugh-o-neill/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/hugh-o-neill/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:hulagu-khan": {
   "status": "final",
   "alt": "Portrait of Hulagu Khan",
@@ -637,6 +781,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/ibn-khaldun/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:iris-murdoch": {
+  "status": "final",
+  "alt": "Portrait of Iris Murdoch",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 28%",
+  "source": "iris-murdoch.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/iris-murdoch/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/iris-murdoch/card.webp"
    }
   },
   "variants": {}
@@ -701,6 +861,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/john-rawls/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:john-scotus-eriugena": {
+  "status": "final",
+  "alt": "Portrait of John Scotus Eriugena",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 27%",
+  "source": "john-scotus-eriugena.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/john-scotus-eriugena/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/john-scotus-eriugena/card.webp"
    }
   },
   "variants": {}
@@ -861,6 +1037,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/laozi/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:ludwig-wittgenstein": {
+  "status": "final",
+  "alt": "Portrait of Ludwig Wittgenstein",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "ludwig-wittgenstein.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ludwig-wittgenstein/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ludwig-wittgenstein/card.webp"
    }
   },
   "variants": {}
@@ -1105,6 +1297,38 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:owen-roe-o-neill": {
+  "status": "final",
+  "alt": "Portrait of Owen Roe O’Neill",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "owen-roe-o-neill.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/owen-roe-o-neill/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/owen-roe-o-neill/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:patrick-sarsfield": {
+  "status": "final",
+  "alt": "Portrait of Patrick Sarsfield",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 28%",
+  "source": "patrick-sarsfield.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/patrick-sarsfield/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/patrick-sarsfield/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:paul-krugman": {
   "status": "final",
   "alt": "Portrait of Paul Krugman",
@@ -1197,6 +1421,38 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/ralph-waldo-emerson/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:red-hugh-o-donnell": {
+  "status": "final",
+  "alt": "Portrait of Red Hugh O’Donnell",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "red-hugh-o-donnell.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/red-hugh-o-donnell/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/red-hugh-o-donnell/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:richard-cantillon": {
+  "status": "final",
+  "alt": "Portrait of Richard Cantillon",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 25%",
+  "source": "richard-cantillon.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/richard-cantillon/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/richard-cantillon/card.webp"
    }
   },
   "variants": {}
@@ -1313,6 +1569,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:strongbow": {
+  "status": "final",
+  "alt": "Portrait of Strongbow",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 27%",
+  "source": "strongbow.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/strongbow/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/strongbow/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:sun-tzu": {
   "status": "final",
   "alt": "Portrait of Sun Tzu",
@@ -1325,6 +1597,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/sun-tzu/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:t-k-whitaker": {
+  "status": "final",
+  "alt": "Portrait of T. K. Whitaker",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 25%",
+  "source": "t-k-whitaker.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/t-k-whitaker/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/t-k-whitaker/card.webp"
    }
   },
   "variants": {}
@@ -1565,6 +1853,22 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/william-james/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:william-petty": {
+  "status": "final",
+  "alt": "Portrait of William Petty",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "52% 22%",
+  "source": "william-petty.png (Ireland council batch 7)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/william-petty/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/william-petty/card.webp"
    }
   },
   "variants": {}

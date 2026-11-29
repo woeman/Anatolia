@@ -1,5 +1,11 @@
 # Changelog
 
+## Ireland council portraits (29 November 2026)
+
+### Added
+- **19 portraits by Will** of Ireland's council, made with ChatGPT: Brian Boru, C. S. Lewis, Edmund Burke, Francis Hutcheson, Francis Ysidro Edgeworth, George Berkeley, George Boole, Grace O’Malley, Hugh O’Neill, Iris Murdoch, John Scotus Eriugena, Ludwig Wittgenstein, Owen Roe O’Neill, Patrick Sarsfield, Red Hugh O’Donnell, Richard Cantillon, Strongbow, T. K. Whitaker and William Petty.
+- The Michael Collins painting in the batch was not used, because he was swapped for Fiach McHugh O’Byrne. O’Byrne keeps his emblem until his portrait arrives.
+
 ## Japan council portraits (29 November 2026)
 
 ### Added
