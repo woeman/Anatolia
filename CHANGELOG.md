@@ -1,5 +1,18 @@
 # Changelog
 
+## Carved stonework on the title harbour's towers (29 November 2026)
+
+### Changed
+- **The big towers on the main menu are no longer plain.** The bell tower, the cathedral tower, the slim onion-capped towers, the domed tower and the fortress keep now have:
+  - a stepped plinth, string courses at every stage, a two-step cornice, and long and short quoin stones up every corner;
+  - fine mortar joints with staggered upright joints, so the masonry reads as blocks;
+  - pilaster strips with a recessed panel between them, a slit window at each stage, and arched belfry openings with an iron rail;
+  - weathering streaks and a damp band near the ground, and ivy trailing up some faces.
+  - The bell tower and cathedral tower also have clock faces on all four sides. The cathedral tower, the domed tower and the keep have battlements, and the bell tower and keep fly flags.
+- **The cathedral** has buttresses with pinnacles, tall lancet windows and a rose window.
+- **The gold-domed hall** has a two-storey arcade, a ring of arched windows round its drum, white moulding bands, and four corner turrets with small gold onion domes.
+- **The pagoda** has windows and red railings on every tier, with gold bells at the eaves.
+- **The fortress** has battlements and arrow slits on every round tower, parapets on the curtain walls, and a battered base.
 ## Clear markers and a living Silk Road desert (29 November 2026)
 
 ### Fixed
