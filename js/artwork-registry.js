@@ -833,6 +833,22 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:the-brethren-of-purity": {
+  "status": "final",
+  "alt": "Four robed scholars of the Brethren of Purity around a lamp and an armillary sphere",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 32%",
+  "source": "the-brethren-of-purity.png (Iraq council redo)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/the-brethren-of-purity/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/the-brethren-of-purity/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:the-buddha": {
   "status": "final",
   "alt": "Portrait of The Buddha",

@@ -6,7 +6,7 @@ The game has **184 unique historical characters** across **224 council roster en
 
 | Kind | Total | Final | Concept | Fallback (drawn) |
 | --- | --- | --- | --- | --- |
-| character | 184 | 57 | 3 | 124 |
+| character | 184 | 58 | 3 | 123 |
 | house | 64 | 64 | 0 | 0 |
 | campaign | 8 | 8 | 0 | 0 |
 | event | 32 | 0 | 0 | 32 |
@@ -175,7 +175,7 @@ Folder: `assets/characters/<id>/`. Images: `avatar` (512×512, face centred, for
 | `takahashi-korekiyo` | Takahashi Korekiyo | jpn | fallback | – |
 | `takeda-shingen` | Takeda Shingen | jpn | fallback | – |
 | `thales-of-miletus` | Thales of Miletus | tur | final | avatar, card |
-| `the-brethren-of-purity` | The Brethren of Purity | irq | fallback | – |
+| `the-brethren-of-purity` | The Brethren of Purity | irq | final | avatar, card |
 | `the-buddha` | The Buddha | chn, jpn, pak | final | avatar, card |
 | `theodore-roosevelt` | Theodore Roosevelt | usa | fallback | – |
 | `thomas-hobbes` | Thomas Hobbes | gbr | fallback | – |
