@@ -6,6 +6,25 @@
 - **16 new paintings by Will**, made with ChatGPT: a victory and a defeat painting for each of the 8 campaigns. The end screen shows the victory painting when your house wins and the defeat painting when it falls, in full colour.
 - `meta.json` can now hold a `perSlot` block, so each painting in a folder has its own description, crop point and credit (see ARTWORK-SPEC.md).
 
+## Sculpted towns, villages, farms and mines (29 November 2026)
+
+### Added
+- **32 more Meshy models**, 4 for each campaign, so the countryside is sculpted as well as the landmarks:
+  - **Turkey:** a white-and-terracotta Ottoman town with a dome and minaret, a stone village with a fountain, a farmstead with haystacks, and a copper mine.
+  - **Iraq:** an old Baghdad block with shanasheel balconies, a river village with a reed mudhif and a palm, a farm with a water wheel, and an oil field (Iraq's mines are oil).
+  - **Pakistan:** a red-brick Lahore block with a marble dome, a Punjabi village with a well, a farm with a Persian wheel, and a pink salt mine.
+  - **China:** a Huizhou town of white walls and dark tiles, a grey-brick village, a thatched farm with a threshing floor, and a timber coal mine.
+  - **Japan:** a row of Edo machiya, a village of steep thatched gassho houses, a minka farmhouse, and a silver mine.
+  - **United States:** a frontier main street with a water tower, a clapboard hamlet, a Midwest farm with a windpump, and an Old West gold mine.
+  - **Ireland:** a terrace of painted Georgian houses, a village with a thatched cottage and pub, a whitewashed farmyard, and a stone mine engine house.
+  - **Britain:** a Tudor market town, a Cotswold village with a phone box, a farm with an oast house, and a coal pithead.
+- Where they go: the market or industrial quarter of busy provinces is now a sculpted town, the first two villages of each province and its first farmstead are sculpted, and mines use the pit-head model. Around 85 to 300 sculpted pieces per map, against 40 to 120 before.
+- `tools/meshy-generate.py` makes models from the prompts in `tools/meshy-landmarks.json` (30 credits each).
+
+### Unchanged
+- On the Low quality setting, villages and farms keep their simple primitive buildings, to stay light on older laptops.
+- Missing models still fall back to the primitive buildings, and the rules fingerprint is identical.
+
 ## A living landscape on the main menu, painted panels, and victory and defeat paintings (29 November 2026)
 
 ### Added

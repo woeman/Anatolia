@@ -15,6 +15,19 @@ const MODELS3D = (() => {
     'irl-castle': ['assets/models/irl-castle.glb', 0.8, 1.0], 'irl-shrine': ['assets/models/irl-shrine.glb', 0.8, 1.0], 'irl-sign': ['assets/models/irl-sign.glb', 0.9, 0.6],
     'gbr-castle': ['assets/models/gbr-castle.glb', 1.15, 0.9], 'gbr-shrine': ['assets/models/gbr-shrine.glb', 0.85, 0.85], 'gbr-sign': ['assets/models/gbr-sign.glb', 1.0, 0.45],
   };
+  // the countryside pieces of every campaign: a town quarter, a village, a farmstead and a mine (an oil field in Iraq).
+  // Sized by footprint only, so a tall headframe and a low terrace of houses cover the same patch of ground.
+  const COUNTRY = {
+    'tur-town': ['assets/models/tur-town.glb', 1.15], 'tur-village': ['assets/models/tur-village.glb', 0.95], 'tur-farm': ['assets/models/tur-farm.glb', 1.0], 'tur-mine': ['assets/models/tur-mine.glb', 0.95],
+    'irq-town': ['assets/models/irq-town.glb', 1.15], 'irq-village': ['assets/models/irq-village.glb', 0.95], 'irq-farm': ['assets/models/irq-farm.glb', 1.0], 'irq-mine': ['assets/models/irq-mine.glb', 0.95],
+    'pak-town': ['assets/models/pak-town.glb', 1.15], 'pak-village': ['assets/models/pak-village.glb', 0.95], 'pak-farm': ['assets/models/pak-farm.glb', 1.0], 'pak-mine': ['assets/models/pak-mine.glb', 0.95],
+    'chn-town': ['assets/models/chn-town.glb', 1.15], 'chn-village': ['assets/models/chn-village.glb', 0.95], 'chn-farm': ['assets/models/chn-farm.glb', 1.0], 'chn-mine': ['assets/models/chn-mine.glb', 0.95],
+    'jpn-town': ['assets/models/jpn-town.glb', 1.15], 'jpn-village': ['assets/models/jpn-village.glb', 0.95], 'jpn-farm': ['assets/models/jpn-farm.glb', 1.0], 'jpn-mine': ['assets/models/jpn-mine.glb', 0.95],
+    'usa-town': ['assets/models/usa-town.glb', 1.15], 'usa-village': ['assets/models/usa-village.glb', 0.95], 'usa-farm': ['assets/models/usa-farm.glb', 1.0], 'usa-mine': ['assets/models/usa-mine.glb', 0.95],
+    'irl-town': ['assets/models/irl-town.glb', 1.15], 'irl-village': ['assets/models/irl-village.glb', 0.95], 'irl-farm': ['assets/models/irl-farm.glb', 1.0], 'irl-mine': ['assets/models/irl-mine.glb', 0.95],
+    'gbr-town': ['assets/models/gbr-town.glb', 1.15], 'gbr-village': ['assets/models/gbr-village.glb', 0.95], 'gbr-farm': ['assets/models/gbr-farm.glb', 1.0], 'gbr-mine': ['assets/models/gbr-mine.glb', 0.95],
+  };
+  for (const k in COUNTRY) LIST[k] = [COUNTRY[k][0], COUNTRY[k][1], 9];
   const BIG = 1.3; // sculpted pieces stand a little larger than the primitive ones they replace, so they read from afar
   const st = { geo: {}, size: {}, ready: false, failed: [], onReady: null, ms: 0 };
   const CT = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
