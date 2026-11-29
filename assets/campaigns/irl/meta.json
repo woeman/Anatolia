@@ -3,5 +3,19 @@
  "alt": "A painted Irish coast: green fields, a round tower and stone castle above the sea under a stormy sky.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irl-title.png",
- "focus": "68% 38%"
+ "focus": "68% 38%",
+ "perSlot": {
+  "defeat": {
+   "alt": "The hill and round tower in driving rain after defeat: smoke from a burnt cottage, a dark tower house and a lone boat on a stormy lough.",
+   "focus": "60% 45%",
+   "source": "irl-defeat.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  },
+  "victory": {
+   "alt": "A green hill with a round tower and high cross at a bright evening of triumph: a rainbow, bonfires on the hills and banners raised on a tower house.",
+   "focus": "60% 45%",
+   "source": "irl-victory.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

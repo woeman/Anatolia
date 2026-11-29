@@ -3,5 +3,19 @@
  "alt": "A painted Mesopotamian riverbank at sunset: a stepped ziggurat, the blue Ishtar Gate and a distant city of domes beside the Euphrates.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "irq-title.png",
- "focus": "50% 40%"
+ "focus": "50% 40%",
+ "perSlot": {
+  "defeat": {
+   "alt": "Babylon in a dust storm at dusk after defeat: the Ishtar Gate dimmed by blowing sand, tattered banners and a broken chariot wheel by abandoned reed boats.",
+   "focus": "60% 45%",
+   "source": "irq-defeat.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  },
+  "victory": {
+   "alt": "Babylon on the Euphrates at a golden evening of triumph: the blue Ishtar Gate and ziggurat lit by torches, banners raised and garlanded reed boats on the river.",
+   "focus": "65% 45%",
+   "source": "irq-victory.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

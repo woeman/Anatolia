@@ -3,5 +3,19 @@
  "alt": "A painted Japanese coast: a white castle, pagoda and torii gate among cherry blossom, with Mount Fuji behind.",
  "credit": "Made by Will with ChatGPT image generation, 2026",
  "source": "jpn-title.png",
- "focus": "72% 38%"
+ "focus": "72% 38%",
+ "perSlot": {
+  "defeat": {
+   "alt": "The castle at a smoky autumn dusk after defeat: falling red maple leaves, smoke over the town, a lone torii gate and empty boats on dark water.",
+   "focus": "40% 45%",
+   "source": "jpn-defeat.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  },
+  "victory": {
+   "alt": "A white castle in spring triumph: cherry blossom, indigo and vermilion banners on the walls, crowds on the bridge and ships in the bay below Mount Fuji.",
+   "focus": "40% 40%",
+   "source": "jpn-victory.png",
+   "credit": "Made by Will with ChatGPT image generation, 2026"
+  }
+ }
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## Victory and defeat paintings for every campaign (29 November 2026)
+
+### Added
+- **16 new paintings by Will**, made with ChatGPT: a victory and a defeat painting for each of the 8 campaigns. The end screen shows the victory painting when your house wins and the defeat painting when it falls, in full colour.
+- `meta.json` can now hold a `perSlot` block, so each painting in a folder has its own description, crop point and credit (see ARTWORK-SPEC.md).
+
 ## A living landscape on the main menu, painted panels, and victory and defeat paintings (29 November 2026)
 
 ### Added
