@@ -35,7 +35,7 @@ def fetch(url, path):
 def make(key, out):
     if os.path.exists(f'{out}/{key}.glb'): return key, 'exists'
     m = SPEC['models'][key]
-    style = SPEC['style_group'] if m.get('group') else SPEC['style']
+    style = SPEC['style_port'] if m.get('port') else SPEC['style_group'] if m.get('group') else SPEC['style']
     prompt = (m['prompt'] + '. ' + style)[:600]
     pv = call(API, {'mode': 'preview', 'prompt': prompt, 'ai_model': 'latest', 'topology': 'triangle', 'target_polycount': 3000, 'should_remesh': True})['result']
     wait(pv, key, 'preview')

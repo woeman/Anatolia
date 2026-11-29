@@ -557,7 +557,7 @@ function renderTitle() {
   box.innerHTML = `<div class="tart neutral${live ? ' live' : ''}" aria-hidden="true">${live ? '' : titleChart()}</div><div class="tshade"></div>
   <div class="tcontent">
     <span class="kicker">A strategy game of ${["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || n} countries</span>
-    <h1 class="ttl">Anatolia 81</h1>
+    <h1 class="ttl">Vassalia</h1>
     <p class="tblurb">From Turkey’s 81 provinces to Japan’s 47 prefectures. Every province pays out its real product, so you learn the map by playing it.</p>
     <div class="tbtns">
       ${inGame ? `<button data-act="tclose">Return to the campaign</button>` : sv ? `<button data-act="resume">Continue: ${esc(MAPS[sv.map].name)}, round ${sv.round}</button>` : ''}
