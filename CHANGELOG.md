@@ -37,6 +37,20 @@
 ### Performance
 - Each hand-built ship is merged into one mesh, so the port takes about 250 draw calls per pass. On Medium quality it has about 340,000 triangles. Low quality still shows the engraved chart.
 - The single-file build is 83.1 MB, up 0.6 MB.
+## Each country's own land, buildings and panel skyline (29 November 2026)
+
+### Changed
+- **Quieter land colours.** The painted ground on the 3D board keeps about three quarters of its colour and is a little darker (`LAND_TONE` in js/themes.js), and trees and hills are toned to match, so pieces, flags and borders read first.
+- **Land by province, not just by region.** `PROV_LAND` in js/themes.js gives single provinces their own landscape: Iraq's western desert, river plain with date groves and southern reed marshes with open water; America's red-rock mesas, sagebrush, prairie, bayou, Pacific rainforest, tundra and tropical Hawaii; China's loess hills, Mongolian grassland, Gobi and Taklamakan sand, Tibetan plateau and the limestone towers of Guangxi and Guizhou; Pakistan's canal-fed Indus plains, Thar and Cholistan deserts and Balochistan plateau; the Burren, the Midlands bogs and the Connemara moors in Ireland; and smaller fixes in Turkey, Japan and Britain. 15 new landscape types; dunes, marsh pools and peat are painted into the ground.
+- **Houses that belong to their country.** China's houses are grey brick and whitewash under hipped tile roofs with raised ridge ends and red doors; Japan's are white plaster over dark timber with deep eaves; Pakistan's are Mughal brick with white domed kiosks on their towers. Britain, Ireland, America, Turkey and Iraq mix several wall and roof colours.
+- **Landmarks and fallbacks.** China's key provinces show a palace hall (red walls, yellow roofs) instead of a pagoda, and Pakistan's a three-domed Mughal mosque instead of an Ottoman one. China's fallback castle is a city gate tower, not a Japanese keep.
+- **Ruins and camps by country.** Greek colonnades now appear in Turkey only; Iraq has mud-brick tells, Pakistan a Gandhara stupa, China a beacon tower, Japan a castle base with stone lanterns, the American Southwest pueblos. Yurts are China's alone; Turkey, Iraq, Pakistan and Tibet have black goat-hair tents. America has no palm oases; Texas and Nevada get cattle ranches with windpumps.
+
+### Added
+- Water buffalo in the marshes and Chinese paddies, bison on the prairie, camel strings in the deserts, yaks on the Tibetan plateau, rice terraces on East Asian hills, cherry blossom among Japan's trees, and junks and dhows at sea.
+- **A skyline for each empire** (`SKY` in js/motifs.js), drawn faintly along the foot of the side drawer, the inspector and the chronicle: Istanbul's domes, a ziggurat and palms, a pagoda and the Great Wall, Fuji and a torii, a round tower and high cross, a spire and a stone circle, a Mughal mosque under the Karakoram, and a capitol among mesas.
+
+The 56 Meshy models were checked and all suit their countries. No rules changed: the engine fingerprint is still 7c47a663ab2a27939f4a0b41c844e8f39e4e9389.
 
 ## Victory and defeat paintings for every campaign (29 November 2026)
 
