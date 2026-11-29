@@ -33,6 +33,134 @@ const ART_REGISTRY = {
   },
   "variants": {}
  },
+ "character:alp-arslan": {
+  "status": "final",
+  "alt": "Portrait of Alp Arslan",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "47% 33%",
+  "source": "alp-arslan.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/alp-arslan/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/alp-arslan/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:amartya-sen": {
+  "status": "final",
+  "alt": "Portrait of Amartya Sen",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "amartya-sen.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/amartya-sen/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/amartya-sen/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:anaxagoras": {
+  "status": "final",
+  "alt": "Portrait of Anaxagoras",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 28%",
+  "source": "anaxagoras.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/anaxagoras/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/anaxagoras/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:aristotle": {
+  "status": "final",
+  "alt": "Portrait of Aristotle",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 25%",
+  "source": "aristotle.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/aristotle/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/aristotle/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:belisarius": {
+  "status": "final",
+  "alt": "Portrait of Belisarius",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 20%",
+  "source": "belisarius.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/belisarius/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/belisarius/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:confucius": {
+  "status": "final",
+  "alt": "Portrait of Confucius",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 23%",
+  "source": "confucius.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/confucius/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/confucius/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:david-ricardo": {
+  "status": "final",
+  "alt": "Portrait of David Ricardo",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 21%",
+  "source": "david-ricardo.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/david-ricardo/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/david-ricardo/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:diogenes-of-sinope": {
+  "status": "final",
+  "alt": "Portrait of Diogenes of Sinope",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 22%",
+  "source": "diogenes-of-sinope.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/diogenes-of-sinope/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/diogenes-of-sinope/card.webp"
+   }
+  },
+  "variants": {}
+ },
  "character:epictetus": {
   "status": "concept",
   "source": "concepts/05-council-characters.png (right panel; painted title and caption cropped out)",
@@ -45,6 +173,278 @@ const ART_REGISTRY = {
    },
    "card": {
     "src": "assets/characters/epictetus/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:galen": {
+  "status": "final",
+  "alt": "Portrait of Galen",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "43% 42%",
+  "source": "galen.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/galen/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/galen/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:hannibal": {
+  "status": "final",
+  "alt": "Portrait of Hannibal",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 43%",
+  "source": "hannibal.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/hannibal/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/hannibal/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:hayreddin-barbarossa": {
+  "status": "final",
+  "alt": "Portrait of Hayreddin Barbarossa",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 47%",
+  "source": "hayreddin-barbarossa.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/hayreddin-barbarossa/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/hayreddin-barbarossa/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:heraclitus": {
+  "status": "final",
+  "alt": "Portrait of Heraclitus",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 40%",
+  "source": "heraclitus.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/heraclitus/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/heraclitus/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:ibn-khaldun": {
+  "status": "final",
+  "alt": "Portrait of Ibn Khaldun",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 37%",
+  "source": "ibn-khaldun.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/ibn-khaldun/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/ibn-khaldun/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:john-maynard-keynes": {
+  "status": "final",
+  "alt": "Portrait of John Maynard Keynes",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 35%",
+  "source": "john-maynard-keynes.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/john-maynard-keynes/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/john-maynard-keynes/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:karl-marx": {
+  "status": "final",
+  "alt": "Portrait of Karl Marx",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 30%",
+  "source": "karl-marx.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/karl-marx/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/karl-marx/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:kemal-dervis": {
+  "status": "final",
+  "alt": "Portrait of Kemal Derviş",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "42% 30%",
+  "source": "kemal-dervis.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/kemal-dervis/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/kemal-dervis/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:mehmed-cavid-bey": {
+  "status": "final",
+  "alt": "Portrait of Mehmed Cavid Bey",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "48% 40%",
+  "source": "mehmed-cavid-bey.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/mehmed-cavid-bey/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/mehmed-cavid-bey/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:mehmed-ii": {
+  "status": "final",
+  "alt": "Portrait of Mehmed II",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 42%",
+  "source": "mehmed-ii.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/mehmed-ii/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/mehmed-ii/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:osman-pasha": {
+  "status": "final",
+  "alt": "Portrait of Osman Pasha",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 40%",
+  "source": "osman-pasha.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/osman-pasha/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/osman-pasha/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:rumi": {
+  "status": "final",
+  "alt": "Portrait of Rumi",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 36%",
+  "source": "rumi.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/rumi/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/rumi/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:sun-tzu": {
+  "status": "final",
+  "alt": "Portrait of Sun Tzu",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 28%",
+  "source": "sun-tzu.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/sun-tzu/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/sun-tzu/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:thales-of-miletus": {
+  "status": "final",
+  "alt": "Portrait of Thales of Miletus",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "45% 28%",
+  "source": "thales-of-miletus.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/thales-of-miletus/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/thales-of-miletus/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:the-buddha": {
+  "status": "final",
+  "alt": "Portrait of The Buddha",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 24%",
+  "source": "the-buddha.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/the-buddha/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/the-buddha/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:thomas-malthus": {
+  "status": "final",
+  "alt": "Portrait of Thomas Malthus",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 29%",
+  "source": "thomas-malthus.png (shared advisers batch 1)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/thomas-malthus/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/thomas-malthus/card.webp"
+   }
+  },
+  "variants": {}
+ },
+ "character:xenophon": {
+  "status": "final",
+  "alt": "Portrait of Xenophon",
+  "credit": "Made by Will with ChatGPT image generation, 2026",
+  "focus": "50% 28%",
+  "source": "xenophon.png (Turkey council batch 2)",
+  "slots": {
+   "avatar": {
+    "src": "assets/characters/xenophon/avatar.webp"
+   },
+   "card": {
+    "src": "assets/characters/xenophon/card.webp"
    }
   },
   "variants": {}
