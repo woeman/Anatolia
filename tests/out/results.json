@@ -8,5 +8,10 @@
   "name": "Title screen shows, on the neutral living landscape (or the chart fallback)",
   "status": "PASS",
   "note": ""
+ },
+ {
+  "name": "3D board is on by default where WebGL exists",
+  "status": "PASS",
+  "note": ""
  }
 ]

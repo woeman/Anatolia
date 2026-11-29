@@ -18,6 +18,7 @@
 
 ### Unchanged
 - The rules are untouched: the fingerprint across 48 seeded campaigns is identical.
+
 ## Ottoman house and Turkey title paintings (29 November 2026)
 
 ### Changed
