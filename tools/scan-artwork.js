@@ -20,7 +20,7 @@ const CHECK = process.argv.includes('--check');
 // ---------- load the game data (maps and rules) without a browser ----------
 const ctx = { window: {}, document: { addEventListener() { }, querySelector() { return null; } }, localStorage: { getItem() { return null; }, setItem() { } }, console, setTimeout, clearTimeout, atob: s => Buffer.from(s, 'base64').toString('binary'), $: () => null, esc: s => s };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(R, 'js/maps.js'), 'utf8') + '\n;this.__MAPS = MAPS;', ctx);
+vm.runInContext(fs.readFileSync(path.join(R, 'js/maps.js'), 'utf8') + '\n' + fs.readFileSync(path.join(R, 'js/roster.js'), 'utf8') + '\n;this.__MAPS = MAPS;', ctx);
 const eng = fs.readFileSync(path.join(R, 'js/engine.js'), 'utf8'), cut = eng.indexOf('// ---------- online');
 vm.runInContext((cut > 0 ? eng.slice(0, cut) : eng) + '\n;this.__E = { council, slug, TECH, RES, RN };', ctx);
 const { council, slug, TECH, RES, RN } = ctx.__E, MAPS = ctx.__MAPS;

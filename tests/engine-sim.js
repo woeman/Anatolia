@@ -14,7 +14,9 @@ if (src.endsWith('.html')) {
   const b = lines.findIndex(l => l.startsWith('// ---------- 3D board'));
   code = lines.slice(a, b).join('\n');
 } else {
-  code = fs.readFileSync(path.join(src, 'maps.js'), 'utf8') + '\n' + fs.readFileSync(path.join(src, 'engine.js'), 'utf8');
+  // roster.js renames a few council members for display; it is loaded here too, to prove the rules are unchanged by it
+  const roster = path.join(src, 'roster.js');
+  code = fs.readFileSync(path.join(src, 'maps.js'), 'utf8') + '\n' + (fs.existsSync(roster) ? fs.readFileSync(roster, 'utf8') + '\n' : '') + fs.readFileSync(path.join(src, 'engine.js'), 'utf8');
 }
 const stubs = `
   const window = {}, document = { addEventListener(){}, querySelector(){ return null; } };

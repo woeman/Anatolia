@@ -21,7 +21,7 @@ ok(/sun-tzu\/portrait\.webp: not a known slot/.test(r.out), 'an unknown image na
 fs.rmSync(path.join(T, 'assets/characters/adam-smyth'), { recursive: true }); fs.rmSync(path.join(T, 'assets/characters/sun-tzu'), { recursive: true });
 r = scan(); ok(r.code === 0 && count(r.out).join() === [base[0] + 1, base[1], base[2] - 1].join(), 'a dropped-in portrait is counted as final, the rest stay fallback');
 const c = { console, esc: s => s }; vm.createContext(c);
-vm.runInContext(fs.readFileSync(path.join(T, 'js/maps.js'), 'utf8').replace(/^const MAPS/m, 'var MAPS') + fs.readFileSync(path.join(T, 'js/engine.js'), 'utf8').split('// ---------- online')[0], c);
+vm.runInContext(fs.readFileSync(path.join(T, 'js/maps.js'), 'utf8').replace(/^const MAPS/m, 'var MAPS') + '\n' + fs.readFileSync(path.join(T, 'js/roster.js'), 'utf8') + '\n' + fs.readFileSync(path.join(T, 'js/engine.js'), 'utf8').split('// ---------- online')[0], c);
 vm.runInContext(['artwork-spec', 'artwork-registry', 'artwork'].map(f => fs.readFileSync(path.join(T, `js/${f}.js`), 'utf8')).join('\n') + ';this.X = { portraitFor, artFor, slug, council, MAPS };', c);
 const { portraitFor } = c.X;
 ok(portraitFor('Adam Smith', 'card', 'irq').src.endsWith('adam-smith/irq/card.webp'), 'campaign variant is used in its campaign');

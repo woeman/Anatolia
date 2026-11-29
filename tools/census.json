@@ -558,8 +558,8 @@
    ]
   },
   {
-   "id": "mustafa-kemal-ataturk",
-   "name": "Mustafa Kemal Atatürk",
+   "id": "mithridates-vi",
+   "name": "Mithridates VI",
    "uses": [
     "tur:marshal"
    ]
@@ -637,8 +637,8 @@
    ]
   },
   {
-   "id": "muhammad-baqir-al-sadr",
-   "name": "Muhammad Baqir al-Sadr",
+   "id": "hammurabi",
+   "name": "Hammurabi",
    "uses": [
     "irq:treasurer"
    ]
@@ -1388,8 +1388,8 @@
    ]
   },
   {
-   "id": "michael-collins",
-   "name": "Michael Collins",
+   "id": "fiach-mchugh-o-byrne",
+   "name": "Fiach McHugh O’Byrne",
    "uses": [
     "irl:marshal"
    ]
@@ -1868,9 +1868,9 @@
   {
    "campaign": "tur",
    "seat": "marshal",
-   "name": "Mustafa Kemal Atatürk",
+   "name": "Mithridates VI",
    "ability": "momentum",
-   "bio": "Ordered “Armies, your first goal is the Mediterranean. Forward!” in 1922."
+   "bio": "King of Pontus who swept the Romans out of Asia Minor in a single campaign in 88 BC."
   },
   {
    "campaign": "tur",
@@ -1945,9 +1945,9 @@
   {
    "campaign": "irq",
    "seat": "treasurer",
-   "name": "Muhammad Baqir al-Sadr",
+   "name": "Hammurabi",
    "ability": "smith",
-   "bio": "1935–1980. Najaf scholar whose Iqtisaduna (Our Economics, 1961) shaped modern Islamic economics."
+   "bio": "c. 1810–1750 BC. King of Babylon whose law code set wages, prices and the interest on loans."
   },
   {
    "campaign": "irq",
@@ -2848,9 +2848,9 @@
   {
    "campaign": "irl",
    "seat": "marshal",
-   "name": "Michael Collins",
+   "name": "Fiach McHugh O’Byrne",
    "ability": "momentum",
-   "bio": "Ran the flying columns and intelligence war of 1919 to 1921."
+   "bio": "Ambushed and routed an English army in the glen of Glenmalure in 1580."
   },
   {
    "campaign": "irl",
