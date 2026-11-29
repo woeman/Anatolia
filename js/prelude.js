@@ -16,6 +16,7 @@ const CFG_DEFAULT = {
   labels: 'auto',       // auto | all | few
   minimap: true, chronicle: true,
   intro: true,          // show the campaign introduction card
+  guide: true,          // open the 3D guided tour on the first campaign in each country (js/guide.js)
 };
 const CFG = (() => {
   let c = {}; try { c = JSON.parse(localStorage.getItem(CFG_KEY) || '{}') || {}; } catch (e) { c = {}; }
