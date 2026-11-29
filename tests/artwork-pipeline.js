@@ -7,6 +7,10 @@ for (const d of ['js', 'tools', 'assets']) fs.cpSync(path.join(SRC, d), path.joi
 const img = path.join(T, 'assets/characters/epictetus/avatar.webp');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 const scan = (...a) => { try { return { out: execFileSync('node', [path.join(T, 'tools/scan-artwork.js'), ...a], { encoding: 'utf8' }), code: 0 }; } catch (e) { return { out: e.stdout, code: e.status }; } };
+// the test subjects start without art in the scratch copy, whatever has been installed in the real project
+for (const id of ['karl-marx', 'john-maynard-keynes', 'sun-tzu']) fs.rmSync(path.join(T, 'assets/characters', id), { recursive: true, force: true });
+const count = out => { const m = /character\s+final (\d+), concept (\d+), fallback (\d+)/.exec(out); return m ? m.slice(1).map(Number) : []; };
+const base = count(scan().out);
 cp(img, path.join(T, 'assets/characters/karl-marx/avatar.webp'));
 cp(img, path.join(T, 'assets/characters/adam-smith/irq/card.webp'));
 cp(img, path.join(T, 'assets/characters/adam-smyth/avatar.webp'));
@@ -15,7 +19,7 @@ let r = scan('--check');
 ok(r.code === 1 && /adam-smyth.*not a character id/.test(r.out), 'a misspelt character folder is an error, not matched to anyone');
 ok(/sun-tzu\/portrait\.webp: not a known slot/.test(r.out), 'an unknown image name is an error');
 fs.rmSync(path.join(T, 'assets/characters/adam-smyth'), { recursive: true }); fs.rmSync(path.join(T, 'assets/characters/sun-tzu'), { recursive: true });
-r = scan(); ok(r.code === 0 && /character\s+final 1, concept 3, fallback 180/.test(r.out), 'a dropped-in portrait is counted as final, the rest stay fallback');
+r = scan(); ok(r.code === 0 && count(r.out).join() === [base[0] + 1, base[1], base[2] - 1].join(), 'a dropped-in portrait is counted as final, the rest stay fallback');
 const c = { console, esc: s => s }; vm.createContext(c);
 vm.runInContext(fs.readFileSync(path.join(T, 'js/maps.js'), 'utf8').replace(/^const MAPS/m, 'var MAPS') + fs.readFileSync(path.join(T, 'js/engine.js'), 'utf8').split('// ---------- online')[0], c);
 vm.runInContext(['artwork-spec', 'artwork-registry', 'artwork'].map(f => fs.readFileSync(path.join(T, `js/${f}.js`), 'utf8')).join('\n') + ';this.X = { portraitFor, artFor, slug, council, MAPS };', c);

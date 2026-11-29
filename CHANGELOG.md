@@ -1,5 +1,15 @@
 # Changelog
 
+## The first council portraits (29 November 2026)
+
+### Added
+- **25 portraits by Will**, made with ChatGPT. Batch 1 is the 11 advisers who sit on more than one country's council: Amartya Sen, Aristotle, Confucius, David Ricardo, Ibn Khaldun, John Maynard Keynes, Karl Marx, Rumi, Sun Tzu, the Buddha and Thomas Malthus. Batch 2 is 14 of Turkey's council (all but Atatürk). Each gives a 1200×900 card and a 512×512 avatar.
+- Each portrait appears in every campaign that person serves, on the choice screen, the introduction and the council.
+
+### Changed
+- The single-file build now carries lighter copies of the paintings (wide paintings at 1440 px, portrait cards at 800×600, avatars at 256), so it stays under GitHub's 100 MB file limit when all 184 portraits are in. With 25 portraits in it is 59.3 MB, against 82.5 MB before. The multi-file build keeps the full sizes.
+- `tests/artwork-pipeline.js` no longer assumes particular people are still without art.
+
 ## The game is now called Vassalia (29 November 2026)
 
 ### Changed

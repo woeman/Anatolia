@@ -16,9 +16,26 @@ MIME = {'.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.jp
 def read(p):
     with open(os.path.join(ROOT, p), encoding='utf-8') as f: return f.read()
 
+# The single file must stay under GitHub's 100 MB limit, so it carries lighter copies of the paintings: wide paintings
+# at 1440 px instead of 1920, portrait cards at 800x600 and avatars at 256. The multi-file build keeps the full sizes.
+SHRINK = [(r'-1920\.webp$', 1440, 70), (r'/card\.webp$', 800, 78), (r'/avatar\.webp$', 256, 80), (r'/full\.webp$', 600, 78)]
+
+def shrink(p, b):
+    for pat, w, q in SHRINK:
+        if re.search(pat, p.replace(os.sep, '/')):
+            from PIL import Image
+            import io
+            im = Image.open(io.BytesIO(b))
+            if im.width <= w: return b
+            im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
+            out = io.BytesIO(); im.save(out, 'WEBP', quality=q, method=6)
+            return out.getvalue() if out.tell() < len(b) else b
+    return b
+
 def data_url(rel):
     p = os.path.normpath(os.path.join(ROOT, rel))
     with open(p, 'rb') as f: b = f.read()
+    if p.endswith('.webp'): b = shrink(p, b)
     return 'data:%s;base64,%s' % (MIME[os.path.splitext(p)[1]], base64.b64encode(b).decode())
 
 def inline_css(rel):
