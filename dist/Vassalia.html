@@ -29,18 +29,21 @@
    The board fills the screen; the interface is a set of jade-lacquer panels edged in gold. */
 :root {
   color-scheme: dark;
-  --jade: #0f3b2e; --jade2: #13493a; --jade-d: #08221b; --jade-dd: #04140f;
+  --c0: #04140f; --c1: #07211a; --c2: #0a2a21; --c2b: #0c2f25; --c3: #0f3b2e; --c4: #13493a; --c5: #2a5a48; --k0: 4, 20, 15; --k1: 8, 34, 27; --kg: 201, 166, 91;
   --burg: #7a1f1f; --burg2: #9a2a26; --gold: #c9a65b; --gold2: #e6c983; --gold-d: #8a6d33;
   --parch: #f5e7c8; --parch2: #e9d6ad; --blue: #234a6b; --blue2: #4f86b5; --stone: #8b8475;
-  --ink: #f5e7c8; --mut: #b9ad92; --dim: #8b8475; --line: rgba(201, 166, 91, .22); --line2: rgba(201, 166, 91, .42);
-  --panel: rgba(8, 34, 27, .93); --panel2: rgba(255, 247, 226, .05); --glass: rgba(6, 26, 21, .82);
+  --ink: #f5e7c8; --mut: #b9ad92; --dim: #8b8475;
+  --panel2: rgba(255, 247, 226, .05); --acc: #d9b86c;
   --good: #9fd79a; --bad: #f0a291; --hot: #d6452f; --camp: #7a1f1f;
   --top: 64px; --rail: 64px; --drawer: 400px; --insp: 380px; --r: 14px;
   --shadow: 0 24px 60px -24px rgba(0, 0, 0, .85), 0 2px 0 rgba(0, 0, 0, .25);
   --title: "Cinzel", "Trajan Pro", "Times New Roman", serif; --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
 }
+/* colours made from the palette above; restated on the main menu, which keeps the neutral jade whatever the campaign */
+:root, #title { --jade: var(--c3); --jade2: var(--c4); --jade-d: var(--c1); --jade-dd: var(--c0);
+  --line: rgba(var(--kg), .22); --line2: rgba(var(--kg), .42); --panel: rgba(var(--k1), .93); --glass: rgba(var(--k1), .84) }
 * { box-sizing: border-box; min-width: 0 }
-html, body { height: 100%; margin: 0; background: #04140f }
+html, body { height: 100%; margin: 0; background: var(--c0) }
 body { color: var(--ink); font: 16px/1.5 var(--body); overflow: hidden; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility }
 h1, h2, h3, h4 { font-family: var(--title); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: .02em; color: var(--parch) }
 h2 { font-size: 21px; margin-bottom: 8px } h3 { font-size: 14px; margin: 16px 0 8px; color: var(--gold2); letter-spacing: .08em; text-transform: uppercase }
@@ -65,7 +68,7 @@ button:active:not(:disabled) { transform: translateY(1px) }
 button:disabled { background: rgba(255, 255, 255, .05); color: #8f8a7c; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); cursor: not-allowed }
 button.ghost, .chip, .opt { background: rgba(255, 247, 226, .03); color: var(--parch); box-shadow: inset 0 0 0 1px var(--line2); font-weight: 500 }
 button.ghost:hover:not(:disabled), .chip:hover:not(:disabled), .opt:hover { background: rgba(255, 247, 226, .08); filter: none }
-.chip[aria-pressed=true], .opt[aria-pressed=true], button.ghost[aria-pressed=true] { color: var(--gold2); background: rgba(201, 166, 91, .14); box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 22px -10px var(--gold) }
+.chip[aria-pressed=true], .opt[aria-pressed=true], button.ghost[aria-pressed=true] { color: var(--gold2); background: rgba(var(--kg), .14); box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 22px -10px var(--gold) }
 .chip:disabled, button.ghost:disabled { opacity: .45; background: transparent; color: var(--parch) }
 button.danger { box-shadow: inset 0 0 0 1px rgba(214, 69, 47, .75) !important; color: #ffc9bd }
 button.atk { background: linear-gradient(180deg, #b23a2c, #7a1f1f); color: #fff1e0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px #4a0f0f }
@@ -73,12 +76,12 @@ button.atk:disabled { background: rgba(255, 255, 255, .05); color: #8f8a7c; box-
 button.icon { width: 40px; min-height: 40px; padding: 0 }
 button.big { font-size: 18px; padding: 14px 30px; border-radius: 12px; font-family: var(--title); letter-spacing: .06em }
 :focus-visible { outline: 2.5px solid var(--gold2); outline-offset: 2px }
-select { min-height: 40px; background: rgba(4, 20, 15, .9); border: 1px solid var(--line2); border-radius: 10px; padding: 6px 10px; font-size: 15px; color: var(--parch) }
+select { min-height: 40px; background: rgba(var(--k0), .9); border: 1px solid var(--line2); border-radius: 10px; padding: 6px 10px; font-size: 15px; color: var(--parch) }
 input[type=range] { accent-color: var(--gold); width: 220px }
 .uic { flex: none } .ic { display: inline-block; vertical-align: -4px; flex: none }
 .cost { display: inline-flex; align-items: center; gap: 1px; margin-left: 4px; font-variant-numeric: tabular-nums }
-.fn { white-space: nowrap; font-weight: 700 } .fn i { display: inline-block; width: 10px; height: 10px; border-radius: 2px 2px 50% 50%; margin-right: 6px; vertical-align: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 0 0 2px rgba(201, 166, 91, .5) }
-.pl { all: unset; cursor: pointer; color: var(--parch); text-decoration: underline; text-decoration-color: rgba(201, 166, 91, .7); text-underline-offset: 3px; font-weight: 600 }
+.fn { white-space: nowrap; font-weight: 700 } .fn i { display: inline-block; width: 10px; height: 10px; border-radius: 2px 2px 50% 50%; margin-right: 6px; vertical-align: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 0 0 2px rgba(var(--kg), .5) }
+.pl { all: unset; cursor: pointer; color: var(--parch); text-decoration: underline; text-decoration-color: rgba(var(--kg), .7); text-underline-offset: 3px; font-weight: 600 }
 .pl:focus-visible { outline: 2px solid var(--gold2) }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 
@@ -86,27 +89,27 @@ input[type=range] { accent-color: var(--gold); width: 220px }
 .mapwrap { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #234a6b 0%, #163650 55%, #0b1f30 100%) }
 .mapscroll { position: absolute; inset: 0; overflow: auto; display: grid; place-items: center; padding: calc(var(--top) + 20px) calc(var(--insp) + 20px) 140px calc(var(--rail) + 20px); scrollbar-width: thin }
 body.three .mapscroll { overflow: hidden; padding: 0; display: block }
-#map { display: block; image-rendering: pixelated; cursor: pointer; touch-action: none; border-radius: 6px; box-shadow: 0 0 0 1px rgba(201, 166, 91, .5), 0 30px 80px -20px rgba(0, 0, 0, .8) }
+#map { display: block; image-rendering: pixelated; cursor: pointer; touch-action: none; border-radius: 6px; box-shadow: 0 0 0 1px rgba(var(--kg), .5), 0 30px 80px -20px rgba(0, 0, 0, .8) }
 #map[hidden], #map3[hidden], #t3d[hidden] { display: none }
 #map3 { display: block; touch-action: none; cursor: grab; outline: none; position: absolute; inset: 0; width: 100%; height: 100% }
 #map3:active { cursor: grabbing }
-body.three .mapwrap::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 100% at 50% 50%, transparent 62%, rgba(2, 12, 10, .55)) }
+body.three .mapwrap::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 100% at 50% 50%, transparent 62%, rgba(var(--k0), .55)) }
 .labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1 }
 .lb { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .2s; white-space: nowrap; font: 600 12.5px/1 var(--body); color: #2a2014; letter-spacing: .02em;
   padding: 3px 7px 3px; border-radius: 4px; background: rgba(245, 231, 200, .88); box-shadow: 0 1px 0 rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(90, 69, 35, .35); display: flex; align-items: center; gap: 5px }
 .lb.on { opacity: 1 }
 .lb.own { box-shadow: 0 1px 0 rgba(0, 0, 0, .25), inset 0 -2px 0 var(--c), inset 0 0 0 1px rgba(90, 69, 35, .35) }
 .lb.cap { font: 700 13.5px/1 var(--title); letter-spacing: .05em; padding: 4px 9px; background: rgba(250, 240, 214, .95) }
-.lb.cap .sh { width: 9px; height: 11px; background: var(--c); clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); box-shadow: inset 0 0 0 1px #000 }
+.lb.cap .sh { width: 10px; height: 12px; background: linear-gradient(160deg, rgba(255, 255, 255, .35), transparent 50%), var(--c); clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); box-shadow: inset 0 0 0 1.5px #b8892c, inset 0 0 0 2.2px #2a1a06 }
 .lb.key span { color: #5a3a10 }
 .lb.sel { background: #fff3cf; box-shadow: 0 0 0 2px var(--gold), 0 4px 14px rgba(0, 0, 0, .4) }
 html.reduce .lb { transition: none }
-.tip { position: absolute; z-index: 4; pointer-events: none; background: rgba(6, 26, 21, .96); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; line-height: 1.4; max-width: 300px; box-shadow: var(--shadow) }
+.tip { position: absolute; z-index: 4; pointer-events: none; background: rgba(var(--k1), .96); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; line-height: 1.4; max-width: 300px; box-shadow: var(--shadow) }
 
 /* ---------- top bar ---------- */
 .topbar { position: fixed; left: 0; right: 0; top: 0; height: var(--top); z-index: 10; display: flex; align-items: center; gap: 14px; padding: 0 14px;
-  background: linear-gradient(180deg, rgba(8, 34, 27, .97), rgba(8, 34, 27, .9)); border-bottom: 1px solid var(--gold-d); box-shadow: 0 1px 0 rgba(0, 0, 0, .5), 0 10px 30px -10px rgba(0, 0, 0, .6) }
-.topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(201, 166, 91, .35) 10px 12px, transparent 12px 22px); pointer-events: none }
+  background: linear-gradient(180deg, rgba(var(--k1), .97), rgba(var(--k1), .9)); border-bottom: 1px solid var(--gold-d); box-shadow: 0 1px 0 rgba(0, 0, 0, .5), 0 10px 30px -10px rgba(0, 0, 0, .6) }
+.topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(var(--kg), .35) 10px 12px, transparent 12px 22px); pointer-events: none }
 .brand { display: flex; align-items: center; gap: 10px; flex: none }
 .brand h1 { font-size: 19px; letter-spacing: .08em; white-space: nowrap }
 .brand #houseName { display: block; font-size: 12.5px; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis }
@@ -118,7 +121,7 @@ html.reduce .lb { transition: none }
 .hud em { grid-column: 2; font-style: normal; font-size: 11.5px; color: var(--mut); line-height: 1.1; letter-spacing: .04em }
 .hud .v { display: inline-flex; align-items: baseline; gap: 5px }
 .hud small { font: 700 12px/1 var(--body); padding: 2px 4px; border-radius: 5px; position: relative; top: -2px }
-.hud small.up { color: #10301f; background: var(--good) } .hud small.dn { color: #3a0d0d; background: var(--bad) }
+.hud small.up { color: var(--c2); background: var(--good) } .hud small.dn { color: #3a0d0d; background: var(--bad) }
 .hud .score b { color: var(--gold2) }
 .hud .sep { width: 1px; height: 30px; background: var(--line2); margin: 0 4px }
 .hud .res.gain { animation: gain .9s } .hud .res.loss { animation: loss .9s }
@@ -134,11 +137,11 @@ html.reduce .lb { transition: none }
 .short { display: none }
 
 /* ---------- rail and drawer ---------- */
-.rail { position: fixed; left: 0; top: var(--top); bottom: 0; width: var(--rail); z-index: 8; background: linear-gradient(90deg, rgba(8, 34, 27, .95), rgba(8, 34, 27, .86)); border-right: 1px solid var(--line); padding: 10px 0 }
+.rail { position: fixed; left: 0; top: var(--top); bottom: 0; width: var(--rail); z-index: 8; background: linear-gradient(90deg, rgba(var(--k1), .95), rgba(var(--k1), .86)); border-right: 1px solid var(--line); padding: 10px 0 }
 #stabs { display: flex; flex-direction: column; gap: 4px; align-items: center }
 #stabs button { position: relative; width: 54px; min-height: 54px; padding: 5px 0 4px; flex-direction: column; gap: 2px; border-radius: 10px; background: transparent; box-shadow: none; color: var(--mut); font: 500 10.5px/1 var(--body); letter-spacing: .03em }
 #stabs button:hover { color: var(--parch); background: rgba(255, 247, 226, .06); filter: none }
-#stabs button[aria-selected=true] { color: var(--gold2); background: rgba(201, 166, 91, .14); box-shadow: inset 2px 0 0 var(--gold) }
+#stabs button[aria-selected=true] { color: var(--gold2); background: rgba(var(--kg), .14); box-shadow: inset 2px 0 0 var(--gold) }
 #stabs button.dot::after { content: ''; position: absolute; top: 7px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 2px var(--jade-d) }
 .drawer { position: fixed; left: var(--rail); top: var(--top); bottom: 0; width: var(--drawer); z-index: 7; overflow: auto; padding: 14px 14px 30px; background: var(--panel); border-right: 1px solid var(--gold-d); box-shadow: 20px 0 50px -20px rgba(0, 0, 0, .7); scrollbar-width: thin }
 .drawer[hidden] { display: none }
@@ -170,7 +173,7 @@ html.reduce .inspector { animation: none }
 .tok { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px; background: var(--parch); color: #2a2014; font: 700 14px var(--title); box-shadow: inset 0 0 0 1.5px #5a4523 }
 .tok.hot { color: #8f1f1f }
 .warn { border-left: 3px solid var(--hot); padding-left: 10px }
-.tags { display: flex; flex-wrap: wrap; gap: 6px } .tags span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: rgba(201, 166, 91, .1); box-shadow: inset 0 0 0 1px var(--line2); color: var(--parch2) }
+.tags { display: flex; flex-wrap: wrap; gap: 6px } .tags span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: rgba(var(--kg), .1); box-shadow: inset 0 0 0 1px var(--line2); color: var(--parch2) }
 .acts { display: grid; gap: 8px; margin-top: 12px }
 .acts h3 { margin: 10px 0 2px }
 .why { color: #e7b9a6; margin: 0 } .why::before { content: '⚠ '; color: var(--hot) }
@@ -185,14 +188,14 @@ body.drawer-open .council-strip { left: calc(var(--rail) + var(--drawer) + 14px)
 .cm:hover { background: rgba(255, 247, 226, .07); filter: none }
 .cm > span:last-child { display: none; font-size: 13.5px; line-height: 1.15; text-align: left; white-space: nowrap }
 .cm em { font-style: normal; font: 600 10px var(--title); letter-spacing: .14em; color: var(--gold); text-transform: uppercase }
-.medal { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #2a5a48, #0a2a21); box-shadow: 0 0 0 2px var(--gold), 0 0 0 3.5px #3a2a10, 0 3px 10px rgba(0, 0, 0, .6) }
+.medal { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, var(--c5), var(--c2)); box-shadow: 0 0 0 2px var(--gold), 0 0 0 3.5px #3a2a10, 0 3px 10px rgba(0, 0, 0, .6) }
 .medal img { width: 100%; height: 100%; object-fit: cover; display: block }
 .medal.emb svg { width: 64%; height: 64%; color: var(--c) }
 .events { position: fixed; left: calc(var(--rail) + 14px); bottom: 88px; z-index: 5; width: min(420px, 40vw); padding: 8px 12px 6px; border-radius: 12px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--line), var(--shadow); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 14px }
 .events[hidden] { display: none }
 body.drawer-open .events { left: calc(var(--rail) + var(--drawer) + 14px) }
 .evh { min-height: 24px; padding: 0 8px; font: 600 11px var(--title); letter-spacing: .16em; text-transform: uppercase; color: var(--gold) !important; box-shadow: none !important; background: transparent !important; margin: -2px 0 2px -8px }
-.events ol { list-style: none; margin: 0; padding: 0 } .events li { padding: 3px 0 3px 12px; border-top: 1px solid rgba(201, 166, 91, .12); position: relative; line-height: 1.35 }
+.events ol { list-style: none; margin: 0; padding: 0 } .events li { padding: 3px 0 3px 12px; border-top: 1px solid rgba(var(--kg), .12); position: relative; line-height: 1.35 }
 .events li::before, #log li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--stone) }
 .events li:first-child { border-top: 0 }
 li.k-war::before { background: var(--hot) !important } li.k-bad::before { background: #ff9a3c !important } li.k-dip::before { background: var(--blue2) !important } li.k-idea::before { background: #b98fe0 !important } li.k-build::before { background: var(--gold) !important }
@@ -204,7 +207,7 @@ body.inspecting .minimap { display: none }
 .mapctl { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 6; display: flex; gap: 2px; align-items: center; padding: 5px 6px; border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--line2), var(--shadow); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px) }
 .mapctl button.icon { width: 38px; min-height: 38px; background: transparent; box-shadow: none; color: var(--parch) }
 .mapctl button.icon:hover { background: rgba(255, 247, 226, .08) }
-.mapctl button.icon[aria-pressed=true] { background: rgba(201, 166, 91, .18); color: var(--gold2); box-shadow: inset 0 0 0 1px var(--gold) }
+.mapctl button.icon[aria-pressed=true] { background: rgba(var(--kg), .18); color: var(--gold2); box-shadow: inset 0 0 0 1px var(--gold) }
 .mapctl select { min-height: 36px; width: 170px; font-size: 14px }
 .mapctl .div { width: 1px; height: 24px; background: var(--line2); margin: 0 4px }
 #zLbl { min-width: 3.6ch; text-align: center; font: 600 12.5px var(--title); color: var(--mut) }
@@ -227,12 +230,12 @@ html.reduce .dice.rolling .die { animation: none }
 #diceTotal { font: 700 22px var(--title); min-width: 1.6ch; color: var(--gold2); text-align: center }
 .endturn { min-height: 52px; padding: 8px 14px 8px 22px; font: 700 17px var(--title); letter-spacing: .08em; border-radius: 12px; background: linear-gradient(180deg, #a32c24, #7a1f1f 60%, #5e1515); color: #fff3df; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px #3a0909, 0 0 0 2px var(--gold-d), 0 8px 18px -8px rgba(0, 0, 0, .9) }
 .endturn:not(:disabled) { animation: ready 2.6s ease-in-out infinite }
-@keyframes ready { 50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px #3a0909, 0 0 0 2px var(--gold), 0 0 26px -4px rgba(201, 166, 91, .7) } }
+@keyframes ready { 50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px #3a0909, 0 0 0 2px var(--gold), 0 0 26px -4px rgba(var(--kg), .7) } }
 html.reduce .endturn { animation: none }
 .endturn:disabled { background: rgba(255, 255, 255, .06); color: #a59f8e; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1) }
 
 /* ---------- notices ---------- */
-.toast { position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 8px); z-index: 9; max-width: min(640px, calc(100vw - 32px)); background: rgba(6, 26, 21, .96); border: 1px solid var(--gold-d); border-radius: 12px; padding: 9px 16px; font-size: 15px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; box-shadow: var(--shadow); text-align: center }
+.toast { position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 8px); z-index: 9; max-width: min(640px, calc(100vw - 32px)); background: rgba(var(--k1), .96); border: 1px solid var(--gold-d); border-radius: 12px; padding: 9px 16px; font-size: 15px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; box-shadow: var(--shadow); text-align: center }
 .toast.show { opacity: 1; transform: translate(-50%, 0) }
 .herald { position: fixed; left: 50%; top: calc(var(--top) + 64px); transform: translateX(-50%); z-index: 9; display: grid; gap: 8px; justify-items: center; pointer-events: none }
 .hd { pointer-events: auto; cursor: pointer; display: grid; justify-items: center; gap: 2px; padding: 12px 30px 12px; min-width: 300px; border-radius: 4px; text-align: center;
@@ -242,7 +245,7 @@ html.reduce .endturn { animation: none }
 .hd.out { opacity: 0; transform: translateY(-10px); transition: opacity .45s, transform .45s }
 @keyframes hd { from { opacity: 0; transform: scale(.85) translateY(10px) } }
 html.reduce .hd { animation: none }
-.rollbanner { position: fixed; inset: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: 4px; pointer-events: none; background: radial-gradient(closest-side, rgba(4, 20, 15, .55), transparent) }
+.rollbanner { position: fixed; inset: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: 4px; pointer-events: none; background: radial-gradient(closest-side, rgba(var(--k0), .55), transparent) }
 .rollbanner[hidden] { display: none }
 .rb-n { font: 700 120px/1 var(--title); color: var(--parch); text-shadow: 0 0 0 var(--c), 0 4px 0 #3a2a10, 0 0 40px var(--c), 0 10px 40px rgba(0, 0, 0, .8) }
 .rb-t { font: 600 18px var(--title); letter-spacing: .08em; color: var(--gold2); text-shadow: 0 2px 8px #000 }
@@ -259,11 +262,11 @@ body:not(.inspecting) .quiz { right: 14px }
 .qres { font-size: 15px } .good { color: var(--good) } .bad { color: var(--bad) }
 
 /* ---------- drawer contents ---------- */
-.housebanner { position: relative; margin: -4px -2px 10px; border-radius: 12px; overflow: hidden; height: 150px; background: #0a2a21; box-shadow: inset 0 0 0 1px var(--line2) }
+.housebanner { position: relative; margin: -4px -2px 10px; border-radius: 12px; overflow: hidden; height: 150px; background: var(--c2); box-shadow: inset 0 0 0 1px var(--line2) }
 .housebanner > img, .housebanner > .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .housebanner img.scene { object-fit: cover; object-position: 50% 30% }
 .svgart { display: block; line-height: 0 } .svgart svg { width: 100%; height: 100% }
 .housebanner .svgart svg { object-fit: cover }
-.housebanner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(4, 20, 15, .92)) }
+.housebanner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(var(--k0), .92)) }
 .hb { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; display: flex; gap: 10px; align-items: flex-end } .hb h2 { margin: 0 } .hb .mut { font-size: 13px; line-height: 1.3; display: block; color: var(--parch2) }
 .score { margin: 4px 0 8px } .score b { font: 700 22px var(--title); color: var(--gold2) }
 .council { display: grid; gap: 10px }
@@ -293,7 +296,7 @@ body:not(.inspecting) .quiz { right: 14px }
 table { width: 100%; border-collapse: collapse; font-size: 14.5px }
 th { text-align: left; color: var(--gold); font: 600 11px var(--title); letter-spacing: .1em; text-transform: uppercase; padding: 4px 6px; border-bottom: 1px solid var(--line2) }
 td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top } .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap } td.n b { font: 700 16px var(--title); color: var(--gold2) }
-tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
+tr.dead { opacity: .4 } tr.me td { background: rgba(var(--kg), .1) }
 #log { list-style: none; margin: 0; padding: 0; font-size: 14.5px }
 #log li { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 6px 0 6px 12px; border-bottom: 1px solid var(--line) }
 #log li::before { top: 13px }
@@ -304,9 +307,9 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 #online h4, .box h4 { margin: 14px 0 4px; font-size: 15px; color: var(--gold2) }
 
 /* ---------- modals and screens ---------- */
-.modal { position: fixed; inset: 0; z-index: 20; background: rgba(2, 12, 10, .8); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: grid; place-items: start center; overflow: auto; padding: 28px 14px }
+.modal { position: fixed; inset: 0; z-index: 20; background: rgba(var(--k0), .8); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: grid; place-items: start center; overflow: auto; padding: 28px 14px }
 .modal[hidden], .screen[hidden] { display: none }
-.box { position: relative; width: 100%; max-width: 1120px; background: linear-gradient(180deg, #0c2f25, #07211a); border: 1px solid var(--gold-d); border-radius: 18px; box-shadow: 0 40px 120px -40px #000, 0 0 0 1px rgba(0, 0, 0, .6); padding: clamp(20px, 3vw, 36px) }
+.box { position: relative; width: 100%; max-width: 1120px; background: linear-gradient(180deg, var(--c2b), var(--c1)); border: 1px solid var(--gold-d); border-radius: 18px; box-shadow: 0 40px 120px -40px #000, 0 0 0 1px rgba(0, 0, 0, .6); padding: clamp(20px, 3vw, 36px) }
 .box h2 { font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 6px }
 .box h3 { margin: 26px 0 12px }
 .confirm { max-width: 460px; margin-top: 18vh }
@@ -318,31 +321,31 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 .council-opts .opt .art.portrait { height: 150px; opacity: .9 } .council-opts .opt .art.portrait img { object-position: 50% 25% }
 .opt:hover .art, .opt[aria-pressed=true] .art { opacity: 1; filter: none }
 .opt b { font: 600 16px var(--title); display: flex; align-items: center; gap: 8px; color: var(--parch) }
-.opt .more { display: none; position: absolute; left: -1px; right: -1px; top: calc(100% + 6px); z-index: 30; padding: 12px 14px; border-radius: 12px; background: #0a2a21; box-shadow: inset 0 0 0 1px var(--gold-d), 0 18px 40px -10px #000; font-size: 14px; line-height: 1.45; color: var(--parch2); pointer-events: none }
+.opt .more { display: none; position: absolute; left: -1px; right: -1px; top: calc(100% + 6px); z-index: 30; padding: 12px 14px; border-radius: 12px; background: var(--c2); box-shadow: inset 0 0 0 1px var(--gold-d), 0 18px 40px -10px #000; font-size: 14px; line-height: 1.45; color: var(--parch2); pointer-events: none }
 .opt .more b { display: inline; font: 700 14px var(--body); color: var(--gold2) }
 .opt:hover, .opt:focus-visible { z-index: 31 }
 @media (hover:hover) { .opt:hover .more, .opt:focus-visible .more { display: block } }
 @media (hover:none) { .opt[aria-pressed=true] .more { display: block; position: static; box-shadow: none; background: transparent; padding: 6px 0 0 } }
 .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px 2px 50% 50%; flex: none; box-shadow: 0 0 0 1px #000 }
-.hero { position: relative; margin: calc(-1 * clamp(20px, 3vw, 36px)) calc(-1 * clamp(20px, 3vw, 36px)) 0; height: clamp(180px, 26vw, 300px); border-radius: 17px 17px 0 0; overflow: hidden; background: #0a2a21 }
+.hero { position: relative; margin: calc(-1 * clamp(20px, 3vw, 36px)) calc(-1 * clamp(20px, 3vw, 36px)) 0; height: clamp(180px, 26vw, 300px); border-radius: 17px 17px 0 0; overflow: hidden; background: var(--c2) }
 .hero img, .hero .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .hero img { object-fit: cover; object-position: 50% 40% }
 .hero .svgart svg { object-fit: cover }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, #0c2f25 98%) }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, var(--c2b) 98%) }
 .herohead { position: relative; margin-top: -86px; z-index: 1 } .herohead p { color: var(--parch2) }
 .back { position: absolute; right: 0; top: -2px; min-height: 36px; padding: 4px 12px }
-.resume { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: rgba(201, 166, 91, .1); box-shadow: inset 0 0 0 1px var(--gold-d); border-radius: 14px; padding: 12px 16px; margin: 14px 0 }
+.resume { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: rgba(var(--kg), .1); box-shadow: inset 0 0 0 1px var(--gold-d); border-radius: 14px; padding: 12px 16px; margin: 14px 0 }
 .houserow { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start }
-.houseshow { border-radius: 14px; overflow: hidden; background: #0a2a21; box-shadow: inset 0 0 0 1px var(--gold-d) }
+.houseshow { border-radius: 14px; overflow: hidden; background: var(--c2); box-shadow: inset 0 0 0 1px var(--gold-d) }
 .hsart { aspect-ratio: 3 / 2; position: relative; overflow: hidden } .hsart img, .hsart .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .hsart img { object-fit: cover; object-position: 50% 35% }
 .hstext { display: flex; gap: 12px; padding: 12px 14px } .hstext h4 { margin: 0 !important; font: 600 18px var(--title) !important; color: var(--parch) !important } .hstext p { font-size: 14px; color: var(--parch2) }
 .go { margin-top: 26px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center }
 
 /* title screen */
 .screen { position: fixed; inset: 0; z-index: 18; display: grid; align-items: center; overflow: auto }
-.tart { position: absolute; inset: 0; background: #07211a } .tart img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; display: block }
+.tart { position: absolute; inset: 0; background: var(--c1) } .tart img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; display: block }
 .screen.see-through .tart { background: transparent }
-.tshade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 20, 15, .94) 0%, rgba(4, 20, 15, .78) 34%, rgba(4, 20, 15, .1) 62%, transparent), linear-gradient(0deg, rgba(4, 20, 15, .7), transparent 30%) }
-.screen.see-through .tshade { background: linear-gradient(90deg, rgba(4, 20, 15, .95) 0%, rgba(4, 20, 15, .8) 38%, rgba(4, 20, 15, .15) 70%, transparent) }
+.tshade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--k0), .94) 0%, rgba(var(--k0), .78) 34%, rgba(var(--k0), .1) 62%, transparent), linear-gradient(0deg, rgba(var(--k0), .7), transparent 30%) }
+.screen.see-through .tshade { background: linear-gradient(90deg, rgba(var(--k0), .95) 0%, rgba(var(--k0), .8) 38%, rgba(var(--k0), .15) 70%, transparent) }
 .tcontent { position: relative; margin: 6vh 0 6vh clamp(20px, 7vw, 120px); max-width: 640px; padding: 34px 36px; border-radius: var(--r) }
 .screen .tcontent::before { inset: 0 }
 .ttl { font: 700 clamp(46px, 7vw, 92px)/1 var(--title); letter-spacing: .06em; color: var(--parch); text-shadow: 0 3px 0 #3a2a10, 0 10px 40px rgba(0, 0, 0, .7); margin: 10px 0 16px }
@@ -350,7 +353,7 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 .tbtns { display: grid; gap: 10px; margin: 26px 0 18px; max-width: 360px } .tbtns button { justify-content: flex-start; min-height: 50px; font: 600 16.5px var(--title); letter-spacing: .06em; padding: 10px 20px }
 .tfoot { max-width: 46ch; display: flex; gap: 8px; align-items: center } .tfoot[hidden] { display: none }
 /* the living chart behind the main menu: each layer is moved only by transform and opacity, so it stays cheap */
-.tart.neutral { overflow: hidden; background: #04140f }
+.tart.neutral { overflow: hidden; background: var(--c0) }
 .tstage { --px: 0; --py: 0; position: absolute; left: 50%; top: 50%; width: max(100vw, 170.22vh); height: max(100vh, 58.75vw); transform: translate(-50%, -50%) }
 .tstage svg { display: block }
 .tbase, .tlayer { position: absolute; inset: 0 }
@@ -386,15 +389,15 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 html.reduce .tstage *, html.reduce .tstage { animation: none !important; transition: none !important }
 html.reduce .tvoyage, html.reduce .tstar, html.reduce .tbeam, html.reduce .tbirds, html.reduce .tship { display: none }
 #title[hidden] .tstage * { animation-play-state: paused }
-#title .tshade { background: linear-gradient(90deg, rgba(4, 20, 15, .7) 0%, rgba(4, 20, 15, .35) 40%, transparent 70%) }
+#title .tshade { background: linear-gradient(90deg, rgba(var(--k0), .7) 0%, rgba(var(--k0), .35) 40%, transparent 70%) }
 .erasebtn { min-height: 38px; padding: 6px 14px; font-size: 14px; margin: 0 0 14px; gap: 6px }
 .resume .rbtns { display: flex; gap: 8px }
 button.danger:not(.ghost) { background: linear-gradient(180deg, var(--burg2), var(--burg)); color: var(--parch) !important }
 
 /* campaign intro */
 .introbox { padding: 0; overflow: hidden; max-width: 920px; display: grid; grid-template-columns: 44% 1fr; margin-top: 6vh }
-.introart { position: relative; min-height: 420px; background: #0a2a21 } .introart img, .introart .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .introart img { object-fit: cover; object-position: 50% 35% }
-.introart::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, #0c2f25) }
+.introart { position: relative; min-height: 420px; background: var(--c2) } .introart img, .introart .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .introart img { object-fit: cover; object-position: 50% 35% }
+.introart::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, var(--c2b)) }
 .introbody { padding: 28px 30px } .introbody .ih { display: flex; gap: 14px; align-items: center; margin-bottom: 10px } .introbody h2 { font-size: 28px; margin: 4px 0 0 }
 .introbody .fn { margin-right: 10px }
 .introcouncil { display: grid; gap: 8px; margin: 14px 0 20px } .introcouncil > div { display: flex; gap: 12px; align-items: center }
@@ -411,11 +414,11 @@ button.danger:not(.ghost) { background: linear-gradient(180deg, var(--burg2), va
 .overhero { position: relative; margin: calc(-1 * clamp(20px, 3vw, 36px)) calc(-1 * clamp(20px, 3vw, 36px)) 18px; height: 280px; overflow: hidden; border-radius: 17px 17px 0 0 }
 .overhero > img, .overhero > .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .overhero img { object-fit: cover; object-position: 50% 35% }
 .overhero.lost > img, .overhero.lost > .svgart { filter: grayscale(.7) brightness(.6) sepia(.3) }
-.overhero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 25%, #0c2f25 96%) }
+.overhero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 25%, var(--c2b) 96%) }
 .ovt { position: absolute; left: clamp(20px, 3vw, 36px); right: 20px; bottom: 14px; z-index: 1; display: flex; gap: 16px; align-items: flex-end } .ovt h2 { margin: 4px 0 } .ovt p { color: var(--parch2) }
 .overhero.won .kicker { color: var(--gold2) } .overhero.lost .kicker { color: #e7a093 }
 
-::-webkit-scrollbar { width: 10px; height: 10px } ::-webkit-scrollbar-thumb { background: #1d4a3c; border-radius: 10px; border: 2px solid #07211a } ::-webkit-scrollbar-track { background: transparent }
+::-webkit-scrollbar { width: 10px; height: 10px } ::-webkit-scrollbar-thumb { background: var(--c4); border-radius: 10px; border: 2px solid var(--c1) } ::-webkit-scrollbar-track { background: transparent }
 html.reduce *, html.reduce *::before, html.reduce *::after { transition-duration: 0s !important }
 
 /* ---------- smaller screens ---------- */
@@ -451,16 +454,16 @@ html.reduce *, html.reduce *::before, html.reduce *::after { transition-duration
 .artmiss { max-height: 220px; overflow: auto; font-size: 13px; color: var(--mut); columns: 2; margin: 6px 0 0; padding-left: 16px }
 
 /* ---------- each campaign's own ornament (drawn in js/motifs.js, set as CSS variables) ---------- */
-html[data-motif] .topbar::after { bottom: -11px; height: 10px; background: var(--m-band) center / auto 10px repeat-x; opacity: .5;
+html[data-motif] .topbar::after { bottom: -11px; height: 10px; background: var(--m-band) center / auto 10px repeat-x; opacity: .75;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) }
 html[data-motif] .topbar::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--m-pat-faint) center / var(--m-pat-w) repeat }
 html[data-motif] .inspector::before, html[data-motif] .box::before { inset: 4px; opacity: .78;
   background: var(--m-tl) top left / 46px 46px no-repeat, var(--m-tr) top right / 46px 46px no-repeat, var(--m-bl) bottom left / 46px 46px no-repeat, var(--m-br) bottom right / 46px 46px no-repeat }
 html[data-motif] .inspector { background: var(--m-sky, none) center bottom / 100% auto no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat, var(--panel) }
-html[data-motif] .box { background: var(--m-pat-faint) center / var(--m-pat-w) repeat, linear-gradient(180deg, #0c2f25, #07211a) }
+html[data-motif] .box { background: var(--m-pat-faint) center / var(--m-pat-w) repeat, linear-gradient(180deg, var(--c2b), var(--c1)) }
 html[data-motif] .drawer { background: var(--m-band) top left / auto 10px repeat-x local, var(--m-sky, none) center bottom / 100% auto no-repeat, var(--m-emb-faint) right 22px bottom 96px / 168px 168px no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat local, var(--panel) }
 html[data-motif] .events { background: var(--m-band) top center / auto 8px repeat-x, var(--m-sky, none) right bottom / 62% auto no-repeat, var(--glass) }
-html[data-motif] .introbox { background: var(--m-emb-faint) right 26px bottom 26px / 180px 180px no-repeat, linear-gradient(180deg, #0c2f25, #07211a) }
+html[data-motif] .introbox { background: var(--m-emb-faint) right 26px bottom 26px / 180px 180px no-repeat, linear-gradient(180deg, var(--c2b), var(--c1)) }
 html[data-motif] h3.orn::before, html[data-motif] h3.orn::after { height: 10px; background: var(--m-band) center / auto 10px repeat-x; opacity: .6;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent) }
 html[data-motif] .mapctl::before { content: ''; position: absolute; left: 18%; right: 18%; top: -9px; height: 8px; pointer-events: none; background: var(--m-band) center / auto 8px repeat-x; opacity: .45;
@@ -493,18 +496,81 @@ html[data-motif] .mapctl::before { content: ''; position: absolute; left: 18%; r
 @keyframes tsail { 0% { transform: translate(105vw, 0) rotate(0) } 25% { transform: translate(78vw, .4vh) rotate(1.5deg) } 50% { transform: translate(52vw, 0) rotate(-1deg) } 75% { transform: translate(26vw, .4vh) rotate(1.5deg) } 100% { transform: translate(-10vw, 0) rotate(0) } }
 /* the living landscape behind the main menu (title3d.js): one canvas filling the screen */
 .tart.live { background: #0b1a1c } .tart.live canvas.tland3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
-#title .tart.live + .tshade { background: linear-gradient(90deg, rgba(4, 20, 15, .78) 0%, rgba(4, 20, 15, .5) 32%, rgba(4, 20, 15, .08) 60%, transparent 75%), linear-gradient(0deg, rgba(4, 20, 15, .35), transparent 25%) }
+#title .tart.live + .tshade { background: linear-gradient(90deg, rgba(var(--k0), .78) 0%, rgba(var(--k0), .5) 32%, rgba(var(--k0), .08) 60%, transparent 75%), linear-gradient(0deg, rgba(var(--k0), .35), transparent 25%) }
 /* painted headers: drawer pages show a strip of the campaign painting; the province card shows its owner's painting */
-.pagehero { position: relative; height: 104px; margin: -4px -2px 14px; border-radius: 12px; overflow: hidden; background: #0a2a21; box-shadow: inset 0 0 0 1px var(--line2); display: flex; align-items: flex-end }
+.pagehero { position: relative; height: 104px; margin: -4px -2px 14px; border-radius: 12px; overflow: hidden; background: var(--c2); box-shadow: inset 0 0 0 1px var(--line2); display: flex; align-items: flex-end }
 .pagehero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) }
-.pagehero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 20, 15, .05) 10%, rgba(4, 20, 15, .88)), linear-gradient(90deg, rgba(4, 20, 15, .5), transparent 70%) }
+.pagehero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--k0), .05) 10%, rgba(var(--k0), .88)), linear-gradient(90deg, rgba(var(--k0), .5), transparent 70%) }
 .pagehero h2 { position: relative; z-index: 1; margin: 0 14px 10px; text-shadow: 0 2px 10px rgba(0, 0, 0, .75) }
 .ch.painted { position: relative; overflow: hidden; isolation: isolate; min-height: 86px; align-items: flex-end }
 .chpaint { position: absolute; inset: 0; z-index: -1 } .chpaint img { width: 100%; height: 100%; object-fit: cover; opacity: .75 }
-.chpaint::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--own) 34%, rgba(7, 33, 26, .9)), rgba(7, 33, 26, .55) 55%, rgba(7, 33, 26, .15)), linear-gradient(0deg, rgba(7, 33, 26, .85), transparent 75%) }
+.chpaint::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--own) 34%, rgba(var(--k1), .9)), rgba(var(--k1), .55) 55%, rgba(var(--k1), .15)), linear-gradient(0deg, rgba(var(--k1), .85), transparent 75%) }
 .ch.painted h2 { text-shadow: 0 2px 8px rgba(0, 0, 0, .8) } .ch.painted .mut { color: var(--parch2) }
 .sthouse { display: flex; gap: 9px; align-items: flex-start } .sthouse .dthumb { width: 34px; height: 34px; border-radius: 7px; margin-top: 2px }
 .overhero.lost.own > img { filter: none }
+
+/* ---------- each nation's own colours: the lacquer of the panels, the gold, and an accent from its decorative art ---------- */
+/* c0..c5 run from the deepest shadow to the lightest panel tone; k0/k1 are c0/c1 as RGB for translucent glass; kg is the gold */
+html[data-campaign=tur] { /* Ottoman crimson velvet, gold thread and İznik turquoise */
+  --c0: #160407; --c1: #26080d; --c2: #350c13; --c2b: #400f17; --c3: #53131d; --c4: #6c1a26; --c5: #8c2632; --k0: 22, 4, 7; --k1: 40, 9, 14;
+  --kg: 214, 176, 96; --gold: #d6b060; --gold2: #f0d38c; --gold-d: #97733a; --acc: #35b8ad; --mut: #c4ac98 }
+html[data-campaign=irq] { /* the glazed lapis of the Ishtar Gate, with gold and turquoise */
+  --c0: #030918; --c1: #071128; --c2: #0b1a3c; --c2b: #0e2048; --c3: #132a5e; --c4: #1a3878; --c5: #2a4f9a; --k0: 3, 9, 24; --k1: 8, 18, 42;
+  --kg: 222, 180, 92; --gold: #deb45c; --gold2: #f5d991; --gold-d: #9a7634; --acc: #46c2c0; --mut: #a9b3c8 }
+html[data-campaign=chn] { /* imperial cinnabar lacquer and gold, with imperial yellow */
+  --c0: #1a0403; --c1: #2c0806; --c2: #3e0c08; --c2b: #4a0f0a; --c3: #61150e; --c4: #7d1d13; --c5: #a2281a; --k0: 26, 4, 3; --k1: 48, 9, 6;
+  --kg: 230, 184, 76; --gold: #e6b84c; --gold2: #ffd97c; --gold-d: #a07a26; --acc: #ffcf3a; --mut: #d0b09a }
+html[data-campaign=jpn] { /* black urushi lacquer, maki-e gold and vermilion */
+  --c0: #060505; --c1: #0d0b0a; --c2: #151211; --c2b: #1a1615; --c3: #221d1b; --c4: #2e2724; --c5: #463a34; --k0: 6, 5, 5; --k1: 15, 12, 11;
+  --kg: 214, 178, 98; --gold: #d6b262; --gold2: #f1d692; --gold-d: #8d7138; --acc: #e0412c; --mut: #b9ab98 }
+html[data-campaign=usa] { /* Federal navy, gilt and the red of the stripes */
+  --c0: #040915; --c1: #081224; --c2: #0c1a33; --c2b: #0f203d; --c3: #14294d; --c4: #1b3562; --c5: #2a4c86; --k0: 4, 9, 21; --k1: 9, 19, 38;
+  --kg: 206, 172, 96; --gold: #ceac60; --gold2: #ead18e; --gold-d: #8f7238; --acc: #d2463c; --mut: #adb3c2 }
+html[data-campaign=gbr] { /* royal purple velvet, gold and ermine */
+  --c0: #0c0512; --c1: #16091f; --c2: #200d2d; --c2b: #271036; --c3: #321546; --c4: #421c5d; --c5: #5d2c80; --k0: 12, 5, 18; --k1: 24, 10, 34;
+  --kg: 220, 182, 98; --gold: #dcb662; --gold2: #f4d996; --gold-d: #97773a; --acc: #f2ecdd; --mut: #bcaec6 }
+html[data-campaign=irl] { /* emerald and gold, the green of the Celtic manuscripts */
+  --c0: #021209; --c1: #052012; --c2: #082b18; --c2b: #0a331d; --c3: #0e4226; --c4: #145632; --c5: #1f7845; --k0: 2, 18, 9; --k1: 6, 34, 19;
+  --kg: 216, 182, 92; --gold: #d8b65c; --gold2: #f2d98e; --gold-d: #93763a; --acc: #8fdc6a; --mut: #aebda5 }
+html[data-campaign=pak] { /* Mughal green, white marble and inlaid gold */
+  --c0: #031110; --c1: #061d19; --c2: #092823; --c2b: #0b2f29; --c3: #0f3c34; --c4: #144d43; --c5: #1f6c5d; --k0: 3, 17, 16; --k1: 7, 30, 26;
+  --kg: 222, 188, 106; --gold: #debc6a; --gold2: #f6dea0; --gold-d: #9a7c3e; --acc: #f3ead6; --mut: #b4bfb2 }
+/* the main menu stays neutral */
+#title { --c0: #04140f; --c1: #07211a; --c2: #0a2a21; --c2b: #0c2f25; --c3: #0f3b2e; --c4: #13493a; --c5: #2a5a48; --k0: 4, 20, 15; --k1: 8, 34, 27;
+  --kg: 201, 166, 91; --gold: #c9a65b; --gold2: #e6c983; --gold-d: #8a6d33; --acc: #d9b86c; --mut: #b9ad92 }
+
+/* ---------- gilded frames: every panel is edged like a lacquered, gold-mounted box ---------- */
+html[data-campaign] .inspector, html[data-campaign] .box, html[data-campaign] .events, html[data-campaign] .council-strip, html[data-campaign] .mapctl, html[data-campaign] .minimap, html[data-campaign] .quiz {
+  border: 1px solid rgba(var(--kg), .9);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55), inset 0 0 0 3px rgba(var(--kg), .2), inset 0 0 0 4px rgba(var(--kg), .55), inset 0 1px 18px rgba(255, 240, 200, .05), 0 0 0 1px rgba(0, 0, 0, .7), var(--shadow) }
+html[data-campaign] .drawer { border-right: 0; box-shadow: inset -1px 0 0 rgba(var(--kg), .9), inset -3px 0 0 rgba(0, 0, 0, .6), inset -4px 0 0 rgba(var(--kg), .45), 20px 0 50px -20px rgba(0, 0, 0, .7) }
+html[data-campaign] .rail { border-right: 0; box-shadow: inset -1px 0 0 rgba(var(--kg), .55), inset -3px 0 0 rgba(0, 0, 0, .5), inset -4px 0 0 rgba(var(--kg), .25);
+  background: linear-gradient(90deg, rgba(var(--k1), .97), rgba(var(--k0), .92)), var(--m-pat-faint, none) }
+html[data-campaign] .topbar { border-bottom: 0; background: linear-gradient(180deg, rgba(255, 240, 200, .06), transparent 45%), linear-gradient(180deg, var(--c3), var(--c1) 70%, var(--c0));
+  box-shadow: inset 0 -1px 0 rgba(var(--kg), .95), inset 0 -3px 0 rgba(0, 0, 0, .55), inset 0 -4px 0 rgba(var(--kg), .5), inset 0 1px 0 rgba(255, 240, 200, .12), 0 10px 30px -10px rgba(0, 0, 0, .7) }
+/* lacquer sheen on the floating panels */
+html[data-campaign] .inspector, html[data-campaign] .drawer { background-color: var(--c1) }
+html[data-campaign] .council-strip, html[data-campaign] .mapctl, html[data-campaign] .events, html[data-campaign] .minimap { background-image: linear-gradient(180deg, rgba(255, 240, 200, .05), transparent 40%) }
+/* the gilt corner brackets become filled gold, with an accent jewel at each corner */
+html[data-campaign] .inspector::after, html[data-campaign] .box::after { content: ''; position: absolute; inset: 2px; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(circle, var(--acc) 0 2.2px, rgba(var(--kg), 1) 2.4px 3.6px, transparent 3.8px) top left / 10px 10px, radial-gradient(circle, var(--acc) 0 2.2px, rgba(var(--kg), 1) 2.4px 3.6px, transparent 3.8px) top right / 10px 10px,
+    radial-gradient(circle, var(--acc) 0 2.2px, rgba(var(--kg), 1) 2.4px 3.6px, transparent 3.8px) bottom left / 10px 10px, radial-gradient(circle, var(--acc) 0 2.2px, rgba(var(--kg), 1) 2.4px 3.6px, transparent 3.8px) bottom right / 10px 10px; background-repeat: no-repeat }
+/* headings and controls pick up the nation's gold and accent */
+html[data-campaign] h3 { color: var(--gold2); text-shadow: 0 1px 0 rgba(0, 0, 0, .6) }
+html[data-campaign] .kicker { color: var(--gold) }
+html[data-campaign] button.ghost, html[data-campaign] .chip, html[data-campaign] .opt { background: linear-gradient(180deg, rgba(255, 240, 200, .06), rgba(0, 0, 0, .12)); box-shadow: inset 0 0 0 1px rgba(var(--kg), .45), inset 0 1px 0 rgba(255, 240, 200, .08) }
+html[data-campaign] button.ghost:hover:not(:disabled), html[data-campaign] .chip:hover:not(:disabled), html[data-campaign] .opt:hover { background: rgba(var(--kg), .12) }
+html[data-campaign] .chip[aria-pressed=true], html[data-campaign] .opt[aria-pressed=true], html[data-campaign] button.ghost[aria-pressed=true] { box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 0 3px rgba(0, 0, 0, .4), 0 0 22px -8px var(--acc) }
+html[data-campaign] #stabs button[aria-selected=true] { box-shadow: inset 3px 0 0 var(--gold), inset 4px 0 0 var(--acc) }
+html[data-campaign] select { background: rgba(var(--k0), .92); border-color: rgba(var(--kg), .5) }
+html[data-campaign] .hud .res { background: linear-gradient(180deg, rgba(255, 240, 200, .07), rgba(0, 0, 0, .2)); box-shadow: inset 0 0 0 1px rgba(var(--kg), .45), inset 0 0 0 2.5px rgba(0, 0, 0, .35) }
+html[data-campaign] .medal { box-shadow: 0 0 0 2px var(--gold), 0 0 0 3.5px rgba(0, 0, 0, .7), 0 0 0 4.5px rgba(var(--kg), .45), 0 4px 10px rgba(0, 0, 0, .5) }
+html[data-campaign] .pagehero { box-shadow: inset 0 0 0 1px rgba(var(--kg), .8), inset 0 0 0 3px rgba(0, 0, 0, .5), inset 0 0 0 4px rgba(var(--kg), .4) }
+/* scrollbars in the nation's gold */
+html[data-campaign] .drawer, html[data-campaign] .inspector { scrollbar-color: var(--gold-d) transparent }
+/* the house crests: a soft glow behind, so the gold stands off the lacquer */
+.crest { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)) drop-shadow(0 0 6px rgba(var(--kg), .18)); overflow: visible }
+#crestSlot { display: flex; align-items: center; margin: -4px 0 -6px }
 
 </style>
 </head>
@@ -3200,11 +3266,264 @@ function houseArt(f, mid) {
     <defs><linearGradient id="hb-${f.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${dk}"/><stop offset=".7" stop-color="#07080a"/></linearGradient><radialGradient id="hr-${f.id}" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>
     <rect width="240" height="72" fill="url(#hb-${f.id})"/>${rays}<ellipse cx="120" cy="34" rx="64" ry="40" fill="url(#hr-${f.id})"/>
     <path d="M0 64h86M154 64h86" stroke="${col}" stroke-opacity=".35" stroke-width=".7"/><path d="M0 67h70M170 67h70" stroke="${col}" stroke-opacity=".18" stroke-width=".7"/>
-    ${pole}<path d="${B[0]}" fill="${col}" stroke="#fff" stroke-opacity=".3" stroke-width=".8" filter="url(#a81gw)"/>
-    <use href="#gl-${emblemOf(f.name)}" x="${B[1]}" y="${B[2]}" width="${B[3]}" height="${B[3]}" style="color:#07090c"/></svg>`;
+    ${typeof HERALD !== 'undefined' ? HERALD.crest(f, 46, mid, { full: true, ribbon: false }).replace(/ width="\d+" height="\d+"/, ' x="84" y="1" width="72" height="70"') : `${pole}<path d="${B[0]}" fill="${col}" stroke="#fff" stroke-opacity=".3" stroke-width=".8" filter="url(#a81gw)"/><use href="#gl-${emblemOf(f.name)}" x="${B[1]}" y="${B[2]}" width="${B[3]}" height="${B[3]}" style="color:#07090c"/>`}</svg>`;
 }
 // a small emblem for the House panel
 const emblemIcon = (name, c) => { GL.sprite(); return `<svg class="emb" viewBox="0 0 48 48" aria-hidden="true" style="color:${c}"><use href="#gl-${emblemOf(name)}"/></svg>`; };
+
+</script>
+<script>
+// heraldry.js: the houses' coats of arms, drawn in code as SVG (purely visual; nothing here touches the rules).
+// Every country has its own way of framing a house's arms, taken from its own decorative tradition:
+//   tur  an Ottoman kalkan shield under a tulip finial, with İznik turquoise and saz-leaf scrolls
+//   irq  a round Mesopotamian shield ringed with glazed rosettes, under a winged sun disc, between date palms
+//   chn  a lacquer plaque with cloud corners and a key-fret border, under the flaming pearl, with a knotted tassel
+//   jpn  a lacquered mon roundel in a ring of waves, under a samurai helmet's golden horns
+//   usa  a Federal shield with a starred chief, under an eagle and a glory of stars, in laurel and olive
+//   gbr  a heater shield with an ermine bordure, under a jewelled crown, in leafy mantling
+//   irl  a shield bordered in Celtic interlace, under a golden torc and triskele, in shamrock sprays
+//   pak  a cusped Mughal arch inlaid with flowers, under a domed kiosk, between cypresses
+// The field always keeps the house's own colour (it is how players tell houses apart). The second tincture, the
+// division of the field and the scattered small charges are chosen per house, from its banners and history.
+// They are original drawings, not copies of any real coat of arms.
+
+const HERALD = (() => {
+  const n1 = v => +(+v).toFixed(2);
+  const CX = 50, CY = 63; // the centre of the shield; every shape fits inside x 20..80, y 26..100
+  const GOLD = 'url(#hgGold)', DARK = '#1d1206';
+  // ---------- the shield shapes ----------
+  const SHAPES = {
+    heater: 'M20 26H80V58C80 79 66 92 50 100C34 92 20 79 20 58Z',
+    kalkan: 'M50 24C56 31 70 31 80 38V72C80 88 66 99 50 100C34 99 20 88 20 72V38C30 31 44 31 50 24Z',
+    round: 'M50 26A37 37 0 1 1 49.99 26Z',
+    plaque: 'M31 27H69A9 9 0 0 0 79 37V89A9 9 0 0 0 69 99H31A9 9 0 0 0 21 89V37A9 9 0 0 0 31 27Z',
+    mon: 'M50 28A35 35 0 1 1 49.99 28Z',
+    arch: 'M22 100V58Q22 51 27.5 49Q28 40.5 35.5 38.5Q38 30.5 45.5 29.5L50 22L54.5 29.5Q62 30.5 64.5 38.5Q72 40.5 72.5 49Q78 51 78 58V100Z',
+  };
+  // a shape shrunk about the shield's centre: b is the width of the band that is cut away
+  const inset = (b, w = 60, h = 74) => `translate(${CX} ${CY}) scale(${n1((w - 2 * b) / w)} ${n1((h - 2 * b) / h)}) translate(${-CX} ${-CY})`;
+
+  // ---------- small drawing helpers ----------
+  const star = (cx, cy, R, r, k, rot = -90) => { let d = ''; for (let i = 0; i < k * 2; i++) { const a = (rot + i * 180 / k) * Math.PI / 180, q = i % 2 ? r : R; d += (i ? 'L' : 'M') + n1(cx + q * Math.cos(a)) + ' ' + n1(cy + q * Math.sin(a)); } return d + 'Z'; };
+  const leaf = (x, y, len, wid, deg, fill, stroke = DARK, sw = 0.35) => `<path transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(deg)})" d="M0 0C${n1(len * 0.3)} ${n1(-wid)} ${n1(len * 0.75)} ${n1(-wid)} ${n1(len)} 0C${n1(len * 0.75)} ${n1(wid)} ${n1(len * 0.3)} ${n1(wid)} 0 0Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  // leaves along a circular arc, for laurel, olive and shamrock sprays
+  const spray = (cx, cy, r, a0, a1, n, len, wid, fill, dir = 1) => {
+    let s = `<path d="M${n1(cx + r * Math.cos(a0))} ${n1(cy + r * Math.sin(a0))}A${r} ${r} 0 0 ${a1 > a0 ? 1 : 0} ${n1(cx + r * Math.cos(a1))} ${n1(cy + r * Math.sin(a1))}" fill="none" stroke="#6a4a14" stroke-width="1.1"/>`;
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n, a = a0 + (a1 - a0) * t, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), tang = (a * 180 / Math.PI) + (a1 > a0 ? 90 : -90);
+      s += leaf(x, y, len * (1 - t * 0.35), wid, tang - 38 * dir, fill) + leaf(x, y, len * (1 - t * 0.35), wid, tang + 38 * dir, fill);
+    }
+    return s;
+  };
+  const jewel = (x, y, r, g = 'hgRuby') => `<circle cx="${x}" cy="${y}" r="${n1(r + 0.9)}" fill="${GOLD}" stroke="${DARK}" stroke-width=".4"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})"/><circle cx="${n1(x - r * 0.35)}" cy="${n1(y - r * 0.4)}" r="${n1(r * 0.28)}" fill="#fff" fill-opacity=".8"/>`;
+  const pearl = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#hgPearl)" stroke="${DARK}" stroke-width=".3"/>`;
+  const tassel = (x, y, len, col) => `<path d="M${x} ${y}V${y + len * 0.3}" stroke="${GOLD}" stroke-width="1.2"/><circle cx="${x}" cy="${n1(y + len * 0.34)}" r="2" fill="${GOLD}" stroke="${DARK}" stroke-width=".4"/><path d="M${n1(x - 1.6)} ${n1(y + len * 0.42)}L${n1(x - 3.2)} ${y + len}H${n1(x + 3.2)}L${n1(x + 1.6)} ${n1(y + len * 0.42)}Z" fill="${col}" stroke="${DARK}" stroke-width=".4"/>${[-2, -0.7, 0.7, 2].map(d => `<path d="M${n1(x + d * 0.8)} ${n1(y + len * 0.46)}L${n1(x + d * 1.4)} ${n1(y + len - 0.6)}" stroke="${GOLD}" stroke-width=".35"/>`).join('')}<path d="M${n1(x - 3.4)} ${y + len}H${n1(x + 3.4)}" stroke="${GOLD}" stroke-width="1"/>`;
+  // a C-scroll of acanthus or saz leaf, the building block of mantling and arabesque
+  const scroll = (x, y, s, flip, fill, line = DARK) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})"><path d="M0 0C-8 -2 -14 4 -12 11C-10 17 -2 18 1 13C3 9 -1 5 -4 7C-6 8 -5 11 -3 11" fill="none" stroke="${line}" stroke-width="3.2" stroke-linecap="round"/><path d="M0 0C-8 -2 -14 4 -12 11C-10 17 -2 18 1 13C3 9 -1 5 -4 7C-6 8 -5 11 -3 11" fill="none" stroke="${fill}" stroke-width="2" stroke-linecap="round"/><path d="M-12 11C-18 12 -22 18 -20 24C-16 21 -13 17 -12 11Z" fill="${fill}" stroke="${line}" stroke-width=".5"/><path d="M-1 -1C2 -7 9 -9 14 -6C9 -3 4 -2 -1 -1Z" fill="${fill}" stroke="${line}" stroke-width=".5"/></g>`;
+
+  // ---------- each country's frame: shape, border band, what stands above, beside and below ----------
+  const NATION = {
+    tur: {
+      shape: 'kalkan', band: 'hpTurq', bandCol: '#0f6f73', metal: 'url(#hgGold)', charge: '#f7df8f',
+      crown: () => `<path d="M50 26V15" stroke="${GOLD}" stroke-width="2.2"/><circle cx="50" cy="17.5" r="3.4" fill="${GOLD}" stroke="${DARK}" stroke-width=".5"/><path d="M50 2.5C45.5 7 45.2 11.5 50 13.6C54.8 11.5 54.5 7 50 2.5Z" fill="#b3202a" stroke="${DARK}" stroke-width=".5"/><path d="M50 4.5C48.2 7.5 48.3 10.5 50 12M50 13.6C46 12.8 43.5 10 44 6.5C46 8.6 48 10 50 13.6ZM50 13.6C54 12.8 56.5 10 56 6.5C54 8.6 52 10 50 13.6Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".4"/><path d="M50 22C46 22 41 20 38 17C41 15.5 45 17 47.5 20M50 22C54 22 59 20 62 17C59 15.5 55 17 52.5 20" fill="none" stroke="${GOLD}" stroke-width="1.3"/>${jewel(50, 24, 1.5, 'hgTurq')}`,
+      sides: col => scroll(20, 38, 0.9, false, GOLD) + scroll(80, 38, 0.9, true, GOLD) + tassel(13, 64, 22, '#b3202a') + tassel(87, 64, 22, '#b3202a') + leaf(19, 82, 11, 3.2, 150, '#0f6f73') + leaf(81, 82, 11, 3.2, 30, '#0f6f73'),
+      jewels: [[50, 98.5, 'hgRuby'], [21.5, 72, 'hgTurq'], [78.5, 72, 'hgTurq']],
+    },
+    irq: {
+      shape: 'round', band: 'hpRos', bandCol: '#1b3f8f', metal: 'url(#hgGold)', charge: '#f7df8f',
+      crown: () => { let w = ''; for (let k = 0; k < 4; k++) { const y = 15 + k * 2.6, x1 = 44 - k * 1.5, x0 = 18 + k * 4.5; w += `<path d="M${x1} ${y}C${x1 - 8} ${y - 6 + k} ${x0 + 6} ${y - 9 + k * 2} ${x0} ${y - 4 + k * 2.6}C${x0 + 8} ${y + 1} ${x1 - 8} ${y + 3} ${x1} ${y + 2.4}Z" fill="${k % 2 ? '#1b3f8f' : GOLD}" stroke="${DARK}" stroke-width=".45"/>`; } return w + `<g transform="translate(100 0) scale(-1 1)">${w}</g><path d="M46 24L50 32L54 24Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".4"/><circle cx="50" cy="17" r="6.4" fill="${GOLD}" stroke="${DARK}" stroke-width=".6"/><circle cx="50" cy="17" r="4.2" fill="#1b3f8f" stroke="${DARK}" stroke-width=".4"/><path d="${star(50, 17, 3.6, 1.2, 8)}" fill="${GOLD}"/>`; },
+      sides: () => { const palm = (x, fl) => `<g transform="translate(${x} 104) scale(${fl ? -1 : 1} 1)"><path d="M0 0C1 -14 0 -30 -2 -44" fill="none" stroke="#7a5520" stroke-width="2.4"/><path d="M0 0C1 -14 0 -30 -2 -44" fill="none" stroke="#3a250a" stroke-width="2.4" stroke-dasharray=".6 2"/>${[-160, -130, -100, -70, -40, -15].map((a, i) => leaf(-2, -44, 15 - i * 0.6, 2.2, a, i % 2 ? '#3f7a34' : '#2e6328')).join('')}<circle cx="-1" cy="-40" r="1.6" fill="#c98a2a"/><circle cx="1" cy="-39" r="1.6" fill="#b5761c"/></g>`; return palm(10, false) + palm(90, true); },
+      jewels: [[50, 99.5, 'hgLapis'], [13.5, 63, 'hgLapis'], [86.5, 63, 'hgLapis']],
+    },
+    chn: {
+      shape: 'plaque', band: 'hpFret', bandCol: '#9e1b16', metal: 'url(#hgGold)', charge: '#ffe08a',
+      crown: () => { const cloud = (x, fl) => `<g transform="translate(${x} 20) scale(${fl ? -1 : 1} 1)"><path d="M0 6C-4 6 -6 2 -3 -1C-1 -3 3 -2 3 1C3 3 0 3 0 1.6M3 1C6 -4 13 -3 13 2C13 5 10 6 8 4.6M0 6H22" fill="none" stroke="${DARK}" stroke-width="3" stroke-linecap="round"/><path d="M0 6C-4 6 -6 2 -3 -1C-1 -3 3 -2 3 1C3 3 0 3 0 1.6M3 1C6 -4 13 -3 13 2C13 5 10 6 8 4.6M0 6H22" fill="none" stroke="${GOLD}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+        const flames = Array.from({ length: 9 }, (_, i) => { const a = (-90 + (i - 4) * 26) * Math.PI / 180; return `<path d="M${n1(50 + 5 * Math.cos(a - 0.25))} ${n1(13 + 5 * Math.sin(a - 0.25))}Q${n1(50 + 10 * Math.cos(a + 0.1))} ${n1(13 + 10 * Math.sin(a + 0.1))} ${n1(50 + 11.5 * Math.cos(a - 0.2))} ${n1(13 + 11.5 * Math.sin(a - 0.2))}Q${n1(50 + 8 * Math.cos(a))} ${n1(13 + 8 * Math.sin(a))} ${n1(50 + 5 * Math.cos(a + 0.25))} ${n1(13 + 5 * Math.sin(a + 0.25))}Z" fill="${i % 2 ? '#f08a24' : '#e03a1e'}" stroke="${DARK}" stroke-width=".35"/>`; }).join('');
+        return cloud(28, false) + cloud(72, true) + flames + `<circle cx="50" cy="13" r="5.2" fill="url(#hgPearl)" stroke="${DARK}" stroke-width=".5"/><path d="M47.5 13A2.5 2.5 0 0 1 50 10.5A2.5 2.5 0 0 1 50 15.5A2.5 2.5 0 0 0 52.5 13" fill="none" stroke="#b08a3a" stroke-width=".6"/><path d="M38 26H62L58 22H42Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".5"/>`; },
+      sides: () => `<path d="M50 99V104" stroke="${GOLD}" stroke-width="1.4"/><path d="M50 104L45 108L50 112L55 108Z" fill="none" stroke="#c4281c" stroke-width="2.2"/><path d="M50 104L45 108L50 112L55 108Z" fill="none" stroke="${GOLD}" stroke-width=".6"/>${tassel(50, 112, 11, '#c4281c')}` + [[13, 46, false], [87, 46, true], [13, 80, false], [87, 80, true]].map(([x, y, fl]) => `<g transform="translate(${x} ${y}) scale(${fl ? -1 : 1} 1)"><path d="M6 0C0 0 -3 -5 0 -8C3 -10 6 -7 4.5 -4.6M6 0C8 -6 15 -5 14 0C13 3 10 3 9.5 1M6 0C2 4 3 9 8 9" fill="none" stroke="${DARK}" stroke-width="2.8" stroke-linecap="round"/><path d="M6 0C0 0 -3 -5 0 -8C3 -10 6 -7 4.5 -4.6M6 0C8 -6 15 -5 14 0C13 3 10 3 9.5 1M6 0C2 4 3 9 8 9" fill="none" stroke="${GOLD}" stroke-width="1.5" stroke-linecap="round"/></g>`).join(''),
+      jewels: [[21.5, 30, 'hgJade'], [78.5, 30, 'hgJade'], [21.5, 96, 'hgJade'], [78.5, 96, 'hgJade']],
+    },
+    jpn: {
+      shape: 'mon', band: 'hpWave', bandCol: '#141110', metal: 'url(#hgGold)', charge: '#f6dc8a',
+      crown: () => `<path d="M50 30C40 28 30 22 24 4C30 10 36 14 44 18C46 21 48 25 50 30Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".6"/><path d="M50 30C60 28 70 22 76 4C70 10 64 14 56 18C54 21 52 25 50 30Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".6"/><path d="M27 8C32 14 38 18 45 21M73 8C68 14 62 18 55 21" fill="none" stroke="#fff3c4" stroke-width=".5" stroke-opacity=".8"/><circle cx="50" cy="24" r="4.8" fill="#c8241c" stroke="${GOLD}" stroke-width="1.4"/>`,
+      sides: () => { const knot = (x, fl) => `<g transform="translate(${x} 0) scale(${fl ? -1 : 1} 1)"><path d="M0 64C-4 60 -8 62 -8 66C-8 70 -3 71 0 68C3 71 8 70 8 66C8 62 4 60 0 64Z" fill="none" stroke="#9a1c1c" stroke-width="2.2"/><path d="M-1 68L-4 86M1 68L4 86" stroke="#9a1c1c" stroke-width="1.8"/>${tassel(0, 84, 14, '#9a1c1c')}</g>`;
+        return knot(12, false) + knot(88, true) + [[17, 40, -30], [83, 40, 210]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})">${[0, 1, 2, 3, 4].map(i => `<path transform="rotate(${i * 72})" d="M0 0C-2 -2 -2 -5 0 -6C2 -5 2 -2 0 0Z" fill="#f4b6c2" stroke="#7a2a3a" stroke-width=".3"/>`).join('')}<circle r="1" fill="${GOLD}"/></g>`).join(''); },
+      jewels: [],
+    },
+    usa: {
+      shape: 'heater', band: 'hpStar', bandCol: '#1a2f5e', metal: 'url(#hgGold)', charge: '#f7df8f', chief: '#1a2f5e',
+      crown: () => { const stars = Array.from({ length: 13 }, (_, i) => { const a = (-90 + (i - 6) * 13) * Math.PI / 180; return `<path d="${star(50 + 19 * Math.cos(a), 26 + 19 * Math.sin(a) + 4, 1.9, 0.75, 5)}" fill="#fff6dc" stroke="${DARK}" stroke-width=".25"/>`; }).join('');
+        const wing = `<path d="M48 18C42 12 34 10 25 3C27 9 26 12 30 16C27 16 25 18 24 21C29 21 32 22 34 22C32 24 31 26 32 28C38 26 44 24 48 22Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".5"/><path d="M45 18C40 15 34 12 29 8M44 20C39 19 34 18 29 18M44 22C40 23 36 24 34 26" fill="none" stroke="#7a5212" stroke-width=".45"/>`;
+        return `<path d="M30 30A21 21 0 0 1 70 30" fill="none" stroke="#fff3c4" stroke-opacity=".35" stroke-width="7"/>` + stars + wing + `<g transform="translate(100 0) scale(-1 1)">${wing}</g><path d="M50 13C47.5 13 46.5 16 47 19L46 26L50 28L54 26L53 19C53.5 16 52.5 13 50 13Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".5"/><circle cx="50" cy="14.5" r="2.8" fill="#fff6dc" stroke="${DARK}" stroke-width=".4"/><path d="M52.4 14.5L55 15.4L52.4 16.2Z" fill="#e2a72a"/><circle cx="50.8" cy="14" r=".45" fill="${DARK}"/>`; },
+      sides: () => spray(50, 66, 36, Math.PI * 0.95, Math.PI * 0.42, 8, 7.5, 2.2, '#4c7a33', 1) + spray(50, 66, 36, Math.PI * 0.05, Math.PI * 0.58, 8, 7.5, 2.2, '#7c8a4a', -1) + `<circle cx="16" cy="70" r="1.3" fill="#c9302c"/><circle cx="19" cy="80" r="1.3" fill="#c9302c"/><circle cx="83" cy="75" r="1.2" fill="#5a6a2a"/><circle cx="79" cy="86" r="1.2" fill="#5a6a2a"/>`,
+      jewels: [[50, 99, 'hgSapph']],
+    },
+    gbr: {
+      shape: 'heater', band: 'hpErm', bandCol: '#f6f1e4', metal: 'url(#hgGold)', charge: '#f7df8f',
+      crown: () => { const fleur = x => `<path d="M${x} 9C${x - 2} 11 ${x - 2} 14 ${x} 15.5C${x + 2} 14 ${x + 2} 11 ${x} 9ZM${x} 15.5C${x - 3} 13 ${x - 5} 14 ${x - 4.5} 16.5C${x - 3} 16 ${x - 1.5} 16.5 ${x} 17ZM${x} 15.5C${x + 3} 13 ${x + 5} 14 ${x + 4.5} 16.5C${x + 3} 16 ${x + 1.5} 16.5 ${x} 17Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".4"/>`;
+        const cross = (x, y) => `<path d="M${x - 1.2} ${y - 4}H${x + 1.2}V${y - 1.2}H${x + 4}V${y + 1.2}H${x + 1.2}V${y + 4}H${x - 1.2}V${y + 1.2}H${x - 4}V${y - 1.2}H${x - 1.2}Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".4"/>`;
+        return `<path d="M33 24C33 12 42 8 50 8C58 8 67 12 67 24Z" fill="#8e1420" stroke="${DARK}" stroke-width=".5"/><path d="M36 22C37 13 44 10 50 10M64 22C63 13 56 10 50 10" fill="none" stroke="${GOLD}" stroke-width="1.6"/><path d="M50 10V22" stroke="${GOLD}" stroke-width="1.4"/>` + [37, 44, 50, 56, 63].map((x, i) => i % 2 ? '' : '').join('') + `${[40.5, 59.5].map(x => `<circle cx="${x}" cy="12.2" r=".9" fill="url(#hgPearl)"/>`).join('')}${pearl(37.5, 16, 0.8)}${pearl(62.5, 16, 0.8)}<path d="M50 2.2V6.6M48 4.2H52" stroke="${GOLD}" stroke-width="1.2"/><circle cx="50" cy="7.8" r="2.3" fill="${GOLD}" stroke="${DARK}" stroke-width=".4"/>` + cross(34, 21) + fleur(42) + cross(50, 20.5) + fleur(58) + cross(66, 21) + `<path d="M30 22H70L69 29H31Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".6"/><path d="M30.5 30H69.5V32.6H30.5Z" fill="url(#hpErmT)" stroke="${DARK}" stroke-width=".4"/>${jewel(38, 25.5, 1.3, 'hgSapph')}${jewel(50, 25.5, 1.6, 'hgRuby')}${jewel(62, 25.5, 1.3, 'hgEmer')}${[34, 44, 56, 66].map(x => pearl(x, 25.5, 0.75)).join('')}`; },
+      sides: col => { const m = fl => `<g transform="translate(${fl ? 100 : 0} 0) scale(${fl ? -1 : 1} 1)"><path d="M31 28C20 28 14 34 13 44C12 54 18 56 16 64C14 72 8 74 9 84C10 90 15 92 18 90C14 86 15 80 19 77C17 84 21 88 25 86C22 82 23 76 26 74" fill="${col}" stroke="${DARK}" stroke-width=".6"/><path d="M31 28C24 30 20 35 19 42C18 50 22 54 21 60" fill="none" stroke="#f6f1e4" stroke-width="2.2"/><path d="M31 28C24 30 20 35 19 42C18 50 22 54 21 60" fill="none" stroke="${DARK}" stroke-width=".5" stroke-dasharray=".8 3.2"/>${scroll(16, 47, 0.7, false, col)}${scroll(13, 70, 0.65, false, col)}</g>`; return m(false) + m(true); },
+      jewels: [[50, 99, 'hgRuby']],
+    },
+    irl: {
+      shape: 'heater', band: 'hpKnot', bandCol: '#14532f', metal: 'url(#hgGold)', charge: '#f7df8f',
+      crown: () => { const tri = (x, y, r) => Array.from({ length: 3 }, (_, i) => `<path transform="rotate(${i * 120} ${x} ${y})" d="M${x} ${y}C${x} ${y - r} ${x + r * 0.9} ${y - r} ${x + r * 0.9} ${y - r * 0.45}C${x + r * 0.9} ${y - r * 0.1} ${x + r * 0.45} ${y - r * 0.05} ${x + r * 0.35} ${y - r * 0.35}" fill="none" stroke="${GOLD}" stroke-width="1.3" stroke-linecap="round"/>`).join('');
+        return `<path d="M27 27C30 20 40 17 50 17C60 17 70 20 73 27" fill="none" stroke="${DARK}" stroke-width="5.4" stroke-linecap="round"/><path d="M27 27C30 20 40 17 50 17C60 17 70 20 73 27" fill="none" stroke="${GOLD}" stroke-width="4" stroke-linecap="round"/><path d="M27 27C30 20 40 17 50 17C60 17 70 20 73 27" fill="none" stroke="#7a5212" stroke-width=".5" stroke-dasharray="1.4 1"/><circle cx="27" cy="27.5" r="3.2" fill="${GOLD}" stroke="${DARK}" stroke-width=".5"/><circle cx="73" cy="27.5" r="3.2" fill="${GOLD}" stroke="${DARK}" stroke-width=".5"/><circle cx="50" cy="11" r="6.4" fill="#14532f" stroke="${GOLD}" stroke-width="1"/>` + tri(50, 11.4, 5); },
+      sides: () => { const sham = (x, y, s, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${[0, 120, 240].map(r => `<path transform="rotate(${r})" d="M0 0C-3 -2 -4 -6 -1.5 -7C0 -7.5 0 -6 0 -5.5C0 -6 0 -7.5 1.5 -7C4 -6 3 -2 0 0Z" fill="#3f9a3a" stroke="#123d16" stroke-width=".4"/>`).join('')}<path d="M0 0L1 5" stroke="#123d16" stroke-width=".7"/></g>`;
+        return spray(50, 66, 36, Math.PI * 0.95, Math.PI * 0.5, 6, 6, 1.8, '#2f7a30', 1) + spray(50, 66, 36, Math.PI * 0.05, Math.PI * 0.5, 6, 6, 1.8, '#2f7a30', -1) + sham(12, 52, 1.2, -20) + sham(88, 52, 1.2, 20) + sham(18, 88, 1, -40) + sham(82, 88, 1, 40); },
+      jewels: [[50, 99, 'hgEmer']],
+    },
+    pak: {
+      shape: 'arch', band: 'hpInlay', bandCol: '#f3ead6', metal: 'url(#hgGold)', charge: '#f7df8f',
+      crown: () => `<path d="M40 25V20H60V25Z" fill="#f3ead6" stroke="${DARK}" stroke-width=".5"/><path d="M41.5 20V24.5M45.5 20V24.5M50 20V24.5M54.5 20V24.5M58.5 20V24.5" stroke="${GOLD}" stroke-width=".9"/><path d="M39 20H61L59 18H41Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".4"/><path d="M42 18C42 11 46 8 50 6C54 8 58 11 58 18Z" fill="#f6efe0" stroke="${DARK}" stroke-width=".5"/><path d="M46 17C46 12 48 9.5 50 8M54 17C54 12 52 9.5 50 8" fill="none" stroke="#c9b99a" stroke-width=".5"/><path d="M50 6V1.5" stroke="${GOLD}" stroke-width="1.2"/><circle cx="50" cy="3.6" r="1.3" fill="${GOLD}"/><path d="M49 1.2C49.5 0 50.5 0 51 1.2" stroke="${GOLD}" stroke-width=".8" fill="none"/>` + [[33, 26], [67, 26]].map(([x, y]) => `<path d="M${x - 3} ${y}V${y - 4}H${x + 3}V${y}Z" fill="#f3ead6" stroke="${DARK}" stroke-width=".4"/><path d="M${x - 3.5} ${y - 4}C${x - 3.5} ${y - 7} ${x} ${y - 9} ${x} ${y - 9}C${x} ${y - 9} ${x + 3.5} ${y - 7} ${x + 3.5} ${y - 4}Z" fill="${GOLD}" stroke="${DARK}" stroke-width=".4"/>`).join(''),
+      sides: () => { const cyp = (x, fl) => `<g transform="translate(${x} 0)"><path d="M0 104V96" stroke="#5a3a14" stroke-width="1.4"/><path d="M0 40C-5 56 -6 76 -5 96H5C6 76 5 56 0 40Z" fill="#245c34" stroke="#0e2a14" stroke-width=".6"/><path d="M0 46C-2 60 -3 78 -2 94" fill="none" stroke="#3e8a4e" stroke-width=".6"/></g>`;
+        const flower = (x, y, c) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(r => `<path transform="rotate(${r})" d="M0 0C-1.4 -1.4 -1.4 -3.6 0 -4.4C1.4 -3.6 1.4 -1.4 0 0Z" fill="${c}" stroke="${DARK}" stroke-width=".25"/>`).join('')}<circle r=".8" fill="${GOLD}"/></g>`;
+        return cyp(11, false) + cyp(89, true) + flower(17, 50, '#c8243a') + flower(83, 50, '#c8243a') + flower(15, 68, '#e7a020') + flower(85, 68, '#e7a020') + flower(18, 84, '#c8243a') + flower(82, 84, '#c8243a'); },
+      jewels: [[50, 31.5, 'hgEmer'], [22.5, 60, 'hgRuby'], [77.5, 60, 'hgRuby']],
+    },
+  };
+
+  // ---------- each house's arms: a second tincture, a division of the field and scattered small charges ----------
+  // (division names are the heraldic ones; 'wavy' is a wavy base of water, 'ring' an inner ring on a mon)
+  const H = {
+    // Turkey
+    Ottomans: ['#0f6f73', 'chief', 'star8'], Byzantines: ['#8e1420', 'quarterly', 'roundel'], 'Seljuks of Rûm': ['#1f3f86', 'gyronny', ''], Trebizond: ['#6a1d2a', 'pale', 'star8'],
+    Artuqids: ['#9a4a1c', 'chevron', ''], 'Aydınids': ['#164a6b', 'wavy', ''], Hittites: ['#6e3a18', 'bend', 'roundel'], Urartu: ['#5a2a14', 'fess', 'lozenge'],
+    // Iraq
+    Babylonians: ['#1b3f8f', 'orle', 'star8'], Assyrians: ['#2f3e66', 'paly', ''], 'Sumerians of Ur': ['#1b3f8f', 'chevron', 'star8'], Abbasids: ['#161616', 'chief', 'lozenge'],
+    Adiabene: ['#8a5a1f', 'base', ''], Characene: ['#164a6b', 'wavy', ''], Uruk: ['#5a3a1a', 'quarterly', 'roundel'], Babans: ['#7a2a1a', 'pily', ''],
+    // China
+    Qin: ['#141414', 'chief', 'cloud'], 'Southern Song': ['#1d6a5e', 'bend', 'cloud'], 'Shu Han': ['#8e1a1a', 'pale', ''], 'Tibetan Empire': ['#7a1616', 'pily', ''],
+    Nanyue: ['#2e6b3a', 'wavy', ''], 'Later Jin': ['#2f3a7a', 'orle', ''], Shang: ['#3b4a3a', 'quarterly', 'lozenge'], Yuan: ['#1d4f8a', 'fess', 'cloud'],
+    // America
+    'New Netherland': ['#1d3f80', 'fess', ''], 'Virginia Colony': ['#1d3f80', 'quarterly', ''], 'Massachusetts Bay': ['#1d3f80', 'chief', ''], 'New Spain': ['#9a1c1c', 'saltire', ''],
+    'French Louisiana': ['#f2ecdc', 'orle', 'fleur'], 'Alta California': ['#6b3a1a', 'base', ''], 'Republic of Texas': ['#1d3f80', 'pale', ''], Cahokia: ['#8a4a1a', 'chevron', 'roundel'],
+    // Japan (Japanese mon are not divided: a lacquer ring and a scatter of small motifs instead)
+    Oda: ['#141110', 'ring', ''], Tokugawa: ['#141110', 'ring', ''], Uesugi: ['#141110', 'ring', 'cloud'], 'Mōri': ['#141110', 'ring', ''],
+    Shimazu: ['#141110', 'ring', ''], Date: ['#141110', 'ring', 'star8'], Takeda: ['#141110', 'ring', ''], 'Chōsokabe': ['#141110', 'ring', ''],
+    // Ireland
+    'O’Neills': ['#f2ecdc', 'chief', ''], 'O’Briens': ['#8e1a1a', 'pale', ''], MacCarthys: ['#1d3a6b', 'bend', ''], MacMurroughs: ['#14532f', 'quarterly', ''],
+    "O’Connors": ['#14532f', 'base', ''], 'Norse Dublin': ['#1d3f6b', 'wavy', ''], 'O’Donnells': ['#7a1f1f', 'saltire', ''], 'Butlers of Ormond': ['#2a2018', 'chief', 'roundel'],
+    // Britain
+    Wessex: ['#1d3f6b', 'quarterly', ''], Mercia: ['#1d3f80', 'orle', ''], Northumbria: ['#8e1a1a', 'paly', ''], Alba: ['#1d3f80', 'saltire', ''],
+    Gwynedd: ['#2e6b3a', 'base', ''], 'East Anglia': ['#1d3f80', 'chevron', ''], Dumnonia: ['#141414', 'orle', ''], 'Dál Riata': ['#1d3f6b', 'wavy', ''],
+    // Pakistan
+    Harappans: ['#6b3a1a', 'quarterly', 'lozenge'], Gandhara: ['#a36a1a', 'chief', ''], Kushans: ['#7a1f1f', 'pale', 'roundel'], Mughals: ['#1d5a3a', 'orle', 'star8'],
+    Talpurs: ['#7a1f1f', 'bend', ''], 'Khanate of Kalat': ['#6b4a1a', 'base', ''], 'Nawabs of Bahawalpur': ['#1d5a3a', 'chevron', 'star8'], Hunza: ['#1d3f6b', 'pily', ''],
+  };
+
+  // the division of the field, drawn in the second tincture over the house colour (inside the field's clip)
+  const DIV = {
+    chief: t => `<rect x="0" y="0" width="100" height="45" fill="${t}"/><path d="M0 45H100" stroke="${GOLD}" stroke-width="1"/>`,
+    pale: t => `<rect x="38" y="0" width="24" height="124" fill="${t}"/><path d="M38 0V124M62 0V124" stroke="${GOLD}" stroke-width=".9"/>`,
+    fess: t => `<rect x="0" y="52" width="100" height="20" fill="${t}"/><path d="M0 52H100M0 72H100" stroke="${GOLD}" stroke-width=".9"/>`,
+    bend: t => `<path d="M8 20L22 6L100 84L86 98Z" fill="${t}" stroke="${GOLD}" stroke-width=".9"/>`,
+    chevron: t => `<path d="M0 98L50 52L100 98V80L50 34L0 80Z" fill="${t}" stroke="${GOLD}" stroke-width=".9"/>`,
+    quarterly: t => `<path d="M50 0V63H0V0ZM100 63H50V124H100Z" fill="${t}"/><path d="M50 0V124M0 63H100" stroke="${GOLD}" stroke-width=".9"/>`,
+    saltire: t => `<path d="M10 14L20 4L90 112L80 122ZM90 14L80 4L10 112L20 122Z" fill="${t}" stroke="${GOLD}" stroke-width=".8"/>`,
+    orle: t => `<g transform="${inset(4.5)}"><path d="${SHAPE_NOW}" fill="none" stroke="${t}" stroke-width="5"/></g>`,
+    paly: t => [26, 42, 58, 74].map(x => `<rect x="${x}" y="0" width="8" height="124" fill="${t}"/>`).join(''),
+    base: t => `<path d="M0 84Q50 74 100 84V124H0Z" fill="${t}" stroke="${GOLD}" stroke-width=".9"/>`,
+    wavy: t => `<path d="M0 82${Array.from({ length: 10 }, (_, i) => `q5 ${i % 2 ? 3 : -3} 10 0`).join('')}V124H0Z" fill="${t}" stroke="${GOLD}" stroke-width=".9"/><path d="M0 91${Array.from({ length: 10 }, (_, i) => `q5 ${i % 2 ? 3 : -3} 10 0`).join('')}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/>`,
+    gyronny: t => [0, 2, 4, 6].map(k => { const a0 = k * Math.PI / 4, a1 = a0 + Math.PI / 4; return `<path d="M${CX} ${CY}L${n1(CX + 90 * Math.cos(a0))} ${n1(CY + 90 * Math.sin(a0))}L${n1(CX + 90 * Math.cos(a1))} ${n1(CY + 90 * Math.sin(a1))}Z" fill="${t}"/>`; }).join(''),
+    pily: t => `<path d="M0 104L18 62L32 104L50 54L68 104L82 62L100 104Z" fill="${t}" stroke="${GOLD}" stroke-width=".9"/><path d="M50 54L46 64L50 62L54 64ZM18 62L15 70L18 68L21 70ZM82 62L79 70L82 68L85 70Z" fill="#fff" fill-opacity=".85"/>`,
+    ring: t => `<circle cx="${CX}" cy="${CY}" r="26" fill="none" stroke="${t}" stroke-width="3.6"/><circle cx="${CX}" cy="${CY}" r="27.8" fill="none" stroke="${GOLD}" stroke-width=".6"/><circle cx="${CX}" cy="${CY}" r="24.2" fill="none" stroke="${GOLD}" stroke-width=".6"/>`,
+  };
+  let SHAPE_NOW = SHAPES.heater;
+  // the small charges scattered over the field, in gold
+  const SEME = {
+    star8: (x, y) => `<path d="${star(x, y, 2.2, 1, 8)}"/>`,
+    roundel: (x, y) => `<circle cx="${x}" cy="${y}" r="1.6"/>`,
+    lozenge: (x, y) => `<path d="M${x} ${y - 2.2}L${x + 1.5} ${y}L${x} ${y + 2.2}L${x - 1.5} ${y}Z"/>`,
+    fleur: (x, y) => `<path d="M${x} ${y - 2.6}C${x - 1} ${y - 1.2} ${x - 1} ${y} ${x} ${y + 0.6}C${x + 1} ${y} ${x + 1} ${y - 1.2} ${x} ${y - 2.6}ZM${x} ${y + 0.4}C${x - 1.6} ${y - 1} ${x - 2.8} ${y} ${x - 2} ${y + 1.4}ZM${x} ${y + 0.4}C${x + 1.6} ${y - 1} ${x + 2.8} ${y} ${x + 2} ${y + 1.4}ZM${x - 1.6} ${y + 1}H${x + 1.6}V${y + 1.6}H${x - 1.6}Z"/>`,
+    cloud: (x, y) => `<path d="M${x - 2.6} ${y + 0.8}A1.3 1.3 0 0 1 ${x - 1.4} ${y - 0.9}A1.5 1.5 0 0 1 ${x + 1.4} ${y - 0.9}A1.3 1.3 0 0 1 ${x + 2.6} ${y + 0.8}Z"/>`,
+  };
+  const SEME_AT = [[28, 34], [72, 34], [24, 50], [76, 50], [26, 76], [74, 76], [36, 90], [64, 90], [32, 42], [68, 42]];
+
+  // ---------- the shared defs: gold, jewels, borders and field textures ----------
+  let made = false;
+  function defs() {
+    if (made || typeof document === 'undefined') return; made = true;
+    const rg = (id, a, b, c) => `<radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+    const pat = (id, w, h, body, extra = '') => `<pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse" ${extra}>${body}</pattern>`;
+    const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    sv.setAttribute('width', '0'); sv.setAttribute('height', '0'); sv.setAttribute('aria-hidden', 'true'); sv.style.position = 'absolute';
+    sv.innerHTML = `<defs>
+      <linearGradient id="hgGold" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff4c6"/><stop offset=".16" stop-color="#f3d27a"/><stop offset=".38" stop-color="#c08f31"/><stop offset=".52" stop-color="#8d5f18"/><stop offset=".66" stop-color="#e7c364"/><stop offset=".84" stop-color="#fbe8a6"/><stop offset="1" stop-color="#9c6c1f"/></linearGradient>
+      <radialGradient id="hgShade" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+      ${rg('hgRuby', '#ff9a9a', '#c0142a', '#4a0410')}${rg('hgEmer', '#a8f0b8', '#178a45', '#04301a')}${rg('hgSapph', '#a8c8ff', '#1f4fc0', '#081a4a')}${rg('hgLapis', '#9ab8ff', '#1b3f8f', '#06143a')}
+      ${rg('hgTurq', '#b8fff4', '#1aa39a', '#04403c')}${rg('hgJade', '#d6ffd8', '#3f9a6a', '#0d3a24')}${rg('hgPearl', '#ffffff', '#efe6d2', '#9c8c6c')}
+      ${pat('hpDamask', 14, 14, `<g fill="#fff" fill-opacity=".09"><path d="M7 1C5 4 5 6 7 7C9 6 9 4 7 1ZM7 13C5 10 5 8 7 7C9 8 9 10 7 13ZM1 7C4 5 6 5 7 7C6 9 4 9 1 7ZM13 7C10 5 8 5 7 7C8 9 10 9 13 7Z"/><circle cx="0" cy="0" r="1.1"/><circle cx="14" cy="0" r="1.1"/><circle cx="0" cy="14" r="1.1"/><circle cx="14" cy="14" r="1.1"/></g><path d="M0 7H2M12 7H14M7 0V2M7 12V14" stroke="#000" stroke-opacity=".08" stroke-width=".6"/>`)}
+      ${pat('hpKikko', 10, 17.32, `<path d="M0 0L5 0L7.5 4.33L5 8.66L0 8.66L-2.5 4.33ZM10 8.66L15 8.66L17.5 13M5 8.66L7.5 13L5 17.32M7.5 4.33H12.5L15 8.66M7.5 13H12.5L15 8.66" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width=".5"/>`)}
+      ${pat('hpTurq', 6, 6, `<rect width="6" height="6" fill="#0f6f73"/><circle cx="3" cy="3" r="1.1" fill="#f3d27a"/><path d="M0 0L1.4 1.4M6 0L4.6 1.4M0 6L1.4 4.6M6 6L4.6 4.6" stroke="#9ef0e6" stroke-width=".5"/>`)}
+      ${pat('hpRos', 7, 7, `<rect width="7" height="7" fill="#1b3f8f"/><g transform="translate(3.5 3.5)">${[0, 45, 90, 135, 180, 225, 270, 315].map(r => `<path transform="rotate(${r})" d="M0 0C-.6 -.8 -.5 -2 0 -2.4C.5 -2 .6 -.8 0 0Z" fill="#fff4d6"/>`).join('')}<circle r=".7" fill="#e0a22a"/></g>`)}
+      ${pat('hpFret', 6, 6, `<rect width="6" height="6" fill="#9e1b16"/><path d="M0.6 5.4V0.6H5.4V4.2H2.4V2.4H4" fill="none" stroke="#f3d27a" stroke-width=".7"/>`)}
+      ${pat('hpWave', 8, 4, `<rect width="8" height="4" fill="#141110"/><path d="M0 4A4 4 0 0 1 8 4M1.4 4A2.6 2.6 0 0 1 6.6 4M2.8 4A1.2 1.2 0 0 1 5.2 4M-4 2A4 4 0 0 1 4 2M4 2A4 4 0 0 1 12 2" fill="none" stroke="#e7c364" stroke-width=".42"/>`)}
+      ${pat('hpStar', 7, 7, `<rect width="7" height="7" fill="#1a2f5e"/><path d="${star(3.5, 3.6, 2, 0.8, 5)}" fill="#fff6dc"/>`)}
+      ${pat('hpErm', 7, 8, `<rect width="7" height="8" fill="#f6f1e4"/><path d="M3.5 1.4L4.1 3.6L3.5 5.4L2.9 3.6Z M2.2 2.6L3.5 3.4L4.8 2.6" fill="#111" stroke="#111" stroke-width=".25"/><circle cx="3.5" cy="1.6" r=".5" fill="#111"/>`)}
+      ${pat('hpErmT', 5, 3, `<rect width="5" height="3" fill="#f6f1e4"/><path d="M2.5 .5L3 2L2.5 2.8L2 2Z" fill="#111"/>`)}
+      ${pat('hpKnot', 8, 8, `<rect width="8" height="8" fill="#14532f"/>${[[0, 4], [8, 4], [4, 0], [4, 8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="none" stroke="#062a14" stroke-width="1.9"/><circle cx="${x}" cy="${y}" r="3.4" fill="none" stroke="#f3d27a" stroke-width=".7"/>`).join('')}<circle cx="4" cy="4" r=".9" fill="#f3d27a"/>`)}
+      ${pat('hpInlay', 8, 8, `<rect width="8" height="8" fill="#f3ead6"/><g transform="translate(4 4)">${[0, 90, 180, 270].map(r => `<path transform="rotate(${r})" d="M0 0C-.9 -.9 -.9 -2.4 0 -3C.9 -2.4 .9 -.9 0 0Z" fill="${r % 180 ? '#1d6a3a' : '#c8243a'}"/>`).join('')}<circle r=".6" fill="#d9a02a"/></g><path d="M0 0H8M0 8H8" stroke="#c9b99a" stroke-width=".4"/>`)}
+      ${Object.entries(SHAPES).map(([k, d]) => `<clipPath id="hc-${k}"><path d="${d}" transform="${inset(6.6)}"/></clipPath>`).join('')}
+      <filter id="hfEmb" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius=".75" result="d"/><feFlood flood-color="#1d1206" flood-opacity=".9"/><feComposite in2="d" operator="in" result="o"/><feOffset in="o" dy=".9" result="o2"/><feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="b"/><feSpecularLighting in="b" surfaceScale="1.6" specularConstant="1.1" specularExponent="16" lighting-color="#fff7da" result="s"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="si"/><feMerge><feMergeNode in="o2"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/><feMergeNode in="si"/></feMerge></filter>
+      <filter id="hfThick" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceGraphic" operator="dilate" radius=".9" result="t"/><feMorphology in="t" operator="dilate" radius="1.1" result="d"/><feFlood flood-color="#1d1206" flood-opacity=".9"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="t"/></feMerge></filter>
+    </defs>`;
+    document.body.prepend(sv);
+  }
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cache = new Map();
+  // the whole achievement: size in px is the shield's width; full adds the sprays, sides and the name ribbon
+  function crest(f, s = 34, mid = 'tur', o = {}) {
+    if (typeof GL !== 'undefined') GL.sprite(); defs();
+    const nid = NATION[mid] ? mid : 'tur', N = NATION[nid], full = o.full != null ? o.full : s >= 46, small = s < 36;
+    const key = [f.name, f.col, nid, full, small, o.ribbon !== false].join('|');
+    let body = cache.get(key);
+    if (!body) {
+      const d = SHAPES[N.shape]; SHAPE_NOW = d;
+      const [t2, div, seme] = H[f.name] || ['#2a2018', 'plain', ''];
+      const col = f.col || '#8b8475';
+      const band = small ? 3.6 : 5.4;
+      const charge = typeof EMBLEM !== 'undefined' && typeof GL !== 'undefined' && f.name ? (GL.has(EMBLEM[f.name]) ? EMBLEM[f.name] : 'star8') : '';
+      const cs = N.shape === 'heater' ? 38 : N.shape === 'arch' ? 37 : 40, cy = N.shape === 'heater' ? 59 : N.shape === 'arch' ? 64 : 63;
+      let g = '';
+      if (full) g += `<g class="hsides">${N.sides(f.dk || col)}</g>`;
+      // the frame: a dark outline, the gold rim, the national border band and a thin gold inner fillet
+      g += `<path d="${d}" fill="${DARK}" stroke="${DARK}" stroke-width="3.4" stroke-linejoin="round"/><path d="${d}" fill="${GOLD}"/>`;
+      g += small ? `<path d="${d}" transform="${inset(1.6)}" fill="none" stroke="#fff6d0" stroke-opacity=".55" stroke-width=".6"/>` : `<path d="${d}" transform="${inset(1.2)}" fill="none" stroke="#fff3c4" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.01 2.1"/>`;
+      g += `<path d="${d}" transform="${inset(2.4)}" fill="${N.bandCol}" stroke="${DARK}" stroke-width=".6"/>`;
+      if (!small) g += `<path d="${d}" transform="${inset(2.4)}" fill="url(#${N.band})"/>`;
+      g += `<path d="${d}" transform="${inset(2.4 + band * 0.62)}" fill="${GOLD}" stroke="${DARK}" stroke-width=".5"/>`;
+      // the field: house colour, division, semé, damask, shading
+      g += `<g clip-path="url(#hc-${N.shape})"><rect width="100" height="124" fill="${col}"/>`;
+      if (N.chief) g += `<rect width="100" height="${N.shape === 'heater' ? 41 : 44}" fill="${N.chief}"/>${[30, 40, 50, 60, 70, 35, 45, 55, 65].map((x, i) => `<path d="${star(x, i < 5 ? 33 : 38.5, 1.9, 0.75, 5)}" fill="#fff6dc"/>`).join('')}<path d="M0 41.5H100" stroke="${GOLD}" stroke-width="1.1"/>`;
+      if (!small && DIV[div] && !(N.chief && div === 'chief')) g += `<g opacity="${div === 'orle' ? 1 : 0.96}">${DIV[div](t2)}</g>`;
+      if (!small && seme && SEME[seme]) g += `<g fill="${GOLD}" fill-opacity=".85" stroke="${DARK}" stroke-width=".25">${SEME_AT.map(([x, y]) => SEME[seme](x, y)).join('')}</g>`;
+      if (!small) g += `<rect width="100" height="124" fill="url(#${nid === 'jpn' ? 'hpKikko' : 'hpDamask'})"/>`;
+      g += `<rect width="100" height="124" fill="url(#hgShade)"/></g>`;
+      g += `<path d="${d}" transform="${inset(6.6)}" fill="none" stroke="${DARK}" stroke-width=".7"/>`;
+      // the charge, embossed in gold
+      if (charge) g += `<use href="#gl-${charge}" x="${CX - cs / 2}" y="${cy - cs / 2}" width="${cs}" height="${cs}" style="color:${N.charge}" filter="url(#${small ? 'hfThick' : 'hfEmb'})"/>`;
+      // the jewels set in the rim, then the crown or finial above
+      if (!small) g += N.jewels.map(([x, y, gg]) => jewel(x, y, 1.5, gg)).join('');
+      g += `<g class="hcrown">${N.crown()}</g>`;
+      // the name ribbon
+      if (full && o.ribbon !== false && f.name) {
+        const nm = esc(f.name.length > 20 ? f.name.replace(/^(Nawabs|Khanate|Sumerians|Butlers|Seljuks) of /, '') : f.name);
+        g += `<path d="M14 106L22 104L20 110L22 116L12 114L16 110Z" fill="${f.dk || '#4a1010'}" stroke="${DARK}" stroke-width=".5"/><path d="M86 106L78 104L80 110L78 116L88 114L84 110Z" fill="${f.dk || '#4a1010'}" stroke="${DARK}" stroke-width=".5"/>
+          <path d="M20 103Q50 97 80 103L80 115Q50 109 20 115Z" fill="#f4e6c4" stroke="${DARK}" stroke-width=".6"/><path d="M21 104.4Q50 98.4 79 104.4M21 113.6Q50 107.6 79 113.6" fill="none" stroke="#b89448" stroke-width=".5"/>
+          <path id="hr-${esc(key).replace(/[^\w]/g, '')}" d="M23 111.4Q50 105.4 77 111.4" fill="none"/>
+          <text font-family="Cinzel, serif" font-weight="700" font-size="6.2" fill="#3a1c08" letter-spacing=".3" text-anchor="middle"><textPath href="#hr-${esc(key).replace(/[^\w]/g, '')}" startOffset="50%" ${nm.length > 9 ? `textLength="${Math.min(52, nm.length * 4.6)}" lengthAdjust="spacingAndGlyphs"` : ''}>${nm.toUpperCase()}</textPath></text>`;
+      }
+      body = g; cache.set(key, body);
+    }
+    const vb = full ? '0 0 100 124' : small ? '13 0 74 104' : '9 0 82 106';
+    const [, , vw, vh] = vb.split(' ').map(Number), w = Math.round(s * vw / 64), h = Math.round(w * vh / vw);
+    return `<svg class="crest crest-${nid}${full ? ' full' : ''}" viewBox="${vb}" width="${w}" height="${h}" aria-hidden="true">${body}</svg>`;
+  }
+  return { crest, NATION, H, defs };
+})();
 
 </script>
 <script>
@@ -3445,7 +3764,7 @@ function applyMotifs(id) {
   R.setProperty('--m-pat', svgURL(pw, pw, pat)); R.setProperty('--m-pat-w', pw + 'px');
   R.setProperty('--m-emb', svgURL(64, 64, m.emblem));
   // faint versions for panel backgrounds and watermarks, so they never compete with the text
-  R.setProperty('--m-pat-faint', svgURL(pw, pw, `<g opacity=".055">${pat}</g>`));
+  R.setProperty("--m-pat-faint", svgURL(pw, pw, `<g opacity=".075">${pat}</g>`));
   R.setProperty('--m-emb-faint', svgURL(64, 64, `<g opacity=".1">${m.emblem}</g>`));
   // the corner is drawn for the top left; the other three are mirror images
   const c = (sx, sy) => svgURL(64, 64, `<g transform="translate(${sx < 0 ? 64 : 0} ${sy < 0 ? 64 : 0}) scale(${sx} ${sy})">${m.corner}</g>`);
@@ -6613,16 +6932,40 @@ const V3 = (() => {
       const k = PIPS(n); for (let i = 0; i < k; i++) { g.beginPath(); g.arc(64 + (i - (k - 1) / 2) * 10, 96, 3.4, 0, 7); g.fill(); }
     }));
   }
-  function shieldPath(g, x, y, w, h) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w, y + h * 0.55); g.quadraticCurveTo(x + w, y + h * 0.86, x + w / 2, y + h); g.quadraticCurveTo(x, y + h * 0.86, x, y + h * 0.55); g.closePath(); }
+  function shieldPath(g, x, y, w, h, kind = 'heater') {
+    g.beginPath();
+    if (kind === 'round') { g.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, 7); }
+    else if (kind === 'kalkan') { g.moveTo(x + w / 2, y); g.bezierCurveTo(x + w * 0.6, y + h * 0.09, x + w * 0.83, y + h * 0.09, x + w, y + h * 0.19); g.lineTo(x + w, y + h * 0.62); g.bezierCurveTo(x + w, y + h * 0.86, x + w * 0.77, y + h, x + w / 2, y + h); g.bezierCurveTo(x + w * 0.23, y + h, x, y + h * 0.86, x, y + h * 0.62); g.lineTo(x, y + h * 0.19); g.bezierCurveTo(x + w * 0.17, y + h * 0.09, x + w * 0.4, y + h * 0.09, x + w / 2, y); }
+    else if (kind === 'plaque') { const r = w * 0.16; g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.arc(x + w, y, r, Math.PI, Math.PI / 2, true); g.lineTo(x + w, y + h - r); g.arc(x + w, y + h, r, -Math.PI / 2, Math.PI, true); g.lineTo(x + r, y + h); g.arc(x, y + h, r, 0, -Math.PI / 2, true); g.lineTo(x, y + r); g.arc(x, y, r, Math.PI / 2, 0, true); }
+    else if (kind === 'arch') { g.moveTo(x, y + h); g.lineTo(x, y + h * 0.42); g.quadraticCurveTo(x, y + h * 0.3, x + w * 0.12, y + h * 0.27); g.quadraticCurveTo(x + w * 0.15, y + h * 0.15, x + w * 0.3, y + h * 0.12); g.quadraticCurveTo(x + w * 0.38, y + h * 0.03, x + w / 2, y); g.quadraticCurveTo(x + w * 0.62, y + h * 0.03, x + w * 0.7, y + h * 0.12); g.quadraticCurveTo(x + w * 0.85, y + h * 0.15, x + w * 0.88, y + h * 0.27); g.quadraticCurveTo(x + w, y + h * 0.3, x + w, y + h * 0.42); g.lineTo(x + w, y + h); }
+    else { g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w, y + h * 0.55); g.quadraticCurveTo(x + w, y + h * 0.86, x + w / 2, y + h); g.quadraticCurveTo(x, y + h * 0.86, x, y + h * 0.55); }
+    g.closePath();
+  }
+  // the army count on a small gilded shield in the house's colours, shaped like the country's own arms (see js/heraldry.js)
+  const BADGE_SHAPE = { tur: 'kalkan', irq: 'round', chn: 'plaque', jpn: 'round', pak: 'arch' };
   function badgeTex(n, col, dk) {
-    const k = 'b' + n + col;
+    const mid = typeof MAPD !== 'undefined' ? MAPD.id : 'tur', kind = BADGE_SHAPE[mid] || 'heater', k = 'b' + n + col + kind;
     return tex[k] || (tex[k] = canvasTex(96, 112, g => {
-      g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
-      shieldPath(g, 8, 6, 80, 96); g.fillStyle = '#1b1710'; g.fill(); g.shadowColor = 'transparent';
-      shieldPath(g, 12, 10, 72, 88); g.fillStyle = '#c9a65b'; g.fill();
-      shieldPath(g, 17, 15, 62, 78); const gr = g.createLinearGradient(0, 15, 0, 93); gr.addColorStop(0, col); gr.addColorStop(1, dk); g.fillStyle = gr; g.fill();
-      g.fillStyle = '#fff8ea'; g.font = `800 ${String(n).length > 2 ? 34 : 44}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.lineWidth = 5; g.strokeStyle = 'rgba(20,14,6,.7)'; g.strokeText(n, 48, 52); g.fillText(n, 48, 52);
+      const X = 10, Y = 16, W = 76, Hh = 92;
+      const metal = (y0, y1) => { const m = g.createLinearGradient(X, y0, X + W * 0.4, y1); [[0, '#fff4c6'], [0.16, '#f3d27a'], [0.38, '#c08f31'], [0.52, '#8d5f18'], [0.66, '#e7c364'], [0.84, '#fbe8a6'], [1, '#9c6c1f']].forEach(([o, c]) => m.addColorStop(o, c)); return m; };
+      // the crown: three points set with jewels, on a gold band
+      g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 4; g.shadowOffsetY = 1;
+      g.beginPath(); g.moveTo(28, 20); g.lineTo(26, 6); g.lineTo(37, 13); g.lineTo(48, 1); g.lineTo(59, 13); g.lineTo(70, 6); g.lineTo(68, 20); g.closePath(); g.fillStyle = metal(0, 22); g.fill(); g.lineWidth = 1.6; g.strokeStyle = '#2a1a06'; g.stroke(); g.restore();
+      for (const [x, y, c] of [[26, 6, '#2fa36a'], [48, 2, '#d0283a'], [70, 6, '#2fa36a']]) { g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fillStyle = c; g.fill(); g.lineWidth = 1; g.strokeStyle = '#2a1a06'; g.stroke(); g.beginPath(); g.arc(x - 1, y - 1, 1, 0, 7); g.fillStyle = 'rgba(255,255,255,.8)'; g.fill(); }
+      g.fillStyle = '#7a1420'; g.fillRect(33, 15, 30, 3.6);
+      // dark outline, gold rim, beading, an inner band and the field
+      g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
+      shieldPath(g, X - 3, Y - 3, W + 6, Hh + 6, kind); g.fillStyle = '#1b1208'; g.fill(); g.shadowColor = 'transparent';
+      shieldPath(g, X, Y, W, Hh, kind); g.fillStyle = metal(Y, Y + Hh); g.fill();
+      g.save(); g.setLineDash([0.1, 6]); g.lineCap = 'round'; g.lineWidth = 2.4; g.strokeStyle = '#fff3c4'; shieldPath(g, X + 2.6, Y + 2.6, W - 5.2, Hh - 5.2, kind); g.stroke(); g.restore();
+      shieldPath(g, X + 6, Y + 6, W - 12, Hh - 12, kind); g.fillStyle = dk; g.fill(); g.lineWidth = 1.2; g.strokeStyle = '#1b1208'; g.stroke();
+      shieldPath(g, X + 9, Y + 9, W - 18, Hh - 18, kind); const gr = g.createLinearGradient(0, Y + 9, 0, Y + Hh - 9); gr.addColorStop(0, col); gr.addColorStop(1, dk); g.fillStyle = gr; g.fill();
+      g.save(); g.clip(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1.2; for (let i = -100; i < 120; i += 12) { g.beginPath(); g.moveTo(i, Y); g.lineTo(i + 100, Y + 100); g.moveTo(i + 100, Y); g.lineTo(i, Y + 100); g.stroke(); }
+      const sh = g.createRadialGradient(36, 36, 4, 48, 60, 56); sh.addColorStop(0, 'rgba(255,255,255,.3)'); sh.addColorStop(0.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = sh; g.fillRect(0, 0, 96, 112); g.restore();
+      shieldPath(g, X + 9, Y + 9, W - 18, Hh - 18, kind); g.lineWidth = 1.6; g.strokeStyle = '#f3d27a'; g.stroke();
+      // the number, in gold-edged white
+      g.font = `800 ${String(n).length > 2 ? 30 : 40}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.lineWidth = 7; g.strokeStyle = 'rgba(20,12,4,.85)'; g.strokeText(n, 48, 63); g.lineWidth = 3; g.strokeStyle = '#d9ae4f'; g.strokeText(n, 48, 63); g.fillStyle = '#fff8ea'; g.fillText(n, 48, 63);
     }));
   }
   // resource icons for the payout feedback: wheat sheaf, stone blocks, coin
@@ -9156,7 +9499,7 @@ const need = (fi, c) => { const m = RES.filter(r => S.f[fi].res[r] < (c[r] || 0)
 function pct(x) { return Math.round(x * 100) + '%'; }
 const waitWhy = () => S.over ? 'The campaign is over.' : busy ? 'Wait for the dice and the other houses.' : 'Wait for your turn.';
 // a heraldic shield in a house's colours, with its emblem
-const crest = (f, s = 34) => { GL.sprite(); return `<svg class="crest" viewBox="0 0 40 46" width="${s}" height="${s * 46 / 40}" aria-hidden="true"><path d="M3 3h34v19c0 12-9 18-17 21C12 40 3 34 3 22z" fill="${f.dk}" stroke="#c9a65b" stroke-width="2.2"/><path d="M7 7h26v15c0 9-7 14-13 16-6-2-13-7-13-16z" fill="${f.col}"/><use href="#gl-${emblemOf(f.name)}" x="9" y="9" width="22" height="22" style="color:#fff7e6"/></svg>`; };
+const crest = (f, s = 34, mid = MAPD.id, o) => HERALD.crest(f, s, mid, o);
 
 // what you will receive at the start of your next turn if nothing changes: the real tribute() run on a copy of the state
 function tributePreview(fi) {
@@ -9262,7 +9605,7 @@ function renderTreasury() {
   const me = S.hi, f = S.f[me], sc = scoreOf(me), T = personOf(f, 'treas'), M = MARSH.find(m => m.id === f.marsh) || MARSH[0], C = personOf(f, 'ch');
   const scene = houseScene(f.fid, MAPD.id), fb = fallbackArt(`<span class="svgart">${houseArt(f, MAPD.id)}</span>`, 'house', f.name);
   const row = (seat, x, txt) => { const a = portraitOf(x.name); return `<div class="councilrow">${medal(x, seat, 56)}<div><span class="seat">${SEATN[seat]}</span><b>${esc(x.name)}</b><span class="ab">${esc(x.ab)}</span><span class="mut small">${txt}</span>${x.bio ? `<span class="bio">${esc(x.bio)}</span>` : ''}</div></div>`; };
-  $('#treasury').innerHTML = `<div class="housebanner">${scene ? artImg(scene, { cls: 'scene', fallback: fb }) : fb}<div class="hb">${crest(f, 40)}<div><h2>${esc(f.name)}</h2><span class="mut">${esc(f.blurb || '')}</span></div></div></div>
+  $('#treasury').innerHTML = `<div class="housebanner">${scene ? artImg(scene, { cls: 'scene', fallback: fb }) : fb}<div class="hb">${crest(f, 56)}<div><h2>${esc(f.name)}</h2><span class="mut">${esc(f.blurb || '')}</span></div></div></div>
   <p class="score">${icon('SC', 18)} Score <b>${sc.total}</b> <span class="mut">${sc.prov} ${sc.prov === 1 ? MAPD.unit : MAPD.units}${sc.mk ? ` · ${sc.mk} markets` : ''}${sc.key ? ` · ${sc.key} key ${sc.key > 1 ? MAPD.units : MAPD.unit}` : ''}${sc.cap ? ` · ${sc.cap} capital${sc.cap > 1 ? 's' : ''}` : ''}${sc.regions.length ? ` · ${sc.regions.map(r => REG[r]).join(', ')}` : ''}${sc.tech ? ` · ${sc.tech} researched` : ''}${sc.trees ? ` · ${sc.trees} tree${sc.trees > 1 ? 's' : ''} complete` : ''}</span></p>
   ${(f.loans || []).length || loanOK(me) ? `<div class="row"><span class="small">${(f.loans || []).length ? `Debt: ${f.loans.length} loan${f.loans.length > 1 ? 's' : ''}, ${f.loans.reduce((a, b) => a + b, 0)} Gold left to repay` : 'No debts'}${f.insured ? ' · insured this turn' : ''}</span>${loanOK(me) ? `<button class="ghost" data-act="loan" ${myTurn() ? '' : `disabled title="${waitWhy()}"`}>Borrow 5 Gold</button>` : ''}</div>` : f.insured ? '<p class="small mut">Insured this turn.</p>' : ''}
   <h3 class="orn">Your council</h3>
@@ -9488,7 +9831,7 @@ function finish() {
   else { const w = rk[0].i; won = w === me; head = w === me ? 'Victory on points' : `${S.f[w].name} win on points`; sub = `After ${S.maxRounds} rounds, the highest score takes it.`; }
   const meF = me >= 0 ? S.f[me] : null, scene = campaignArt(MAPD.id, won ? 'victory' : 'defeat') || (won && meF ? houseScene(meF.fid, MAPD.id) : null) || (won ? campaignArt(MAPD.id, 'title') : null);
   const own = !!campaignArt(MAPD.id, won ? 'victory' : 'defeat');
-  $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 54) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
+  $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
   <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th><th class="n">Research</th><th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td><td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td><td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
   <p class="mut">${S.stats.claim} ${MAPD.units} settled and ${S.stats.atk} battles fought, ${S.stats.cap} of them won by the attacker, and ${S.stats.rev} revolts.</p>
   <div class="btns"><button data-act="again">Play again</button><button class="ghost" data-act="close">Look at the map</button></div>`;
@@ -9642,7 +9985,7 @@ function renderSetup() {
   $('#oMap').innerHTML = Object.values(MAPS).map(m => `<button class="opt mapopt" data-act="pmap" data-id="${m.id}" aria-pressed="${opt.map === m.id}"><span class="art" aria-hidden="true">${mapArt(m.id)}</span><b>${esc(m.name)}</b><span class="mut small">${m.p.length} ${m.units} · ${m.bots} rival${m.bots > 1 ? 's' : ''}</span><span class="more">${esc(m.blurb)}</span></button>`).join('');
   $('#oF').innerHTML = MAPS[opt.map].houses.map(f => `<button class="opt" data-act="pf" data-id="${f.id}" aria-pressed="${opt.fid === f.id}"><span class="art" aria-hidden="true">${houseArt(f, opt.map)}</span><b><i class="sw" style="background:${f.col};color:${f.col}"></i>${esc(f.name)}</b><span class="mut small">${esc(f.cap)}</span><span class="more">${esc(f.blurb)}</span></button>`).join('');
   const hf = MAPS[opt.map].houses.find(h => h.id === opt.fid) || MAPS[opt.map].houses[0], ha = sceneFor(opt.map, hf.id);
-  $('#houseShow').innerHTML = `<div class="hsart">${ha ? artImg(ha, { cls: 'scene', fallback: `<span class="svgart">${houseArt(hf, opt.map)}</span>` }) : `<span class="svgart">${houseArt(hf, opt.map)}</span>`}</div><div class="hstext">${crest(hf, 44)}<div><h4>${esc(hf.name)}</h4><span class="mut">Capital ${esc(hf.cap)}</span><p>${esc(hf.blurb)}</p></div></div>`;
+  $('#houseShow').innerHTML = `<div class="hsart">${ha ? artImg(ha, { cls: 'scene', fallback: `<span class="svgart">${houseArt(hf, opt.map)}</span>` }) : `<span class="svgart">${houseArt(hf, opt.map)}</span>`}</div><div class="hstext">${crest(hf, 60, opt.map)}<div><h4>${esc(hf.name)}</h4><span class="mut">Capital ${esc(hf.cap)}</span><p>${esc(hf.blurb)}</p></div></div>`;
   $('#setupIntro').textContent = `Every ${MAPS[opt.map].unit} pays out its real product, so you learn the map by playing it. ${matchMedia('(hover: none)').matches ? 'Tap' : 'Hover over'} a card for details.`;
   const CO = council(opt.map);
   const khal = `+1 to attack and defence while you hold ${Math.max(5, Math.round(MAPS[opt.map].p.length / 6))} or fewer ${MAPS[opt.map].units}.`;
@@ -9678,7 +10021,7 @@ function showIntro() {
   const f = S.f[S.hi], a = houseScene(f.fid, MAPD.id) || campaignArt(MAPD.id, 'title'), cap = P[f.cap].n, keys = KEYC.map(k => P[k].n);
   const box = $('#intro .box');
   box.innerHTML = `<div class="introart">${a ? artImg(a, { cls: 'scene', fallback: `<span class="svgart">${houseArt(f, MAPD.id)}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'i')}</span>`}</div>
-  <div class="introbody"><div class="ih">${crest(f, 52)}<div><span class="kicker">${esc(MAPD.title)} · ${S.maxRounds} rounds</span><h2>The ${esc(f.name)} of ${esc(cap)}</h2></div></div>
+  <div class="introbody"><div class="ih">${crest(f, 84)}<div><span class="kicker">${esc(MAPD.title)} · ${S.maxRounds} rounds</span><h2>The ${esc(f.name)} of ${esc(cap)}</h2></div></div>
   <p>${esc(f.blurb)}</p>
   <p class="mut">Rivals: ${S.f.filter((x, i) => i !== S.hi).map(x => `<span class="fn"><i style="background:${x.col}"></i>${esc(x.name)}</span>`).join(' ')}</p>
   <p class="mut">Win by holding every capital, settled, or by leading on points after round ${S.maxRounds}. Key ${MAPD.units}: ${esc(keys.join(', '))}.</p>

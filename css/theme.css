@@ -4,18 +4,21 @@
    The board fills the screen; the interface is a set of jade-lacquer panels edged in gold. */
 :root {
   color-scheme: dark;
-  --jade: #0f3b2e; --jade2: #13493a; --jade-d: #08221b; --jade-dd: #04140f;
+  --c0: #04140f; --c1: #07211a; --c2: #0a2a21; --c2b: #0c2f25; --c3: #0f3b2e; --c4: #13493a; --c5: #2a5a48; --k0: 4, 20, 15; --k1: 8, 34, 27; --kg: 201, 166, 91;
   --burg: #7a1f1f; --burg2: #9a2a26; --gold: #c9a65b; --gold2: #e6c983; --gold-d: #8a6d33;
   --parch: #f5e7c8; --parch2: #e9d6ad; --blue: #234a6b; --blue2: #4f86b5; --stone: #8b8475;
-  --ink: #f5e7c8; --mut: #b9ad92; --dim: #8b8475; --line: rgba(201, 166, 91, .22); --line2: rgba(201, 166, 91, .42);
-  --panel: rgba(8, 34, 27, .93); --panel2: rgba(255, 247, 226, .05); --glass: rgba(6, 26, 21, .82);
+  --ink: #f5e7c8; --mut: #b9ad92; --dim: #8b8475;
+  --panel2: rgba(255, 247, 226, .05); --acc: #d9b86c;
   --good: #9fd79a; --bad: #f0a291; --hot: #d6452f; --camp: #7a1f1f;
   --top: 64px; --rail: 64px; --drawer: 400px; --insp: 380px; --r: 14px;
   --shadow: 0 24px 60px -24px rgba(0, 0, 0, .85), 0 2px 0 rgba(0, 0, 0, .25);
   --title: "Cinzel", "Trajan Pro", "Times New Roman", serif; --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
 }
+/* colours made from the palette above; restated on the main menu, which keeps the neutral jade whatever the campaign */
+:root, #title { --jade: var(--c3); --jade2: var(--c4); --jade-d: var(--c1); --jade-dd: var(--c0);
+  --line: rgba(var(--kg), .22); --line2: rgba(var(--kg), .42); --panel: rgba(var(--k1), .93); --glass: rgba(var(--k1), .84) }
 * { box-sizing: border-box; min-width: 0 }
-html, body { height: 100%; margin: 0; background: #04140f }
+html, body { height: 100%; margin: 0; background: var(--c0) }
 body { color: var(--ink); font: 16px/1.5 var(--body); overflow: hidden; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility }
 h1, h2, h3, h4 { font-family: var(--title); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: .02em; color: var(--parch) }
 h2 { font-size: 21px; margin-bottom: 8px } h3 { font-size: 14px; margin: 16px 0 8px; color: var(--gold2); letter-spacing: .08em; text-transform: uppercase }
@@ -40,7 +43,7 @@ button:active:not(:disabled) { transform: translateY(1px) }
 button:disabled { background: rgba(255, 255, 255, .05); color: #8f8a7c; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); cursor: not-allowed }
 button.ghost, .chip, .opt { background: rgba(255, 247, 226, .03); color: var(--parch); box-shadow: inset 0 0 0 1px var(--line2); font-weight: 500 }
 button.ghost:hover:not(:disabled), .chip:hover:not(:disabled), .opt:hover { background: rgba(255, 247, 226, .08); filter: none }
-.chip[aria-pressed=true], .opt[aria-pressed=true], button.ghost[aria-pressed=true] { color: var(--gold2); background: rgba(201, 166, 91, .14); box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 22px -10px var(--gold) }
+.chip[aria-pressed=true], .opt[aria-pressed=true], button.ghost[aria-pressed=true] { color: var(--gold2); background: rgba(var(--kg), .14); box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 22px -10px var(--gold) }
 .chip:disabled, button.ghost:disabled { opacity: .45; background: transparent; color: var(--parch) }
 button.danger { box-shadow: inset 0 0 0 1px rgba(214, 69, 47, .75) !important; color: #ffc9bd }
 button.atk { background: linear-gradient(180deg, #b23a2c, #7a1f1f); color: #fff1e0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px #4a0f0f }
@@ -48,12 +51,12 @@ button.atk:disabled { background: rgba(255, 255, 255, .05); color: #8f8a7c; box-
 button.icon { width: 40px; min-height: 40px; padding: 0 }
 button.big { font-size: 18px; padding: 14px 30px; border-radius: 12px; font-family: var(--title); letter-spacing: .06em }
 :focus-visible { outline: 2.5px solid var(--gold2); outline-offset: 2px }
-select { min-height: 40px; background: rgba(4, 20, 15, .9); border: 1px solid var(--line2); border-radius: 10px; padding: 6px 10px; font-size: 15px; color: var(--parch) }
+select { min-height: 40px; background: rgba(var(--k0), .9); border: 1px solid var(--line2); border-radius: 10px; padding: 6px 10px; font-size: 15px; color: var(--parch) }
 input[type=range] { accent-color: var(--gold); width: 220px }
 .uic { flex: none } .ic { display: inline-block; vertical-align: -4px; flex: none }
 .cost { display: inline-flex; align-items: center; gap: 1px; margin-left: 4px; font-variant-numeric: tabular-nums }
-.fn { white-space: nowrap; font-weight: 700 } .fn i { display: inline-block; width: 10px; height: 10px; border-radius: 2px 2px 50% 50%; margin-right: 6px; vertical-align: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 0 0 2px rgba(201, 166, 91, .5) }
-.pl { all: unset; cursor: pointer; color: var(--parch); text-decoration: underline; text-decoration-color: rgba(201, 166, 91, .7); text-underline-offset: 3px; font-weight: 600 }
+.fn { white-space: nowrap; font-weight: 700 } .fn i { display: inline-block; width: 10px; height: 10px; border-radius: 2px 2px 50% 50%; margin-right: 6px; vertical-align: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 0 0 2px rgba(var(--kg), .5) }
+.pl { all: unset; cursor: pointer; color: var(--parch); text-decoration: underline; text-decoration-color: rgba(var(--kg), .7); text-underline-offset: 3px; font-weight: 600 }
 .pl:focus-visible { outline: 2px solid var(--gold2) }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
 
@@ -61,27 +64,27 @@ input[type=range] { accent-color: var(--gold); width: 220px }
 .mapwrap { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #234a6b 0%, #163650 55%, #0b1f30 100%) }
 .mapscroll { position: absolute; inset: 0; overflow: auto; display: grid; place-items: center; padding: calc(var(--top) + 20px) calc(var(--insp) + 20px) 140px calc(var(--rail) + 20px); scrollbar-width: thin }
 body.three .mapscroll { overflow: hidden; padding: 0; display: block }
-#map { display: block; image-rendering: pixelated; cursor: pointer; touch-action: none; border-radius: 6px; box-shadow: 0 0 0 1px rgba(201, 166, 91, .5), 0 30px 80px -20px rgba(0, 0, 0, .8) }
+#map { display: block; image-rendering: pixelated; cursor: pointer; touch-action: none; border-radius: 6px; box-shadow: 0 0 0 1px rgba(var(--kg), .5), 0 30px 80px -20px rgba(0, 0, 0, .8) }
 #map[hidden], #map3[hidden], #t3d[hidden] { display: none }
 #map3 { display: block; touch-action: none; cursor: grab; outline: none; position: absolute; inset: 0; width: 100%; height: 100% }
 #map3:active { cursor: grabbing }
-body.three .mapwrap::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 100% at 50% 50%, transparent 62%, rgba(2, 12, 10, .55)) }
+body.three .mapwrap::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 100% at 50% 50%, transparent 62%, rgba(var(--k0), .55)) }
 .labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1 }
 .lb { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .2s; white-space: nowrap; font: 600 12.5px/1 var(--body); color: #2a2014; letter-spacing: .02em;
   padding: 3px 7px 3px; border-radius: 4px; background: rgba(245, 231, 200, .88); box-shadow: 0 1px 0 rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(90, 69, 35, .35); display: flex; align-items: center; gap: 5px }
 .lb.on { opacity: 1 }
 .lb.own { box-shadow: 0 1px 0 rgba(0, 0, 0, .25), inset 0 -2px 0 var(--c), inset 0 0 0 1px rgba(90, 69, 35, .35) }
 .lb.cap { font: 700 13.5px/1 var(--title); letter-spacing: .05em; padding: 4px 9px; background: rgba(250, 240, 214, .95) }
-.lb.cap .sh { width: 9px; height: 11px; background: var(--c); clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); box-shadow: inset 0 0 0 1px #000 }
+.lb.cap .sh { width: 10px; height: 12px; background: linear-gradient(160deg, rgba(255, 255, 255, .35), transparent 50%), var(--c); clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); box-shadow: inset 0 0 0 1.5px #b8892c, inset 0 0 0 2.2px #2a1a06 }
 .lb.key span { color: #5a3a10 }
 .lb.sel { background: #fff3cf; box-shadow: 0 0 0 2px var(--gold), 0 4px 14px rgba(0, 0, 0, .4) }
 html.reduce .lb { transition: none }
-.tip { position: absolute; z-index: 4; pointer-events: none; background: rgba(6, 26, 21, .96); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; line-height: 1.4; max-width: 300px; box-shadow: var(--shadow) }
+.tip { position: absolute; z-index: 4; pointer-events: none; background: rgba(var(--k1), .96); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; line-height: 1.4; max-width: 300px; box-shadow: var(--shadow) }
 
 /* ---------- top bar ---------- */
 .topbar { position: fixed; left: 0; right: 0; top: 0; height: var(--top); z-index: 10; display: flex; align-items: center; gap: 14px; padding: 0 14px;
-  background: linear-gradient(180deg, rgba(8, 34, 27, .97), rgba(8, 34, 27, .9)); border-bottom: 1px solid var(--gold-d); box-shadow: 0 1px 0 rgba(0, 0, 0, .5), 0 10px 30px -10px rgba(0, 0, 0, .6) }
-.topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(201, 166, 91, .35) 10px 12px, transparent 12px 22px); pointer-events: none }
+  background: linear-gradient(180deg, rgba(var(--k1), .97), rgba(var(--k1), .9)); border-bottom: 1px solid var(--gold-d); box-shadow: 0 1px 0 rgba(0, 0, 0, .5), 0 10px 30px -10px rgba(0, 0, 0, .6) }
+.topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(var(--kg), .35) 10px 12px, transparent 12px 22px); pointer-events: none }
 .brand { display: flex; align-items: center; gap: 10px; flex: none }
 .brand h1 { font-size: 19px; letter-spacing: .08em; white-space: nowrap }
 .brand #houseName { display: block; font-size: 12.5px; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis }
@@ -93,7 +96,7 @@ html.reduce .lb { transition: none }
 .hud em { grid-column: 2; font-style: normal; font-size: 11.5px; color: var(--mut); line-height: 1.1; letter-spacing: .04em }
 .hud .v { display: inline-flex; align-items: baseline; gap: 5px }
 .hud small { font: 700 12px/1 var(--body); padding: 2px 4px; border-radius: 5px; position: relative; top: -2px }
-.hud small.up { color: #10301f; background: var(--good) } .hud small.dn { color: #3a0d0d; background: var(--bad) }
+.hud small.up { color: var(--c2); background: var(--good) } .hud small.dn { color: #3a0d0d; background: var(--bad) }
 .hud .score b { color: var(--gold2) }
 .hud .sep { width: 1px; height: 30px; background: var(--line2); margin: 0 4px }
 .hud .res.gain { animation: gain .9s } .hud .res.loss { animation: loss .9s }
@@ -109,11 +112,11 @@ html.reduce .lb { transition: none }
 .short { display: none }
 
 /* ---------- rail and drawer ---------- */
-.rail { position: fixed; left: 0; top: var(--top); bottom: 0; width: var(--rail); z-index: 8; background: linear-gradient(90deg, rgba(8, 34, 27, .95), rgba(8, 34, 27, .86)); border-right: 1px solid var(--line); padding: 10px 0 }
+.rail { position: fixed; left: 0; top: var(--top); bottom: 0; width: var(--rail); z-index: 8; background: linear-gradient(90deg, rgba(var(--k1), .95), rgba(var(--k1), .86)); border-right: 1px solid var(--line); padding: 10px 0 }
 #stabs { display: flex; flex-direction: column; gap: 4px; align-items: center }
 #stabs button { position: relative; width: 54px; min-height: 54px; padding: 5px 0 4px; flex-direction: column; gap: 2px; border-radius: 10px; background: transparent; box-shadow: none; color: var(--mut); font: 500 10.5px/1 var(--body); letter-spacing: .03em }
 #stabs button:hover { color: var(--parch); background: rgba(255, 247, 226, .06); filter: none }
-#stabs button[aria-selected=true] { color: var(--gold2); background: rgba(201, 166, 91, .14); box-shadow: inset 2px 0 0 var(--gold) }
+#stabs button[aria-selected=true] { color: var(--gold2); background: rgba(var(--kg), .14); box-shadow: inset 2px 0 0 var(--gold) }
 #stabs button.dot::after { content: ''; position: absolute; top: 7px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 2px var(--jade-d) }
 .drawer { position: fixed; left: var(--rail); top: var(--top); bottom: 0; width: var(--drawer); z-index: 7; overflow: auto; padding: 14px 14px 30px; background: var(--panel); border-right: 1px solid var(--gold-d); box-shadow: 20px 0 50px -20px rgba(0, 0, 0, .7); scrollbar-width: thin }
 .drawer[hidden] { display: none }
@@ -145,7 +148,7 @@ html.reduce .inspector { animation: none }
 .tok { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px; background: var(--parch); color: #2a2014; font: 700 14px var(--title); box-shadow: inset 0 0 0 1.5px #5a4523 }
 .tok.hot { color: #8f1f1f }
 .warn { border-left: 3px solid var(--hot); padding-left: 10px }
-.tags { display: flex; flex-wrap: wrap; gap: 6px } .tags span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: rgba(201, 166, 91, .1); box-shadow: inset 0 0 0 1px var(--line2); color: var(--parch2) }
+.tags { display: flex; flex-wrap: wrap; gap: 6px } .tags span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: rgba(var(--kg), .1); box-shadow: inset 0 0 0 1px var(--line2); color: var(--parch2) }
 .acts { display: grid; gap: 8px; margin-top: 12px }
 .acts h3 { margin: 10px 0 2px }
 .why { color: #e7b9a6; margin: 0 } .why::before { content: '⚠ '; color: var(--hot) }
@@ -160,14 +163,14 @@ body.drawer-open .council-strip { left: calc(var(--rail) + var(--drawer) + 14px)
 .cm:hover { background: rgba(255, 247, 226, .07); filter: none }
 .cm > span:last-child { display: none; font-size: 13.5px; line-height: 1.15; text-align: left; white-space: nowrap }
 .cm em { font-style: normal; font: 600 10px var(--title); letter-spacing: .14em; color: var(--gold); text-transform: uppercase }
-.medal { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #2a5a48, #0a2a21); box-shadow: 0 0 0 2px var(--gold), 0 0 0 3.5px #3a2a10, 0 3px 10px rgba(0, 0, 0, .6) }
+.medal { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, var(--c5), var(--c2)); box-shadow: 0 0 0 2px var(--gold), 0 0 0 3.5px #3a2a10, 0 3px 10px rgba(0, 0, 0, .6) }
 .medal img { width: 100%; height: 100%; object-fit: cover; display: block }
 .medal.emb svg { width: 64%; height: 64%; color: var(--c) }
 .events { position: fixed; left: calc(var(--rail) + 14px); bottom: 88px; z-index: 5; width: min(420px, 40vw); padding: 8px 12px 6px; border-radius: 12px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--line), var(--shadow); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 14px }
 .events[hidden] { display: none }
 body.drawer-open .events { left: calc(var(--rail) + var(--drawer) + 14px) }
 .evh { min-height: 24px; padding: 0 8px; font: 600 11px var(--title); letter-spacing: .16em; text-transform: uppercase; color: var(--gold) !important; box-shadow: none !important; background: transparent !important; margin: -2px 0 2px -8px }
-.events ol { list-style: none; margin: 0; padding: 0 } .events li { padding: 3px 0 3px 12px; border-top: 1px solid rgba(201, 166, 91, .12); position: relative; line-height: 1.35 }
+.events ol { list-style: none; margin: 0; padding: 0 } .events li { padding: 3px 0 3px 12px; border-top: 1px solid rgba(var(--kg), .12); position: relative; line-height: 1.35 }
 .events li::before, #log li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--stone) }
 .events li:first-child { border-top: 0 }
 li.k-war::before { background: var(--hot) !important } li.k-bad::before { background: #ff9a3c !important } li.k-dip::before { background: var(--blue2) !important } li.k-idea::before { background: #b98fe0 !important } li.k-build::before { background: var(--gold) !important }
@@ -179,7 +182,7 @@ body.inspecting .minimap { display: none }
 .mapctl { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 6; display: flex; gap: 2px; align-items: center; padding: 5px 6px; border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--line2), var(--shadow); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px) }
 .mapctl button.icon { width: 38px; min-height: 38px; background: transparent; box-shadow: none; color: var(--parch) }
 .mapctl button.icon:hover { background: rgba(255, 247, 226, .08) }
-.mapctl button.icon[aria-pressed=true] { background: rgba(201, 166, 91, .18); color: var(--gold2); box-shadow: inset 0 0 0 1px var(--gold) }
+.mapctl button.icon[aria-pressed=true] { background: rgba(var(--kg), .18); color: var(--gold2); box-shadow: inset 0 0 0 1px var(--gold) }
 .mapctl select { min-height: 36px; width: 170px; font-size: 14px }
 .mapctl .div { width: 1px; height: 24px; background: var(--line2); margin: 0 4px }
 #zLbl { min-width: 3.6ch; text-align: center; font: 600 12.5px var(--title); color: var(--mut) }
@@ -202,12 +205,12 @@ html.reduce .dice.rolling .die { animation: none }
 #diceTotal { font: 700 22px var(--title); min-width: 1.6ch; color: var(--gold2); text-align: center }
 .endturn { min-height: 52px; padding: 8px 14px 8px 22px; font: 700 17px var(--title); letter-spacing: .08em; border-radius: 12px; background: linear-gradient(180deg, #a32c24, #7a1f1f 60%, #5e1515); color: #fff3df; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px #3a0909, 0 0 0 2px var(--gold-d), 0 8px 18px -8px rgba(0, 0, 0, .9) }
 .endturn:not(:disabled) { animation: ready 2.6s ease-in-out infinite }
-@keyframes ready { 50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px #3a0909, 0 0 0 2px var(--gold), 0 0 26px -4px rgba(201, 166, 91, .7) } }
+@keyframes ready { 50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px #3a0909, 0 0 0 2px var(--gold), 0 0 26px -4px rgba(var(--kg), .7) } }
 html.reduce .endturn { animation: none }
 .endturn:disabled { background: rgba(255, 255, 255, .06); color: #a59f8e; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1) }
 
 /* ---------- notices ---------- */
-.toast { position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 8px); z-index: 9; max-width: min(640px, calc(100vw - 32px)); background: rgba(6, 26, 21, .96); border: 1px solid var(--gold-d); border-radius: 12px; padding: 9px 16px; font-size: 15px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; box-shadow: var(--shadow); text-align: center }
+.toast { position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 8px); z-index: 9; max-width: min(640px, calc(100vw - 32px)); background: rgba(var(--k1), .96); border: 1px solid var(--gold-d); border-radius: 12px; padding: 9px 16px; font-size: 15px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; box-shadow: var(--shadow); text-align: center }
 .toast.show { opacity: 1; transform: translate(-50%, 0) }
 .herald { position: fixed; left: 50%; top: calc(var(--top) + 64px); transform: translateX(-50%); z-index: 9; display: grid; gap: 8px; justify-items: center; pointer-events: none }
 .hd { pointer-events: auto; cursor: pointer; display: grid; justify-items: center; gap: 2px; padding: 12px 30px 12px; min-width: 300px; border-radius: 4px; text-align: center;
@@ -217,7 +220,7 @@ html.reduce .endturn { animation: none }
 .hd.out { opacity: 0; transform: translateY(-10px); transition: opacity .45s, transform .45s }
 @keyframes hd { from { opacity: 0; transform: scale(.85) translateY(10px) } }
 html.reduce .hd { animation: none }
-.rollbanner { position: fixed; inset: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: 4px; pointer-events: none; background: radial-gradient(closest-side, rgba(4, 20, 15, .55), transparent) }
+.rollbanner { position: fixed; inset: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: 4px; pointer-events: none; background: radial-gradient(closest-side, rgba(var(--k0), .55), transparent) }
 .rollbanner[hidden] { display: none }
 .rb-n { font: 700 120px/1 var(--title); color: var(--parch); text-shadow: 0 0 0 var(--c), 0 4px 0 #3a2a10, 0 0 40px var(--c), 0 10px 40px rgba(0, 0, 0, .8) }
 .rb-t { font: 600 18px var(--title); letter-spacing: .08em; color: var(--gold2); text-shadow: 0 2px 8px #000 }
@@ -234,11 +237,11 @@ body:not(.inspecting) .quiz { right: 14px }
 .qres { font-size: 15px } .good { color: var(--good) } .bad { color: var(--bad) }
 
 /* ---------- drawer contents ---------- */
-.housebanner { position: relative; margin: -4px -2px 10px; border-radius: 12px; overflow: hidden; height: 150px; background: #0a2a21; box-shadow: inset 0 0 0 1px var(--line2) }
+.housebanner { position: relative; margin: -4px -2px 10px; border-radius: 12px; overflow: hidden; height: 150px; background: var(--c2); box-shadow: inset 0 0 0 1px var(--line2) }
 .housebanner > img, .housebanner > .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .housebanner img.scene { object-fit: cover; object-position: 50% 30% }
 .svgart { display: block; line-height: 0 } .svgart svg { width: 100%; height: 100% }
 .housebanner .svgart svg { object-fit: cover }
-.housebanner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(4, 20, 15, .92)) }
+.housebanner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(var(--k0), .92)) }
 .hb { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; display: flex; gap: 10px; align-items: flex-end } .hb h2 { margin: 0 } .hb .mut { font-size: 13px; line-height: 1.3; display: block; color: var(--parch2) }
 .score { margin: 4px 0 8px } .score b { font: 700 22px var(--title); color: var(--gold2) }
 .council { display: grid; gap: 10px }
@@ -268,7 +271,7 @@ body:not(.inspecting) .quiz { right: 14px }
 table { width: 100%; border-collapse: collapse; font-size: 14.5px }
 th { text-align: left; color: var(--gold); font: 600 11px var(--title); letter-spacing: .1em; text-transform: uppercase; padding: 4px 6px; border-bottom: 1px solid var(--line2) }
 td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top } .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap } td.n b { font: 700 16px var(--title); color: var(--gold2) }
-tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
+tr.dead { opacity: .4 } tr.me td { background: rgba(var(--kg), .1) }
 #log { list-style: none; margin: 0; padding: 0; font-size: 14.5px }
 #log li { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 6px 0 6px 12px; border-bottom: 1px solid var(--line) }
 #log li::before { top: 13px }
@@ -279,9 +282,9 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 #online h4, .box h4 { margin: 14px 0 4px; font-size: 15px; color: var(--gold2) }
 
 /* ---------- modals and screens ---------- */
-.modal { position: fixed; inset: 0; z-index: 20; background: rgba(2, 12, 10, .8); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: grid; place-items: start center; overflow: auto; padding: 28px 14px }
+.modal { position: fixed; inset: 0; z-index: 20; background: rgba(var(--k0), .8); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: grid; place-items: start center; overflow: auto; padding: 28px 14px }
 .modal[hidden], .screen[hidden] { display: none }
-.box { position: relative; width: 100%; max-width: 1120px; background: linear-gradient(180deg, #0c2f25, #07211a); border: 1px solid var(--gold-d); border-radius: 18px; box-shadow: 0 40px 120px -40px #000, 0 0 0 1px rgba(0, 0, 0, .6); padding: clamp(20px, 3vw, 36px) }
+.box { position: relative; width: 100%; max-width: 1120px; background: linear-gradient(180deg, var(--c2b), var(--c1)); border: 1px solid var(--gold-d); border-radius: 18px; box-shadow: 0 40px 120px -40px #000, 0 0 0 1px rgba(0, 0, 0, .6); padding: clamp(20px, 3vw, 36px) }
 .box h2 { font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 6px }
 .box h3 { margin: 26px 0 12px }
 .confirm { max-width: 460px; margin-top: 18vh }
@@ -293,31 +296,31 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 .council-opts .opt .art.portrait { height: 150px; opacity: .9 } .council-opts .opt .art.portrait img { object-position: 50% 25% }
 .opt:hover .art, .opt[aria-pressed=true] .art { opacity: 1; filter: none }
 .opt b { font: 600 16px var(--title); display: flex; align-items: center; gap: 8px; color: var(--parch) }
-.opt .more { display: none; position: absolute; left: -1px; right: -1px; top: calc(100% + 6px); z-index: 30; padding: 12px 14px; border-radius: 12px; background: #0a2a21; box-shadow: inset 0 0 0 1px var(--gold-d), 0 18px 40px -10px #000; font-size: 14px; line-height: 1.45; color: var(--parch2); pointer-events: none }
+.opt .more { display: none; position: absolute; left: -1px; right: -1px; top: calc(100% + 6px); z-index: 30; padding: 12px 14px; border-radius: 12px; background: var(--c2); box-shadow: inset 0 0 0 1px var(--gold-d), 0 18px 40px -10px #000; font-size: 14px; line-height: 1.45; color: var(--parch2); pointer-events: none }
 .opt .more b { display: inline; font: 700 14px var(--body); color: var(--gold2) }
 .opt:hover, .opt:focus-visible { z-index: 31 }
 @media (hover:hover) { .opt:hover .more, .opt:focus-visible .more { display: block } }
 @media (hover:none) { .opt[aria-pressed=true] .more { display: block; position: static; box-shadow: none; background: transparent; padding: 6px 0 0 } }
 .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px 2px 50% 50%; flex: none; box-shadow: 0 0 0 1px #000 }
-.hero { position: relative; margin: calc(-1 * clamp(20px, 3vw, 36px)) calc(-1 * clamp(20px, 3vw, 36px)) 0; height: clamp(180px, 26vw, 300px); border-radius: 17px 17px 0 0; overflow: hidden; background: #0a2a21 }
+.hero { position: relative; margin: calc(-1 * clamp(20px, 3vw, 36px)) calc(-1 * clamp(20px, 3vw, 36px)) 0; height: clamp(180px, 26vw, 300px); border-radius: 17px 17px 0 0; overflow: hidden; background: var(--c2) }
 .hero img, .hero .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .hero img { object-fit: cover; object-position: 50% 40% }
 .hero .svgart svg { object-fit: cover }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, #0c2f25 98%) }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, var(--c2b) 98%) }
 .herohead { position: relative; margin-top: -86px; z-index: 1 } .herohead p { color: var(--parch2) }
 .back { position: absolute; right: 0; top: -2px; min-height: 36px; padding: 4px 12px }
-.resume { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: rgba(201, 166, 91, .1); box-shadow: inset 0 0 0 1px var(--gold-d); border-radius: 14px; padding: 12px 16px; margin: 14px 0 }
+.resume { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: rgba(var(--kg), .1); box-shadow: inset 0 0 0 1px var(--gold-d); border-radius: 14px; padding: 12px 16px; margin: 14px 0 }
 .houserow { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start }
-.houseshow { border-radius: 14px; overflow: hidden; background: #0a2a21; box-shadow: inset 0 0 0 1px var(--gold-d) }
+.houseshow { border-radius: 14px; overflow: hidden; background: var(--c2); box-shadow: inset 0 0 0 1px var(--gold-d) }
 .hsart { aspect-ratio: 3 / 2; position: relative; overflow: hidden } .hsart img, .hsart .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .hsart img { object-fit: cover; object-position: 50% 35% }
 .hstext { display: flex; gap: 12px; padding: 12px 14px } .hstext h4 { margin: 0 !important; font: 600 18px var(--title) !important; color: var(--parch) !important } .hstext p { font-size: 14px; color: var(--parch2) }
 .go { margin-top: 26px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center }
 
 /* title screen */
 .screen { position: fixed; inset: 0; z-index: 18; display: grid; align-items: center; overflow: auto }
-.tart { position: absolute; inset: 0; background: #07211a } .tart img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; display: block }
+.tart { position: absolute; inset: 0; background: var(--c1) } .tart img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; display: block }
 .screen.see-through .tart { background: transparent }
-.tshade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 20, 15, .94) 0%, rgba(4, 20, 15, .78) 34%, rgba(4, 20, 15, .1) 62%, transparent), linear-gradient(0deg, rgba(4, 20, 15, .7), transparent 30%) }
-.screen.see-through .tshade { background: linear-gradient(90deg, rgba(4, 20, 15, .95) 0%, rgba(4, 20, 15, .8) 38%, rgba(4, 20, 15, .15) 70%, transparent) }
+.tshade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--k0), .94) 0%, rgba(var(--k0), .78) 34%, rgba(var(--k0), .1) 62%, transparent), linear-gradient(0deg, rgba(var(--k0), .7), transparent 30%) }
+.screen.see-through .tshade { background: linear-gradient(90deg, rgba(var(--k0), .95) 0%, rgba(var(--k0), .8) 38%, rgba(var(--k0), .15) 70%, transparent) }
 .tcontent { position: relative; margin: 6vh 0 6vh clamp(20px, 7vw, 120px); max-width: 640px; padding: 34px 36px; border-radius: var(--r) }
 .screen .tcontent::before { inset: 0 }
 .ttl { font: 700 clamp(46px, 7vw, 92px)/1 var(--title); letter-spacing: .06em; color: var(--parch); text-shadow: 0 3px 0 #3a2a10, 0 10px 40px rgba(0, 0, 0, .7); margin: 10px 0 16px }
@@ -325,7 +328,7 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 .tbtns { display: grid; gap: 10px; margin: 26px 0 18px; max-width: 360px } .tbtns button { justify-content: flex-start; min-height: 50px; font: 600 16.5px var(--title); letter-spacing: .06em; padding: 10px 20px }
 .tfoot { max-width: 46ch; display: flex; gap: 8px; align-items: center } .tfoot[hidden] { display: none }
 /* the living chart behind the main menu: each layer is moved only by transform and opacity, so it stays cheap */
-.tart.neutral { overflow: hidden; background: #04140f }
+.tart.neutral { overflow: hidden; background: var(--c0) }
 .tstage { --px: 0; --py: 0; position: absolute; left: 50%; top: 50%; width: max(100vw, 170.22vh); height: max(100vh, 58.75vw); transform: translate(-50%, -50%) }
 .tstage svg { display: block }
 .tbase, .tlayer { position: absolute; inset: 0 }
@@ -361,15 +364,15 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(201, 166, 91, .1) }
 html.reduce .tstage *, html.reduce .tstage { animation: none !important; transition: none !important }
 html.reduce .tvoyage, html.reduce .tstar, html.reduce .tbeam, html.reduce .tbirds, html.reduce .tship { display: none }
 #title[hidden] .tstage * { animation-play-state: paused }
-#title .tshade { background: linear-gradient(90deg, rgba(4, 20, 15, .7) 0%, rgba(4, 20, 15, .35) 40%, transparent 70%) }
+#title .tshade { background: linear-gradient(90deg, rgba(var(--k0), .7) 0%, rgba(var(--k0), .35) 40%, transparent 70%) }
 .erasebtn { min-height: 38px; padding: 6px 14px; font-size: 14px; margin: 0 0 14px; gap: 6px }
 .resume .rbtns { display: flex; gap: 8px }
 button.danger:not(.ghost) { background: linear-gradient(180deg, var(--burg2), var(--burg)); color: var(--parch) !important }
 
 /* campaign intro */
 .introbox { padding: 0; overflow: hidden; max-width: 920px; display: grid; grid-template-columns: 44% 1fr; margin-top: 6vh }
-.introart { position: relative; min-height: 420px; background: #0a2a21 } .introart img, .introart .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .introart img { object-fit: cover; object-position: 50% 35% }
-.introart::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, #0c2f25) }
+.introart { position: relative; min-height: 420px; background: var(--c2) } .introart img, .introart .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .introart img { object-fit: cover; object-position: 50% 35% }
+.introart::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, var(--c2b)) }
 .introbody { padding: 28px 30px } .introbody .ih { display: flex; gap: 14px; align-items: center; margin-bottom: 10px } .introbody h2 { font-size: 28px; margin: 4px 0 0 }
 .introbody .fn { margin-right: 10px }
 .introcouncil { display: grid; gap: 8px; margin: 14px 0 20px } .introcouncil > div { display: flex; gap: 12px; align-items: center }
@@ -386,11 +389,11 @@ button.danger:not(.ghost) { background: linear-gradient(180deg, var(--burg2), va
 .overhero { position: relative; margin: calc(-1 * clamp(20px, 3vw, 36px)) calc(-1 * clamp(20px, 3vw, 36px)) 18px; height: 280px; overflow: hidden; border-radius: 17px 17px 0 0 }
 .overhero > img, .overhero > .svgart { position: absolute; inset: 0; width: 100%; height: 100% } .overhero img { object-fit: cover; object-position: 50% 35% }
 .overhero.lost > img, .overhero.lost > .svgart { filter: grayscale(.7) brightness(.6) sepia(.3) }
-.overhero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 25%, #0c2f25 96%) }
+.overhero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 25%, var(--c2b) 96%) }
 .ovt { position: absolute; left: clamp(20px, 3vw, 36px); right: 20px; bottom: 14px; z-index: 1; display: flex; gap: 16px; align-items: flex-end } .ovt h2 { margin: 4px 0 } .ovt p { color: var(--parch2) }
 .overhero.won .kicker { color: var(--gold2) } .overhero.lost .kicker { color: #e7a093 }
 
-::-webkit-scrollbar { width: 10px; height: 10px } ::-webkit-scrollbar-thumb { background: #1d4a3c; border-radius: 10px; border: 2px solid #07211a } ::-webkit-scrollbar-track { background: transparent }
+::-webkit-scrollbar { width: 10px; height: 10px } ::-webkit-scrollbar-thumb { background: var(--c4); border-radius: 10px; border: 2px solid var(--c1) } ::-webkit-scrollbar-track { background: transparent }
 html.reduce *, html.reduce *::before, html.reduce *::after { transition-duration: 0s !important }
 
 /* ---------- smaller screens ---------- */
@@ -426,16 +429,16 @@ html.reduce *, html.reduce *::before, html.reduce *::after { transition-duration
 .artmiss { max-height: 220px; overflow: auto; font-size: 13px; color: var(--mut); columns: 2; margin: 6px 0 0; padding-left: 16px }
 
 /* ---------- each campaign's own ornament (drawn in js/motifs.js, set as CSS variables) ---------- */
-html[data-motif] .topbar::after { bottom: -11px; height: 10px; background: var(--m-band) center / auto 10px repeat-x; opacity: .5;
+html[data-motif] .topbar::after { bottom: -11px; height: 10px; background: var(--m-band) center / auto 10px repeat-x; opacity: .75;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) }
 html[data-motif] .topbar::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--m-pat-faint) center / var(--m-pat-w) repeat }
 html[data-motif] .inspector::before, html[data-motif] .box::before { inset: 4px; opacity: .78;
   background: var(--m-tl) top left / 46px 46px no-repeat, var(--m-tr) top right / 46px 46px no-repeat, var(--m-bl) bottom left / 46px 46px no-repeat, var(--m-br) bottom right / 46px 46px no-repeat }
 html[data-motif] .inspector { background: var(--m-sky, none) center bottom / 100% auto no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat, var(--panel) }
-html[data-motif] .box { background: var(--m-pat-faint) center / var(--m-pat-w) repeat, linear-gradient(180deg, #0c2f25, #07211a) }
+html[data-motif] .box { background: var(--m-pat-faint) center / var(--m-pat-w) repeat, linear-gradient(180deg, var(--c2b), var(--c1)) }
 html[data-motif] .drawer { background: var(--m-band) top left / auto 10px repeat-x local, var(--m-sky, none) center bottom / 100% auto no-repeat, var(--m-emb-faint) right 22px bottom 96px / 168px 168px no-repeat, var(--m-pat-faint) center / var(--m-pat-w) repeat local, var(--panel) }
 html[data-motif] .events { background: var(--m-band) top center / auto 8px repeat-x, var(--m-sky, none) right bottom / 62% auto no-repeat, var(--glass) }
-html[data-motif] .introbox { background: var(--m-emb-faint) right 26px bottom 26px / 180px 180px no-repeat, linear-gradient(180deg, #0c2f25, #07211a) }
+html[data-motif] .introbox { background: var(--m-emb-faint) right 26px bottom 26px / 180px 180px no-repeat, linear-gradient(180deg, var(--c2b), var(--c1)) }
 html[data-motif] h3.orn::before, html[data-motif] h3.orn::after { height: 10px; background: var(--m-band) center / auto 10px repeat-x; opacity: .6;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent) }
 html[data-motif] .mapctl::before { content: ''; position: absolute; left: 18%; right: 18%; top: -9px; height: 8px; pointer-events: none; background: var(--m-band) center / auto 8px repeat-x; opacity: .45;
@@ -468,15 +471,78 @@ html[data-motif] .mapctl::before { content: ''; position: absolute; left: 18%; r
 @keyframes tsail { 0% { transform: translate(105vw, 0) rotate(0) } 25% { transform: translate(78vw, .4vh) rotate(1.5deg) } 50% { transform: translate(52vw, 0) rotate(-1deg) } 75% { transform: translate(26vw, .4vh) rotate(1.5deg) } 100% { transform: translate(-10vw, 0) rotate(0) } }
 /* the living landscape behind the main menu (title3d.js): one canvas filling the screen */
 .tart.live { background: #0b1a1c } .tart.live canvas.tland3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
-#title .tart.live + .tshade { background: linear-gradient(90deg, rgba(4, 20, 15, .78) 0%, rgba(4, 20, 15, .5) 32%, rgba(4, 20, 15, .08) 60%, transparent 75%), linear-gradient(0deg, rgba(4, 20, 15, .35), transparent 25%) }
+#title .tart.live + .tshade { background: linear-gradient(90deg, rgba(var(--k0), .78) 0%, rgba(var(--k0), .5) 32%, rgba(var(--k0), .08) 60%, transparent 75%), linear-gradient(0deg, rgba(var(--k0), .35), transparent 25%) }
 /* painted headers: drawer pages show a strip of the campaign painting; the province card shows its owner's painting */
-.pagehero { position: relative; height: 104px; margin: -4px -2px 14px; border-radius: 12px; overflow: hidden; background: #0a2a21; box-shadow: inset 0 0 0 1px var(--line2); display: flex; align-items: flex-end }
+.pagehero { position: relative; height: 104px; margin: -4px -2px 14px; border-radius: 12px; overflow: hidden; background: var(--c2); box-shadow: inset 0 0 0 1px var(--line2); display: flex; align-items: flex-end }
 .pagehero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) }
-.pagehero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 20, 15, .05) 10%, rgba(4, 20, 15, .88)), linear-gradient(90deg, rgba(4, 20, 15, .5), transparent 70%) }
+.pagehero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--k0), .05) 10%, rgba(var(--k0), .88)), linear-gradient(90deg, rgba(var(--k0), .5), transparent 70%) }
 .pagehero h2 { position: relative; z-index: 1; margin: 0 14px 10px; text-shadow: 0 2px 10px rgba(0, 0, 0, .75) }
 .ch.painted { position: relative; overflow: hidden; isolation: isolate; min-height: 86px; align-items: flex-end }
 .chpaint { position: absolute; inset: 0; z-index: -1 } .chpaint img { width: 100%; height: 100%; object-fit: cover; opacity: .75 }
-.chpaint::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--own) 34%, rgba(7, 33, 26, .9)), rgba(7, 33, 26, .55) 55%, rgba(7, 33, 26, .15)), linear-gradient(0deg, rgba(7, 33, 26, .85), transparent 75%) }
+.chpaint::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--own) 34%, rgba(var(--k1), .9)), rgba(var(--k1), .55) 55%, rgba(var(--k1), .15)), linear-gradient(0deg, rgba(var(--k1), .85), transparent 75%) }
 .ch.painted h2 { text-shadow: 0 2px 8px rgba(0, 0, 0, .8) } .ch.painted .mut { color: var(--parch2) }
 .sthouse { display: flex; gap: 9px; align-items: flex-start } .sthouse .dthumb { width: 34px; height: 34px; border-radius: 7px; margin-top: 2px }
 .overhero.lost.own > img { filter: none }
+
+/* ---------- each nation's own colours: the lacquer of the panels, the gold, and an accent from its decorative art ---------- */
+/* c0..c5 run from the deepest shadow to the lightest panel tone; k0/k1 are c0/c1 as RGB for translucent glass; kg is the gold */
+html[data-campaign=tur] { /* Ottoman crimson velvet, gold thread and İznik turquoise */
+  --c0: #160407; --c1: #26080d; --c2: #350c13; --c2b: #400f17; --c3: #53131d; --c4: #6c1a26; --c5: #8c2632; --k0: 22, 4, 7; --k1: 40, 9, 14;
+  --kg: 214, 176, 96; --gold: #d6b060; --gold2: #f0d38c; --gold-d: #97733a; --acc: #35b8ad; --mut: #c4ac98 }
+html[data-campaign=irq] { /* the glazed lapis of the Ishtar Gate, with gold and turquoise */
+  --c0: #030918; --c1: #071128; --c2: #0b1a3c; --c2b: #0e2048; --c3: #132a5e; --c4: #1a3878; --c5: #2a4f9a; --k0: 3, 9, 24; --k1: 8, 18, 42;
+  --kg: 222, 180, 92; --gold: #deb45c; --gold2: #f5d991; --gold-d: #9a7634; --acc: #46c2c0; --mut: #a9b3c8 }
+html[data-campaign=chn] { /* imperial cinnabar lacquer and gold, with imperial yellow */
+  --c0: #1a0403; --c1: #2c0806; --c2: #3e0c08; --c2b: #4a0f0a; --c3: #61150e; --c4: #7d1d13; --c5: #a2281a; --k0: 26, 4, 3; --k1: 48, 9, 6;
+  --kg: 230, 184, 76; --gold: #e6b84c; --gold2: #ffd97c; --gold-d: #a07a26; --acc: #ffcf3a; --mut: #d0b09a }
+html[data-campaign=jpn] { /* black urushi lacquer, maki-e gold and vermilion */
+  --c0: #060505; --c1: #0d0b0a; --c2: #151211; --c2b: #1a1615; --c3: #221d1b; --c4: #2e2724; --c5: #463a34; --k0: 6, 5, 5; --k1: 15, 12, 11;
+  --kg: 214, 178, 98; --gold: #d6b262; --gold2: #f1d692; --gold-d: #8d7138; --acc: #e0412c; --mut: #b9ab98 }
+html[data-campaign=usa] { /* Federal navy, gilt and the red of the stripes */
+  --c0: #040915; --c1: #081224; --c2: #0c1a33; --c2b: #0f203d; --c3: #14294d; --c4: #1b3562; --c5: #2a4c86; --k0: 4, 9, 21; --k1: 9, 19, 38;
+  --kg: 206, 172, 96; --gold: #ceac60; --gold2: #ead18e; --gold-d: #8f7238; --acc: #d2463c; --mut: #adb3c2 }
+html[data-campaign=gbr] { /* royal purple velvet, gold and ermine */
+  --c0: #0c0512; --c1: #16091f; --c2: #200d2d; --c2b: #271036; --c3: #321546; --c4: #421c5d; --c5: #5d2c80; --k0: 12, 5, 18; --k1: 24, 10, 34;
+  --kg: 220, 182, 98; --gold: #dcb662; --gold2: #f4d996; --gold-d: #97773a; --acc: #f2ecdd; --mut: #bcaec6 }
+html[data-campaign=irl] { /* emerald and gold, the green of the Celtic manuscripts */
+  --c0: #021209; --c1: #052012; --c2: #082b18; --c2b: #0a331d; --c3: #0e4226; --c4: #145632; --c5: #1f7845; --k0: 2, 18, 9; --k1: 6, 34, 19;
+  --kg: 216, 182, 92; --gold: #d8b65c; --gold2: #f2d98e; --gold-d: #93763a; --acc: #8fdc6a; --mut: #aebda5 }
+html[data-campaign=pak] { /* Mughal green, white marble and inlaid gold */
+  --c0: #031110; --c1: #061d19; --c2: #092823; --c2b: #0b2f29; --c3: #0f3c34; --c4: #144d43; --c5: #1f6c5d; --k0: 3, 17, 16; --k1: 7, 30, 26;
+  --kg: 222, 188, 106; --gold: #debc6a; --gold2: #f6dea0; --gold-d: #9a7c3e; --acc: #f3ead6; --mut: #b4bfb2 }
+/* the main menu stays neutral */
+#title { --c0: #04140f; --c1: #07211a; --c2: #0a2a21; --c2b: #0c2f25; --c3: #0f3b2e; --c4: #13493a; --c5: #2a5a48; --k0: 4, 20, 15; --k1: 8, 34, 27;
+  --kg: 201, 166, 91; --gold: #c9a65b; --gold2: #e6c983; --gold-d: #8a6d33; --acc: #d9b86c; --mut: #b9ad92 }
+
+/* ---------- gilded frames: every panel is edged like a lacquered, gold-mounted box ---------- */
+html[data-campaign] .inspector, html[data-campaign] .box, html[data-campaign] .events, html[data-campaign] .council-strip, html[data-campaign] .mapctl, html[data-campaign] .minimap, html[data-campaign] .quiz {
+  border: 1px solid rgba(var(--kg), .9);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55), inset 0 0 0 3px rgba(var(--kg), .2), inset 0 0 0 4px rgba(var(--kg), .55), inset 0 1px 18px rgba(255, 240, 200, .05), 0 0 0 1px rgba(0, 0, 0, .7), var(--shadow) }
+html[data-campaign] .drawer { border-right: 0; box-shadow: inset -1px 0 0 rgba(var(--kg), .9), inset -3px 0 0 rgba(0, 0, 0, .6), inset -4px 0 0 rgba(var(--kg), .45), 20px 0 50px -20px rgba(0, 0, 0, .7) }
+html[data-campaign] .rail { border-right: 0; box-shadow: inset -1px 0 0 rgba(var(--kg), .55), inset -3px 0 0 rgba(0, 0, 0, .5), inset -4px 0 0 rgba(var(--kg), .25);
+  background: linear-gradient(90deg, rgba(var(--k1), .97), rgba(var(--k0), .92)), var(--m-pat-faint, none) }
+html[data-campaign] .topbar { border-bottom: 0; background: linear-gradient(180deg, rgba(255, 240, 200, .06), transparent 45%), linear-gradient(180deg, var(--c3), var(--c1) 70%, var(--c0));
+  box-shadow: inset 0 -1px 0 rgba(var(--kg), .95), inset 0 -3px 0 rgba(0, 0, 0, .55), inset 0 -4px 0 rgba(var(--kg), .5), inset 0 1px 0 rgba(255, 240, 200, .12), 0 10px 30px -10px rgba(0, 0, 0, .7) }
+/* lacquer sheen on the floating panels */
+html[data-campaign] .inspector, html[data-campaign] .drawer { background-color: var(--c1) }
+html[data-campaign] .council-strip, html[data-campaign] .mapctl, html[data-campaign] .events, html[data-campaign] .minimap { background-image: linear-gradient(180deg, rgba(255, 240, 200, .05), transparent 40%) }
+/* the gilt corner brackets become filled gold, with an accent jewel at each corner */
+html[data-campaign] .inspector::after, html[data-campaign] .box::after { content: ''; position: absolute; inset: 2px; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(circle, var(--acc) 0 2.2px, rgba(var(--kg), 1) 2.4px 3.6px, transparent 3.8px) top left / 10px 10px, radial-gradient(circle, var(--acc) 0 2.2px, rgba(var(--kg), 1) 2.4px 3.6px, transparent 3.8px) top right / 10px 10px,
+    radial-gradient(circle, var(--acc) 0 2.2px, rgba(var(--kg), 1) 2.4px 3.6px, transparent 3.8px) bottom left / 10px 10px, radial-gradient(circle, var(--acc) 0 2.2px, rgba(var(--kg), 1) 2.4px 3.6px, transparent 3.8px) bottom right / 10px 10px; background-repeat: no-repeat }
+/* headings and controls pick up the nation's gold and accent */
+html[data-campaign] h3 { color: var(--gold2); text-shadow: 0 1px 0 rgba(0, 0, 0, .6) }
+html[data-campaign] .kicker { color: var(--gold) }
+html[data-campaign] button.ghost, html[data-campaign] .chip, html[data-campaign] .opt { background: linear-gradient(180deg, rgba(255, 240, 200, .06), rgba(0, 0, 0, .12)); box-shadow: inset 0 0 0 1px rgba(var(--kg), .45), inset 0 1px 0 rgba(255, 240, 200, .08) }
+html[data-campaign] button.ghost:hover:not(:disabled), html[data-campaign] .chip:hover:not(:disabled), html[data-campaign] .opt:hover { background: rgba(var(--kg), .12) }
+html[data-campaign] .chip[aria-pressed=true], html[data-campaign] .opt[aria-pressed=true], html[data-campaign] button.ghost[aria-pressed=true] { box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 0 3px rgba(0, 0, 0, .4), 0 0 22px -8px var(--acc) }
+html[data-campaign] #stabs button[aria-selected=true] { box-shadow: inset 3px 0 0 var(--gold), inset 4px 0 0 var(--acc) }
+html[data-campaign] select { background: rgba(var(--k0), .92); border-color: rgba(var(--kg), .5) }
+html[data-campaign] .hud .res { background: linear-gradient(180deg, rgba(255, 240, 200, .07), rgba(0, 0, 0, .2)); box-shadow: inset 0 0 0 1px rgba(var(--kg), .45), inset 0 0 0 2.5px rgba(0, 0, 0, .35) }
+html[data-campaign] .medal { box-shadow: 0 0 0 2px var(--gold), 0 0 0 3.5px rgba(0, 0, 0, .7), 0 0 0 4.5px rgba(var(--kg), .45), 0 4px 10px rgba(0, 0, 0, .5) }
+html[data-campaign] .pagehero { box-shadow: inset 0 0 0 1px rgba(var(--kg), .8), inset 0 0 0 3px rgba(0, 0, 0, .5), inset 0 0 0 4px rgba(var(--kg), .4) }
+/* scrollbars in the nation's gold */
+html[data-campaign] .drawer, html[data-campaign] .inspector { scrollbar-color: var(--gold-d) transparent }
+/* the house crests: a soft glow behind, so the gold stands off the lacquer */
+.crest { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)) drop-shadow(0 0 6px rgba(var(--kg), .18)); overflow: visible }
+#crestSlot { display: flex; align-items: center; margin: -4px 0 -6px }

@@ -119,16 +119,40 @@ const V3 = (() => {
       const k = PIPS(n); for (let i = 0; i < k; i++) { g.beginPath(); g.arc(64 + (i - (k - 1) / 2) * 10, 96, 3.4, 0, 7); g.fill(); }
     }));
   }
-  function shieldPath(g, x, y, w, h) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w, y + h * 0.55); g.quadraticCurveTo(x + w, y + h * 0.86, x + w / 2, y + h); g.quadraticCurveTo(x, y + h * 0.86, x, y + h * 0.55); g.closePath(); }
+  function shieldPath(g, x, y, w, h, kind = 'heater') {
+    g.beginPath();
+    if (kind === 'round') { g.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, 7); }
+    else if (kind === 'kalkan') { g.moveTo(x + w / 2, y); g.bezierCurveTo(x + w * 0.6, y + h * 0.09, x + w * 0.83, y + h * 0.09, x + w, y + h * 0.19); g.lineTo(x + w, y + h * 0.62); g.bezierCurveTo(x + w, y + h * 0.86, x + w * 0.77, y + h, x + w / 2, y + h); g.bezierCurveTo(x + w * 0.23, y + h, x, y + h * 0.86, x, y + h * 0.62); g.lineTo(x, y + h * 0.19); g.bezierCurveTo(x + w * 0.17, y + h * 0.09, x + w * 0.4, y + h * 0.09, x + w / 2, y); }
+    else if (kind === 'plaque') { const r = w * 0.16; g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.arc(x + w, y, r, Math.PI, Math.PI / 2, true); g.lineTo(x + w, y + h - r); g.arc(x + w, y + h, r, -Math.PI / 2, Math.PI, true); g.lineTo(x + r, y + h); g.arc(x, y + h, r, 0, -Math.PI / 2, true); g.lineTo(x, y + r); g.arc(x, y, r, Math.PI / 2, 0, true); }
+    else if (kind === 'arch') { g.moveTo(x, y + h); g.lineTo(x, y + h * 0.42); g.quadraticCurveTo(x, y + h * 0.3, x + w * 0.12, y + h * 0.27); g.quadraticCurveTo(x + w * 0.15, y + h * 0.15, x + w * 0.3, y + h * 0.12); g.quadraticCurveTo(x + w * 0.38, y + h * 0.03, x + w / 2, y); g.quadraticCurveTo(x + w * 0.62, y + h * 0.03, x + w * 0.7, y + h * 0.12); g.quadraticCurveTo(x + w * 0.85, y + h * 0.15, x + w * 0.88, y + h * 0.27); g.quadraticCurveTo(x + w, y + h * 0.3, x + w, y + h * 0.42); g.lineTo(x + w, y + h); }
+    else { g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w, y + h * 0.55); g.quadraticCurveTo(x + w, y + h * 0.86, x + w / 2, y + h); g.quadraticCurveTo(x, y + h * 0.86, x, y + h * 0.55); }
+    g.closePath();
+  }
+  // the army count on a small gilded shield in the house's colours, shaped like the country's own arms (see js/heraldry.js)
+  const BADGE_SHAPE = { tur: 'kalkan', irq: 'round', chn: 'plaque', jpn: 'round', pak: 'arch' };
   function badgeTex(n, col, dk) {
-    const k = 'b' + n + col;
+    const mid = typeof MAPD !== 'undefined' ? MAPD.id : 'tur', kind = BADGE_SHAPE[mid] || 'heater', k = 'b' + n + col + kind;
     return tex[k] || (tex[k] = canvasTex(96, 112, g => {
-      g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
-      shieldPath(g, 8, 6, 80, 96); g.fillStyle = '#1b1710'; g.fill(); g.shadowColor = 'transparent';
-      shieldPath(g, 12, 10, 72, 88); g.fillStyle = '#c9a65b'; g.fill();
-      shieldPath(g, 17, 15, 62, 78); const gr = g.createLinearGradient(0, 15, 0, 93); gr.addColorStop(0, col); gr.addColorStop(1, dk); g.fillStyle = gr; g.fill();
-      g.fillStyle = '#fff8ea'; g.font = `800 ${String(n).length > 2 ? 34 : 44}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.lineWidth = 5; g.strokeStyle = 'rgba(20,14,6,.7)'; g.strokeText(n, 48, 52); g.fillText(n, 48, 52);
+      const X = 10, Y = 16, W = 76, Hh = 92;
+      const metal = (y0, y1) => { const m = g.createLinearGradient(X, y0, X + W * 0.4, y1); [[0, '#fff4c6'], [0.16, '#f3d27a'], [0.38, '#c08f31'], [0.52, '#8d5f18'], [0.66, '#e7c364'], [0.84, '#fbe8a6'], [1, '#9c6c1f']].forEach(([o, c]) => m.addColorStop(o, c)); return m; };
+      // the crown: three points set with jewels, on a gold band
+      g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 4; g.shadowOffsetY = 1;
+      g.beginPath(); g.moveTo(28, 20); g.lineTo(26, 6); g.lineTo(37, 13); g.lineTo(48, 1); g.lineTo(59, 13); g.lineTo(70, 6); g.lineTo(68, 20); g.closePath(); g.fillStyle = metal(0, 22); g.fill(); g.lineWidth = 1.6; g.strokeStyle = '#2a1a06'; g.stroke(); g.restore();
+      for (const [x, y, c] of [[26, 6, '#2fa36a'], [48, 2, '#d0283a'], [70, 6, '#2fa36a']]) { g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fillStyle = c; g.fill(); g.lineWidth = 1; g.strokeStyle = '#2a1a06'; g.stroke(); g.beginPath(); g.arc(x - 1, y - 1, 1, 0, 7); g.fillStyle = 'rgba(255,255,255,.8)'; g.fill(); }
+      g.fillStyle = '#7a1420'; g.fillRect(33, 15, 30, 3.6);
+      // dark outline, gold rim, beading, an inner band and the field
+      g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
+      shieldPath(g, X - 3, Y - 3, W + 6, Hh + 6, kind); g.fillStyle = '#1b1208'; g.fill(); g.shadowColor = 'transparent';
+      shieldPath(g, X, Y, W, Hh, kind); g.fillStyle = metal(Y, Y + Hh); g.fill();
+      g.save(); g.setLineDash([0.1, 6]); g.lineCap = 'round'; g.lineWidth = 2.4; g.strokeStyle = '#fff3c4'; shieldPath(g, X + 2.6, Y + 2.6, W - 5.2, Hh - 5.2, kind); g.stroke(); g.restore();
+      shieldPath(g, X + 6, Y + 6, W - 12, Hh - 12, kind); g.fillStyle = dk; g.fill(); g.lineWidth = 1.2; g.strokeStyle = '#1b1208'; g.stroke();
+      shieldPath(g, X + 9, Y + 9, W - 18, Hh - 18, kind); const gr = g.createLinearGradient(0, Y + 9, 0, Y + Hh - 9); gr.addColorStop(0, col); gr.addColorStop(1, dk); g.fillStyle = gr; g.fill();
+      g.save(); g.clip(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1.2; for (let i = -100; i < 120; i += 12) { g.beginPath(); g.moveTo(i, Y); g.lineTo(i + 100, Y + 100); g.moveTo(i + 100, Y); g.lineTo(i, Y + 100); g.stroke(); }
+      const sh = g.createRadialGradient(36, 36, 4, 48, 60, 56); sh.addColorStop(0, 'rgba(255,255,255,.3)'); sh.addColorStop(0.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = sh; g.fillRect(0, 0, 96, 112); g.restore();
+      shieldPath(g, X + 9, Y + 9, W - 18, Hh - 18, kind); g.lineWidth = 1.6; g.strokeStyle = '#f3d27a'; g.stroke();
+      // the number, in gold-edged white
+      g.font = `800 ${String(n).length > 2 ? 30 : 40}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.lineWidth = 7; g.strokeStyle = 'rgba(20,12,4,.85)'; g.strokeText(n, 48, 63); g.lineWidth = 3; g.strokeStyle = '#d9ae4f'; g.strokeText(n, 48, 63); g.fillStyle = '#fff8ea'; g.fillText(n, 48, 63);
     }));
   }
   // resource icons for the payout feedback: wheat sheaf, stone blocks, coin
