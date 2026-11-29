@@ -115,7 +115,131 @@ Turkey already has a title painting from the concept pack, but it is busy on the
 Title painting: Turkey. A grand panorama of Anatolia from the Aegean to Mount Ararat: in the centre-right, Istanbul at golden hour with the Hagia Sophia, Süleymaniye domes and slender minarets above the Bosphorus, Ottoman galleys and caiques on the water; beyond, terracotta-roofed towns, cypress and olive hills, a Seljuk caravanserai on the plateau, and snow-capped eastern mountains far away. Crimson and gold banners. Iznik-tile turquoise accents. The left third is calm open sky and Aegean sea at dusk.
 ```
 
-**Optional extras.** Each campaign can also have a `victory` and a `defeat` painting (same size). If you want them, use: *"Victory painting for [country]: the same place in triumphant golden light, banners raised and crowds celebrating, the left third kept calm"* and *"Defeat painting for [country]: the same place under a stormy dusk, smoke on the horizon and banners lowered, the left third kept calm."* Name them `irq-victory.png`, `irq-defeat.png` and so on.
+---
+
+## 3a. Victory and defeat paintings
+
+These appear at the top of the end-of-campaign screen: the **victory** painting when your house wins, the **defeat** painting when it falls. Each is the same country as its title painting, on the day the war is decided. The screen shows them as a wide banner, so the top and bottom get cropped and the headline sits over the **bottom-left corner**.
+
+**Preamble (paste once after the master style):**
+
+```text
+The next images are end-of-game paintings for a historical strategy game: one VICTORY and one DEFEAT painting per country. Shape: the widest landscape you can make (16:9 if possible). Composition: a cinematic panorama with the main landmark and the action in a horizontal band across the middle of the picture. Keep the BOTTOM-LEFT corner calm and darker (shadowed ground, still water or mist) because a headline will sit over it. Keep important details away from the top and bottom edges, because I will crop to a wide banner. People appear only as small figures in the middle distance, never in close-up, and never recognisable real people. No gore, no bodies. No text.
+
+Save each image with the file name shown, for example `irq-victory.png`.
+```
+
+### Turkey · *Anatolia 81*
+
+`tur-victory.png`
+
+```text
+Victory painting: Turkey. Istanbul at a blazing golden sunrise after the war is won: the domes and minarets of the Hagia Sophia and Süleymaniye glowing above the Bosphorus, crimson banners with gold emblems raised along the sea walls, caiques and galleys dressed with pennants, flocks of doves and gulls rising, small crowds on the quays waving. Warm gold, crimson and Iznik turquoise. The bottom-left is calm shadowed water.
+```
+
+`tur-defeat.png`
+
+```text
+Defeat painting: Turkey. The same Istanbul skyline under a stormy dusk after the war is lost: grey smoke drifting across the domes and minarets, torn crimson banners lowered on the sea walls, empty galleys at anchor, a lone caique crossing dark water, cold rain-light breaking through heavy clouds. Muted crimson, slate and ash. The bottom-left is calm dark water.
+```
+
+### Iraq · *Mesopotamia 19*
+
+`irq-victory.png`
+
+```text
+Victory painting: Iraq. Babylon on the Euphrates at a golden evening of triumph: the blue-glazed Ishtar Gate with golden dragons and aurochs, the stepped ziggurat lit by rows of torches, banners of lapis blue and gold raised on the walls, reed boats garlanded with palm fronds on the river, small crowds celebrating under the date palms. Lapis, gold and warm mud-brick. The bottom-left is calm still river water.
+```
+
+`irq-defeat.png`
+
+```text
+Defeat painting: Iraq. Babylon under a dust storm at dusk after the war is lost: the Ishtar Gate dimmed by blowing sand, the ziggurat half-hidden in brown haze, smoke rising from the far city, banners lowered and tattered, abandoned reed boats drawn up on the bank, a broken chariot wheel in the sand. Ochre, ash and faded lapis. The bottom-left is calm shadowed sand and water.
+```
+
+### China · *China 34*
+
+`chn-victory.png`
+
+```text
+Victory painting: China. An imperial palace of vermilion columns and golden roofs at a festival of triumph: red silk banners and lanterns along the terraces, fireworks blossoming in the dusk sky, a long procession with drums crossing a marble bridge, the Great Wall winding over the misty mountains beyond, junks with ribbed sails on the river. Vermilion, imperial yellow and jade. The bottom-left is calm misty water.
+```
+
+`chn-defeat.png`
+
+```text
+Defeat painting: China. The same palace and the Great Wall in cold autumn rain after the war is lost: smoke rising from a far gate tower, red banners lowered and torn, scattered lanterns dark, bare willows bending in the wind, an empty junk drifting on a grey river, mountains fading into heavy mist like a mournful ink painting. Grey, faded vermilion and cold jade. The bottom-left is calm grey mist.
+```
+
+### United States · *United States 50*
+
+`usa-victory.png`
+
+```text
+Victory painting: United States. A 19th-century river town on the day of victory, in the style of the Hudson River School: a white-domed capitol and church steeples in golden light, flags in faded red, white and blue flying from every building, a brass band and small crowds on the main street, a paddle steamer sounding its whistle on the wide river, the Rocky Mountains glowing beyond. The bottom-left is calm river and shaded bank.
+```
+
+`usa-defeat.png`
+
+```text
+Defeat painting: United States. The same river town under a thundery dusk after the war is lost: smoke drifting over the white dome and steeples, flags at half-mast, an abandoned covered wagon with a broken wheel by the road, a burnt-out trestle bridge, the paddle steamer tied up and silent, lightning over the far mountains. Faded red, white and blue, slate and ash. The bottom-left is calm dark river.
+```
+
+### Japan · *Japan 47*
+
+`jpn-victory.png`
+
+```text
+Victory painting: Japan. A white castle keep with layered curved roofs on a clear spring morning of triumph: cherry blossom in full bloom drifting on the wind, tall nobori banners in indigo and vermilion raised along the stone walls, small figures of samurai and townsfolk celebrating on the bridge, wooden ships dressed with streamers in the bay, Mount Fuji snow-white beyond. Ukiyo-e colour sensibility rendered as an oil painting. The bottom-left is calm moat water with floating petals.
+```
+
+`jpn-defeat.png`
+
+```text
+Defeat painting: Japan. The same castle at a smoky autumn dusk after the war is lost: red maple leaves falling in the wind, smoke curling from the far town, nobori banners lowered and torn on the walls, the torii gate standing alone on a grey shore, empty boats on dark water, Mount Fuji hidden behind heavy cloud. Indigo, ash and faded vermilion. The bottom-left is calm dark moat water.
+```
+
+### Ireland · *Ireland 32*
+
+`irl-victory.png`
+
+```text
+Victory painting: Ireland. A green hill with a stone round tower and a high cross at a bright evening of triumph: sunlight breaking through Atlantic clouds into a rainbow, bonfires being lit on the hilltops, green and gold banners raised on a Norman tower-house, small crowds gathered by a thatched village, currachs drawn up on a shining sea lough. Emerald, slate and gold. The bottom-left is calm shadowed lough water.
+```
+
+`irl-defeat.png`
+
+```text
+Defeat painting: Ireland. The same hill and round tower in driving rain at dusk after the war is lost: smoke from a burnt thatched cottage, the tower-house castle dark and silent, green banners lowered, stone walls crossing empty fields, a lone currach on a stormy grey lough, black clouds rolling in from the Atlantic. Slate, moss and ash. The bottom-left is calm dark water.
+```
+
+### United Kingdom · *United Kingdom 93*
+
+`gbr-victory.png`
+
+```text
+Victory painting: United Kingdom. A Gothic cathedral and Tudor town on a river on the day of victory: church bells ringing, navy and crimson banners and bunting flying from the towers and timber houses, tall ships firing a salute with puffs of white smoke, small crowds on the bridge, a Norman castle on the hill and Highland mountains far beyond in silvery breaking sunlight. Navy, crimson and gold. The bottom-left is calm river water.
+```
+
+`gbr-defeat.png`
+
+```text
+Defeat painting: United Kingdom. The same cathedral town in fog and rain at dusk after the war is lost: smoke drifting over the spires, banners lowered and soaked, the tall ships at anchor with furled sails, the castle on the hill dark, the white cliffs grey under a storm. Navy, ash and faded crimson. The bottom-left is calm misty water.
+```
+
+### Pakistan · *Pakistan 35*
+
+`pak-victory.png`
+
+```text
+Victory painting: Pakistan. The Badshahi Mosque and Lahore Fort at a golden dusk of triumph: green and white banners raised on the red sandstone walls, oil lamps lit along the Mughal garden channels and fountains, fireworks over the white marble domes, small crowds and decorated caravans on the Grand Trunk Road, the snowy Karakoram glowing far to the north. Deep green, white marble, turquoise and gold. The bottom-left is calm garden water.
+```
+
+`pak-defeat.png`
+
+```text
+Defeat painting: Pakistan. The same mosque and fort under a dust storm at dusk after the war is lost: brown haze across the marble domes, smoke rising from the old city, banners lowered and torn, the garden fountains dry, an abandoned caravan on an empty road, the Indus flowing grey and wide. Ochre, ash and faded green. The bottom-left is calm shadowed water.
+```
 
 ---
 

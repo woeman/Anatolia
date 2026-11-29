@@ -30,7 +30,7 @@ async function startCampaign(map = 'tur', extra = {}) {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await newPage(b);
   await test('Page loads with no script errors', async () => { await page.goto(URL); await page.waitForTimeout(3000); await ev(() => { scholarOn = false; }); }); // Scholar is tested on its own below
-  await test('Title screen shows, on the neutral chart background', async () => { const r = await ev(() => ({ vis: !$('#title').hidden, chart: !!$('#title .tart.neutral svg'), noPainting: !$('#title img') })); if (!r.vis || !r.chart || !r.noPainting) throw Error(JSON.stringify(r)); await page.screenshot({ path: OUT + '/01-title.png' }); });
+  await test('Title screen shows, on the neutral living landscape (or the chart fallback)', async () => { const r = await ev(() => ({ vis: !$('#title').hidden, chart: !!$('#title .tart.neutral svg, #title .tart.live canvas'), noPainting: !$('#title img') })); if (!r.vis || !r.chart || !r.noPainting) throw Error(JSON.stringify(r)); await page.screenshot({ path: OUT + '/01-title.png' }); });
   await test('3D board is on by default where WebGL exists', async () => { const r = await ev(() => ({ ok: V3.ok, on: V3.on })); if (!r.ok) return { skip: 'No WebGL in this browser' }; if (!r.on) throw Error('3D off'); });
   await test('Setup screen: portraits on matching council cards, Ottoman art for the Ottomans', async () => {
     await page.click('#title [data-act=newgame]'); await page.waitForTimeout(600);

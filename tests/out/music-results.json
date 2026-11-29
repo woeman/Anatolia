@@ -17,27 +17,27 @@
  {
   "name": "Starting a campaign crossfades to peace music (about 3 s, never more than two pieces)",
   "status": "PASS",
-  "note": "mid-fade tur-peace 1; then tur-peace"
+  "note": "mid-fade tur-peace-03 1; then tur-peace-03"
  },
  {
   "name": "Peace pieces rotate without repeating the one just played",
   "status": "PASS",
-  "note": "tur-peace → tur-peace-02 → tur-peace → tur-peace-03 → tur-peace → tur-peace-03 → tur-peace → tur-peace-03 → tur-peace"
+  "note": "tur-peace-03 → tur-peace → tur-peace-03 → tur-peace → tur-peace-02 → tur-peace → tur-peace-02 → tur-peace-03 → tur-peace"
  },
  {
   "name": "A real battle switches to war music; more battles do not restart it",
   "status": "PASS",
-  "note": "Imperial Advance at 2.8s, still the same element at 9.3s after 12 more battles"
+  "note": "Imperial Advance at 2.4s, still the same element at 11.9s after 12 more battles"
  },
  {
   "name": "Peace music returns two rounds after the last battle",
   "status": "PASS",
-  "note": "one round later still war; then tur-peace-03"
+  "note": "one round later still war; then tur-peace-02"
  },
  {
   "name": "Music volume slider and M key mute",
   "status": "PASS",
-  "note": "volume 0.245 → 0.07, saved; muted with no element left; unmuted back to tur-peace"
+  "note": "volume 0.35 → 0.1, saved; muted with no element left; unmuted back to tur-peace"
  },
  {
   "name": "Effects volume is independent of music volume",
@@ -72,6 +72,6 @@
  {
   "name": "Standalone file, network blocked: the soundtrack plays from embedded data",
   "status": "PASS",
-  "note": "menu at 4.3s, then tur-peace"
+  "note": "menu at 8s, then tur-peace-03"
  }
 ]

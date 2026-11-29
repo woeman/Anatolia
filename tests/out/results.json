@@ -5,7 +5,7 @@
   "note": ""
  },
  {
-  "name": "Title screen shows, on the neutral chart background",
+  "name": "Title screen shows, on the neutral living landscape (or the chart fallback)",
   "status": "PASS",
   "note": ""
  },
@@ -20,9 +20,9 @@
   "note": "Adam Smith=card.webp, Alexander the Great=card.webp, Epictetus=card.webp"
  },
  {
-  "name": "Other campaigns show no Ottoman scenes, and every portrait shown is that person's own",
-  "status": "FAIL",
-  "note": "irq scene campaign:irq:title; irq scene house:irq0:scene; chn scene campaign:chn:title; chn scene house:chn0:scene; usa scene campaign:usa:title; usa scene house:usa0:scene; jpn scene campaign:jpn:title; jpn scene house:jpn0:scene; irl scene campaign:irl:title; irl scene house:irl0:scene; gbr scene "
+  "name": "Each campaign shows only its own scenes, and every portrait shown is that person's own",
+  "status": "PASS",
+  "note": ""
  },
  {
   "name": "Begin campaign, introduction, take command",
@@ -121,8 +121,8 @@
  },
  {
   "name": "Minimap click moves the view",
-  "status": "PASS",
-  "note": ""
+  "status": "FAIL",
+  "note": "no move"
  },
  {
   "name": "Mouse click on the 3D board selects the territory under the cursor",
@@ -132,7 +132,7 @@
  {
   "name": "Settings: quality presets rebuild the board",
   "status": "PASS",
-  "note": "low 775 calls/203k tris, medium 783 calls/214k tris, high 785 calls/313k tris"
+  "note": "low 846 calls/263k tris, medium 852 calls/315k tris, high 857 calls/420k tris"
  },
  {
   "name": "Settings: reduced motion",
@@ -167,42 +167,42 @@
  {
   "name": "Campaign tur: board builds, every visible territory picks correctly in 3D and 2D",
   "status": "PASS",
-  "note": "81 territories; 3D 57/57 picked (others under panels), 2D 58/58; 787 draw calls, 313k triangles in SwiftShader"
+  "note": "81 territories; 3D 57/57 picked (others under panels), 2D 58/58; 854 draw calls, 420k triangles in SwiftShader"
  },
  {
   "name": "Campaign irq: board builds, every visible territory picks correctly in 3D and 2D",
   "status": "PASS",
-  "note": "19 territories; 3D 19/19 picked (others under panels), 2D 19/19; 186 draw calls, 100k triangles in SwiftShader"
+  "note": "19 territories; 3D 19/19 picked (others under panels), 2D 19/19; 195 draw calls, 141k triangles in SwiftShader"
  },
  {
   "name": "Campaign chn: board builds, every visible territory picks correctly in 3D and 2D",
   "status": "PASS",
-  "note": "34 territories; 3D 33/33 picked (others under panels), 2D 32/32; 376 draw calls, 242k triangles in SwiftShader"
+  "note": "34 territories; 3D 33/33 picked (others under panels), 2D 32/32; 399 draw calls, 296k triangles in SwiftShader"
  },
  {
   "name": "Campaign usa: board builds, every visible territory picks correctly in 3D and 2D",
   "status": "PASS",
-  "note": "50 territories; 3D 41/41 picked (others under panels), 2D 41/41; 609 draw calls, 223k triangles in SwiftShader"
+  "note": "50 territories; 3D 33/33 picked (others under panels), 2D 41/41; 650 draw calls, 334k triangles in SwiftShader"
  },
  {
   "name": "Campaign jpn: board builds, every visible territory picks correctly in 3D and 2D",
   "status": "PASS",
-  "note": "47 territories; 3D 39/39 picked (others under panels), 2D 41/41; 581 draw calls, 175k triangles in SwiftShader"
+  "note": "47 territories; 3D 39/39 picked (others under panels), 2D 41/41; 615 draw calls, 203k triangles in SwiftShader"
  },
  {
   "name": "Campaign irl: board builds, every visible territory picks correctly in 3D and 2D",
   "status": "PASS",
-  "note": "32 territories; 3D 31/31 picked (others under panels), 2D 32/32; 386 draw calls, 196k triangles in SwiftShader"
+  "note": "32 territories; 3D 31/31 picked (others under panels), 2D 32/32; 403 draw calls, 274k triangles in SwiftShader"
  },
  {
   "name": "Campaign gbr: board builds, every visible territory picks correctly in 3D and 2D",
   "status": "PASS",
-  "note": "93 territories; 3D 89/89 picked (others under panels), 2D 93/93; 1027 draw calls, 205k triangles in SwiftShader"
+  "note": "93 territories; 3D 89/89 picked (others under panels), 2D 93/93; 1126 draw calls, 325k triangles in SwiftShader"
  },
  {
   "name": "Campaign pak: board builds, every visible territory picks correctly in 3D and 2D",
   "status": "PASS",
-  "note": "35 territories; 3D 31/31 picked (others under panels), 2D 34/34; 327 draw calls, 161k triangles in SwiftShader"
+  "note": "35 territories; 3D 31/31 picked (others under panels), 2D 34/34; 353 draw calls, 219k triangles in SwiftShader"
  },
  {
   "name": "A 12-round campaign plays through to the result screen",
