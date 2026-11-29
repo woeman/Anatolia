@@ -16,6 +16,7 @@ const CFG_DEFAULT = {
   labels: 'auto',       // auto | all | few
   minimap: true, chronicle: true,
   intro: true,          // show the campaign introduction card
+  film: 'once',         // the opening film: once (first visit only) | always | off
 };
 const CFG = (() => {
   let c = {}; try { c = JSON.parse(localStorage.getItem(CFG_KEY) || '{}') || {}; } catch (e) { c = {}; }

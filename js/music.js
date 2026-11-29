@@ -121,6 +121,8 @@ const MUSIC = (() => {
   const __seekEnd = () => { const v = cur(); if (v && v.el.duration) v.el.currentTime = v.el.duration - 4; };
   const __dur = () => { const v = cur(); return v && v.el.duration || 0; };
   const __ageWar = () => { warSince = -1e9; };
+  // the opening film starts the menu piece from its first bar, so the film's cuts land on the music
+  const fromTop = () => { const v = cur(); if (v && cue === 'menu') try { v.el.currentTime = 0; } catch (e) { } };
   const __loop = () => { const v = cur(); return v ? v.el.loop : null; };
-  return { update, combat, ended, setVolume, nowPlaying, debug, ok, __seekEnd, __ageWar, __loop, __dur, available: () => Object.keys(MUSIC_TRACKS).length - bad.size, total: Object.keys(MUSIC_TRACKS).length };
+  return { update, fromTop, combat, ended, setVolume, nowPlaying, debug, ok, __seekEnd, __ageWar, __loop, __dur, available: () => Object.keys(MUSIC_TRACKS).length - bad.size, total: Object.keys(MUSIC_TRACKS).length };
 })();

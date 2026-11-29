@@ -747,6 +747,7 @@ function renderSettings() {
   <p class="small mut">Sound effects are synthesised in the browser. The soundtrack is seven recorded pieces (${MUSIC.available()} of ${MUSIC.total} available)${MUSIC.nowPlaying() ? `; now playing <i>${esc(MUSIC.nowPlaying())}</i>` : ''}. Press M to mute or unmute the music. Nothing plays until you click or press a key.</p>
   <h3 class="orn">Play</h3>
   <label class="srow"><span>Bots</span><span class="seg"><button class="chip" data-act="cfgfast" aria-pressed="${fast}">Fast bots</button></span></label>
+  <label class="srow"><span>Opening film</span>${seg('film', [['once', 'First visit only'], ['always', 'Every start'], ['off', 'Off']], CFG.film)}<button class="chip" data-act="film">Watch it now</button></label>
   <label class="srow"><span>Introduction</span><span class="seg"><button class="chip" data-act="cfgb" data-k="intro" aria-pressed="${CFG.intro}">Show the campaign introduction</button></span></label>
   <h3 class="orn">Artwork</h3>${(() => { const c = artCoverage(), N = { character: 'Characters', house: 'Houses', campaign: 'Campaigns', event: 'Events', research: 'Research', resource: 'Resources' };
     return `<p class="small mut">${c.by.character.total} historical characters across ${c.roster} council places. Painted art is used wherever it exists; everything else shows the game's drawn emblems and banners, which are marked as drawn.</p><table class="artcov"><thead><tr><th>Kind</th><th class="n">Final</th><th class="n">Concept</th><th class="n">Drawn only</th></tr></thead><tbody>${Object.entries(c.by).map(([k, b]) => `<tr><td>${N[k] || k}${b.broken ? ` <span class="badge">${b.broken} file${b.broken > 1 ? 's' : ''} failed to load</span>` : ''}<details><summary class="small">Still drawn (${b.missing.length})</summary><ul class="artmiss">${b.missing.map(n => `<li>${esc(n)}</li>`).join('')}</ul></details></td><td class="n">${b.final}</td><td class="n">${b.concept}</td><td class="n">${b.fallback}</td></tr>`).join('')}</tbody></table>`; })()}
@@ -898,6 +899,7 @@ document.addEventListener('click', e => {
   else if (a === 'setupback') { $('#setup').hidden = true; showTitle(); }
   else if (a === 'settings') { renderSettings(); $('#settings').hidden = false; }
   else if (a === 'setclose') $('#settings').hidden = true;
+  else if (a === 'film') { $('#settings').hidden = true; CINE.show(); }
   else if (a === 'cfg') setCfg(b.dataset.k, b.dataset.v);
   else if (a === 'cfgb') setCfg(b.dataset.k, !CFG[b.dataset.k]);
   else if (a === 'cfgfast') { fast = !fast; try { localStorage.setItem('anatolia81.fast', fast ? '1' : '0'); } catch (err) { } $('#tFast').setAttribute('aria-pressed', fast); renderSettings(); }
@@ -979,6 +981,7 @@ $('#setBtn').innerHTML = uic('gear', 20); $('#menuBtn').innerHTML = uic('menu', 
 preview(); renderSetup();
 if (V3.ok) { let pref = null; try { pref = localStorage.getItem('anatolia81.view'); } catch (e) { } if (pref !== 'flat') set3d(true); }
 showTitle();
+CINE.auto(); // the opening film, over the title screen
 $('.dclose').innerHTML = uic('close', 18);
 // narrow screens show tables as cards: label each cell with its column (as the original did)
 new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } }).observe(document.body, { childList: true, subtree: true });
