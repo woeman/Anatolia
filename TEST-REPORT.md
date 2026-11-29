@@ -4,6 +4,20 @@ Tested on 27 and 28 November 2026, in a Linux cloud container, with headless Chr
 
 **What this means for numbers:** the draw-call and triangle counts below are real counts from the renderer. No frame rates or timings are given as benchmarks, because software rendering says nothing about speed on real hardware.
 
+## Campaign playtest pass (29 November 2026)
+
+All 8 campaigns on the current main (after PR 23 and 24), at 1440×900 with the 3D board on.
+
+| Check | Result |
+| --- | --- |
+| `node tests/engine-sim.js js` | **PASS.** Fingerprint 7c47a663…9389, same as the original. |
+| 960 bot-only games (the same harness with 40 seeds per map and variant) | **PASS.** No crashes, no games that failed to end, no negative armies, resources or bad owners. |
+| `node tests/campaign-playtest.js` (new): one 8-round game per campaign through the real interface, with 4 random button presses in the province card and drawers on each of your turns, then End turn | **PASS on all 8.** 0 page errors, 0 console errors, 0 stuck turns, 0 layout problems on setup, introduction, board, drawers and result. 256 presses covered recruit, move, attack, market, give, trade, research, non-aggression pacts, swaps and pact breaks. |
+| `node tests/board-perf.js` (new): draw calls and triangles per frame, board build time, memory | No errors, no memory growth when switching campaigns (56–119 MB). Board: 307 (Iraq) to 1,811 (Britain) draw calls and 0.34–0.77 M triangles per frame. Title harbour: 1,925 draw calls and 2.2 M triangles per frame, the heaviest scene in the game. |
+| `node tests/laptop-layout.js` at 1280×720, 1366×768@125% and 1280×720@150% | Clean, except the known 1280×720@150% case (853 px wide falls into the phone layout, out of scope). |
+
+Worth a look on a real laptop: the title harbour and the Britain and Turkey boards issue the most draw calls, so they are the likeliest to drop frames on integrated graphics.
+
 ## Laptop and browser QA pass (28 November 2026)
 
 Laptop screens only, as asked: no phone or tablet work. Tested in headless Chromium 158 (Playwright 1.63) and in **WebKit, Safari's engine** (WebKitGTK 2.52 MiniBrowser, driven through its WebDriver, `Safari/605.1.15` user agent), both with software WebGL. Browser zoom is emulated the way browsers do it: a CSS viewport of size ÷ zoom at a device pixel ratio equal to the zoom.
