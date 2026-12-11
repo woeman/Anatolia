@@ -680,3 +680,15 @@ button.atk:disabled .odds { opacity: .6 }
 .gallery figcaption span { font-size: 13px }
 .gallery figcaption i { font-size: 11px; opacity: .75 }
 @media (max-width: 860px) { .mapshow { position: static } }
+
+/* Grok's voices: the chancellor's word over the council strip, envoys' lines in Diplomacy, the ruler's epithet at the end */
+.advise { position: fixed; left: calc(var(--rail) + 14px); bottom: 96px; z-index: 7; max-width: 380px; display: grid; gap: 3px; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--gold-d, #8a6a2a), var(--shadow); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 14px; line-height: 1.4; animation: advise-in .35s ease-out; cursor: pointer }
+.advise[hidden] { display: none }
+.advise b { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold, #c9a65b) }
+.advise span { font-style: italic }
+body.drawer-open .advise { left: calc(var(--rail) + var(--drawer) + 14px) }
+@keyframes advise-in { from { opacity: 0; transform: translateY(6px) } }
+q.envoy { display: block; margin-top: 4px; font-style: italic; font-size: 13px; opacity: .85 }
+q.envoy::before { content: '“' } q.envoy::after { content: '”' }
+.epithet { margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--gold, #c9a65b); background: rgba(201, 166, 91, .08); border-radius: 0 8px 8px 0 }
+@media (max-width: 860px) { .advise { display: none !important } }

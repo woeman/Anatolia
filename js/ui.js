@@ -467,7 +467,7 @@ function renderDiplo() {
   const scene = j => houseThumb(j);
   el.innerHTML = `${pageHero(`Diplomacy${inc.length ? ` <span class="badge">${inc.length} offer${inc.length > 1 ? 's' : ''}</span>` : ''}`, '52% 38%', 'diplomacy')}
   ${distrusted(me) ? `<p class="small warn">You broke a pact. Houses refuse deals until round ${f.dis + 1}, and your unsettled land revolts more easily.</p>` : ''}
-  ${inc.map(o => `<div class="row offer"><span class="small">${fn(o.from)} ${o.kind === 'swap' ? `offer ${goods(o.give)} for your ${goods(o.get)}` : `offer a ${o.kind === 'trade' ? 'trade pact' : 'non-aggression pact'}`}</span><span class="btns"><button data-act="oyes" data-id="${o.id}" ${can ? '' : `disabled title="${waitWhy()}"`}>Accept</button><button class="ghost" data-act="ono" data-id="${o.id}" ${can ? '' : `disabled title="${waitWhy()}"`}>Decline</button></span></div>`).join('')}
+  ${inc.map(o => `<div class="row offer"><span class="small">${fn(o.from)} ${o.kind === 'swap' ? `offer ${goods(o.give)} for your ${goods(o.get)}` : `offer a ${o.kind === 'trade' ? 'trade pact' : 'non-aggression pact'}`}${o.kind !== 'swap' && VOICE.dip('offer') ? `<q class="envoy">${esc(VOICE.dip('offer'))}</q>` : ''}</span><span class="btns"><button data-act="oyes" data-id="${o.id}" ${can ? '' : `disabled title="${waitWhy()}"`}>Accept</button><button class="ghost" data-act="ono" data-id="${o.id}" ${can ? '' : `disabled title="${waitWhy()}"`}>Decline</button></span></div>`).join('')}
   ${out.length ? `<p class="small mut">Waiting for answers from ${out.map(o => esc(S.f[o.to].name)).join(', ')}.</p>` : ''}
   ${others.map(j => { const r = relOf(me, j), cool = cooling(me, j);
     const why = !can ? waitWhy() : cool ? 'It is too soon after a broken pact.' : distrusted(me) ? 'Nobody trusts you since you broke a pact.' : '';
@@ -573,15 +573,24 @@ function feedback() {
     else if (l.fi === me && /built a market/.test(s)) SFX.play('build');
     else if (l.fi === me && /raised an army/.test(s)) SFX.play('recruit');
     else if (l.fi === me && /broke their pact/.test(s)) SFX.play('deny');
-    else if (/massing troops on the border with/.test(s)) { if (fs[1] === me && S.f[fs[0]]) { SFX.play('deny'); herald('Troops on your border', `${theName(fs[0])} ${isPeople(S.f[fs[0]].name) ? 'are' : 'is'} massing armies. The pact may not hold`, S.f[fs[0]].col, 'war bad'); } }
+    else if (/massing troops on the border with/.test(s)) { if (fs[1] === me && S.f[fs[0]]) { SFX.play('deny'); herald('Troops on your border', `${theName(fs[0])} ${isPeople(S.f[fs[0]].name) ? 'are' : 'is'} massing armies. The pact may not hold`, S.f[fs[0]].col, 'war bad'); const th = VOICE.dip('threat'); if (th) { const n = S.f[fs[0]].name; setTimeout(() => toast(`${n}’s envoy: “${th}”`, 9000), 2200); } } }
     else if (/begin to stand together/.test(s)) { if (fs[0] === me) herald('Your rivals unite', 'Your rise has the other houses making peace with each other', '#7a1f1f', 'dip bad'); }
   }
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const spd = ms => fast ? ms * 0.22 : ms;
 
-function dipToast(j, r) { const n = S.f[j] ? S.f[j].name : 'They'; if (!r.ok) SFX.play('deny'); toast(r.ok ? (r.pending ? `Offer sent. ${n} will answer on their turn.` : `${n} agreed.`) : `${n} refused: ${r.why}.`); }
+function dipToast(j, r) { const n = S.f[j] ? S.f[j].name : 'They'; if (!r.ok) SFX.play('deny'); const no = !r.ok && VOICE.dip('refuse'); toast(r.ok ? (r.pending ? `Offer sent. ${n} will answer on their turn.` : `${n} agreed.`) : `${n} refused: ${r.why}.${no ? ` Their envoy adds: “${no}”` : ''}`, no ? 9000 : 0); }
 // ---------- flow (unchanged turn order and timing; feedback added) ----------
+// the chancellor's word for the round, in a bubble over the council strip
+let adviseT = 0;
+function advise(f) {
+  const el = $('#advise'), line = typeof VOICE !== 'undefined' ? VOICE.adviser() : '';
+  if (!el || !line || !S || S.over || S.hi < 0) return;
+  const p = personOf(f, 'ch');
+  el.innerHTML = `<b>${esc(p.sh || p.name)}</b><span>${esc(line)}</span>`; el.hidden = false; el.onclick = () => { el.hidden = true; };
+  clearTimeout(adviseT); adviseT = setTimeout(() => { el.hidden = true; }, 11000);
+}
 function rollToast(fi, t) {
   if (S.hi < 0) return;
   const offers = fi === S.hi ? (S.offers || []).filter(o => o.to === S.hi) : [];
@@ -599,13 +608,14 @@ async function rollDice() { $('#dice').classList.add('rolling'); SFX.play('dice'
 const d6v = () => 1 + Math.floor(Math.random() * 6); // display only: the real roll still comes from the game's RNG in beginTurn()
 async function runTurn() {
   const fi = S.turn, f = S.f[fi];
+  if (S.hi >= 0 && S.round > 1 && (S.vr || 1) < S.round) { VOICE.chronicle(S.round - 1); S.vr = S.round; }
   busy = true; renderHeader();
   await rollDice();
   const t = beginTurn();
   if (S.over) return finish();
   flash = { t, until: Date.now() + 1600 };
   rollToast(fi, t);
-  if (f.human) { rollBanner(t, fi); SFX.play('turn'); }
+  if (f.human) { rollBanner(t, fi); SFX.play('turn'); setTimeout(() => advise(f), 1400); }
   if (f.human && S.lastTrib && S.lastTrib.tr.up) setTimeout(() => toast(`${personOf(f, 'ch').sh}’s standing army costs ${S.lastTrib.tr.up} Food this turn.`), 2600);
   if (f.human) { busy = false; save(); renderAll(); return; }
   renderAll(); await wait(spd(650));
@@ -620,7 +630,7 @@ function act(fnc) { if (!myTurn()) return; fnc(); if (ONLINE) { onlineChanged();
 function finish() {
   busy = false; if (!ONLINE) clearSave(); renderAll();
   const unlock = S.hi >= 0 && !S.laddered ? (S.laddered = 1, stepLadder()) : null;
-  const rk = ranking(), o = S.over || { type: 'rounds' }, me = S.hi;
+  const rk = ranking(), o = S.over || { type: 'rounds' }, me = S.hi, epi = me >= 0 && typeof VOICE !== 'undefined' ? VOICE.epithet() : null;
   let head, sub, won = false;
   const land = MAPD.id === 'tur' ? 'Anatolia' : MAPD.name;
   if (o.type === 'defeat') { head = 'Your house has fallen'; sub = 'Every province you held is gone. Try a different council or a calmer start.'; }
@@ -634,6 +644,7 @@ function finish() {
   $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
   <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th><th class="n">Research</th><th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td><td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td><td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
   <p class="mut">${S.stats.claim} ${MAPD.units} settled and ${S.stats.atk} battles fought, ${S.stats.cap} of them won by the attacker, and ${S.stats.rev} revolts.</p>
+  ${epi ? `<p class="epithet">History will call your ruler <b>${esc(epi[0])}</b>, who ${esc(epi[1])}.</p>` : ''}
   ${unlock ? `<p class="unlock">New rule for your next campaign: <b>${esc(unlock.name)}</b>. ${esc(unlock.what[0].toUpperCase() + unlock.what.slice(1))}.</p>` : ''}
   <div class="btns"><button data-act="again">Play again</button><button class="ghost" data-act="close">Look at the map</button></div>`;
   $('#over').hidden = false;
