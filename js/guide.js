@@ -21,7 +21,7 @@ const GUIDE = (() => {
   // every model file is named once here, so the single-file build embeds each exactly once
   const FILES = { heraclitus: 'assets/guides/heraclitus.glb.gz', avicenna: 'assets/guides/avicenna.glb.gz', confucius: 'assets/guides/confucius.glb.gz', zhuangzi: 'assets/guides/zhuangzi.glb.gz', buddha: 'assets/guides/buddha.glb.gz', hobbes: 'assets/guides/hobbes.glb.gz', berkeley: 'assets/guides/berkeley.glb.gz', locke: 'assets/guides/locke.glb.gz' };
   const SEEN_KEY = 'vassalia.guideSeen';
-  const st = { open: false, i: 0, steps: [], who: null, map: null, three: null, loaded: null, failed: null, tgt: -1, own0: 0, arm0: null, ch: null, cr: null, endR: 0, hb: 0, fired: false };
+  const st = { open: false, i: 0, steps: [], who: null, map: null, three: null, loaded: null, failed: null, tgt: -1, own0: 0, arm0: null, ch: null, cr: null, endR: 0, hb: 0, fired: false, shown: new Set(), dp: -1 };
 
   // ---------- the tutorial: three of your own turns, one small thing at a time ----------
   // Turn 1 settles new land, turn 2 reads the dice and raises an army, turn 3 shows the rest of the screen.
@@ -69,8 +69,10 @@ const GUIDE = (() => {
       endStep(`That's all for your first turn. Press <b>End turn</b> to let your rivals move.`),
       // ----- turn 2: dice, income, armies -----
       { ch: 2, a: 'point', at: '#dice', t: () => `Every turn starts with a roll of two dice. This one rolled <b>${(S.roll || []).reduce((a, b) => a + b, 0) || '?'}</b>.`, sub: `The roll pays out to every house, not just the one rolling.` },
-      { ch: 2, a: 'talk', at: () => ({ p: st.tgt >= 0 && S.pv[st.tgt].o === mine() ? st.tgt : capP }), go: () => { const p = st.tgt >= 0 && S.pv[st.tgt].o === mine() ? st.tgt : capP; if (S.sel >= 0) pickTerr(S.sel); centreOn(p); },
-        t: `Every ${u} has a <b>dice number</b> on it. When the roll matches, its owner gets that ${u}'s goods.`, sub: '6 and 8 come up most often, 2 and 12 hardly ever. So land showing 6 or 8 is the best land to own.' },
+      // empty land shows its dice number in a pale disc; your own land shows its armies instead
+      { ch: 2, a: 'talk', at: () => ({ p: st.dp }), go: () => { let b = bestClaim(); if (b < 0) { const e = [...Array(NP).keys()].filter(q => S.pv[q].o === -1).sort((x, y) => pips(S.pv[y].num) - pips(S.pv[x].num)); b = e.length ? e[0] : capP; } st.dp = b; if (S.sel >= 0) pickTerr(S.sel); centreOn(st.dp); },
+        t: () => `The number on each empty ${u} is its <b>dice number</b>${S.pv[st.dp].o === -1 ? `. ${esc(P[st.dp].n)}'s is ${S.pv[st.dp].num}` : ''}. When the roll matches, whoever owns that ${u} gets its goods.`,
+        sub: `6 and 8 come up most often, 2 and 12 hardly ever, so land showing 6 or 8 pays best. Tap any ${u} to see its number.` },
       { ch: 2, a: 'point', at: ['#hud [data-r="F"]', '#hud [data-r="G"]'], t: 'Your capital also pays you 1 Food, 1 Materials and 1 Gold at the start of every turn.', sub: 'Spend your goods. Goods left sitting in your store win you nothing.' },
       { ch: 2, a: 'talk', t: `Now, <b>armies</b>. Armies guard your ${us} and let you take land from rivals.`, sub: 'The number on a shield shows how many armies stand there.' },
       { ch: 2, a: 'point', at: { p: capP }, when: canArmy, go: () => { if (S.sel >= 0) pickTerr(S.sel); centreOn(capP); st.arm0 = armies(); }, wait: () => S.sel >= 0 && S.pv[S.sel].o === mine(), t: `Tap your capital, <b>${cap}</b>.` },
@@ -149,7 +151,7 @@ const GUIDE = (() => {
   const blocked = () => !!document.querySelector('.modal:not([hidden]), #title:not([hidden]), #quiz:not([hidden])');
   function ring_() {
     const ring = $('#guideRing'), arrow = $('#guideArrow'), g = el(), s = st.steps[st.i];
-    const away = blocked() || (s && s.end && typeof busy !== 'undefined' && busy);
+    const away = blocked() || rivalsTurn(s);
     g.classList.toggle('gaway', blocked());
     const r = away ? null : targetRect(s);
     if (!r) { ring.hidden = true; arrow.hidden = true; document.body.classList.remove('gspot'); placeCard(null); return; }
@@ -176,8 +178,9 @@ const GUIDE = (() => {
     const sub = val(s.sub) || ''; g.querySelector('.gsub').innerHTML = sub; g.querySelector('.gsub').hidden = !sub;
     g.querySelector('.gdo').hidden = !s.wait;
     g.querySelector('.kicker').textContent = `Tutorial · turn ${s.ch || 1} of 3`;
-    const vis = st.steps.map((_, k) => k).filter(k => k === i || usable(k));
-    g.querySelector('.gdots').innerHTML = `<span class="gstep">Step ${vis.indexOf(i) + 1} of ${vis.length}</span>`;
+    // count the steps shown so far; the total depends on what the player can afford, so it is left out
+    st.shown.add(i);
+    g.querySelector('.gdots').innerHTML = `<span class="gstep">Step ${[...st.shown].indexOf(i) + 1}</span>`;
     const first = st.steps.findIndex(x => x.ch === s.ch);
     const bk = g.querySelector('[data-g="back"]'); bk.disabled = i === 0 || i === first || !!s.wait; bk.hidden = !!s.wait;
     const nb = g.querySelector('[data-g="next"]'), last = !st.steps.slice(i + 1).some((_, k) => usable(i + 1 + k));
@@ -189,13 +192,15 @@ const GUIDE = (() => {
   }
   // the heartbeat: keeps the spotlight on a moving board, notices when the player has done the step,
   // and if they end their turn early, jumps to the next turn's lesson
+  // after End turn, until your next turn has fully begun (rivals moving, then your own dice roll)
+  const rivalsTurn = s => !!(s && s.end && S && (!myTurn() || S.round > st.endR));
   function tick() {
     if (!st.open || !S) return;
     if (S.over) return close();
     const s = st.steps[st.i]; if (!s) return;
     ring_();
     const g = el(), t = g.querySelector('.gtext');
-    if (s.end && typeof busy !== 'undefined' && busy && s.busyT) { if (!g.classList.contains('gbusy')) { g.classList.add('gbusy'); t.innerHTML = s.busyT; g.querySelector('.gdo').hidden = true; } }
+    if (s.busyT && rivalsTurn(s)) { if (!g.classList.contains('gbusy')) { g.classList.add('gbusy'); t.innerHTML = s.busyT; g.querySelector('.gdo').hidden = true; } }
     else if (g.classList.contains('gbusy')) { g.classList.remove('gbusy'); t.innerHTML = val(s.t); g.querySelector('.gdo').hidden = !s.wait; }
     if (!s.end && st.cr != null && S.round > st.cr && myTurn()) {
       const j = st.steps.findIndex((x, k) => k > st.i && x.ch > s.ch && usable(k));
@@ -213,7 +218,7 @@ const GUIDE = (() => {
   function start() {
     if (!S || !MAPD || !WHO[MAPD.id] || S.hi < 0) return false;
     st.who = WHO[MAPD.id]; st.tgt = -1; st.own0 = owned(); st.arm0 = null; st.ch = null; st.cr = S.round; st.endR = S.round;
-    st.steps = steps(); const g = el();
+    st.steps = steps(); st.shown = new Set(); const g = el();
     g.querySelector('.gname').textContent = st.who.name + ' ';
     g.querySelector('.gdates').textContent = `${st.who.of} · ${st.who.dates}`;
     g.querySelector('#guideOff').checked = !CFG.guide;

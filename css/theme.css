@@ -638,6 +638,7 @@ html.reduce .guide-arrow { animation: none }
 .guide .gdo { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #5fe8b9; display: flex; align-items: center; gap: 4px; animation: gpulse 1.1s ease-in-out infinite alternate }
 .guide .gdo[hidden] { display: none }
 .guide.gbusy .gsub { display: none }
+.guide.gbusy [data-g="next"] { visibility: hidden }
 .guide .gstep { font-size: 12.5px; color: var(--parch2); white-space: nowrap }
 @media (max-width: 860px) {
   .guide, body.drawer-open .guide { left: 8px; right: 8px; width: auto; bottom: 68px }
