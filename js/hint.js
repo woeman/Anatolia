@@ -34,10 +34,13 @@ const HINT = (() => {
     const score = p => pips(S.pv[p].num) * 2 + (isKey(p) ? 3 : 0) + (held.has(P[p].res) ? 0 : 2) - Math.min(2, hostileAdj(me, p).length);
     const claim = open.sort((a, b) => score(b) - score(a))[0];
     if (claim !== undefined) {
-      const tr = plan(me, claimCost(me)), why = [`it pays out on a ${S.pv[claim].num}, ${odds(S.pv[claim].num)}`];
-      if (isKey(claim)) why.push('it is key land worth extra points');
-      if (!held.has(P[claim].res)) why.push(`it gives you ${RN[P[claim].res]}, which none of your land makes yet`);
-      if (tr) return { p: claim, t: first(me, tr, `settle ${P[claim].n}: ${why.join(', and ')}.`) };
+      const n = S.pv[claim].num, why = [];
+      if (pips(n) >= 4) why.push(`it pays out on a ${n}, ${odds(n)}`);
+      if (isKey(claim)) why.push('it is key land, which pays double and scores 3 extra points');
+      if (!held.has(P[claim].res)) why.push(`it makes ${RN[P[claim].res]}, which none of your land makes yet`);
+      if (!why.length) why.push('it is the best empty land next to yours');
+      const tr = plan(me, claimCost(me)), list = why.length > 1 ? why.slice(0, -1).join(', ') + ', and ' + why[why.length - 1] : why[0];
+      if (tr) return { p: claim, t: first(me, tr, `settle ${P[claim].n}: ${list}.`) };
     }
     // 3. a battle you are likely to win
     let best = null;
