@@ -1,8 +1,9 @@
-// music.js: the soundtrack. Seven recorded compositions (audio/music/*.mp3), played with crossfades.
+// music.js: the soundtrack. Recorded compositions (audio/music/*.mp3), played with crossfades: a shared Anatolian
+// soundtrack plus each campaign's own country pieces.
 //
 // How it decides what to play (MUSIC.update runs once a second and after key moments):
 //   main menu, campaign setup and introduction -> menu
-//   a campaign in progress                     -> peace, rotating three pieces without repeating the last one
+//   a campaign in progress                     -> peace, rotating the campaign's pieces without repeating the last one
 //   your house fights (you attack, or are attacked) -> war, held until two full rounds pass without a battle
 //   the result screen                          -> victory or defeat, played once
 // A cue that is already playing is never restarted, so repeated battles do not restart the war music.
@@ -10,7 +11,10 @@
 // press (browser autoplay rules), pauses while the tab is hidden, and has its own volume and mute settings.
 //
 // Campaign soundtracks: MUSIC_SETS.default is the shared (Anatolian) soundtrack. A campaign can get its own by
-// adding MUSIC_SETS.<map id> = { peace: [...], war: [...], ... }; any cue it leaves out uses the default.
+// adding MUSIC_SETS.<map id> = { peace: [...], war: [...], ... }; menu, victory and defeat it leaves out use the default.
+// A campaign with its own peace pieces but no war list keeps its own music playing through battles.
+// The single-file build embeds only the shared tur-* pieces (to stay under GitHub's file size limit); there the
+// country pieces have an empty src and every campaign falls back to the shared soundtrack.
 const MUSIC_TRACKS = {
   // gain: dB to bring every piece to about -17 LUFS (measured with ffmpeg ebur128), so none is suddenly louder
   'tur-menu': { title: 'Crossroads of Anatolia', src: 'audio/music/tur-menu.mp3', gain: -0.8 },
@@ -20,9 +24,27 @@ const MUSIC_TRACKS = {
   'tur-war': { title: 'Imperial Advance', src: 'audio/music/tur-war.mp3', gain: -2.2 },
   'tur-victory': { title: 'The Anatolian Triumph', src: 'audio/music/tur-victory.mp3', gain: -1.1 },
   'tur-defeat': { title: 'The Last Banner', src: 'audio/music/tur-defeat.mp3', gain: 0 },
+  // country pieces (Gemini songs, made for each campaign); gain brings each from about -12 LUFS to -17
+  'jpn-1': { title: 'Japan I', src: 'audio/music/jpn-1.mp3', gain: -5.1 },
+  'jpn-2': { title: 'Japan II', src: 'audio/music/jpn-2.mp3', gain: -4.9 },
+  'irq-1': { title: 'Iraq', src: 'audio/music/irq-1.mp3', gain: -4.8 },
+  'usa-1': { title: 'United States', src: 'audio/music/usa-1.mp3', gain: -4.8 },
+  'gbr-1': { title: 'Britain I', src: 'audio/music/gbr-1.mp3', gain: -4.4 },
+  'gbr-2': { title: 'Britain II', src: 'audio/music/gbr-2.mp3', gain: -4.9 },
+  'gbr-3': { title: 'Britain III', src: 'audio/music/gbr-3.mp3', gain: -4.7 },
+  'pak-1': { title: 'Pakistan I', src: 'audio/music/pak-1.mp3', gain: -4.7 },
+  'pak-2': { title: 'Pakistan II', src: 'audio/music/pak-2.mp3', gain: -5.1 },
+  'pak-3': { title: 'Pakistan III', src: 'audio/music/pak-3.mp3', gain: -4.3 },
+  'pak-4': { title: 'Pakistan IV', src: 'audio/music/pak-4.mp3', gain: -4.7 },
+  'pak-5': { title: 'Pakistan V', src: 'audio/music/pak-5.mp3', gain: -5.1 },
 };
 const MUSIC_SETS = {
   default: { menu: ['tur-menu'], peace: ['tur-peace', 'tur-peace-02', 'tur-peace-03'], war: ['tur-war'], victory: ['tur-victory'], defeat: ['tur-defeat'] },
+  jpn: { peace: ['jpn-1', 'jpn-2'] },
+  irq: { peace: ['irq-1'] },
+  usa: { peace: ['usa-1'] },
+  gbr: { peace: ['gbr-1', 'gbr-2', 'gbr-3'] },
+  pak: { peace: ['pak-1', 'pak-2', 'pak-3', 'pak-4', 'pak-5'] },
 };
 
 const MUSIC = (() => {
@@ -32,7 +54,10 @@ const MUSIC = (() => {
   let warUntil = -1, warSince = 0, game = null;
   const ok = typeof Audio !== 'undefined';
 
-  const tracksFor = (c, s) => ((MUSIC_SETS[s] && MUSIC_SETS[s][c]) || MUSIC_SETS.default[c] || []).filter(id => MUSIC_TRACKS[id] && !bad.has(id));
+  const usable = id => MUSIC_TRACKS[id] && MUSIC_TRACKS[id].src && !bad.has(id);
+  const own = (c, s) => ((MUSIC_SETS[s] && MUSIC_SETS[s][c]) || []).filter(usable);
+  // the campaign's own pieces for this cue, or the shared ones when it has none (or none that load)
+  const tracksFor = (c, s) => { const o = own(c, s); return o.length ? o : (MUSIC_SETS.default[c] || []).filter(usable); };
   const level = v => Math.max(0, Math.min(1, (CFG.music ? CFG.musicVolume : 0) * Math.pow(10, (MUSIC_TRACKS[v.id].gain || 0) / 20) * v.fade));
 
   function tickFades() {
@@ -94,6 +119,9 @@ const MUSIC = (() => {
     else if (S.over) c = result || cue; // looking at the map after the result: the result piece carries on
     else if (warUntil >= S.round || (cue === 'war' && performance.now() - warSince < MIN_WAR_MS)) c = 'war';
     else c = 'peace';
+    // a campaign with its own music but no war pieces: battles keep its own music going rather than switching to
+    // the shared Anatolian war piece
+    if (c === 'war' && set !== 'default' && !own('war', set).length && own('peace', set).length) c = 'peace';
     play(c);
   }
   // a battle involving the player's house: war music now, and for two full rounds after the last fight
@@ -122,5 +150,5 @@ const MUSIC = (() => {
   const __dur = () => { const v = cur(); return v && v.el.duration || 0; };
   const __ageWar = () => { warSince = -1e9; };
   const __loop = () => { const v = cur(); return v ? v.el.loop : null; };
-  return { update, combat, ended, setVolume, nowPlaying, debug, ok, __seekEnd, __ageWar, __loop, __dur, available: () => Object.keys(MUSIC_TRACKS).length - bad.size, total: Object.keys(MUSIC_TRACKS).length };
+  return { update, combat, ended, setVolume, nowPlaying, debug, ok, __seekEnd, __ageWar, __loop, __dur, available: () => Object.keys(MUSIC_TRACKS).filter(usable).length, total: Object.keys(MUSIC_TRACKS).filter(id => MUSIC_TRACKS[id].src).length };
 })();

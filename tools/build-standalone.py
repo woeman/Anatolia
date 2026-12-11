@@ -56,7 +56,10 @@ def inline_assets(js):
     js = re.sub(r'assets/models/[\w-]+\.glb', lambda m: data_url(m.group(0)) if os.path.exists(os.path.join(ROOT, m.group(0))) else '', js)
     # the 3D tour guides (gzipped, meshopt-compressed glTF), each named once in js/guide.js
     js = re.sub(r'assets/guides/[\w-]+\.glb\.gz', lambda m: data_url(m.group(0)), js)
-    # the soundtrack: each music file is named once, in js/music.js, so each is embedded exactly once
+    # the soundtrack: each music file is named once, in js/music.js, so each is embedded exactly once. Only the shared
+    # tur-* pieces go in: the country pieces would take the file past GitHub's 100 MB limit, so their src is left
+    # empty and those campaigns play the shared soundtrack (js/music.js skips a piece with no src)
+    js = re.sub(r'audio/music/(?!tur-)[\w-]+\.mp3', '', js)
     return re.sub(r'audio/music/[\w-]+\.mp3', lambda m: data_url(m.group(0)), js)
 
 def main():
