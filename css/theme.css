@@ -277,6 +277,28 @@ tr.dead { opacity: .4 } tr.me td { background: rgba(var(--kg), .1) }
 #log li::before { top: 13px }
 .rd { color: var(--dim); font: 600 12px var(--title); padding-top: 2px }
 #help li { margin: 8px 0; font-size: 15px; color: var(--parch2) } #help ul { padding-left: 18px; margin: 4px 0 }
+/* How to play: short sections a phone can skim, with the tutorial first */
+.htut { margin: 0 0 14px; padding: 14px 16px; border-radius: 12px; background: linear-gradient(135deg, rgba(var(--kg), .22), rgba(var(--kg), .06)); box-shadow: inset 0 0 0 1px var(--gold-d) }
+.htut p { margin: 0 0 10px; font-size: 15px; line-height: 1.45; color: var(--parch) } .htut b { color: var(--gold2) }
+.htut button { width: 100%; min-height: 46px; font-size: 16px }
+.hsec { margin: 0 0 6px } .hsec h3 { margin: 16px 0 8px }
+#help .hlead { font-size: 16px; line-height: 1.5; color: var(--parch); margin: 0 0 6px } #help .hlead b { color: var(--gold2) }
+#help .hsteps { counter-reset: hs; list-style: none; padding: 0; margin: 0 }
+#help .hsteps li { counter-increment: hs; position: relative; padding: 2px 0 2px 40px; margin: 0 0 10px; line-height: 1.45 }
+#help .hsteps li::before { content: counter(hs); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 15px/1 var(--title); color: #1b1306; background: var(--gold2); box-shadow: 0 0 0 2px rgba(var(--kg), .35) }
+#help .hsteps b, #help .hlist b { color: var(--parch) }
+#help .hgoods { list-style: none; padding: 0; margin: 0 } #help .hgoods li { display: flex; align-items: center; gap: 10px; margin: 0 0 8px }
+#help .hgoods .ic { flex: none }
+#help .hlist { padding-left: 18px } #help .hlist li { margin: 6px 0; line-height: 1.45 }
+.hcosts { width: 100%; border-collapse: collapse; font-size: 14.5px; color: var(--parch2) }
+.hcosts th { text-align: left; color: var(--parch); font-weight: 600; padding: 7px 8px 7px 0; vertical-align: top; white-space: nowrap }
+.hcosts td { padding: 7px 4px; vertical-align: top; line-height: 1.4; border-top: 1px solid var(--line2) } .hcosts th { border-top: 1px solid var(--line2) }
+.hcosts td.c { white-space: nowrap; text-align: right } .hcosts .cost { margin-left: 4px }
+#help .g-green { color: #5fe8b9 } #help .g-red { color: #ff7a63 }
+.hmore { margin: 6px 0; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line2); background: rgba(var(--k1), .35) }
+.hmore summary { cursor: pointer; padding: 10px 12px; font-weight: 600; color: var(--gold2) }
+.hmore > div { padding: 0 12px 10px } .hmore p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--parch2) }
+@media (max-width: 520px) { .hcosts th { white-space: normal } }
 .seg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px } .seg .lbl { width: 96px }
 .seg label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--mut) }
 #online h4, .box h4 { margin: 14px 0 4px; font-size: 15px; color: var(--gold2) }
@@ -587,7 +609,7 @@ body.drawer-open .guide { left: calc(var(--rail) + var(--drawer) + 14px); width:
 .guide .ghead .x { position: absolute; right: 8px; top: 8px; width: 30px; min-height: 30px; padding: 0 }
 .guide .gtext { margin: 8px 0 10px; font-size: 15.5px; line-height: 1.45; color: var(--parch); min-height: 4.4em }
 .guide .gtext b { color: var(--gold2) } .guide .gtext .g-green { color: #5fe8b9 } .guide .gtext .g-red { color: #ff7a63 }
-.guide .gnav { display: flex; align-items: center; gap: 8px }
+.guide .gnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
 .guide .gnav .chk { margin-right: auto; color: var(--parch2); opacity: .8 }
 .guide .gnav button { min-height: 34px; padding: 0 14px }
 .guide .gdots { display: flex; gap: 4px; margin-right: 6px } .guide .gdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(var(--kg), .3) } .guide .gdots i.on { background: var(--gold2); box-shadow: 0 0 6px var(--gold) }
@@ -599,6 +621,33 @@ body.guiding .events { opacity: 0; pointer-events: none; transition: opacity .3s
 @keyframes gring { from { box-shadow: 0 0 0 3px var(--gold2), 0 0 0 5px rgba(var(--kg), .2), 0 0 22px 2px rgba(var(--kg), .3) } }
 @keyframes gpulse { from { opacity: .3 } }
 html.reduce .guide, html.reduce .guide-ring { animation: none; transition: none }
+/* the tutorial's spotlight: everything but the target is dimmed, and a gold arrow bobs over it */
+.guide-ring::before { content: ''; position: absolute; inset: -2px; border-radius: inherit; box-shadow: 0 0 0 300vmax rgba(3, 9, 7, .62); pointer-events: none }
+.guide-ring.round { border-radius: 50% }
+.guide-arrow { position: fixed; z-index: 13; width: 48px; height: 64px; pointer-events: none; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .6)) drop-shadow(0 0 12px rgba(var(--kg), .7)); animation: garrow .8s ease-in-out infinite alternate }
+.guide-arrow.up { transform: rotate(180deg); animation-name: garrowup }
+.guide-arrow[hidden] { display: none }
+@keyframes garrow { from { translate: 0 -10px } to { translate: 0 0 } }
+@keyframes garrowup { from { translate: 0 10px } to { translate: 0 0 } }
+html.reduce .guide-arrow { animation: none }
+.guide.gaway { visibility: hidden }
+.guide .gtext { font-size: 17px; min-height: 0; margin: 8px 0 4px }
+.guide .gsub { margin: 0 0 10px; font-size: 14.5px; line-height: 1.4; color: var(--parch2) }
+.guide .gsub[hidden] { display: none }
+.guide .gdo { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #5fe8b9; display: flex; align-items: center; gap: 4px; animation: gpulse 1.1s ease-in-out infinite alternate }
+.guide .gdo[hidden] { display: none }
+.guide.gbusy .gsub { display: none }
+.guide .gstep { font-size: 12.5px; color: var(--parch2); white-space: nowrap }
+@media (max-width: 860px) {
+  .guide, body.drawer-open .guide { left: 8px; right: 8px; width: auto; bottom: 68px }
+  .guide.gtop { bottom: auto; top: calc(var(--top) + 6px) }
+  .guide .gfig { width: 84px; height: 118px; margin-right: -14px }
+  .guide canvas { width: 84px; height: 118px }
+  .guide .gport { left: 8px; right: 8px; bottom: 8px }
+  .guide .gbody { margin-bottom: 6px; padding: 10px 12px 10px 22px }
+  .guide .gtext { font-size: 16px } .guide .gsub { font-size: 13.5px }
+  .guide .gnav .chk { display: none } .guide .gnav { justify-content: flex-end } .guide .gdots { margin-right: auto }
+}
 
 /* a button with [hidden] must stay hidden even where a class sets its display (the Fast bots toggle) */
 .mapctl [hidden] { display: none !important }

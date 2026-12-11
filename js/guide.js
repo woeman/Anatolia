@@ -1,4 +1,6 @@
-// guide.js: a short guided tour for new players, led by an animated 3D philosopher who differs per country.
+// guide.js: the hands-on tutorial for new players, led by an animated 3D philosopher who differs per country.
+// It runs over the player's first three turns on the real board: it spotlights one thing at a time, points at it,
+// and waits until the player has done it. It can be replayed from Help or the main menu.
 // The models come from Will's AGORA game (Meshy-made, rigged and animated). tools/guide-compress.mjs shrinks each
 // one to a 768 px texture, meshopt geometry and just the five clips used here, then gzips it into assets/guides/.
 // The tour floats over the board and never blocks it: every step only points at a part of the screen.
@@ -19,45 +21,92 @@ const GUIDE = (() => {
   // every model file is named once here, so the single-file build embeds each exactly once
   const FILES = { heraclitus: 'assets/guides/heraclitus.glb.gz', avicenna: 'assets/guides/avicenna.glb.gz', confucius: 'assets/guides/confucius.glb.gz', zhuangzi: 'assets/guides/zhuangzi.glb.gz', buddha: 'assets/guides/buddha.glb.gz', hobbes: 'assets/guides/hobbes.glb.gz', berkeley: 'assets/guides/berkeley.glb.gz', locke: 'assets/guides/locke.glb.gz' };
   const SEEN_KEY = 'vassalia.guideSeen';
-  const st = { open: false, i: 0, steps: [], who: null, map: null, three: null, loaded: null, failed: null };
+  const st = { open: false, i: 0, steps: [], who: null, map: null, three: null, loaded: null, failed: null, tgt: -1, own0: 0, arm0: null, ch: null, cr: null, endR: 0, hb: 0, fired: false };
 
-  // ---------- the steps, written for the current map and rules ----------
+  // ---------- the tutorial: three of your own turns, one small thing at a time ----------
+  // Turn 1 settles new land, turn 2 reads the dice and raises an army, turn 3 shows the rest of the screen.
+  // A step with `wait` holds until the player has done it on the real board (Skip moves on without it).
+  // A step with `when` is shown only if that is true (you can afford it, there is land to settle, the panel exists).
+  // `at` is what to spotlight: a selector, a list of selectors (their joint box), or { p: territory }.
+  // Everything else on screen is dimmed and a pulsing arrow points at it. Nothing here changes the rules.
+  const mine = () => S.hi;
+  const owned = () => ownList(mine()).length;
+  const armies = () => ownList(mine()).reduce((a, p) => a + S.pv[p].a, 0);
+  const claimable = () => { const out = []; for (let p = 0; p < NP; p++) if (S.pv[p].o === -1 && adjOwned(mine(), p)) out.push(p); return out; };
+  // the best empty land to point at: next to the capital if possible, on a common dice number
+  function bestClaim() {
+    const c = claimable(), cap = S.f[mine()].cap; if (!c.length) return -1;
+    return c.map(p => [p, pips(S.pv[p].num) + (P[cap].adj.includes(p) ? 3 : 0) + (isKey(p) ? 2 : 0)]).sort((a, b) => b[1] - a[1])[0][0];
+  }
+  const goodsWord = p => `${esc(P[p].pr)} (${RN[P[p].res]})`;
+  const price = c => { const p = RES.filter(r => c[r] > 0).map(r => `${c[r]} ${RN[r]}`); return p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0] || 'nothing'; };
+  const tn = () => st.tgt >= 0 ? esc(P[st.tgt].n) : '';
   function steps() {
-    const f = S.f[S.hi], cap = P[f.cap].n, u = MAPD.unit, us = MAPD.units, w = st.who;
-    // prices in words, from the same rules the buttons use, so a council member's discount shows here too
-    const price = c => { const p = RES.filter(r => c[r] > 0).map(r => `${c[r]} ${RN[r]}`); return p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0] || 'nothing'; };
-    const list = [
-      { a: 'bow', t: `${w.line} You can skip me at any time.` },
-      { a: 'point', at: '#card', go: () => { centreOn(f.cap); if (S.sel !== f.cap) pickTerr(f.cap); }, t: `This is your capital, <b>${esc(cap)}</b>, marked with a crown. Click any ${esc(u)} on the map and its details appear in this card.` },
-      { a: 'talk', at: '#card', t: `On your turn, empty ${esc(us)} next to your land glow <b class="g-green">green</b>. Settle one for ${price(claimCost(S.hi))}. Every ${esc(u)} you hold is worth points, and settled land is loyal.` },
-      { a: 'point', at: '#dice', t: `Every turn opens with two dice. Each ${esc(u)} showing that number pays its owner one of its goods.${R('events') ? ' A 7 pays nobody and brings an event instead.' : ''}` },
-      { a: 'point', at: '#hud', t: 'These are your Food, Materials and Gold, with what next turn will bring. Spend them freely: goods sitting in the store win nothing.' },
-      { a: 'talk', at: '#card', t: `Raise an army for ${price(recruitCost(S.hi))}. Armies march or attack a neighbouring ${esc(u)} that glows <b class="g-red">red</b>, but one always stays home. Battles are dice duels, and defenders win ties.` },
-      { a: 'point', at: '#councilStrip', t: 'This is your council: a Treasurer, a Marshal and a Chancellor. Each one bends a rule in your favour. Click a portrait to read what they do.' },
-      { a: 'point', at: '.rail', t: `These buttons open your house and markets${R('research') ? ', research' : ''}${R('diplo') ? ', diplomacy' : ''} and the standings. "How to play" is here too, and so am I.` },
-      { a: 'point', at: '#endBtn', t: `When you have done all you want, end your turn here, or press E. Win by holding every capital on the map once each one has settled, or by leading on points after round ${S.maxRounds}.` },
-      { a: w.end || 'cheer', t: 'That is all you need. Good luck! Open "How to play" whenever you want me again.' },
+    const f = S.f[mine()], capP = f.cap, cap = esc(P[capP].n), u = esc(MAPD.unit), us = esc(MAPD.units), w = st.who, N = S.maxRounds;
+    const canClaim = () => myTurn() && claimable().length > 0 && has(mine(), claimCost(mine()));
+    const canArmy = () => myTurn() && has(mine(), recruitCost(mine()));
+    const pickCap = () => { centreOn(capP); if (S.sel !== capP) pickTerr(capP); };
+    const aimClaim = () => { st.tgt = bestClaim(); st.own0 = owned(); if (S.sel >= 0) pickTerr(S.sel); if (st.tgt >= 0) centreOn(st.tgt); };
+    // if the player skipped the tap, open the card for them so the button to press is there
+    const openTgt = () => { if (st.tgt < 0 || S.pv[st.tgt].o !== -1) st.tgt = bestClaim(); if (st.tgt >= 0 && S.sel !== st.tgt) { pickTerr(st.tgt); centreOn(st.tgt); } };
+    const endStep = (txt) => ({ a: 'point', at: '#endBtn', end: true, go: () => { st.endR = S.round; if (S.sel >= 0) pickTerr(S.sel); }, wait: () => S.round > st.endR && myTurn(), t: txt, busyT: 'Your rivals are taking their turns now. Watch the map: their colours spread as they settle and fight.' });
+    return [
+      // ----- turn 1: your land, your goods, settling -----
+      { ch: 1, a: 'bow', t: `Hello, I'm ${esc(w.name)}. I'll teach you Vassalia over your first three turns, one small step at a time.`, sub: 'Press Next to begin. You can skip me whenever you like.' },
+      { ch: 1, a: 'point', at: { p: capP }, go: () => { if (S.sel >= 0) pickTerr(S.sel); centreOn(capP); }, t: `This is your home city, <b>${cap}</b>. The little crown on it means it is your <b>capital</b>.`, sub: `Every piece of land on this map is called a ${u}.` },
+      { ch: 1, a: 'talk', at: '#hud .score', t: `This star is your <b>score</b>. Whoever has the highest score when round ${N} ends wins the game.`, sub: `You gain score mostly by holding more ${us}.` },
+      { ch: 1, a: 'point', at: ['#hud [data-r="F"]', '#hud [data-r="G"]'], t: 'These are your <b>goods</b>: Food, Materials and Gold. You spend them to grow.', sub: 'The small green number is what you will get at the start of your next turn.' },
+      { ch: 1, a: 'point', at: () => ({ p: st.tgt }), when: canClaim, go: aimClaim, wait: () => S.sel >= 0 && S.pv[S.sel].o === -1 && adjOwned(mine(), S.sel), done: () => { st.tgt = S.sel; },
+        t: () => `Let's grow. Tap <b>${tn()}</b>, the empty ${u} glowing <b class="g-green">green</b> next to your land.`, sub: `Green means you can settle it: claim it peacefully as your own.` },
+      { ch: 1, a: 'point', at: '#card [data-act="claim"]', when: canClaim, go: openTgt, wait: () => owned() > st.own0,
+        t: () => `This card tells you about ${tn()}. Press <b>Settle</b> to make it yours.`, sub: `Settling costs ${price(claimCost(mine()))}.` },
+      { ch: 1, a: 'cheer', at: () => ({ p: st.tgt }), when: () => st.tgt >= 0 && S.pv[st.tgt].o === mine(), t: () => `Well done! <b>${tn()}</b> is yours, and your score went up by 1.`, sub: () => `It produces ${goodsWord(st.tgt)}, and it pays you when the dice roll ${S.pv[st.tgt].num}. More on dice next turn.` },
+      { ch: 1, a: 'talk', when: () => !canClaim() && st.tgt < 0, t: `Normally you would settle new land now, but you can't this turn.`, sub: `Settling costs ${price(claimCost(mine()))}, and you need an empty ${u} next to your land.` },
+      endStep(`That's all for your first turn. Press <b>End turn</b> to let your rivals move.`),
+      // ----- turn 2: dice, income, armies -----
+      { ch: 2, a: 'point', at: '#dice', t: () => `Every turn starts with a roll of two dice. This one rolled <b>${(S.roll || []).reduce((a, b) => a + b, 0) || '?'}</b>.`, sub: `The roll pays out to every house, not just the one rolling.` },
+      { ch: 2, a: 'talk', at: () => ({ p: st.tgt >= 0 && S.pv[st.tgt].o === mine() ? st.tgt : capP }), go: () => { const p = st.tgt >= 0 && S.pv[st.tgt].o === mine() ? st.tgt : capP; if (S.sel >= 0) pickTerr(S.sel); centreOn(p); },
+        t: `Every ${u} has a <b>dice number</b> on it. When the roll matches, its owner gets that ${u}'s goods.`, sub: '6 and 8 come up most often, 2 and 12 hardly ever. So land showing 6 or 8 is the best land to own.' },
+      { ch: 2, a: 'point', at: ['#hud [data-r="F"]', '#hud [data-r="G"]'], t: 'Your capital also pays you 1 Food, 1 Materials and 1 Gold at the start of every turn.', sub: 'Spend your goods. Goods left sitting in your store win you nothing.' },
+      { ch: 2, a: 'talk', t: `Now, <b>armies</b>. Armies guard your ${us} and let you take land from rivals.`, sub: 'The number on a shield shows how many armies stand there.' },
+      { ch: 2, a: 'point', at: { p: capP }, when: canArmy, go: () => { if (S.sel >= 0) pickTerr(S.sel); centreOn(capP); st.arm0 = armies(); }, wait: () => S.sel >= 0 && S.pv[S.sel].o === mine(), t: `Tap your capital, <b>${cap}</b>.` },
+      { ch: 2, a: 'point', at: '#card [data-act="recruit"]', when: canArmy, go: () => { if (S.sel < 0 || S.pv[S.sel].o !== mine()) pickCap(); st.arm0 = armies(); }, wait: () => armies() > st.arm0,
+        t: 'Press <b>Raise army</b> to add one army here.', sub: () => `It costs ${price(recruitCost(mine()))}.` },
+      { ch: 2, a: 'cheer', when: () => st.arm0 != null && armies() > st.arm0, t: 'Your army is ready. More armies make your land harder to take.' },
+      { ch: 2, a: 'talk', when: () => !canArmy() && !(st.arm0 != null && armies() > st.arm0), t: () => `Raising an army costs ${price(recruitCost(mine()))}, and you can't afford one yet.`, sub: 'Once you can, tap one of your own ' + us + ' and press Raise army.' },
+      endStep('Press <b>End turn</b> again.'),
+      // ----- turn 3: fighting, settling alone, the rest of the screen -----
+      { ch: 3, a: 'talk', t: `Rival land you can attack glows <b class="g-red">red</b>. Tap one of your ${us} next to it to see Attack buttons.`, sub: 'A battle is a dice duel. The lower roll loses an army, and the defender wins a tie.' },
+      { ch: 3, a: 'talk', t: `One army always stays home. So to attack from a ${u}, it needs at least 2 armies.`, sub: 'Land you conquer pays nothing for 3 turns while it settles down.' },
+      { ch: 3, a: 'point', at: () => ({ p: st.tgt }), when: canClaim, go: aimClaim, wait: () => owned() > st.own0,
+        t: () => `Your turn to try alone: settle another green ${u}. <b>${tn()}</b> is a good one.`, sub: 'Tap it, then press Settle in its card.' },
+      { ch: 3, a: 'point', at: '#councilStrip', when: () => { const c = $('#councilStrip'); return !!c && !c.hidden && c.getClientRects().length > 0; }, t: 'These three advisers are your <b>council</b>. Each one bends a rule in your favour.', sub: 'Tap a portrait to read what they do.' },
+      { ch: 3, a: 'point', at: '.rail', t: 'These buttons open more of the game: your House, Research, Diplomacy and the Standings.', sub: 'You can ignore them for your first game.' },
+      { ch: 3, a: 'point', at: '#stabs [data-tab="help"]', when: () => !!$('#stabs [data-tab="help"]'), t: '<b>Help</b> has every rule. You can replay this tutorial from there, or from the main menu.' },
+      { ch: 3, a: w.end || 'cheer', t: `You're ready! Settle green land, raise armies to protect it, and keep your score climbing until round ${N}.`, sub: 'Good luck.' },
     ];
-    return list;
   }
 
-  // ---------- the panel ----------
+  // ---------- the panel, the spotlight and the arrow ----------
   function el() {
     let g = $('#guide');
     if (g) return g;
     g = document.createElement('section'); g.id = 'guide'; g.className = 'guide'; g.hidden = true;
-    g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Guided tour');
+    g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Tutorial');
     g.innerHTML = `<div class="gfig"><canvas aria-hidden="true"></canvas><div class="gport" hidden></div><div class="gload" hidden>…</div></div>
-      <div class="gbody"><div class="ghead"><span class="kicker"></span><b class="gname"></b><small class="mut gdates"></small><button class="ghost x" data-g="close" aria-label="Close the tour" title="Close (Esc)">${typeof uic === 'function' ? uic('close', 18) : '×'}</button></div>
-      <p class="gtext" aria-live="polite"></p>
+      <div class="gbody"><div class="ghead"><span class="kicker"></span><b class="gname"></b><small class="mut gdates"></small><button class="ghost x" data-g="close" aria-label="Close the tutorial" title="Close (Esc)">${typeof uic === 'function' ? uic('close', 18) : '×'}</button></div>
+      <p class="gtext" aria-live="polite"></p><p class="gsub"></p><p class="gdo" hidden>${typeof uic === 'function' ? uic('chev', 14) : '›'} Do it on the board to carry on.</p>
       <div class="gnav"><span class="gdots" aria-hidden="true"></span><label class="chk small"><input type="checkbox" id="guideOff"> Don't show again</label><button class="ghost" data-g="back">Back</button><button data-g="next">Next</button></div></div>`;
     document.body.appendChild(g);
     const ring = document.createElement('div'); ring.id = 'guideRing'; ring.className = 'guide-ring'; ring.hidden = true; document.body.appendChild(ring);
+    const arrow = document.createElement('div'); arrow.id = 'guideArrow'; arrow.className = 'guide-arrow'; arrow.hidden = true; arrow.setAttribute('aria-hidden', 'true');
+    arrow.innerHTML = '<svg viewBox="0 0 48 64" width="48" height="64"><path d="M24 62 L4 36 H16 V2 H32 V36 H44 Z" fill="#f4dc9a" stroke="#5a3d10" stroke-width="3" stroke-linejoin="round"/></svg>';
+    document.body.appendChild(arrow);
     g.addEventListener('click', e => {
       const b = e.target.closest('[data-g]'); if (!b) return;
       const k = b.dataset.g;
-      if (k === 'next') st.i < st.steps.length - 1 ? show(st.i + 1) : close();
-      else if (k === 'back') show(Math.max(0, st.i - 1));
+      if (k === 'next') next();
+      else if (k === 'back') { let j = st.i - 1; while (j > 0 && !usable(j)) j--; show(Math.max(0, j)); }
       else if (k === 'close') close();
     });
     g.querySelector('#guideOff').addEventListener('change', e => { CFG.guide = !e.target.checked; cfgSave(); });
@@ -68,53 +117,126 @@ const GUIDE = (() => {
     }, true);
     return g;
   }
+  const val = v => typeof v === 'function' ? v() : v;
+  const usable = j => { const s = st.steps[j]; if (!s) return false; try { return !s.when || s.when(); } catch (e) { return false; } };
+  function next() {
+    const s = st.steps[st.i]; if (s && s.done && s.wait && s.wait()) s.done();
+    let j = st.i + 1; while (j < st.steps.length && !usable(j)) j++;
+    j < st.steps.length ? show(j) : close();
+  }
+  // where on screen a step's target is: a box for panels and buttons, a circle around a territory's town
+  function targetRect(s) {
+    const at = val(s && s.at); if (!at) return null;
+    if (typeof at === 'object' && !Array.isArray(at)) {
+      if (at.p == null || at.p < 0) return null;
+      const pr = V3.on ? V3.project(at.p) : proj2d(at.p), wr = $('#mapwrap').getBoundingClientRect();
+      if (!pr) return null; const x = wr.left + pr[0], y = wr.top + pr[1], R = innerWidth < 600 ? 34 : 44;
+      if (x < wr.left || x > wr.right || y < wr.top || y > wr.bottom) return null;
+      return { left: x - R, top: y - R, width: R * 2, height: R * 2, round: true };
+    }
+    let box = null;
+    for (const sel of [].concat(at)) {
+      const t = $(sel); if (!t || t.hidden || !t.getClientRects().length) continue; // fixed panels have no offsetParent
+      const r = t.getBoundingClientRect(); if (!r.width) continue;
+      box = box ? { left: Math.min(box.left, r.left), top: Math.min(box.top, r.top), right: Math.max(box.right, r.right), bottom: Math.max(box.bottom, r.bottom) } : { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    }
+    return box ? { left: box.left, top: box.top, width: box.right - box.left, height: box.bottom - box.top } : null;
+  }
+  const blocked = () => !!document.querySelector('.modal:not([hidden]), #title:not([hidden]), #quiz:not([hidden])');
   function ring_() {
-    const ring = $('#guideRing'), s = st.steps[st.i], t = s && s.at ? $(s.at) : null;
-    const r = t && !t.hidden && t.getClientRects().length ? t.getBoundingClientRect() : null; // fixed panels have no offsetParent
-    if (!r || !r.width) { ring.hidden = true; return; }
-    const pad = 6; ring.hidden = false;
+    const ring = $('#guideRing'), arrow = $('#guideArrow'), g = el(), s = st.steps[st.i];
+    const away = blocked() || (s && s.end && typeof busy !== 'undefined' && busy);
+    g.classList.toggle('gaway', blocked());
+    const r = away ? null : targetRect(s);
+    if (!r) { ring.hidden = true; arrow.hidden = true; document.body.classList.remove('gspot'); placeCard(null); return; }
+    const pad = r.round ? 0 : 6; ring.hidden = false; arrow.hidden = false; document.body.classList.add('gspot');
+    ring.classList.toggle('round', !!r.round);
     Object.assign(ring.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+    // the arrow sits above the target pointing down, or below it pointing up when there is no room above
+    const cx = r.left + r.width / 2, up = r.top - pad - 72 < 8;
+    arrow.classList.toggle('up', up);
+    Object.assign(arrow.style, { left: Math.max(4, Math.min(innerWidth - 52, cx - 24)) + 'px', top: (up ? r.top + r.height + pad + 6 : r.top - pad - 70) + 'px' });
+    placeCard(r);
+  }
+  // on a phone the card goes to whichever half of the screen the target is not in
+  function placeCard(r) {
+    const g = el(); if (innerWidth > 860) { g.classList.remove('gtop'); return; }
+    g.classList.toggle('gtop', !!r && r.top + r.height / 2 > innerHeight * 0.45);
   }
   function show(i) {
     st.i = i; const s = st.steps[i], g = el();
-    if (s.go) try { s.go(); } catch (e) { }
-    g.querySelector('.gtext').innerHTML = s.t;
-    g.querySelector('.gdots').innerHTML = st.steps.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
-    g.querySelector('[data-g="back"]').disabled = i === 0;
-    g.querySelector('[data-g="next"]').textContent = i === st.steps.length - 1 ? 'Let\'s play' : 'Next';
-    // the card can open a moment after a click, so place the ring once now and once after it settles
+    if (s.ch && s.ch !== st.ch) { st.ch = s.ch; st.cr = S.round; }
+    if (s.go) try { s.go(); } catch (e) { console.warn(e); }
+    st.fired = false;
+    g.querySelector('.gtext').innerHTML = val(s.t);
+    const sub = val(s.sub) || ''; g.querySelector('.gsub').innerHTML = sub; g.querySelector('.gsub').hidden = !sub;
+    g.querySelector('.gdo').hidden = !s.wait;
+    g.querySelector('.kicker').textContent = `Tutorial · turn ${s.ch || 1} of 3`;
+    const vis = st.steps.map((_, k) => k).filter(k => k === i || usable(k));
+    g.querySelector('.gdots').innerHTML = `<span class="gstep">Step ${vis.indexOf(i) + 1} of ${vis.length}</span>`;
+    const first = st.steps.findIndex(x => x.ch === s.ch);
+    g.querySelector('[data-g="back"]').disabled = i === 0 || i === first || !!s.wait;
+    const nb = g.querySelector('[data-g="next"]'), last = !st.steps.slice(i + 1).some((_, k) => usable(i + 1 + k));
+    nb.textContent = s.wait ? 'Skip this step' : last ? 'Let\'s play' : 'Next';
+    nb.classList.toggle('ghost', !!s.wait);
+    // the card can open a moment after a click, so place the ring now and again after it settles
     ring_(); setTimeout(ring_, 260);
     play(s.a);
+  }
+  // the heartbeat: keeps the spotlight on a moving board, notices when the player has done the step,
+  // and if they end their turn early, jumps to the next turn's lesson
+  function tick() {
+    if (!st.open || !S) return;
+    const s = st.steps[st.i]; if (!s) return;
+    ring_();
+    const g = el(), t = g.querySelector('.gtext');
+    if (s.end && typeof busy !== 'undefined' && busy && s.busyT) { if (!g.classList.contains('gbusy')) { g.classList.add('gbusy'); t.innerHTML = s.busyT; g.querySelector('.gdo').hidden = true; } }
+    else if (g.classList.contains('gbusy')) { g.classList.remove('gbusy'); t.innerHTML = val(s.t); g.querySelector('.gdo').hidden = !s.wait; }
+    if (!s.end && st.cr != null && S.round > st.cr && myTurn()) {
+      const j = st.steps.findIndex((x, k) => k > st.i && x.ch > s.ch && usable(k));
+      if (j >= 0) return show(j); return close();
+    }
+    if (s.wait && !st.fired && !blocked()) {
+      let ok = false; try { ok = s.wait(); } catch (e) { }
+      if (ok) { st.fired = true; if (s.done) s.done(); SFX && SFX.play && SFX.play('click'); setTimeout(() => { if (st.open && st.steps[st.i] === s) next(); }, 650); }
+    }
   }
 
   // ---------- open and close ----------
   function seen() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  const hasSeen = () => Object.keys(seen()).length > 0;
   function start() {
-    if (!S || !MAPD || !WHO[MAPD.id]) return false;
-    st.who = WHO[MAPD.id]; st.steps = steps(); const g = el();
-    g.querySelector('.kicker').textContent = 'Your guide';
+    if (!S || !MAPD || !WHO[MAPD.id] || S.hi < 0) return false;
+    st.who = WHO[MAPD.id]; st.tgt = -1; st.own0 = owned(); st.arm0 = null; st.ch = null; st.cr = S.round; st.endR = S.round;
+    st.steps = steps(); const g = el();
     g.querySelector('.gname').textContent = st.who.name + ' ';
     g.querySelector('.gdates').textContent = `${st.who.of} · ${st.who.dates}`;
     g.querySelector('#guideOff').checked = !CFG.guide;
     g.hidden = false; st.open = true; document.body.classList.add('guiding');
     const sv = seen(); sv[MAPD.id] = 1; try { localStorage.setItem(SEEN_KEY, JSON.stringify(sv)); } catch (e) { }
+    if (typeof renderHelp === 'function') try { renderHelp(); } catch (e) { }
     figure(MAPD.id);
     show(0);
+    clearInterval(st.hb); st.hb = setInterval(tick, 200);
     setTimeout(() => { const b = g.querySelector('[data-g="next"]'); if (b) b.focus({ preventScroll: true }); }, 40);
     return true;
   }
-  // the first campaign in each country opens the tour once, unless the player turned it off
-  // if the opening roll brings a historical moment, its card comes first and the tour waits until it is answered
+  // start as soon as it is your turn and nothing else (an opening historical moment, the intro) is on screen
+  function begin() {
+    const go = () => { if (typeof busy !== 'undefined' && busy || blocked() || !myTurn()) return setTimeout(go, 500); start(); };
+    setTimeout(go, 500);
+  }
+  // a player's very first campaign opens the tutorial by itself, unless they turned it off
   function auto() {
-    if (!(CFG.guide && MAPD && !seen()[MAPD.id] && !ONLINE)) return;
-    const go = () => { const c = $('#crisis'); if (typeof busy !== 'undefined' && busy || (c && !c.hidden)) return setTimeout(go, 600); start(); };
-    setTimeout(go, 700);
+    if (!(CFG.guide && MAPD && !hasSeen() && !ONLINE)) return;
+    begin();
   }
   function close() {
-    const g = $('#guide'); if (g) g.hidden = true; const ring = $('#guideRing'); if (ring) ring.hidden = true;
-    st.open = false; document.body.classList.remove('guiding'); if (st.three) st.three.stop();
+    const g = $('#guide'); if (g) { g.hidden = true; g.classList.remove('gbusy', 'gaway', 'gtop'); }
+    const ring = $('#guideRing'); if (ring) ring.hidden = true; const ar = $('#guideArrow'); if (ar) ar.hidden = true;
+    clearInterval(st.hb); st.hb = 0;
+    st.open = false; document.body.classList.remove('guiding', 'gspot'); if (st.three) st.three.stop();
   }
-
   // ---------- the 3D figure ----------
   function portrait() {
     const g = el(), box = g.querySelector('.gport'), a = typeof portraitFor === 'function' ? portraitFor(st.who.name, 'card') : null;
@@ -195,5 +317,5 @@ const GUIDE = (() => {
     };
   }
 
-  return { start, auto, close, WHO, FILES, _draw: () => st.three && st.three.draw(), _act: n => play(n), state: () => ({ open: st.open, step: st.i, at: st.open && st.steps[st.i] ? st.steps[st.i].at || null : null, steps: st.steps.length, guide: st.who && st.who.id, loaded: st.loaded, failed: st.failed, view: st.three ? st.three.info() : null }) };
+  return { start, begin, auto, close, seen: hasSeen, WHO, FILES, _draw: () => st.three && st.three.draw(), _act: n => play(n), state: () => ({ open: st.open, step: st.i, at: st.open && st.steps[st.i] && st.steps[st.i].at ? (r => r ? 'shown' : 'missing')(targetRect(st.steps[st.i])) : null, wait: !!(st.open && st.steps[st.i] && st.steps[st.i].wait), text: st.open && st.steps[st.i] ? val(st.steps[st.i].t) : '', steps: st.steps.length, guide: st.who && st.who.id, loaded: st.loaded, failed: st.failed, view: st.three ? st.three.info() : null }) };
 })();

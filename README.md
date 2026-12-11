@@ -2,7 +2,7 @@
 
 A turn-based historical strategy game played on the real provinces of Turkey and seven other countries. You lead one of the great houses: build up your provinces, raise armies, research, make alliances and govern with a council of historical figures, from Alexander the Great to Adam Smith. An optional Scholar Mode asks questions as you play.
 
-The game was called **Anatolia 81** until November 2026. That name lives on as the title of the Turkey campaign, and saved games from before the rename still load.
+The game was called **Anatolia 81** until November 2026. Its Turkey campaign is now called Turkey 81, like the other campaigns, and saved games from before the rename still load.
 
 This is the **Soundtrack Edition**: the original game's rules, maps, AI and online play, with a live 3D world, a full-screen interface, concept art and a seven-piece original soundtrack.
 

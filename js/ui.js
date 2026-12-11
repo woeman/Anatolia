@@ -7,6 +7,8 @@
 const cv = $('#map'), ctx = cv.getContext('2d');
 const bc = document.createElement('canvas');
 let bx, img, OTH, CO, ED, SC_;
+// The game was called Anatolia 81 before it became Vassalia; its Turkey campaign now goes by Turkey 81, like the others (China 34, Japan 47)
+if (MAPS.tur && MAPS.tur.title === 'Anatolia 81') MAPS.tur.title = 'Turkey 81';
 const SAVE = 'anatolia81.v1'; // the original save slot: saves move freely between the original and this build
 let rtab = 'pro', breakArm = -1, swapF = { to: -1, gn: 1, gr: 'F', wn: 1, wr: 'G' }, Sc = 4, zoom = 1, showNames = false, showNums = false, fast = false, busy = false, hoverP = -1, botFlash = -1, flash = null, trGive = 'F', trGet = 'M', toastT = 0;
 const ZL = [1, 1.5, 2, 3];
@@ -45,23 +47,75 @@ function setMap(id) {
   const th = themeOf(id); document.documentElement.style.setProperty('--camp', th.accent); document.documentElement.dataset.campaign = id; applyMotifs(id);
   renderHelp(); LBL.build(); MINI.reset();
 }
+// guide.js loads after this file, so ask it only once it exists
+const tutSeen = () => typeof GUIDE !== 'undefined' && GUIDE.seen();
 function renderHelp() {
   $('#helpHero').innerHTML = pageHero('How to play', '40% 55%', 'help');
-  const keys = KEYC.map(k => P[k].n);
-  $('#helpList').innerHTML = [
-    `Every turn opens with two dice. Each ${MAPD.unit} showing that number pays its owner one of its product. Key ${MAPD.units} (${keys.join(', ')}) pay two; a market adds one.`,
-    `Each settled capital you hold pays 1 Food, 1 Materials and 1 Gold at the start of your turn. ${keys.slice(0, -1).join(', ')} and ${keys[keys.length - 1]} add 1 Gold each.`,
-    `Settle an empty ${MAPD.unit} next to your land for 2 Food and 1 Materials. Raise an army for 1 of each. A market costs 2 Materials and 2 Gold.`,
-    `Armies march or attack into a neighbouring ${MAPD.unit}, but one always stays home. Battles are dice duels: the lower roll loses an army, defenders win ties, and ${esc(MAPD.hl)} give defenders +1.${SEA.length ? ' Dotted lines are sea crossings, which count as borders.' : ''}`,
-    `Conquered ${MAPD.units} are unsettled for 3 turns: they pay nothing, and if only 1 army holds one when a 7 is rolled, it may revolt and go free. ${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)} you settle peacefully are loyal from the start. Your Chancellor changes these rules.`,
-    `Research: each turn you earn Innovation (from markets and key ${MAPD.units}) and Influence (from settled land and capitals). Spend them on the Progress and Ideas trees; Banking unlocks loans and Insurance protects you from disasters and raiders.`,
-    `Diplomacy: offer other houses a non-aggression pact (no attacks either way) or a trade pact (also Gold each turn and the 2-for-1 bank rate). Pacts last ${PACT_LEN} rounds. Breaking one makes every house distrust you for a while and your unsettled land revolts more easily. You can also swap goods with other houses.`,
-    `Cunning rivals: computer houses remember who attacked them and trust houses that kept their pacts. If one house pulls far ahead, the others make peace with each other and turn on it. An ambitious rival may break a pact, but you will see it massing troops on your border a turn before. On Relaxed they never gang up on you or betray you.`,
-    `A 7 pays nobody and brings an event: ${esc(EV.dis[0].replace(/ (in|strikes|floods|batters)$/, '')).toLowerCase()}, raiders who take half from anyone holding more than 10, a harvest, or a trade boom.`,
-    `Historical moments: now and then a 7 brings a moment from the history of ${esc(MAPD.name)} instead, such as a plague, a flood or an army at the gates. The house that rolled chooses how to answer, and every answer has its price.`,
-    `Score: 1 per ${MAPD.unit} and per market, +2 per capital, +3 per key ${MAPD.unit}, +3 per complete region (${Object.values(REG).join(', ')}), +1 per research step and +3 per finished tree. Highest score after the last round wins. Hold every capital on the map, once each has settled, to win at once.`,
-    'Keys: E ends your turn, Escape clears the selection or closes a panel, 1 to 7 open the command panels, arrow keys pan, + and − zoom, P switches the political view. Your game saves itself in this browser.'
-  ].filter(t => (R('unrest') || !t.startsWith('Conquered')) && (R('research') || !t.startsWith('Research')) && (R('diplo') || !t.startsWith('Diplomacy')) && (R('events') || !t.startsWith('A 7')) && (R('cunning') || !t.startsWith('Cunning')) && (R('events') && R('crises') || !t.startsWith('Historical'))).map(t => `<li>${t}</li>`).join('');
+  const u = esc(MAPD.unit), us = esc(MAPD.units), Us = us[0].toUpperCase() + us.slice(1), keys = KEYC.map(k => esc(P[k].n));
+  const rounds = S && S.maxRounds ? S.maxRounds : opt.rounds;
+  const ic = (k, s = 20) => icon(k, s);
+  const base = { claim: { F: 2, M: 1 }, army: { F: 1, M: 1, G: 1 }, market: { M: 2, G: 2 } };
+  const seen = tutSeen();
+  const sec = (title, body) => `<section class="hsec"><h3 class="orn">${title}</h3>${body}</section>`;
+  const more = (title, body) => `<details class="hmore"><summary>${title}</summary><div>${body}</div></details>`;
+  $('#helpBody').innerHTML = `
+  <div class="htut">
+    <p><b>New to Vassalia?</b> The tutorial teaches you on the real map over your first three turns. It shows you exactly what to tap, one step at a time.</p>
+    <button data-act="tutor" id="tutorBtn">${seen ? 'Replay the tutorial' : 'Play the tutorial'}</button>
+  </div>
+  ${sec('The goal', `<p class="hlead">You lead one house in ${esc(MAPD.name)}. Grow out from your capital, take more ${us} than your rivals, and have the <b>highest score</b> when round ${rounds} ends.</p>
+    <p class="mut small">You also win at once if you hold every capital on the map, once each one has settled.</p>`)}
+  ${sec('Your turn, in four steps', `<ol class="hsteps">
+    <li><b>The dice roll.</b> It happens by itself. Every ${u} showing the rolled number pays its owner.</li>
+    <li><b>You collect.</b> Your capital also pays you 1 Food, 1 Materials and 1 Gold.</li>
+    <li><b>You spend.</b> Tap a ${u} on the map. Its card has buttons: Settle, Raise army, Build market, Attack, Move.</li>
+    <li><b>You end your turn.</b> Press End turn (or E). Your rivals move, then it's you again.</li></ol>`)}
+  ${sec('Your goods', `<ul class="hgoods">
+    <li>${ic('F')}<span><b>Food</b> to settle land and feed armies.</span></li>
+    <li>${ic('M')}<span><b>Materials</b> for land, armies and markets.</span></li>
+    <li>${ic('G')}<span><b>Gold</b> for armies and markets.</span></li>
+    ${R('research') ? `<li>${ic('IN')}<span><b>Innovation</b> and ${ic('IF', 18)} <b>Influence</b> pay for research. They build up by themselves.</span></li>` : ''}
+    <li>${ic('SC')}<span><b>Score</b> decides who wins.</span></li></ul>
+    <p class="mut small">Goods left sitting in your store win you nothing, so spend them.</p>`)}
+  ${sec('What you can do', `<table class="hcosts"><tbody>
+    <tr><th>Settle</th><td>Claim an empty ${u} next to your land. It glows <b class="g-green">green</b>.</td><td class="c">${cost(base.claim)}</td></tr>
+    <tr><th>Raise army</th><td>Add an army to one of your ${us}.</td><td class="c">${cost(base.army)}</td></tr>
+    <tr><th>Build market</th><td>That ${u} pays one extra good every time its number rolls.</td><td class="c">${cost(base.market)}</td></tr>
+    <tr><th>Attack</th><td>Take a rival's ${u} next to yours. It glows <b class="g-red">red</b>.</td><td class="c mut">free</td></tr>
+    <tr><th>Move</th><td>March armies between your own ${us}.</td><td class="c mut">free</td></tr>
+    </tbody></table><p class="mut small">Your council can make some of these cheaper. The card always shows your real price.</p>`)}
+  ${sec('The dice', `<ul class="hlist">
+    <li>Every ${u} has a <b>dice number</b> from 2 to 12.</li>
+    <li><b>6 and 8</b> roll most often. <b>2 and 12</b> hardly ever. Land on 6 or 8 pays best.</li>
+    <li>Key ${us} (${keys.join(', ')}) pay double.</li>
+    ${R('events') ? `<li>A <b>7</b> pays nobody. It brings an event instead, good or bad.</li>` : '<li>A 7 pays nobody.</li>'}</ul>`)}
+  ${sec('Fighting', `<ul class="hlist">
+    <li>Armies attack a rival's ${u} next to one of yours.</li>
+    <li><b>One army always stays home</b>, so you need at least 2 armies in a ${u} to attack from it.</li>
+    <li>A battle is a dice duel. The lower roll loses an army. The defender wins a tie.</li>
+    <li>${esc(MAPD.hl[0].toUpperCase() + MAPD.hl.slice(1))} give defenders +1.${SEA.length ? ' Dotted lines across the sea count as borders.' : ''}</li>
+    ${R('unrest') ? `<li>Land you conquer pays nothing for 3 turns. With only 1 army in it, it may revolt on a 7.</li>` : ''}</ul>`)}
+  ${sec('Scoring', `<ul class="hlist">
+    <li>+1 for each ${u} and each market.</li>
+    <li>+2 for each capital, +3 for each key ${u}.</li>
+    <li>+3 for owning a whole region (${Object.values(REG).map(esc).join(', ')}).</li>
+    ${R('research') ? '<li>+1 for each research step, +3 for each finished tree.</li>' : ''}</ul>`)}
+  ${sec('Tips for your first game', `<ul class="hlist">
+    <li>Settle as much empty land as you can early on, while it's free.</li>
+    <li>Pick land showing 6 or 8 when you have the choice.</li>
+    <li>Keep at least 2 armies in your capital.</li>
+    <li>Build markets on your best-paying land.</li></ul>`)}
+  ${sec('Extra rules', `<p class="mut small">You can switch each of these off when you start a new campaign.</p>
+    ${R('research') ? more('Research', `<p>Each turn you earn Innovation (from markets and key ${us}) and Influence (from settled land and capitals). Spend them in the Research panel on the Progress and Ideas trees. Banking unlocks loans, and Insurance protects you from disasters and raiders.</p>`) : ''}
+    ${R('diplo') ? more('Diplomacy', `<p>Offer other houses a non-aggression pact (nobody attacks either way) or a trade pact (Gold each turn and the 2-for-1 bank rate). Pacts last ${PACT_LEN} rounds. Breaking one makes every house distrust you for a while. You can also swap goods with other houses.</p>`) : ''}
+    ${R('cunning') ? more('Cunning rivals', '<p>Computer houses remember who attacked them. If one house pulls far ahead, the others gang up on it. A rival may break a pact, but you will see it massing troops on your border a turn before. On Relaxed they never gang up on you or betray you.</p>') : ''}
+    ${R('events') ? more('Events on a 7', `<p>A 7 brings an event: ${esc(EV.dis[0].replace(/ (in|strikes|floods|batters)$/, '')).toLowerCase()}, raiders who take half from anyone holding more than 10 goods, a good harvest, or a trade boom.</p>`) : ''}
+    ${R('events') && R('crises') ? more('Historical moments', `<p>Now and then a 7 brings a moment from the history of ${esc(MAPD.name)} instead, such as a plague, a flood or an army at the gates. The house that rolled chooses how to answer, and every answer has a price.</p>`) : ''}
+    ${R('unrest') ? more('Unrest and revolts', `<p>Conquered ${us} are unsettled for 3 turns: they pay nothing, and if only 1 army holds one when a 7 is rolled, it may revolt and go free. ${Us} you settle peacefully are loyal from the start. Your Chancellor can change these rules.</p>`) : ''}`)}`;
+  $('#helpTail').innerHTML = sec('Controls', `<ul class="hlist">
+    <li><b>Map:</b> drag to move, scroll or pinch to zoom, right-drag to turn. Tap or click a ${u} to see its card.</li>
+    <li><b>Keys:</b> E ends your turn, Escape closes a panel, 1 to 7 open the side panels, P shows political colours.</li>
+    <li>Your game saves itself in this browser.</li></ul>`);
 }
 const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t | 0, a[1] + (b[1] - a[1]) * t | 0, a[2] + (b[2] - a[2]) * t | 0];
@@ -576,6 +630,7 @@ function renderTitle() {
       ${inGame ? `<button data-act="tclose">Return to the campaign</button>` : sv ? `<button data-act="resume">Continue: ${esc(MAPS[sv.map].name)}, round ${sv.round}</button>` : ''}
       <button class="${inGame || sv ? 'ghost' : ''}" data-act="newgame">New campaign</button>
       <button class="ghost" data-act="settings">Settings</button>
+      <button class="ghost" data-act="tutor">${tutSeen() ? 'Replay the tutorial' : 'Play the tutorial'}</button>
       <button class="ghost" data-act="thelp">How to play</button>
     </div>
     ${inGame || sv ? `<button class="ghost danger erasebtn" data-act="erase">${uic('close', 14)} Erase saved progress</button>` : ''}
@@ -717,12 +772,27 @@ function centreOn(p) {
   const sc = $('.mapscroll'), dpr = devicePixelRatio || 1; sc.scrollLeft = (P[p].lx + 0.5) * Sc / dpr - sc.clientWidth / 2; sc.scrollTop = (P[p].ly + 0.5) * Sc / dpr - sc.clientHeight / 2;
 }
 function preview() { if (quiz) closeQuiz(); const keep = RNG; setMap(opt.map); newGame({ map: opt.map, fid: opt.fid, treas: opt.treas, marsh: opt.marsh, chan: opt.chan }); RNG = keep; S.sel = -1; resize(); renderAll(); }
-function begin() {
-  closeQuiz(); setMap(opt.map); newGame(opt); S.sel = -1; TITLE_PREVIEW = false;
+function resumeSave() {
+  const sv = loadSave(); if (!sv) return false;
+  setMap(sv.map); S = sv; TITLE_PREVIEW = false; logSeen = null; $('#setup').hidden = true; $('#title').hidden = true; busy = false; resize(); if (V3.on) V3.reset(); renderAll(); centreOn(S.f[S.hi].cap); toast(`Welcome back · round ${S.round}, your turn`);
+  return true;
+}
+// the tutorial (guide.js) needs a game on the board. It never throws away progress: it runs on the campaign you are
+// playing, or on your saved one; only with neither does it start a fresh campaign, against relaxed rivals.
+function startTutorial() {
+  if (ONLINE) return toast('The tutorial is for games on this computer. Leave the online game first.');
+  GUIDE.close(); sideTab = null; renderTabs(); $('#settings').hidden = true;
+  if (S && !S.over && !TITLE_PREVIEW) { $('#title').hidden = true; return GUIDE.begin(); }
+  if (resumeSave()) return GUIDE.begin();
+  const keep = opt.diff; opt.diff = 'relaxed';
+  try { begin(true); } finally { opt.diff = keep; }
+}
+function begin(tutorial) {
+  GUIDE.close(); closeQuiz(); setMap(opt.map); newGame(opt); S.sel = -1; TITLE_PREVIEW = false;
   try { localStorage.setItem('anatolia81.map', opt.map); } catch (e) { }
   $('#setup').hidden = true; $('#over').hidden = true; $('#title').hidden = true;
   resize(); renderAll(); if (V3.on) { V3.reset(); V3.zoomBy(0.62); } centreOn(S.f[S.hi].cap);
-  if (CFG.intro) { busy = true; renderHeader(); showIntro(); } else { runTurn(); GUIDE.auto(); }
+  if (CFG.intro && !tutorial) { busy = true; renderHeader(); showIntro(); } else { runTurn(); if (tutorial) GUIDE.begin(); else GUIDE.auto(); }
 }
 // ---------- historical moments: the card that waits for your answer (rules in chronicle.js) ----------
 let crisisShown = null; // { key, result } while the card is up
@@ -936,7 +1006,7 @@ document.addEventListener('click', e => {
   else if (a === 'dif') { opt.diff = b.dataset.id; renderSetup(); }
   else if (a === 'rtog') { const k = b.dataset.k; opt.rules[k] = !opt.rules[k]; try { localStorage.setItem('anatolia81.rules', JSON.stringify(opt.rules)); } catch (e) { } renderSetup(); }
   else if (a === 'begin') { SFX.play('turn'); begin(); }
-  else if (a === 'resume') { const sv = loadSave(); if (!sv) return renderSetup(); setMap(sv.map); S = sv; TITLE_PREVIEW = false; logSeen = null; $('#setup').hidden = true; $('#title').hidden = true; busy = false; resize(); if (V3.on) V3.reset(); renderAll(); centreOn(S.f[S.hi].cap); toast(`Welcome back · round ${S.round}, your turn`); }
+  else if (a === 'resume') { if (!resumeSave()) renderSetup(); }
   else if (a === 'again') { $('#over').hidden = true; leaveOnline(); TITLE_PREVIEW = true; renderSetup(); $('#setup').hidden = false; }
   else if (a === 'close') $('#over').hidden = true;
   else if (a === 'newgame') { $('#title').hidden = true; if (ONLINE) { leaveOnline(); renderSetup(); $('#setup').hidden = false; } else if (S && !S.over && !TITLE_PREVIEW) { $('#confirmNew').hidden = false; } else { renderSetup(); $('#setup').hidden = false; } }
@@ -948,7 +1018,7 @@ document.addEventListener('click', e => {
   // new screens and controls
   else if (a === 'menu') showTitle();
   else if (a === 'tclose') $('#title').hidden = true;
-  else if (a === 'tutor') { if (S && !TITLE_PREVIEW) { sideTab = null; renderTabs(); GUIDE.start(); } else toast('Start or resume a campaign, then take the tour.'); }
+  else if (a === 'tutor') startTutorial();
   else if (a === 'thelp') { if (TITLE_PREVIEW) { $('#title').hidden = true; } sideTab = 'help'; renderTabs(); }
   else if (a === 'setupback') { $('#setup').hidden = true; showTitle(); }
   else if (a === 'settings') { renderSettings(); $('#settings').hidden = false; }
