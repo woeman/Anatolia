@@ -14,6 +14,18 @@ let rtab = 'pro', breakArm = -1, swapF = { to: -1, gn: 1, gr: 'F', wn: 1, wr: 'G
 const ZL = [1, 1.5, 2, 3];
 // a first game is short (12 rounds) on a small map (Iraq), with only the core rules: settle, build, fight
 const FIRST_MAP = MAPS.irq ? 'irq' : 'tur';
+// Gemini's landscape covers, one per map, hung on the setup screen as framed paintings so their softer style reads as a gallery piece
+const COVERS = { tur: 'assets/covers/tur.webp', irq: 'assets/covers/irq.webp', chn: 'assets/covers/chn.webp', jpn: 'assets/covers/jpn.webp', usa: 'assets/covers/usa.webp', gbr: 'assets/covers/gbr.webp', irl: 'assets/covers/irl.webp', pak: 'assets/covers/pak.webp' };
+const COVER_ALT = {
+  tur: 'An oil landscape of Anatolia: a hill town above a river with a stone bridge, olive groves and a shepherd with sheep under golden clouds.',
+  irq: 'An oil landscape of ancient Mesopotamia: a stepped ziggurat and mud-brick city on a wide river, with palms, reed boats and fields.',
+  chn: 'An oil landscape of China: a river town with a pagoda and arched bridges below misty peaks, rice terraces and a sampan.',
+  jpn: 'An oil landscape of Japan: a castle on a wooded hill above a village, rice terraces and a footbridge, with travellers on a mountain path.',
+  usa: 'An oil landscape of early America: a frontier village with a white church by a river in autumn, a wagon on a dirt road and farm fields.',
+  gbr: 'An oil landscape of Britain: a village with a church spire and stone bridge in green hills, haystacks and a shepherd with sheep.',
+  irl: 'An oil landscape of Ireland: a round tower above a village and stone bridge in green valleys, with stone walls and cattle.',
+  pak: 'An oil landscape of the Indus: a red-walled Mughal fort with domes on a river, fields and camels on the road, mountains beyond.'
+};
 const opt = { map: FIRST_MAP, fid: FIRST_MAP + '0', treas: 'smith', marsh: 'alex', chan: 'locke', rounds: 12, diff: 'normal', rules: { unrest: true, research: true, diplo: true, events: true, cunning: true, crises: true } };
 // the learning path: each finished campaign switches on one more rule, in this order. Players from before the path
 // existed (they have a map or rules saved) start at the end of it, with every rule as they left it.
@@ -773,6 +785,8 @@ function renderSetup() {
   $('#setupHero').innerHTML = mArt ? artImg(mArt, { cls: 'scene', fallback: `<span class="svgart">${mapArt(opt.map, 'h')}</span>`, eager: true }) : `<span class="svgart">${mapArt(opt.map, 'h')}</span>`;
   $('#setupTitle').textContent = MAPS[opt.map].title;
   $('#oMap').innerHTML = Object.values(MAPS).map(m => `<button class="opt mapopt" data-act="pmap" data-id="${m.id}" aria-pressed="${opt.map === m.id}"><span class="art" aria-hidden="true">${mapArt(m.id)}</span><b>${esc(m.name)}</b>${m.id === FIRST_MAP ? '<span class="firstmap">Good first map</span>' : ''}<span class="mut small">${m.p.length} ${m.units} · ${m.bots} rival${m.bots > 1 ? 's' : ''}</span><span class="more">${esc(m.blurb)}</span></button>`).join('');
+  const cov = COVERS[opt.map], cm = MAPS[opt.map];
+  $('#mapShow').innerHTML = cov ? `<figure class="gallery"><div class="frame"><img src="${cov}" alt="${esc(COVER_ALT[opt.map] || cm.name)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(cm.name)}</b><span>${esc(cm.blurb)}</span><i>Painted by Will with Gemini, 2026</i></figcaption></figure>` : '';
   $('#oF').innerHTML = MAPS[opt.map].houses.map(f => `<button class="opt" data-act="pf" data-id="${f.id}" aria-pressed="${opt.fid === f.id}"><span class="art" aria-hidden="true">${houseArt(f, opt.map)}</span><b><i class="sw" style="background:${f.col};color:${f.col}"></i>${esc(f.name)}</b><span class="mut small">${esc(f.cap)}</span><span class="more">${esc(f.blurb)}</span></button>`).join('');
   const hf = MAPS[opt.map].houses.find(h => h.id === opt.fid) || MAPS[opt.map].houses[0], ha = sceneFor(opt.map, hf.id);
   $('#houseShow').innerHTML = `<div class="hsart">${ha ? artImg(ha, { cls: 'scene', fallback: `<span class="svgart">${houseArt(hf, opt.map)}</span>` }) : `<span class="svgart">${houseArt(hf, opt.map)}</span>`}</div><div class="hstext">${crest(hf, 60, opt.map)}<div><h4>${esc(hf.name)}</h4><span class="mut">Capital ${esc(hf.cap)}</span><p>${esc(hf.blurb)}</p></div></div>`;

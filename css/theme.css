@@ -667,3 +667,16 @@ button.atk:disabled .odds { opacity: .6 }
 .mapopt .firstmap { display: inline-block; justify-self: start; padding: 1px 8px; border-radius: 999px; background: var(--gold-d, #8a6a2a); color: #fff3df; font-size: 12px; font-weight: 700; letter-spacing: .03em }
 .ladder { margin: 8px 0 0; max-width: 60ch }
 .unlock { margin: 10px 0 4px; padding: 10px 14px; border-radius: 10px; background: rgba(232, 196, 106, .12); box-shadow: inset 0 0 0 1px rgba(232, 196, 106, .4) }
+
+/* Gemini's map covers hang beside the map choices as framed oil paintings */
+.maprow { align-items: start }
+.mapshow { position: sticky; top: 8px }
+.gallery { margin: 0; display: grid; gap: 10px; justify-items: center }
+.gallery .frame { position: relative; width: 100%; padding: 11px; border-radius: 3px; background: linear-gradient(135deg, #f2d47e 0%, #8a6a2a 22%, #e9c66b 45%, #6c501f 70%, #d8b55c 100%); box-shadow: 0 12px 26px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 238, 190, .55), inset 0 0 0 5px rgba(60, 36, 8, .35) }
+.gallery .frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: saturate(1.15) contrast(1.06) sepia(.06) }
+.gallery .frame::after { content: ''; position: absolute; inset: 11px; pointer-events: none; box-shadow: inset 0 0 46px rgba(25, 10, 0, .55), inset 0 0 0 2px rgba(45, 24, 4, .7) }
+.gallery figcaption { display: grid; gap: 2px; text-align: center; padding: 7px 16px 8px; border-radius: 3px; background: linear-gradient(180deg, #e6c77a, #b8913f); color: #2e1d06; box-shadow: 0 2px 6px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(255, 240, 200, .6); max-width: 92% }
+.gallery figcaption b { font-family: var(--display, serif); letter-spacing: .06em; text-transform: uppercase; font-size: 14px }
+.gallery figcaption span { font-size: 13px }
+.gallery figcaption i { font-size: 11px; opacity: .75 }
+@media (max-width: 860px) { .mapshow { position: static } }
