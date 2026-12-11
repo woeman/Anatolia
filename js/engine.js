@@ -1099,7 +1099,8 @@ function answerQuiz(i) {
 }
 function closeQuiz() { clearTimeout(quizTimer); quiz = null; quizP = -1; renderQuiz(); paint(); }
 // called when one of your turns begins
-function maybeQuiz() { if (scholarOn && S && S.hi >= 0 && myTurn()) setTimeout(() => { if (myTurn() && !quiz) showQuiz(false); }, 1100); }
+const tutorOn = () => typeof GUIDE !== 'undefined' && GUIDE.active();
+function maybeQuiz() { if (scholarOn && S && S.hi >= 0 && myTurn() && !tutorOn()) setTimeout(() => { if (myTurn() && !quiz && !tutorOn()) showQuiz(false); }, 1100); }
 function renderScholar() {
   const el = $('#scholarPanel'); if (!el) return;
   if (!S || !scholarOn) { el.hidden = true; return; }

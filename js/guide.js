@@ -187,6 +187,7 @@ const GUIDE = (() => {
   // and if they end their turn early, jumps to the next turn's lesson
   function tick() {
     if (!st.open || !S) return;
+    if (S.over) return close();
     const s = st.steps[st.i]; if (!s) return;
     ring_();
     const g = el(), t = g.querySelector('.gtext');
@@ -222,8 +223,12 @@ const GUIDE = (() => {
     return true;
   }
   // start as soon as it is your turn and nothing else (an opening historical moment, the intro) is on screen
+  // the scholar's questions wait while the tutorial runs, so a new player has one thing to read at a time
+  let pend = false;
   function begin() {
-    const go = () => { if (typeof busy !== 'undefined' && busy || blocked() || !myTurn()) return setTimeout(go, 500); start(); };
+    pend = true;
+    if (typeof quiz !== 'undefined' && quiz && typeof closeQuiz === 'function') closeQuiz();
+    const go = () => { if (!pend) return; if (typeof busy !== 'undefined' && busy || blocked() || !myTurn()) return setTimeout(go, 500); pend = false; start(); };
     setTimeout(go, 500);
   }
   // a player's very first campaign opens the tutorial by itself, unless they turned it off
@@ -234,7 +239,7 @@ const GUIDE = (() => {
   function close() {
     const g = $('#guide'); if (g) { g.hidden = true; g.classList.remove('gbusy', 'gaway', 'gtop'); }
     const ring = $('#guideRing'); if (ring) ring.hidden = true; const ar = $('#guideArrow'); if (ar) ar.hidden = true;
-    clearInterval(st.hb); st.hb = 0;
+    clearInterval(st.hb); st.hb = 0; pend = false;
     st.open = false; document.body.classList.remove('guiding', 'gspot'); if (st.three) st.three.stop();
   }
   // ---------- the 3D figure ----------
@@ -317,5 +322,5 @@ const GUIDE = (() => {
     };
   }
 
-  return { start, begin, auto, close, seen: hasSeen, WHO, FILES, _draw: () => st.three && st.three.draw(), _act: n => play(n), state: () => ({ open: st.open, step: st.i, at: st.open && st.steps[st.i] && st.steps[st.i].at ? (r => r ? 'shown' : 'missing')(targetRect(st.steps[st.i])) : null, wait: !!(st.open && st.steps[st.i] && st.steps[st.i].wait), text: st.open && st.steps[st.i] ? val(st.steps[st.i].t) : '', steps: st.steps.length, guide: st.who && st.who.id, loaded: st.loaded, failed: st.failed, view: st.three ? st.three.info() : null }) };
+  return { start, begin, auto, close, active: () => st.open || pend, seen: hasSeen, WHO, FILES, _draw: () => st.three && st.three.draw(), _act: n => play(n), state: () => ({ open: st.open, step: st.i, at: st.open && st.steps[st.i] && st.steps[st.i].at ? (r => r ? 'shown' : 'missing')(targetRect(st.steps[st.i])) : null, wait: !!(st.open && st.steps[st.i] && st.steps[st.i].wait), text: st.open && st.steps[st.i] ? val(st.steps[st.i].t) : '', steps: st.steps.length, guide: st.who && st.who.id, loaded: st.loaded, failed: st.failed, view: st.three ? st.three.info() : null }) };
 })();
