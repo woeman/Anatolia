@@ -12,9 +12,30 @@ if (MAPS.tur && MAPS.tur.title === 'Anatolia 81') MAPS.tur.title = 'Turkey 81';
 const SAVE = 'anatolia81.v1'; // the original save slot: saves move freely between the original and this build
 let rtab = 'pro', breakArm = -1, swapF = { to: -1, gn: 1, gr: 'F', wn: 1, wr: 'G' }, Sc = 4, zoom = 1, showNames = false, showNums = false, fast = false, busy = false, hoverP = -1, botFlash = -1, flash = null, trGive = 'F', trGet = 'M', toastT = 0;
 const ZL = [1, 1.5, 2, 3];
-const opt = { map: 'tur', fid: 'tur0', treas: 'smith', marsh: 'alex', chan: 'locke', rounds: 20, diff: 'normal', rules: { unrest: true, research: true, diplo: true, events: true, cunning: true, crises: true } };
+// a first game is short (12 rounds) on a small map (Iraq), with only the core rules: settle, build, fight
+const FIRST_MAP = MAPS.irq ? 'irq' : 'tur';
+const opt = { map: FIRST_MAP, fid: FIRST_MAP + '0', treas: 'smith', marsh: 'alex', chan: 'locke', rounds: 12, diff: 'normal', rules: { unrest: true, research: true, diplo: true, events: true, cunning: true, crises: true } };
+// the learning path: each finished campaign switches on one more rule, in this order. Players from before the path
+// existed (they have a map or rules saved) start at the end of it, with every rule as they left it.
+const LADDER = [['events', 'Events on a 7', 'a roll of 7 brings a random event, good or bad'], ['unrest', 'Unrest and revolts', 'newly taken land stays restless for a few turns and can revolt'], ['research', 'Research trees', 'Innovation and Influence buy lasting upgrades'], ['diplo', 'Diplomacy', 'pacts and trade deals with your rivals'], ['crises', 'Historical moments', 'real events from the map’s history ask you to choose']];
+const LKEY = 'vassalia.level';
+let level = LADDER.length;
+try {
+  const v = localStorage.getItem(LKEY);
+  if (v !== null) level = Math.max(0, Math.min(LADDER.length, parseInt(v, 10) || 0));
+  else { level = localStorage.getItem('anatolia81.map') || localStorage.getItem('anatolia81.rules') || localStorage.getItem(SAVE) ? LADDER.length : 0; localStorage.setItem(LKEY, String(level)); }
+} catch (e) { }
+LADDER.forEach(([k], i) => { opt.rules[k] = i < level; });
 try { const r = JSON.parse(localStorage.getItem('anatolia81.rules') || 'null'); if (r) for (const k of RULES) if (typeof r[k] === 'boolean') opt.rules[k] = r[k]; } catch (e) { }
 try { const m = localStorage.getItem('anatolia81.map'); if (m && MAPS[m]) { opt.map = m; opt.fid = m + '0'; } } catch (e) { }
+// a finished campaign moves you one step along the path: the next rule is switched on for your next game
+function stepLadder() {
+  if (ONLINE || level >= LADDER.length) return null;
+  const [k, name, what] = LADDER[level]; level++;
+  opt.rules[k] = true;
+  try { localStorage.setItem(LKEY, String(level)); localStorage.setItem('anatolia81.rules', JSON.stringify(opt.rules)); } catch (e) { }
+  return { name, what };
+}
 try { fast = localStorage.getItem('anatolia81.fast') === '1'; } catch (e) { }
 applyMotion();
 // the original card art, recoloured to the new palette (jade, Aegean night, burgundy)
@@ -252,6 +273,9 @@ const plain = s => s.replace(/§f(\d+)§/g, (_, i) => S.f[+i] ? S.f[+i].name : '
 const pad = n => String(n).padStart(2, '0');
 const need = (fi, c) => { const m = RES.filter(r => S.f[fi].res[r] < (c[r] || 0)).map(r => `${c[r] - S.f[fi].res[r]} ${RN[r]}`); return m.length ? 'Need ' + m.join(', ') : ''; };
 function pct(x) { return Math.round(x * 100) + '%'; }
+// the chance to win a whole fight, as a coloured pill: green a good bet, amber a gamble, red a long shot
+function oddsTag(pr) { return `<span class="odds ${pr >= 0.65 ? 'good' : pr >= 0.4 ? 'even' : 'long'}">${pct(pr)} to win</span>`; }
+const ODDS_NOTE = '<p class="mut small oddsnote">The figure is your chance of winning the whole fight. <b class="good">Green</b> is a good bet, <b class="even">amber</b> a gamble, <b class="long">red</b> a long shot.</p>';
 const waitWhy = () => S.over ? 'The campaign is over.' : busy ? 'Wait for the dice and the other houses.' : 'Wait for your turn.';
 // a heraldic shield in a house's colours, with its emblem
 const crest = (f, s = 34, mid = MAPD.id, o) => HERALD.crest(f, s, mid, o);
@@ -277,7 +301,7 @@ function renderHeader() {
   const f = S.f[S.turn];
   $('#turn').innerHTML = `<i style="background:${f.col};color:${f.col}"></i><span>${S.over ? 'Campaign over' : S.turn === S.hi ? 'Your turn' : f.human && f.uid ? `Waiting for ${esc(NAMES[f.uid] || 'a player')}` : esc(f.name) + ' are moving'}</span>`;
   setDice(S.roll);
-  const eb = $('#endBtn'); eb.disabled = !myTurn();
+  const eb = $('#endBtn'); eb.disabled = !myTurn(); $('#hintBtn').disabled = !myTurn(); $('#hintBtn').hidden = S.hi < 0 || !!ONLINE;
   eb.innerHTML = `<span>${S.over ? 'Campaign over' : myTurn() ? 'End turn' : S.turn === S.hi ? 'Rolling…' : 'Rivals moving'}</span>${uic('chev', 22)}`;
   eb.title = myTurn() ? 'End your turn (E)' : waitWhy();
   const me = S.hi >= 0 ? S.f[S.hi] : null;
@@ -399,14 +423,14 @@ function renderCard() {
     const rc = recruitCost(me), mc = marketCost(me), rOk = can && has(me, rc), mOk = can && has(me, mc);
     acts.push(`<div class="btns"><button data-act="recruit" data-p="${p}" ${dis(rOk, !can ? waitWhy() : need(me, rc))}>Raise army ${cost(rc)}</button>${v.mk ? '' : `<button data-act="market" data-p="${p}" ${dis(mOk, !can ? waitWhy() : need(me, mc))}>Build market ${cost(mc)}</button>`}</div>${!can ? `<p class="mut small why">${waitWhy()}</p>` : !rOk || (!v.mk && !mOk) ? `<p class="mut small why">${[!rOk ? 'Army: ' + need(me, rc) : '', !v.mk && !mOk ? 'Market: ' + need(me, mc) : ''].filter(Boolean).join(' · ')}</p>` : ''}`);
     const en = enemyAdj(me, p).filter(q => !relOf(me, S.pv[q].o)), k = ready(p);
-    if (en.length) acts.push(`<h3>Attack from here</h3>` + en.map(q => { const [ab, db] = bonuses(me, q), pr = winProb(k, S.pv[q].a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${esc(S.f[S.pv[q].o].name)}, ${S.pv[q].a}</span></span><button class="atk" data-act="attack" data-from="${p}" data-to="${q}" ${dis(can && k, !can ? waitWhy() : 'No army is ready here: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${S.pv[q].a} · ${pct(pr)}` : 'No one ready'}</button></div>`; }).join(''));
+    if (en.length) acts.push(`<h3>Attack from here</h3>` + ODDS_NOTE + en.map(q => { const [ab, db] = bonuses(me, q), pr = winProb(k, S.pv[q].a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${esc(S.f[S.pv[q].o].name)}, ${S.pv[q].a}</span></span><button class="atk" data-act="attack" data-from="${p}" data-to="${q}" ${dis(can && k, !can ? waitWhy() : 'No army is ready here: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${S.pv[q].a} · ${oddsTag(pr)}` : 'No one ready'}</button></div>`; }).join(''));
     const src = P[p].adj.filter(q => S.pv[q].o === me && ready(q) > 0);
     if (src.length) acts.push(`<h3>Move armies here</h3>` + src.map(q => `<div class="row"><span>${pl(q)} <span class="mut">${ready(q)} ready</span></span><span class="btns"><button class="ghost" data-act="move" data-from="${q}" data-to="${p}" data-k="1" ${dis(can, waitWhy())}>Move 1</button>${ready(q) > 1 ? `<button class="ghost" data-act="move" data-from="${q}" data-to="${p}" data-k="99" ${dis(can, waitWhy())}>All ${ready(q)}</button>` : ''}</span></div>`).join(''));
   } else {
     const src = P[p].adj.filter(q => S.pv[q].o === me);
     if (relOf(me, v.o)) acts.push(`<p class="mut">You have a ${RELN[relOf(me, v.o)].toLowerCase()} with ${esc(S.f[v.o].name)}, so you cannot attack it. Break the pact in Diplomacy first.</p>`);
     else if (!src.length) acts.push(`<p class="mut">None of your ${MAPD.units} border it.</p>`);
-    else acts.push(`<h3>Attack it from</h3>` + src.map(q => { const k = ready(q), [ab, db] = bonuses(me, p), pr = winProb(k, v.a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${k} ready</span></span><button class="atk" data-act="attack" data-from="${q}" data-to="${p}" ${dis(can && k, !can ? waitWhy() : 'No army is ready there: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${v.a} · ${pct(pr)}` : 'No one ready'}</button></div>`; }).join('') + `<p class="mut small">Defenders win ties. One army always stays home.</p>`);
+    else acts.push(`<h3>Attack it from</h3>` + ODDS_NOTE + src.map(q => { const k = ready(q), [ab, db] = bonuses(me, p), pr = winProb(k, v.a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${k} ready</span></span><button class="atk" data-act="attack" data-from="${q}" data-to="${p}" ${dis(can && k, !can ? waitWhy() : 'No army is ready there: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${v.a} · ${oddsTag(pr)}` : 'No one ready'}</button></div>`; }).join('') + `<p class="mut small">Defenders win ties. One army always stays home.</p>`);
   }
   el.innerHTML = h + `<div class="acts">${acts.join('')}</div>`;
 }
@@ -489,7 +513,7 @@ function renderAll() {
   feedback(); MINI.draw(); paint();
 }
 // ---------- notices: the dispatch line (toast) and the herald for big moments ----------
-function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 4200); }
+function toast(t, ms) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 4200); }
 function herald(title, sub, col, kind = '', pic = null) {
   const box = $('#herald'); const d = document.createElement('div'); d.className = 'hd ' + kind; d.style.setProperty('--c', col || '#c9a65b'); d.setAttribute('role', 'status');
   d.innerHTML = (pic ? `<span class="hpic">${artImg(pic, { cls: 'scene', eager: true })}</span>` : '') + `<b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}`; if (pic) d.classList.add('pic');
@@ -571,17 +595,19 @@ async function runTurn() {
   rollToast(fi, t);
   if (f.human) { rollBanner(t, fi); SFX.play('turn'); }
   if (f.human && S.lastTrib && S.lastTrib.tr.up) setTimeout(() => toast(`${personOf(f, 'ch').sh}’s standing army costs ${S.lastTrib.tr.up} Food this turn.`), 2600);
-  if (f.human) { busy = false; save(); renderAll(); maybeQuiz(); return; }
+  if (f.human) { busy = false; save(); renderAll(); return; }
   renderAll(); await wait(spd(650));
   for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; renderAll(); await wait(spd(420)); }
   botFlash = -1;
   if (S.over || !nextTurn()) return finish();
   runTurn();
 }
-function endTurn() { if (!myTurn()) return; SFX.play('click'); if (ONLINE) return onlineEndTurn(); if (!nextTurn()) return finish(); runTurn(); }
+function endTurn() { if (!myTurn() && !(quiz && quizEnd)) return; SFX.play('click'); if (quizBeforeEnd(endTurnNow)) return; endTurnNow(); }
+function endTurnNow() { if (!myTurn()) return; if (ONLINE) return onlineEndTurn(); if (!nextTurn()) return finish(); runTurn(); }
 function act(fnc) { if (!myTurn()) return; fnc(); if (ONLINE) { onlineChanged(); if (S.over) return finish(); return renderAll(); } if (S.over) return finish(); save(); renderAll(); }
 function finish() {
   busy = false; if (!ONLINE) clearSave(); renderAll();
+  const unlock = S.hi >= 0 && !S.laddered ? (S.laddered = 1, stepLadder()) : null;
   const rk = ranking(), o = S.over || { type: 'rounds' }, me = S.hi;
   let head, sub, won = false;
   const land = MAPD.id === 'tur' ? 'Anatolia' : MAPD.name;
@@ -596,6 +622,7 @@ function finish() {
   $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
   <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th><th class="n">Research</th><th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td><td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td><td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
   <p class="mut">${S.stats.claim} ${MAPD.units} settled and ${S.stats.atk} battles fought, ${S.stats.cap} of them won by the attacker, and ${S.stats.rev} revolts.</p>
+  ${unlock ? `<p class="unlock">New rule for your next campaign: <b>${esc(unlock.name)}</b>. ${esc(unlock.what[0].toUpperCase() + unlock.what.slice(1))}.</p>` : ''}
   <div class="btns"><button data-act="again">Play again</button><button class="ghost" data-act="close">Look at the map</button></div>`;
   $('#over').hidden = false;
   SFX.play(won ? 'victory' : 'defeat'); MUSIC.ended(won);
@@ -745,7 +772,7 @@ function renderSetup() {
   const mArt = sceneFor(opt.map);
   $('#setupHero').innerHTML = mArt ? artImg(mArt, { cls: 'scene', fallback: `<span class="svgart">${mapArt(opt.map, 'h')}</span>`, eager: true }) : `<span class="svgart">${mapArt(opt.map, 'h')}</span>`;
   $('#setupTitle').textContent = MAPS[opt.map].title;
-  $('#oMap').innerHTML = Object.values(MAPS).map(m => `<button class="opt mapopt" data-act="pmap" data-id="${m.id}" aria-pressed="${opt.map === m.id}"><span class="art" aria-hidden="true">${mapArt(m.id)}</span><b>${esc(m.name)}</b><span class="mut small">${m.p.length} ${m.units} · ${m.bots} rival${m.bots > 1 ? 's' : ''}</span><span class="more">${esc(m.blurb)}</span></button>`).join('');
+  $('#oMap').innerHTML = Object.values(MAPS).map(m => `<button class="opt mapopt" data-act="pmap" data-id="${m.id}" aria-pressed="${opt.map === m.id}"><span class="art" aria-hidden="true">${mapArt(m.id)}</span><b>${esc(m.name)}</b>${m.id === FIRST_MAP ? '<span class="firstmap">Good first map</span>' : ''}<span class="mut small">${m.p.length} ${m.units} · ${m.bots} rival${m.bots > 1 ? 's' : ''}</span><span class="more">${esc(m.blurb)}</span></button>`).join('');
   $('#oF').innerHTML = MAPS[opt.map].houses.map(f => `<button class="opt" data-act="pf" data-id="${f.id}" aria-pressed="${opt.fid === f.id}"><span class="art" aria-hidden="true">${houseArt(f, opt.map)}</span><b><i class="sw" style="background:${f.col};color:${f.col}"></i>${esc(f.name)}</b><span class="mut small">${esc(f.cap)}</span><span class="more">${esc(f.blurb)}</span></button>`).join('');
   const hf = MAPS[opt.map].houses.find(h => h.id === opt.fid) || MAPS[opt.map].houses[0], ha = sceneFor(opt.map, hf.id);
   $('#houseShow').innerHTML = `<div class="hsart">${ha ? artImg(ha, { cls: 'scene', fallback: `<span class="svgart">${houseArt(hf, opt.map)}</span>` }) : `<span class="svgart">${houseArt(hf, opt.map)}</span>`}</div><div class="hstext">${crest(hf, 60, opt.map)}<div><h4>${esc(hf.name)}</h4><span class="mut">Capital ${esc(hf.cap)}</span><p>${esc(hf.blurb)}</p></div></div>`;
@@ -762,7 +789,7 @@ function renderSetup() {
   $('#oT').innerHTML = grouped(CO.treas, 'pt', opt.treas, 'treas');
   $('#oM').innerHTML = CO.marsh.map(m => `<button class="opt" data-act="pm" data-id="${m.id}" aria-pressed="${opt.marsh === m.id}">${art('marsh', m)}<b>${esc(m.name)}</b><span class="mut small">${m.ab}</span><span class="more"><b>${m.tx}</b><br>${esc(m.bio)}</span></button>`).join('');
   $('#oC').innerHTML = grouped(CO.ch, 'pc', opt.chan, 'ch');
-  $('#oR').innerHTML = `<div class="seg"><button class="chip" data-act="rscholar" aria-pressed="${scholarOn}">Scholar mode: questions as you play</button>${[['unrest', 'Unrest and revolts'], ['research', 'Research trees'], ['diplo', 'Diplomacy'], ['events', 'Events on a 7'], ['cunning', 'Cunning rivals'], ['crises', 'Historical moments']].map(([k, l]) => `<button class="chip" data-act="rtog" data-k="${k}" aria-pressed="${opt.rules[k]}">${l}</button>`).join('')}</div>`;
+  $('#oR').innerHTML = `<div class="seg"><button class="chip" data-act="rscholar" aria-pressed="${scholarOn}">Scholar mode: questions as you play</button>${[['unrest', 'Unrest and revolts'], ['research', 'Research trees'], ['diplo', 'Diplomacy'], ['events', 'Events on a 7'], ['cunning', 'Cunning rivals'], ['crises', 'Historical moments']].map(([k, l]) => `<button class="chip" data-act="rtog" data-k="${k}" aria-pressed="${opt.rules[k]}">${l}</button>`).join('')}</div>${level < LADDER.length ? `<p class="mut small ladder">New to Vassalia? Your first games keep to the core rules: settle land, build, and fight. Each campaign you finish switches on one more rule. Next up: <b>${esc(LADDER[level][1])}</b>, where ${esc(LADDER[level][2])}. You can switch any rule on or off here yourself.</p>` : ''}`;
   $('#oG').innerHTML = `<div class="seg"><span class="lbl">Length</span>${[[12, 'Short · 12 rounds'], [20, 'Standard · 20 rounds']].map(([n, l]) => `<button class="chip" data-act="len" data-n="${n}" aria-pressed="${opt.rounds === n}">${l}</button>`).join('')}</div>
   <div class="seg"><span class="lbl">Rival bots</span>${Object.entries(DIFF).map(([k, d]) => `<button class="chip" data-act="dif" data-id="${k}" aria-pressed="${opt.diff === k}">${d.name}</button>`).join('')}</div>`;
 }
@@ -1034,6 +1061,7 @@ document.addEventListener('click', e => {
   else if (a === 'eventsopen') { openTab('stand'); }
 });
 $('#endBtn').addEventListener('click', endTurn);
+$('#hintBtn').addEventListener('click', () => HINT.show());
 document.addEventListener('change', e => { const w = e.target.closest('[data-sw]'); if (w) { const k = w.dataset.sw; swapF[k] = k === 'gr' || k === 'wr' ? w.value : +w.value; return; } });
 document.addEventListener('change', e => { const s = e.target.closest('[data-swap]'); if (!s || !S) return; act(() => doSwap(S.hi, s.dataset.swap, s.value)); });
 document.addEventListener('input', e => { if (e.target.id === 'vol') { CFG.volume = +e.target.value; cfgSave(); SFX.setVolume(); } else if (e.target.id === 'mvol') { CFG.musicVolume = +e.target.value; cfgSave(); MUSIC.setVolume(); } });
@@ -1075,6 +1103,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'm' || e.key === 'M') { CFG.music = !CFG.music; cfgSave(); MUSIC.setVolume(); toast(CFG.music ? 'Music on' : 'Music muted'); if (!$('#settings').hidden) renderSettings(); return; }
   if (modalOpen()) return;
   if (e.key === 'e' || e.key === 'E') endTurn();
+  else if (e.key === 'h' || e.key === 'H') HINT.show();
   else if (/^[1-7]$/.test(e.key)) { const on = TABS.filter(([k]) => tabOn(k)), t = on[+e.key - 1]; if (t) openTab(t[0]); }
   else if (e.key === '+' || e.key === '=') $('#zIn').click();
   else if (e.key === '-' || e.key === '_') $('#zOut').click();

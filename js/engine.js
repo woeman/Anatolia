@@ -963,7 +963,7 @@ function applyRemote(g) {
 function turnNotice() {
   if (!S || S.over) return;
   const key = `${S.round}:${S.turn}`;
-  if (S.turn === S.hi && key !== lastTurnSeen) { lastTurnSeen = key; rollToast(S.turn, S.roll[0] + S.roll[1]); maybeQuiz(); }
+  if (S.turn === S.hi && key !== lastTurnSeen) { lastTurnSeen = key; rollToast(S.turn, S.roll[0] + S.roll[1]); }
 }
 function onlineChanged() { ONLINE.v++; push(); }
 async function push() {
@@ -1015,7 +1015,7 @@ document.addEventListener('change', e => {
 // ---------- scholar mode: questions, spaced repetition, knowledge map ----------
 const SKEY = 'anatolia81.scholar';
 let SCH = {};                 // { mapId: { territoryIndex: [box, right, wrong] } }
-let scholarOn = true, showKnow = false, quiz = null, quizP = -1, quizTimer = 0;
+let scholarOn = true, showKnow = false, quiz = null, quizP = -1, quizTimer = 0, quizEnd = null, quizKey = '';
 try { SCH = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { SCH = {}; }
 try { const v = localStorage.getItem('anatolia81.scholarOn'); if (v !== null) scholarOn = v === '1'; } catch (e) { }
 function schSave() { try { localStorage.setItem(SKEY, JSON.stringify(SCH)); } catch (e) { } }
@@ -1080,12 +1080,12 @@ function renderQuiz() {
   if (!quiz) { el.hidden = true; el.innerHTML = ''; return; }
   const reward = !quiz.practice && myTurn();
   el.hidden = false; el.classList.toggle('left', quizP >= 0 && P[quizP].lx > W / 2);
-  el.innerHTML = `<div class="qhead"><b>${quiz.practice ? 'Practice' : 'Scholar’s question'}</b><span class="mut small">${quiz.done ? '' : reward ? `Right answer: +1 Gold${R('research') ? ', +1 Influence' : ''}` : 'No reward'}</span></div>
+  el.innerHTML = `<div class="qhead"><b>${quiz.practice ? 'Practice' : quizEnd ? 'One question before your turn ends' : 'Scholar’s question'}</b><span class="mut small">${quiz.done ? '' : reward ? `Right answer: +1 Gold${R('research') ? ', +1 Influence' : ''}` : 'No reward'}</span></div>
   <p class="qq">${esc(quiz.q)}</p>
   ${quiz.done ? `<p class="qres ${quiz.right ? 'good' : 'bad'}">${quiz.right ? 'Right!' : 'Not quite.'} ${esc(quiz.why)}</p>
-    <div class="btns"><button data-act="qmore">${quiz.practice ? 'Another' : 'Practise more'}</button><button class="ghost" data-act="qclose">Close</button></div>`
+    <div class="btns">${quizEnd ? '<button data-act="qclose">End turn</button>' : `<button data-act="qmore">${quiz.practice ? 'Another' : 'Practise more'}</button><button class="ghost" data-act="qclose">Close</button>`}</div>`
     : `<div class="qopts">${quiz.opts.map((o, i) => `<button class="ghost" data-act="qans" data-i="${i}">${esc(o.t)}</button>`).join('')}</div>
-    <div class="btns"><button class="ghost" data-act="qclose">Skip</button></div>`}`;
+    <div class="btns"><button class="ghost" data-act="qclose">${quizEnd ? 'Skip and end turn' : 'Skip'}</button></div>`}`;
 }
 function answerQuiz(i) {
   if (!quiz || quiz.done) return;
@@ -1095,12 +1095,22 @@ function answerQuiz(i) {
   quiz.done = true; quiz.right = right; quizP = quiz.p;
   if (right && !quiz.practice && myTurn()) act(() => { S.f[S.hi].res.G += 1; if (R('research')) S.f[S.hi].pif = (S.f[S.hi].pif || 0) + 1; log(S.hi, `§f${S.hi}§ answered the scholar’s question.`); });
   renderQuiz(); renderScholar(); paint();
-  if (!quiz.practice) quizTimer = setTimeout(() => { if (quiz && quiz.done && !quiz.practice) closeQuiz(); }, 4500);
+  if (!quiz.practice) quizTimer = setTimeout(() => { if (quiz && quiz.done && !quiz.practice) closeQuiz(true); }, 4500);
 }
-function closeQuiz() { clearTimeout(quizTimer); quiz = null; quizP = -1; renderQuiz(); paint(); }
-// called when one of your turns begins
+// closeQuiz(true) also finishes the End turn the question was holding; any other close just puts the question away
+function closeQuiz(run) { clearTimeout(quizTimer); const go = run ? quizEnd : null; quizEnd = null; quiz = null; quizP = -1; renderQuiz(); paint(); if (go) go(); }
 const tutorOn = () => typeof GUIDE !== 'undefined' && GUIDE.active();
-function maybeQuiz() { if (scholarOn && S && S.hi >= 0 && myTurn() && !tutorOn()) setTimeout(() => { if (myTurn() && !quiz && !tutorOn()) showQuiz(false); }, 1100); }
+// the scholar's question comes when you press End turn, once a turn, so it never interrupts your moves.
+// It returns true when it has put a question up: the turn then ends when you answer or skip it.
+function quizBeforeEnd(go) {
+  if (quiz && quizEnd) { closeQuiz(true); return true; } // End turn again while the question is up: skip it
+  if (quiz) closeQuiz();
+  if (!scholarOn || !S || S.hi < 0 || !myTurn() || tutorOn()) return false;
+  const key = `${S.round}.${S.turn}`; if (quizKey === key) return false;
+  quizKey = key; quizEnd = go; showQuiz(false);
+  if (!quiz) { quizEnd = null; return false; }
+  return true;
+}
 function renderScholar() {
   const el = $('#scholarPanel'); if (!el) return;
   if (!S || !scholarOn) { el.hidden = true; return; }
@@ -1116,7 +1126,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
   if (a === 'qans') answerQuiz(+b.dataset.i);
-  else if (a === 'qclose') closeQuiz();
+  else if (a === 'qclose') closeQuiz(true);
   else if (a === 'qmore' || a === 'qpractice') showQuiz(true);
   else if (a === 'qknow') { showKnow = !showKnow; renderScholar(); paint(); }
   else if (a === 'rscholar') { scholarOn = !scholarOn; try { localStorage.setItem('anatolia81.scholarOn', scholarOn ? '1' : '0'); } catch (err) { } if (!scholarOn) closeQuiz(); renderSetup(); renderScholar(); }
