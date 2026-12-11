@@ -74,11 +74,11 @@ const GUIDE = (() => {
         t: () => `The number on each empty ${u} is its <b>dice number</b>${S.pv[st.dp].o === -1 ? `. ${esc(P[st.dp].n)}'s is ${S.pv[st.dp].num}` : ''}. When the roll matches, whoever owns that ${u} gets its goods.`,
         sub: `6 and 8 come up most often, 2 and 12 hardly ever, so land showing 6 or 8 pays best. Tap any ${u} to see its number.` },
       { ch: 2, a: 'point', at: ['#hud [data-r="F"]', '#hud [data-r="G"]'], t: 'Your capital also pays you 1 Food, 1 Materials and 1 Gold at the start of every turn.', sub: 'Spend your goods. Goods left sitting in your store win you nothing.' },
-      { ch: 2, a: 'talk', t: `Now, <b>armies</b>. Armies guard your ${us} and let you take land from rivals.`, sub: 'The number on a shield shows how many armies stand there.' },
+      { ch: 2, a: 'talk', at: { p: capP }, t: `Now, <b>armies</b>. Armies guard your ${us} and let you take land from rivals.`, sub: () => `The number on a shield shows how many armies stand there. ${cap} has ${S.pv[capP].a}.` },
       { ch: 2, a: 'point', at: { p: capP }, when: canArmy, go: () => { if (S.sel >= 0) pickTerr(S.sel); centreOn(capP); st.arm0 = armies(); }, wait: () => S.sel >= 0 && S.pv[S.sel].o === mine(), t: `Tap your capital, <b>${cap}</b>.` },
       { ch: 2, a: 'point', at: '#card [data-act="recruit"]', when: canArmy, go: () => { if (S.sel < 0 || S.pv[S.sel].o !== mine()) pickCap(); st.arm0 = armies(); }, wait: () => armies() > st.arm0,
         t: 'Press <b>Raise army</b> to add one army here.', sub: () => `It costs ${price(recruitCost(mine()))}.` },
-      { ch: 2, a: 'cheer', when: () => st.arm0 != null && armies() > st.arm0, t: 'Your army is ready. More armies make your land harder to take.' },
+      { ch: 2, a: 'cheer', at: () => ({ p: S.sel >= 0 && S.pv[S.sel].o === mine() ? S.sel : capP }), when: () => st.arm0 != null && armies() > st.arm0, t: 'Your army is ready. More armies make your land harder to take.' },
       { ch: 2, a: 'talk', when: () => !canArmy() && !(st.arm0 != null && armies() > st.arm0), t: () => `Raising an army costs ${price(recruitCost(mine()))}, and you can't afford one yet.`, sub: 'Once you can, tap one of your own ' + us + ' and press Raise army.' },
       endStep('Press <b>End turn</b> again.'),
       // ----- turn 3: fighting, settling alone, the rest of the screen -----
