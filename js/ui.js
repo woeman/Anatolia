@@ -78,10 +78,10 @@ function renderHelp() {
     <li>${ic('SC')}<span><b>Score</b> decides who wins.</span></li></ul>
     <p class="mut small">Goods left sitting in your store win you nothing, so spend them.</p>`)}
   ${sec('What you can do', `<table class="hcosts"><tbody>
-    <tr><th>Settle</th><td>Claim an empty ${u} next to your land. It glows <b class="g-green">green</b>.</td><td class="c">${cost(base.claim)}</td></tr>
+    <tr><th>Settle</th><td>Claim an empty ${u} next to your land. It is marked with a <b class="g-green">green</b> ribbon on the 3D board, or white stripes on the flat map.</td><td class="c">${cost(base.claim)}</td></tr>
     <tr><th>Raise army</th><td>Add an army to one of your ${us}.</td><td class="c">${cost(base.army)}</td></tr>
     <tr><th>Build market</th><td>That ${u} pays one extra good every time its number rolls.</td><td class="c">${cost(base.market)}</td></tr>
-    <tr><th>Attack</th><td>Take a rival's ${u} next to yours. It glows <b class="g-red">red</b>.</td><td class="c mut">free</td></tr>
+    <tr><th>Attack</th><td>Take a rival's ${u} next to yours. Tap your own ${u} first: land you can attack then shows <b class="g-red">red</b>.</td><td class="c mut">free</td></tr>
     <tr><th>Move</th><td>March armies between your own ${us}.</td><td class="c mut">free</td></tr>
     </tbody></table><p class="mut small">Your council can make some of these cheaper. The card always shows your real price.</p>`)}
   ${sec('The dice', `<ul class="hlist">

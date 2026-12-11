@@ -612,6 +612,7 @@ body.drawer-open .guide { left: calc(var(--rail) + var(--drawer) + 14px); width:
 .guide .gnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
 .guide .gnav .chk { margin-right: auto; color: var(--parch2); opacity: .8 }
 .guide .gnav button { min-height: 34px; padding: 0 14px }
+.guide .gnav button[hidden] { display: none }
 .guide .gdots { display: flex; gap: 4px; margin-right: 6px } .guide .gdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(var(--kg), .3) } .guide .gdots i.on { background: var(--gold2); box-shadow: 0 0 6px var(--gold) }
 /* the ring has to read as "look here" even around panels that already have a gold edge: a bright double line and a wide glow */
 .guide-ring { position: fixed; z-index: 11; pointer-events: none; border-radius: 16px; border: 2px dashed rgba(255, 244, 214, .9); box-shadow: 0 0 0 3px var(--gold2), 0 0 0 8px rgba(var(--kg), .35), 0 0 46px 12px rgba(var(--kg), .6); transition: left .3s, top .3s, width .3s, height .3s; animation: gring 1.4s ease-in-out infinite alternate }

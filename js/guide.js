@@ -32,6 +32,10 @@ const GUIDE = (() => {
   const mine = () => S.hi;
   const owned = () => ownList(mine()).length;
   const armies = () => ownList(mine()).reduce((a, p) => a + S.pv[p].a, 0);
+  // the 3D board marks land with coloured ribbons, the flat atlas with stripes, so the words follow the board in use
+  const on3d = () => typeof V3 !== 'undefined' && V3.on;
+  const mkSettle = () => on3d() ? 'glowing <b class="g-green">green</b>' : 'marked with <b>white stripes</b>';
+  const mkAttack = () => on3d() ? 'glows <b class="g-red">red</b>' : 'gets <b class="g-red">red stripes</b>';
   const claimable = () => { const out = []; for (let p = 0; p < NP; p++) if (S.pv[p].o === -1 && adjOwned(mine(), p)) out.push(p); return out; };
   // the best empty land to point at: next to the capital if possible, on a common dice number
   function bestClaim() {
@@ -57,7 +61,7 @@ const GUIDE = (() => {
       { ch: 1, a: 'talk', at: '#hud .score', t: `This star is your <b>score</b>. Whoever has the highest score when round ${N} ends wins the game.`, sub: `You gain score mostly by holding more ${us}.` },
       { ch: 1, a: 'point', at: ['#hud [data-r="F"]', '#hud [data-r="G"]'], t: 'These are your <b>goods</b>: Food, Materials and Gold. You spend them to grow.', sub: 'The small green number is what you will get at the start of your next turn.' },
       { ch: 1, a: 'point', at: () => ({ p: st.tgt }), when: canClaim, go: aimClaim, wait: () => S.sel >= 0 && S.pv[S.sel].o === -1 && adjOwned(mine(), S.sel), done: () => { st.tgt = S.sel; },
-        t: () => `Let's grow. Tap <b>${tn()}</b>, the empty ${u} glowing <b class="g-green">green</b> next to your land.`, sub: `Green means you can settle it: claim it peacefully as your own.` },
+        t: () => `Let's grow. Tap <b>${tn()}</b>, the empty ${u} ${mkSettle()} next to your land.`, sub: `That mark means you can settle it: claim it peacefully as your own.` },
       { ch: 1, a: 'point', at: '#card [data-act="claim"]', when: canClaim, go: openTgt, wait: () => owned() > st.own0,
         t: () => `This card tells you about ${tn()}. Press <b>Settle</b> to make it yours.`, sub: `Settling costs ${price(claimCost(mine()))}.` },
       { ch: 1, a: 'cheer', at: () => ({ p: st.tgt }), when: () => st.tgt >= 0 && S.pv[st.tgt].o === mine(), t: () => `Well done! <b>${tn()}</b> is yours, and your score went up by 1.`, sub: () => `It produces ${goodsWord(st.tgt)}, and it pays you when the dice roll ${S.pv[st.tgt].num}. More on dice next turn.` },
@@ -76,14 +80,14 @@ const GUIDE = (() => {
       { ch: 2, a: 'talk', when: () => !canArmy() && !(st.arm0 != null && armies() > st.arm0), t: () => `Raising an army costs ${price(recruitCost(mine()))}, and you can't afford one yet.`, sub: 'Once you can, tap one of your own ' + us + ' and press Raise army.' },
       endStep('Press <b>End turn</b> again.'),
       // ----- turn 3: fighting, settling alone, the rest of the screen -----
-      { ch: 3, a: 'talk', t: `Rival land you can attack glows <b class="g-red">red</b>. Tap one of your ${us} next to it to see Attack buttons.`, sub: 'A battle is a dice duel. The lower roll loses an army, and the defender wins a tie.' },
+      { ch: 3, a: 'talk', t: () => `Rival land you can attack ${mkAttack()} once you tap one of your ${us} next to it. Its card then shows Attack buttons.`, sub: 'A battle is a dice duel. The lower roll loses an army, and the defender wins a tie.' },
       { ch: 3, a: 'talk', t: `One army always stays home. So to attack from a ${u}, it needs at least 2 armies.`, sub: 'Land you conquer pays nothing for 3 turns while it settles down.' },
       { ch: 3, a: 'point', at: () => ({ p: st.tgt }), when: canClaim, go: aimClaim, wait: () => owned() > st.own0,
-        t: () => `Your turn to try alone: settle another green ${u}. <b>${tn()}</b> is a good one.`, sub: 'Tap it, then press Settle in its card.' },
+        t: () => `Your turn to try alone: settle another ${on3d() ? 'green' : 'striped'} ${u}. <b>${tn()}</b> is a good one.`, sub: 'Tap it, then press Settle in its card.' },
       { ch: 3, a: 'point', at: '#councilStrip', when: () => { const c = $('#councilStrip'); return !!c && !c.hidden && c.getClientRects().length > 0; }, t: 'These three advisers are your <b>council</b>. Each one bends a rule in your favour.', sub: 'Tap a portrait to read what they do.' },
       { ch: 3, a: 'point', at: '.rail', t: 'These buttons open more of the game: your House, Research, Diplomacy and the Standings.', sub: 'You can ignore them for your first game.' },
       { ch: 3, a: 'point', at: '#stabs [data-tab="help"]', when: () => !!$('#stabs [data-tab="help"]'), t: '<b>Help</b> has every rule. You can replay this tutorial from there, or from the main menu.' },
-      { ch: 3, a: w.end || 'cheer', t: `You're ready! Settle green land, raise armies to protect it, and keep your score climbing until round ${N}.`, sub: 'Good luck.' },
+      { ch: 3, a: w.end || 'cheer', t: `You're ready! Settle new land, raise armies to protect it, and keep your score climbing until round ${N}.`, sub: 'Good luck.' },
     ];
   }
 
@@ -175,7 +179,7 @@ const GUIDE = (() => {
     const vis = st.steps.map((_, k) => k).filter(k => k === i || usable(k));
     g.querySelector('.gdots').innerHTML = `<span class="gstep">Step ${vis.indexOf(i) + 1} of ${vis.length}</span>`;
     const first = st.steps.findIndex(x => x.ch === s.ch);
-    g.querySelector('[data-g="back"]').disabled = i === 0 || i === first || !!s.wait;
+    const bk = g.querySelector('[data-g="back"]'); bk.disabled = i === 0 || i === first || !!s.wait; bk.hidden = !!s.wait;
     const nb = g.querySelector('[data-g="next"]'), last = !st.steps.slice(i + 1).some((_, k) => usable(i + 1 + k));
     nb.textContent = s.wait ? 'Skip this step' : last ? 'Let\'s play' : 'Next';
     nb.classList.toggle('ghost', !!s.wait);
