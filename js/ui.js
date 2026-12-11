@@ -798,7 +798,7 @@ function centreOn(p) {
   if (V3.on) return V3.focus(p);
   const sc = $('.mapscroll'), dpr = devicePixelRatio || 1; sc.scrollLeft = (P[p].lx + 0.5) * Sc / dpr - sc.clientWidth / 2; sc.scrollTop = (P[p].ly + 0.5) * Sc / dpr - sc.clientHeight / 2;
 }
-function preview() { if (quiz) closeQuiz(); const keep = RNG; setMap(opt.map); newGame({ map: opt.map, fid: opt.fid, treas: opt.treas, marsh: opt.marsh, chan: opt.chan }); RNG = keep; S.sel = -1; resize(); renderAll(); }
+function preview() { if (quiz) closeQuiz(); const keep = RNG; setMap(opt.map); newGame({ map: opt.map, fid: opt.fid, treas: opt.treas, marsh: opt.marsh, chan: opt.chan, rounds: opt.rounds, rules: opt.rules }); RNG = keep; S.sel = -1; resize(); renderAll(); }
 function resumeSave() {
   const sv = loadSave(); if (!sv) return false;
   setMap(sv.map); S = sv; TITLE_PREVIEW = false; logSeen = null; $('#setup').hidden = true; $('#title').hidden = true; busy = false; resize(); if (V3.on) V3.reset(); renderAll(); centreOn(S.f[S.hi].cap); toast(`Welcome back · round ${S.round}, your turn`);

@@ -680,6 +680,18 @@ html.reduce .guide-arrow { animation: none }
 .mapctl [hidden] { display: none !important }
 /* the standings table has to fit the drawer: the Score column was cut off at laptop widths */
 #rivals th, #rivals td { padding-left: 3px; padding-right: 3px } #rivals th.n { letter-spacing: .03em } #rivals td:first-child { overflow-wrap: anywhere }
+/* the Hint button beside End turn */
+.hintbtn { min-height: 52px; padding: 8px 16px; font: 700 15px var(--title); letter-spacing: .06em; border-radius: 12px }
+@media (max-width: 760px) { .hintbtn { min-height: 44px; padding: 6px 12px; font-size: 14px } }
+/* battle odds on the attack buttons */
+.odds { display: inline-block; margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-weight: 700; color: #1a1206 }
+.odds.good { background: #9fd79a } .odds.even { background: #e8c46a } .odds.long { background: #f0a291 }
+button.atk:disabled .odds { opacity: .6 }
+.oddsnote { margin: 2px 0 6px } .oddsnote .even { color: #e8c46a } .oddsnote .long { color: var(--bad) }
+/* the map a new player should start on, and the learning path note in Rules */
+.mapopt .firstmap { display: inline-block; justify-self: start; padding: 1px 8px; border-radius: 999px; background: var(--gold-d, #8a6a2a); color: #fff3df; font-size: 12px; font-weight: 700; letter-spacing: .03em }
+.ladder { margin: 8px 0 0; max-width: 60ch }
+.unlock { margin: 10px 0 4px; padding: 10px 14px; border-radius: 10px; background: rgba(232, 196, 106, .12); box-shadow: inset 0 0 0 1px rgba(232, 196, 106, .4) }
 
 </style>
 </head>
@@ -745,6 +757,7 @@ html.reduce .guide-arrow { animation: none }
 
 <div class="turnctl">
   <div class="dice" id="dice" role="img" aria-label="Dice"><div class="die"></div><div class="die"></div><b id="diceTotal"></b></div>
+  <button id="hintBtn" class="ghost hintbtn" title="Show me a good move (H)">Hint</button>
   <button id="endBtn" class="endturn">End turn</button>
 </div>
 
@@ -2921,7 +2934,7 @@ function applyRemote(g) {
 function turnNotice() {
   if (!S || S.over) return;
   const key = `${S.round}:${S.turn}`;
-  if (S.turn === S.hi && key !== lastTurnSeen) { lastTurnSeen = key; rollToast(S.turn, S.roll[0] + S.roll[1]); maybeQuiz(); }
+  if (S.turn === S.hi && key !== lastTurnSeen) { lastTurnSeen = key; rollToast(S.turn, S.roll[0] + S.roll[1]); }
 }
 function onlineChanged() { ONLINE.v++; push(); }
 async function push() {
@@ -2973,7 +2986,7 @@ document.addEventListener('change', e => {
 // ---------- scholar mode: questions, spaced repetition, knowledge map ----------
 const SKEY = 'anatolia81.scholar';
 let SCH = {};                 // { mapId: { territoryIndex: [box, right, wrong] } }
-let scholarOn = true, showKnow = false, quiz = null, quizP = -1, quizTimer = 0;
+let scholarOn = true, showKnow = false, quiz = null, quizP = -1, quizTimer = 0, quizEnd = null, quizKey = '';
 try { SCH = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { SCH = {}; }
 try { const v = localStorage.getItem('anatolia81.scholarOn'); if (v !== null) scholarOn = v === '1'; } catch (e) { }
 function schSave() { try { localStorage.setItem(SKEY, JSON.stringify(SCH)); } catch (e) { } }
@@ -3038,12 +3051,12 @@ function renderQuiz() {
   if (!quiz) { el.hidden = true; el.innerHTML = ''; return; }
   const reward = !quiz.practice && myTurn();
   el.hidden = false; el.classList.toggle('left', quizP >= 0 && P[quizP].lx > W / 2);
-  el.innerHTML = `<div class="qhead"><b>${quiz.practice ? 'Practice' : 'Scholar’s question'}</b><span class="mut small">${quiz.done ? '' : reward ? `Right answer: +1 Gold${R('research') ? ', +1 Influence' : ''}` : 'No reward'}</span></div>
+  el.innerHTML = `<div class="qhead"><b>${quiz.practice ? 'Practice' : quizEnd ? 'One question before your turn ends' : 'Scholar’s question'}</b><span class="mut small">${quiz.done ? '' : reward ? `Right answer: +1 Gold${R('research') ? ', +1 Influence' : ''}` : 'No reward'}</span></div>
   <p class="qq">${esc(quiz.q)}</p>
   ${quiz.done ? `<p class="qres ${quiz.right ? 'good' : 'bad'}">${quiz.right ? 'Right!' : 'Not quite.'} ${esc(quiz.why)}</p>
-    <div class="btns"><button data-act="qmore">${quiz.practice ? 'Another' : 'Practise more'}</button><button class="ghost" data-act="qclose">Close</button></div>`
+    <div class="btns">${quizEnd ? '<button data-act="qclose">End turn</button>' : `<button data-act="qmore">${quiz.practice ? 'Another' : 'Practise more'}</button><button class="ghost" data-act="qclose">Close</button>`}</div>`
     : `<div class="qopts">${quiz.opts.map((o, i) => `<button class="ghost" data-act="qans" data-i="${i}">${esc(o.t)}</button>`).join('')}</div>
-    <div class="btns"><button class="ghost" data-act="qclose">Skip</button></div>`}`;
+    <div class="btns"><button class="ghost" data-act="qclose">${quizEnd ? 'Skip and end turn' : 'Skip'}</button></div>`}`;
 }
 function answerQuiz(i) {
   if (!quiz || quiz.done) return;
@@ -3053,12 +3066,22 @@ function answerQuiz(i) {
   quiz.done = true; quiz.right = right; quizP = quiz.p;
   if (right && !quiz.practice && myTurn()) act(() => { S.f[S.hi].res.G += 1; if (R('research')) S.f[S.hi].pif = (S.f[S.hi].pif || 0) + 1; log(S.hi, `§f${S.hi}§ answered the scholar’s question.`); });
   renderQuiz(); renderScholar(); paint();
-  if (!quiz.practice) quizTimer = setTimeout(() => { if (quiz && quiz.done && !quiz.practice) closeQuiz(); }, 4500);
+  if (!quiz.practice) quizTimer = setTimeout(() => { if (quiz && quiz.done && !quiz.practice) closeQuiz(true); }, 4500);
 }
-function closeQuiz() { clearTimeout(quizTimer); quiz = null; quizP = -1; renderQuiz(); paint(); }
-// called when one of your turns begins
+// closeQuiz(true) also finishes the End turn the question was holding; any other close just puts the question away
+function closeQuiz(run) { clearTimeout(quizTimer); const go = run ? quizEnd : null; quizEnd = null; quiz = null; quizP = -1; renderQuiz(); paint(); if (go) go(); }
 const tutorOn = () => typeof GUIDE !== 'undefined' && GUIDE.active();
-function maybeQuiz() { if (scholarOn && S && S.hi >= 0 && myTurn() && !tutorOn()) setTimeout(() => { if (myTurn() && !quiz && !tutorOn()) showQuiz(false); }, 1100); }
+// the scholar's question comes when you press End turn, once a turn, so it never interrupts your moves.
+// It returns true when it has put a question up: the turn then ends when you answer or skip it.
+function quizBeforeEnd(go) {
+  if (quiz && quizEnd) { closeQuiz(true); return true; } // End turn again while the question is up: skip it
+  if (quiz) closeQuiz();
+  if (!scholarOn || !S || S.hi < 0 || !myTurn() || tutorOn()) return false;
+  const key = `${S.round}.${S.turn}`; if (quizKey === key) return false;
+  quizKey = key; quizEnd = go; showQuiz(false);
+  if (!quiz) { quizEnd = null; return false; }
+  return true;
+}
 function renderScholar() {
   const el = $('#scholarPanel'); if (!el) return;
   if (!S || !scholarOn) { el.hidden = true; return; }
@@ -3074,7 +3097,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
   if (a === 'qans') answerQuiz(+b.dataset.i);
-  else if (a === 'qclose') closeQuiz();
+  else if (a === 'qclose') closeQuiz(true);
   else if (a === 'qmore' || a === 'qpractice') showQuiz(true);
   else if (a === 'qknow') { showKnow = !showKnow; renderScholar(); paint(); }
   else if (a === 'rscholar') { scholarOn = !scholarOn; try { localStorage.setItem('anatolia81.scholarOn', scholarOn ? '1' : '0'); } catch (err) { } if (!scholarOn) closeQuiz(); renderSetup(); renderScholar(); }
@@ -12764,9 +12787,30 @@ if (MAPS.tur && MAPS.tur.title === 'Anatolia 81') MAPS.tur.title = 'Turkey 81';
 const SAVE = 'anatolia81.v1'; // the original save slot: saves move freely between the original and this build
 let rtab = 'pro', breakArm = -1, swapF = { to: -1, gn: 1, gr: 'F', wn: 1, wr: 'G' }, Sc = 4, zoom = 1, showNames = false, showNums = false, fast = false, busy = false, hoverP = -1, botFlash = -1, flash = null, trGive = 'F', trGet = 'M', toastT = 0;
 const ZL = [1, 1.5, 2, 3];
-const opt = { map: 'tur', fid: 'tur0', treas: 'smith', marsh: 'alex', chan: 'locke', rounds: 20, diff: 'normal', rules: { unrest: true, research: true, diplo: true, events: true, cunning: true, crises: true } };
+// a first game is short (12 rounds) on a small map (Iraq), with only the core rules: settle, build, fight
+const FIRST_MAP = MAPS.irq ? 'irq' : 'tur';
+const opt = { map: FIRST_MAP, fid: FIRST_MAP + '0', treas: 'smith', marsh: 'alex', chan: 'locke', rounds: 12, diff: 'normal', rules: { unrest: true, research: true, diplo: true, events: true, cunning: true, crises: true } };
+// the learning path: each finished campaign switches on one more rule, in this order. Players from before the path
+// existed (they have a map or rules saved) start at the end of it, with every rule as they left it.
+const LADDER = [['events', 'Events on a 7', 'a roll of 7 brings a random event, good or bad'], ['unrest', 'Unrest and revolts', 'newly taken land stays restless for a few turns and can revolt'], ['research', 'Research trees', 'Innovation and Influence buy lasting upgrades'], ['diplo', 'Diplomacy', 'pacts and trade deals with your rivals'], ['crises', 'Historical moments', 'real events from the map’s history ask you to choose']];
+const LKEY = 'vassalia.level';
+let level = LADDER.length;
+try {
+  const v = localStorage.getItem(LKEY);
+  if (v !== null) level = Math.max(0, Math.min(LADDER.length, parseInt(v, 10) || 0));
+  else { level = localStorage.getItem('anatolia81.map') || localStorage.getItem('anatolia81.rules') || localStorage.getItem(SAVE) ? LADDER.length : 0; localStorage.setItem(LKEY, String(level)); }
+} catch (e) { }
+LADDER.forEach(([k], i) => { opt.rules[k] = i < level; });
 try { const r = JSON.parse(localStorage.getItem('anatolia81.rules') || 'null'); if (r) for (const k of RULES) if (typeof r[k] === 'boolean') opt.rules[k] = r[k]; } catch (e) { }
 try { const m = localStorage.getItem('anatolia81.map'); if (m && MAPS[m]) { opt.map = m; opt.fid = m + '0'; } } catch (e) { }
+// a finished campaign moves you one step along the path: the next rule is switched on for your next game
+function stepLadder() {
+  if (ONLINE || level >= LADDER.length) return null;
+  const [k, name, what] = LADDER[level]; level++;
+  opt.rules[k] = true;
+  try { localStorage.setItem(LKEY, String(level)); localStorage.setItem('anatolia81.rules', JSON.stringify(opt.rules)); } catch (e) { }
+  return { name, what };
+}
 try { fast = localStorage.getItem('anatolia81.fast') === '1'; } catch (e) { }
 applyMotion();
 // the original card art, recoloured to the new palette (jade, Aegean night, burgundy)
@@ -13004,6 +13048,9 @@ const plain = s => s.replace(/§f(\d+)§/g, (_, i) => S.f[+i] ? S.f[+i].name : '
 const pad = n => String(n).padStart(2, '0');
 const need = (fi, c) => { const m = RES.filter(r => S.f[fi].res[r] < (c[r] || 0)).map(r => `${c[r] - S.f[fi].res[r]} ${RN[r]}`); return m.length ? 'Need ' + m.join(', ') : ''; };
 function pct(x) { return Math.round(x * 100) + '%'; }
+// the chance to win a whole fight, as a coloured pill: green a good bet, amber a gamble, red a long shot
+function oddsTag(pr) { return `<span class="odds ${pr >= 0.65 ? 'good' : pr >= 0.4 ? 'even' : 'long'}">${pct(pr)} to win</span>`; }
+const ODDS_NOTE = '<p class="mut small oddsnote">The figure is your chance of winning the whole fight. <b class="good">Green</b> is a good bet, <b class="even">amber</b> a gamble, <b class="long">red</b> a long shot.</p>';
 const waitWhy = () => S.over ? 'The campaign is over.' : busy ? 'Wait for the dice and the other houses.' : 'Wait for your turn.';
 // a heraldic shield in a house's colours, with its emblem
 const crest = (f, s = 34, mid = MAPD.id, o) => HERALD.crest(f, s, mid, o);
@@ -13029,7 +13076,7 @@ function renderHeader() {
   const f = S.f[S.turn];
   $('#turn').innerHTML = `<i style="background:${f.col};color:${f.col}"></i><span>${S.over ? 'Campaign over' : S.turn === S.hi ? 'Your turn' : f.human && f.uid ? `Waiting for ${esc(NAMES[f.uid] || 'a player')}` : esc(f.name) + ' are moving'}</span>`;
   setDice(S.roll);
-  const eb = $('#endBtn'); eb.disabled = !myTurn();
+  const eb = $('#endBtn'); eb.disabled = !myTurn(); $('#hintBtn').disabled = !myTurn(); $('#hintBtn').hidden = S.hi < 0 || !!ONLINE;
   eb.innerHTML = `<span>${S.over ? 'Campaign over' : myTurn() ? 'End turn' : S.turn === S.hi ? 'Rolling…' : 'Rivals moving'}</span>${uic('chev', 22)}`;
   eb.title = myTurn() ? 'End your turn (E)' : waitWhy();
   const me = S.hi >= 0 ? S.f[S.hi] : null;
@@ -13151,14 +13198,14 @@ function renderCard() {
     const rc = recruitCost(me), mc = marketCost(me), rOk = can && has(me, rc), mOk = can && has(me, mc);
     acts.push(`<div class="btns"><button data-act="recruit" data-p="${p}" ${dis(rOk, !can ? waitWhy() : need(me, rc))}>Raise army ${cost(rc)}</button>${v.mk ? '' : `<button data-act="market" data-p="${p}" ${dis(mOk, !can ? waitWhy() : need(me, mc))}>Build market ${cost(mc)}</button>`}</div>${!can ? `<p class="mut small why">${waitWhy()}</p>` : !rOk || (!v.mk && !mOk) ? `<p class="mut small why">${[!rOk ? 'Army: ' + need(me, rc) : '', !v.mk && !mOk ? 'Market: ' + need(me, mc) : ''].filter(Boolean).join(' · ')}</p>` : ''}`);
     const en = enemyAdj(me, p).filter(q => !relOf(me, S.pv[q].o)), k = ready(p);
-    if (en.length) acts.push(`<h3>Attack from here</h3>` + en.map(q => { const [ab, db] = bonuses(me, q), pr = winProb(k, S.pv[q].a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${esc(S.f[S.pv[q].o].name)}, ${S.pv[q].a}</span></span><button class="atk" data-act="attack" data-from="${p}" data-to="${q}" ${dis(can && k, !can ? waitWhy() : 'No army is ready here: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${S.pv[q].a} · ${pct(pr)}` : 'No one ready'}</button></div>`; }).join(''));
+    if (en.length) acts.push(`<h3>Attack from here</h3>` + ODDS_NOTE + en.map(q => { const [ab, db] = bonuses(me, q), pr = winProb(k, S.pv[q].a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${esc(S.f[S.pv[q].o].name)}, ${S.pv[q].a}</span></span><button class="atk" data-act="attack" data-from="${p}" data-to="${q}" ${dis(can && k, !can ? waitWhy() : 'No army is ready here: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${S.pv[q].a} · ${oddsTag(pr)}` : 'No one ready'}</button></div>`; }).join(''));
     const src = P[p].adj.filter(q => S.pv[q].o === me && ready(q) > 0);
     if (src.length) acts.push(`<h3>Move armies here</h3>` + src.map(q => `<div class="row"><span>${pl(q)} <span class="mut">${ready(q)} ready</span></span><span class="btns"><button class="ghost" data-act="move" data-from="${q}" data-to="${p}" data-k="1" ${dis(can, waitWhy())}>Move 1</button>${ready(q) > 1 ? `<button class="ghost" data-act="move" data-from="${q}" data-to="${p}" data-k="99" ${dis(can, waitWhy())}>All ${ready(q)}</button>` : ''}</span></div>`).join(''));
   } else {
     const src = P[p].adj.filter(q => S.pv[q].o === me);
     if (relOf(me, v.o)) acts.push(`<p class="mut">You have a ${RELN[relOf(me, v.o)].toLowerCase()} with ${esc(S.f[v.o].name)}, so you cannot attack it. Break the pact in Diplomacy first.</p>`);
     else if (!src.length) acts.push(`<p class="mut">None of your ${MAPD.units} border it.</p>`);
-    else acts.push(`<h3>Attack it from</h3>` + src.map(q => { const k = ready(q), [ab, db] = bonuses(me, p), pr = winProb(k, v.a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${k} ready</span></span><button class="atk" data-act="attack" data-from="${q}" data-to="${p}" ${dis(can && k, !can ? waitWhy() : 'No army is ready there: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${v.a} · ${pct(pr)}` : 'No one ready'}</button></div>`; }).join('') + `<p class="mut small">Defenders win ties. One army always stays home.</p>`);
+    else acts.push(`<h3>Attack it from</h3>` + ODDS_NOTE + src.map(q => { const k = ready(q), [ab, db] = bonuses(me, p), pr = winProb(k, v.a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${k} ready</span></span><button class="atk" data-act="attack" data-from="${q}" data-to="${p}" ${dis(can && k, !can ? waitWhy() : 'No army is ready there: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${v.a} · ${oddsTag(pr)}` : 'No one ready'}</button></div>`; }).join('') + `<p class="mut small">Defenders win ties. One army always stays home.</p>`);
   }
   el.innerHTML = h + `<div class="acts">${acts.join('')}</div>`;
 }
@@ -13241,7 +13288,7 @@ function renderAll() {
   feedback(); MINI.draw(); paint();
 }
 // ---------- notices: the dispatch line (toast) and the herald for big moments ----------
-function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 4200); }
+function toast(t, ms) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 4200); }
 function herald(title, sub, col, kind = '', pic = null) {
   const box = $('#herald'); const d = document.createElement('div'); d.className = 'hd ' + kind; d.style.setProperty('--c', col || '#c9a65b'); d.setAttribute('role', 'status');
   d.innerHTML = (pic ? `<span class="hpic">${artImg(pic, { cls: 'scene', eager: true })}</span>` : '') + `<b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}`; if (pic) d.classList.add('pic');
@@ -13323,17 +13370,19 @@ async function runTurn() {
   rollToast(fi, t);
   if (f.human) { rollBanner(t, fi); SFX.play('turn'); }
   if (f.human && S.lastTrib && S.lastTrib.tr.up) setTimeout(() => toast(`${personOf(f, 'ch').sh}’s standing army costs ${S.lastTrib.tr.up} Food this turn.`), 2600);
-  if (f.human) { busy = false; save(); renderAll(); maybeQuiz(); return; }
+  if (f.human) { busy = false; save(); renderAll(); return; }
   renderAll(); await wait(spd(650));
   for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; renderAll(); await wait(spd(420)); }
   botFlash = -1;
   if (S.over || !nextTurn()) return finish();
   runTurn();
 }
-function endTurn() { if (!myTurn()) return; SFX.play('click'); if (ONLINE) return onlineEndTurn(); if (!nextTurn()) return finish(); runTurn(); }
+function endTurn() { if (!myTurn() && !(quiz && quizEnd)) return; SFX.play('click'); if (quizBeforeEnd(endTurnNow)) return; endTurnNow(); }
+function endTurnNow() { if (!myTurn()) return; if (ONLINE) return onlineEndTurn(); if (!nextTurn()) return finish(); runTurn(); }
 function act(fnc) { if (!myTurn()) return; fnc(); if (ONLINE) { onlineChanged(); if (S.over) return finish(); return renderAll(); } if (S.over) return finish(); save(); renderAll(); }
 function finish() {
   busy = false; if (!ONLINE) clearSave(); renderAll();
+  const unlock = S.hi >= 0 && !S.laddered ? (S.laddered = 1, stepLadder()) : null;
   const rk = ranking(), o = S.over || { type: 'rounds' }, me = S.hi;
   let head, sub, won = false;
   const land = MAPD.id === 'tur' ? 'Anatolia' : MAPD.name;
@@ -13348,6 +13397,7 @@ function finish() {
   $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
   <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th><th class="n">Research</th><th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td><td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td><td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
   <p class="mut">${S.stats.claim} ${MAPD.units} settled and ${S.stats.atk} battles fought, ${S.stats.cap} of them won by the attacker, and ${S.stats.rev} revolts.</p>
+  ${unlock ? `<p class="unlock">New rule for your next campaign: <b>${esc(unlock.name)}</b>. ${esc(unlock.what[0].toUpperCase() + unlock.what.slice(1))}.</p>` : ''}
   <div class="btns"><button data-act="again">Play again</button><button class="ghost" data-act="close">Look at the map</button></div>`;
   $('#over').hidden = false;
   SFX.play(won ? 'victory' : 'defeat'); MUSIC.ended(won);
@@ -13497,7 +13547,7 @@ function renderSetup() {
   const mArt = sceneFor(opt.map);
   $('#setupHero').innerHTML = mArt ? artImg(mArt, { cls: 'scene', fallback: `<span class="svgart">${mapArt(opt.map, 'h')}</span>`, eager: true }) : `<span class="svgart">${mapArt(opt.map, 'h')}</span>`;
   $('#setupTitle').textContent = MAPS[opt.map].title;
-  $('#oMap').innerHTML = Object.values(MAPS).map(m => `<button class="opt mapopt" data-act="pmap" data-id="${m.id}" aria-pressed="${opt.map === m.id}"><span class="art" aria-hidden="true">${mapArt(m.id)}</span><b>${esc(m.name)}</b><span class="mut small">${m.p.length} ${m.units} · ${m.bots} rival${m.bots > 1 ? 's' : ''}</span><span class="more">${esc(m.blurb)}</span></button>`).join('');
+  $('#oMap').innerHTML = Object.values(MAPS).map(m => `<button class="opt mapopt" data-act="pmap" data-id="${m.id}" aria-pressed="${opt.map === m.id}"><span class="art" aria-hidden="true">${mapArt(m.id)}</span><b>${esc(m.name)}</b>${m.id === FIRST_MAP ? '<span class="firstmap">Good first map</span>' : ''}<span class="mut small">${m.p.length} ${m.units} · ${m.bots} rival${m.bots > 1 ? 's' : ''}</span><span class="more">${esc(m.blurb)}</span></button>`).join('');
   $('#oF').innerHTML = MAPS[opt.map].houses.map(f => `<button class="opt" data-act="pf" data-id="${f.id}" aria-pressed="${opt.fid === f.id}"><span class="art" aria-hidden="true">${houseArt(f, opt.map)}</span><b><i class="sw" style="background:${f.col};color:${f.col}"></i>${esc(f.name)}</b><span class="mut small">${esc(f.cap)}</span><span class="more">${esc(f.blurb)}</span></button>`).join('');
   const hf = MAPS[opt.map].houses.find(h => h.id === opt.fid) || MAPS[opt.map].houses[0], ha = sceneFor(opt.map, hf.id);
   $('#houseShow').innerHTML = `<div class="hsart">${ha ? artImg(ha, { cls: 'scene', fallback: `<span class="svgart">${houseArt(hf, opt.map)}</span>` }) : `<span class="svgart">${houseArt(hf, opt.map)}</span>`}</div><div class="hstext">${crest(hf, 60, opt.map)}<div><h4>${esc(hf.name)}</h4><span class="mut">Capital ${esc(hf.cap)}</span><p>${esc(hf.blurb)}</p></div></div>`;
@@ -13514,7 +13564,7 @@ function renderSetup() {
   $('#oT').innerHTML = grouped(CO.treas, 'pt', opt.treas, 'treas');
   $('#oM').innerHTML = CO.marsh.map(m => `<button class="opt" data-act="pm" data-id="${m.id}" aria-pressed="${opt.marsh === m.id}">${art('marsh', m)}<b>${esc(m.name)}</b><span class="mut small">${m.ab}</span><span class="more"><b>${m.tx}</b><br>${esc(m.bio)}</span></button>`).join('');
   $('#oC').innerHTML = grouped(CO.ch, 'pc', opt.chan, 'ch');
-  $('#oR').innerHTML = `<div class="seg"><button class="chip" data-act="rscholar" aria-pressed="${scholarOn}">Scholar mode: questions as you play</button>${[['unrest', 'Unrest and revolts'], ['research', 'Research trees'], ['diplo', 'Diplomacy'], ['events', 'Events on a 7'], ['cunning', 'Cunning rivals'], ['crises', 'Historical moments']].map(([k, l]) => `<button class="chip" data-act="rtog" data-k="${k}" aria-pressed="${opt.rules[k]}">${l}</button>`).join('')}</div>`;
+  $('#oR').innerHTML = `<div class="seg"><button class="chip" data-act="rscholar" aria-pressed="${scholarOn}">Scholar mode: questions as you play</button>${[['unrest', 'Unrest and revolts'], ['research', 'Research trees'], ['diplo', 'Diplomacy'], ['events', 'Events on a 7'], ['cunning', 'Cunning rivals'], ['crises', 'Historical moments']].map(([k, l]) => `<button class="chip" data-act="rtog" data-k="${k}" aria-pressed="${opt.rules[k]}">${l}</button>`).join('')}</div>${level < LADDER.length ? `<p class="mut small ladder">New to Vassalia? Your first games keep to the core rules: settle land, build, and fight. Each campaign you finish switches on one more rule. Next up: <b>${esc(LADDER[level][1])}</b>, where ${esc(LADDER[level][2])}. You can switch any rule on or off here yourself.</p>` : ''}`;
   $('#oG').innerHTML = `<div class="seg"><span class="lbl">Length</span>${[[12, 'Short · 12 rounds'], [20, 'Standard · 20 rounds']].map(([n, l]) => `<button class="chip" data-act="len" data-n="${n}" aria-pressed="${opt.rounds === n}">${l}</button>`).join('')}</div>
   <div class="seg"><span class="lbl">Rival bots</span>${Object.entries(DIFF).map(([k, d]) => `<button class="chip" data-act="dif" data-id="${k}" aria-pressed="${opt.diff === k}">${d.name}</button>`).join('')}</div>`;
 }
@@ -13523,7 +13573,7 @@ function centreOn(p) {
   if (V3.on) return V3.focus(p);
   const sc = $('.mapscroll'), dpr = devicePixelRatio || 1; sc.scrollLeft = (P[p].lx + 0.5) * Sc / dpr - sc.clientWidth / 2; sc.scrollTop = (P[p].ly + 0.5) * Sc / dpr - sc.clientHeight / 2;
 }
-function preview() { if (quiz) closeQuiz(); const keep = RNG; setMap(opt.map); newGame({ map: opt.map, fid: opt.fid, treas: opt.treas, marsh: opt.marsh, chan: opt.chan }); RNG = keep; S.sel = -1; resize(); renderAll(); }
+function preview() { if (quiz) closeQuiz(); const keep = RNG; setMap(opt.map); newGame({ map: opt.map, fid: opt.fid, treas: opt.treas, marsh: opt.marsh, chan: opt.chan, rounds: opt.rounds, rules: opt.rules }); RNG = keep; S.sel = -1; resize(); renderAll(); }
 function resumeSave() {
   const sv = loadSave(); if (!sv) return false;
   setMap(sv.map); S = sv; TITLE_PREVIEW = false; logSeen = null; $('#setup').hidden = true; $('#title').hidden = true; busy = false; resize(); if (V3.on) V3.reset(); renderAll(); centreOn(S.f[S.hi].cap); toast(`Welcome back · round ${S.round}, your turn`);
@@ -13786,6 +13836,7 @@ document.addEventListener('click', e => {
   else if (a === 'eventsopen') { openTab('stand'); }
 });
 $('#endBtn').addEventListener('click', endTurn);
+$('#hintBtn').addEventListener('click', () => HINT.show());
 document.addEventListener('change', e => { const w = e.target.closest('[data-sw]'); if (w) { const k = w.dataset.sw; swapF[k] = k === 'gr' || k === 'wr' ? w.value : +w.value; return; } });
 document.addEventListener('change', e => { const s = e.target.closest('[data-swap]'); if (!s || !S) return; act(() => doSwap(S.hi, s.dataset.swap, s.value)); });
 document.addEventListener('input', e => { if (e.target.id === 'vol') { CFG.volume = +e.target.value; cfgSave(); SFX.setVolume(); } else if (e.target.id === 'mvol') { CFG.musicVolume = +e.target.value; cfgSave(); MUSIC.setVolume(); } });
@@ -13827,6 +13878,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'm' || e.key === 'M') { CFG.music = !CFG.music; cfgSave(); MUSIC.setVolume(); toast(CFG.music ? 'Music on' : 'Music muted'); if (!$('#settings').hidden) renderSettings(); return; }
   if (modalOpen()) return;
   if (e.key === 'e' || e.key === 'E') endTurn();
+  else if (e.key === 'h' || e.key === 'H') HINT.show();
   else if (/^[1-7]$/.test(e.key)) { const on = TABS.filter(([k]) => tabOn(k)), t = on[+e.key - 1]; if (t) openTab(t[0]); }
   else if (e.key === '+' || e.key === '=') $('#zIn').click();
   else if (e.key === '-' || e.key === '_') $('#zOut').click();
@@ -14198,6 +14250,87 @@ const GUIDE = (() => {
   }
 
   return { start, begin, auto, close, active: () => st.open || pend, seen: hasSeen, WHO, FILES, _draw: () => st.three && st.three.draw(), _act: n => play(n), state: () => ({ open: st.open, step: st.i, at: st.open && st.steps[st.i] && st.steps[st.i].at ? (r => r ? 'shown' : 'missing')(targetRect(st.steps[st.i])) : null, wait: !!(st.open && st.steps[st.i] && st.steps[st.i].wait), text: st.open && st.steps[st.i] ? val(st.steps[st.i].t) : '', steps: st.steps.length, guide: st.who && st.who.id, loaded: st.loaded, failed: st.failed, view: st.three ? st.three.info() : null }) };
+})();
+
+</script>
+<script>
+// ---------- the Hint button: one good move for you this turn ----------
+// It reads the board and picks a move the way a patient teacher would: keep your capital safe, grow onto good land,
+// take a fight only when the odds are with you, then build. Nothing here rolls dice or changes the game.
+const HINT = (() => {
+  // can you pay `c`, counting trades with the bank? the trades it would take, or null if you cannot
+  function plan(me, c) {
+    if (has(me, c)) return [];
+    const rate = tradeRate(me), r = { ...S.f[me].res }, tr = [];
+    for (const need of RES) while (r[need] < (c[need] || 0)) {
+      const donor = RES.filter(x => x !== need).sort((a, b) => (r[b] - (c[b] || 0)) - (r[a] - (c[a] || 0)))[0];
+      if (r[donor] - (c[donor] || 0) >= rate) { r[donor] -= rate; r[need]++; tr.push(donor + need); } else return null;
+    }
+    return tr;
+  }
+  function tradeWords(me, tr) {
+    const n = {}; for (const k of tr) n[k] = (n[k] || 0) + 1;
+    const rate = tradeRate(me);
+    return Object.entries(n).map(([k, c]) => `${rate * c} ${RN[k[0]]} for ${c} ${RN[k[1]]}`).join(' and ');
+  }
+  const first = (me, tr, what) => tr.length ? `Trade ${tradeWords(me, tr)} with the bank (in Trade), then ${what}` : what[0].toUpperCase() + what.slice(1);
+  const odds = n => n === 6 || n === 8 ? 'one of the most rolled numbers' : n === 5 || n === 9 ? 'an often rolled number' : 'a less common number';
+  function pick(me) {
+    const f = S.f[me], mine = ownList(me), cap = f.cap;
+    const held = new Set(mine.map(p => P[p].res));
+    // 1. a capital or key land that rival armies next door outnumber
+    const danger = mine.filter(p => (isCap(p) || isKey(p)) && hostileAdj(me, p).length && threatAt(me, p) >= 1)
+      .sort((a, b) => (b === cap) - (a === cap) || threatAt(me, b) - threatAt(me, a));
+    for (const p of danger) {
+      const tr = plan(me, recruitCost(me));
+      if (tr) return { p, t: first(me, tr, `raise an army in ${P[p].n}. Rival armies next door outnumber yours there, and ${p === cap ? 'it is your capital' : 'it is key land'}.`) };
+    }
+    // 2. good empty land next to yours: a common dice number, key land, and goods you do not make yet
+    const open = []; for (let p = 0; p < NP; p++) if (S.pv[p].o === -1 && adjOwned(me, p)) open.push(p);
+    const score = p => pips(S.pv[p].num) * 2 + (isKey(p) ? 3 : 0) + (held.has(P[p].res) ? 0 : 2) - Math.min(2, hostileAdj(me, p).length);
+    const claim = open.sort((a, b) => score(b) - score(a))[0];
+    if (claim !== undefined) {
+      const n = S.pv[claim].num, why = [];
+      if (pips(n) >= 4) why.push(`it pays out on a ${n}, ${odds(n)}`);
+      if (isKey(claim)) why.push('it is key land, which pays double and scores 3 extra points');
+      if (!held.has(P[claim].res)) why.push(`it makes ${RN[P[claim].res]}, which none of your land makes yet`);
+      if (!why.length) why.push('it is the best empty land next to yours');
+      const tr = plan(me, claimCost(me)), list = why.length > 1 ? why.slice(0, -1).join(', ') + ', and ' + why[why.length - 1] : why[0];
+      if (tr) return { p: claim, t: first(me, tr, `settle ${P[claim].n}: ${list}.`) };
+    }
+    // 3. a battle you are likely to win
+    let best = null;
+    for (const a of mine) { const k = ready(a); if (!k) continue;
+      for (const q of hostileAdj(me, a)) {
+        const [ab, db] = bonuses(me, q), pr = winProb(k, S.pv[q].a, ab, db);
+        if (pr < 0.6) continue;
+        const v = pr * (pips(S.pv[q].num) + (isKey(q) ? 3 : 0) + (isCap(q) ? 6 : 0) + 1);
+        if (!best || v > best.v) best = { a, q, pr, v };
+      } }
+    if (best) return { p: best.q, t: `Attack ${P[best.q].n} from ${P[best.a].n}. You win that fight ${Math.round(best.pr * 100)}% of the time.` };
+    // 4. a market on your best-paying land
+    const mk = mine.filter(p => !S.pv[p].mk && !unsettled(p)).sort((a, b) => pips(S.pv[b].num) - pips(S.pv[a].num))[0];
+    if (mk !== undefined && pips(S.pv[mk].num) >= 3) {
+      const tr = plan(me, marketCost(me));
+      if (tr) return { p: mk, t: first(me, tr, `build a market in ${P[mk].n}. It pays out on a ${S.pv[mk].num}, so the market adds goods often, and markets count for points.`) };
+    }
+    // 5. an army on the border that rivals press hardest
+    const edge = mine.filter(p => hostileAdj(me, p).length).sort((a, b) => threatAt(me, b) - threatAt(me, a))[0];
+    if (edge !== undefined && threatAt(me, edge) >= 0) {
+      const tr = plan(me, recruitCost(me));
+      if (tr) return { p: edge, t: first(me, tr, `raise an army in ${P[edge].n}, your border that rivals press hardest.`) };
+    }
+    if (claim !== undefined) return { p: claim, t: `Save up. When you have the goods, settle ${P[claim].n}. End your turn for now.` };
+    return { p: -1, t: 'Nothing is worth buying right now. End your turn and keep your goods for next time.' };
+  }
+  function show() {
+    if (!S || S.hi < 0 || S.over) return;
+    if (!myTurn()) return toast('Wait for your turn, then ask for a hint.');
+    const h = pick(S.hi);
+    if (h.p >= 0) { if (S.sel !== h.p) pickTerr(h.p); centreOn(h.p); }
+    toast(h.t, 9000); SFX.play('click');
+  }
+  return { pick, show };
 })();
 
 </script>
