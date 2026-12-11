@@ -9014,8 +9014,8 @@ const MUSIC_TRACKS = {
   // country pieces (Gemini songs, made for each campaign); gain brings each from about -12 LUFS to -17
   'jpn-1': { title: 'Japan I', src: '', gain: -5.1 },
   'jpn-2': { title: 'Japan II', src: '', gain: -4.9 },
-  'irq-1': { title: 'Iraq', src: '', gain: -4.8 },
-  'usa-1': { title: 'United States', src: '', gain: -4.8 },
+  'irq-1': { title: 'Iraq I', src: '', gain: -4.8 },
+  'usa-1': { title: 'United States I', src: '', gain: -4.8 },
   'gbr-1': { title: 'United Kingdom I', src: '', gain: -4.4 },
   'gbr-2': { title: 'United Kingdom II', src: '', gain: -4.9 },
   'gbr-3': { title: 'United Kingdom III', src: '', gain: -4.7 },
@@ -9024,12 +9024,31 @@ const MUSIC_TRACKS = {
   'pak-3': { title: 'Pakistan III', src: '', gain: -4.3 },
   'pak-4': { title: 'Pakistan IV', src: '', gain: -4.7 },
   'pak-5': { title: 'Pakistan V', src: '', gain: -5.1 },
+  'chn-1': { title: 'China I', src: '', gain: -5.0 },
+  'chn-2': { title: 'China II', src: '', gain: -5.5 },
+  'chn-3': { title: 'China III', src: '', gain: -4.6 },
+  'chn-4': { title: 'China IV', src: '', gain: -4.8 },
+  'chn-5': { title: 'China V', src: '', gain: -5.2 },
+  'irl-1': { title: 'Ireland I', src: '', gain: -5.1 },
+  'irl-2': { title: 'Ireland II', src: '', gain: -4.8 },
+  'irl-3': { title: 'Ireland III', src: '', gain: -5.0 },
+  'irl-4': { title: 'Ireland IV', src: '', gain: -4.9 },
+  'irl-5': { title: 'Ireland V', src: '', gain: -5.4 },
+  'irq-2': { title: 'Iraq II', src: '', gain: -4.6 },
+  'turk-1': { title: 'Turkey I', src: '', gain: -4.4 },
+  'turk-2': { title: 'Turkey II', src: '', gain: -4.9 },
+  'usa-2': { title: 'United States II', src: '', gain: -4.5 },
+  'usa-3': { title: 'United States III', src: '', gain: -4.7 },
 };
 const MUSIC_SETS = {
   default: { menu: ['tur-menu'], peace: ['tur-peace', 'tur-peace-02', 'tur-peace-03'], war: ['tur-war'], victory: ['tur-victory'], defeat: ['tur-defeat'] },
   jpn: { peace: ['jpn-1', 'jpn-2'] },
-  irq: { peace: ['irq-1'] },
-  usa: { peace: ['usa-1'] },
+  irq: { peace: ['irq-1', 'irq-2'] },
+  usa: { peace: ['usa-1', 'usa-2', 'usa-3'] },
+  chn: { peace: ['chn-1', 'chn-2', 'chn-3', 'chn-4', 'chn-5'] },
+  irl: { peace: ['irl-1', 'irl-2', 'irl-3', 'irl-4', 'irl-5'] },
+  // Turkey keeps the shared Anatolian pieces (and their war piece) and adds two of its own
+  tur: { peace: ['tur-peace', 'tur-peace-02', 'tur-peace-03', 'turk-1', 'turk-2'], war: ['tur-war'] },
   gbr: { peace: ['gbr-1', 'gbr-2', 'gbr-3'] },
   pak: { peace: ['pak-1', 'pak-2', 'pak-3', 'pak-4', 'pak-5'] },
 };
@@ -13670,7 +13689,7 @@ function renderSettings() {
   <label class="srow"><span>Effects volume</span><input type="range" min="0" max="1" step="0.05" value="${CFG.volume}" id="vol" aria-label="Sound effects volume" ${CFG.sound ? '' : 'disabled'}></label>
   <label class="srow"><span>Music</span><span class="seg"><button class="chip" data-act="cfgb" data-k="music" aria-pressed="${CFG.music}">${uic('sound', 16)} Soundtrack</button></span></label>
   <label class="srow"><span>Music volume</span><input type="range" min="0" max="1" step="0.05" value="${CFG.musicVolume}" id="mvol" aria-label="Music volume" ${CFG.music ? '' : 'disabled'}></label>
-  <p class="small mut">Sound effects are synthesised in the browser. The soundtrack is ${MUSIC.total} recorded pieces, with music of its own for Japan, Iraq, the United States, the United Kingdom and Pakistan (${MUSIC.available()} of ${MUSIC.total} available)${MUSIC.nowPlaying() ? `; now playing <i>${esc(MUSIC.nowPlaying())}</i>` : ''}. Press M to mute or unmute the music. Nothing plays until you click or press a key.</p>
+  <p class="small mut">Sound effects are synthesised in the browser. The soundtrack is ${MUSIC.total} recorded pieces, with music of its own for every country (${MUSIC.available()} of ${MUSIC.total} available)${MUSIC.nowPlaying() ? `; now playing <i>${esc(MUSIC.nowPlaying())}</i>` : ''}. Press M to mute or unmute the music. Nothing plays until you click or press a key.</p>
   <h3 class="orn">Play</h3>
   <label class="srow"><span>Bots</span><span class="seg"><button class="chip" data-act="cfgfast" aria-pressed="${fast}">Fast bots</button></span></label>
   <label class="srow"><span>Introduction</span><span class="seg"><button class="chip" data-act="cfgb" data-k="intro" aria-pressed="${CFG.intro}">Show the campaign introduction</button><button class="chip" data-act="cfgb" data-k="guide" aria-pressed="${CFG.guide}">Guided tour in each new country</button></span></label>
