@@ -694,3 +694,4 @@ q.envoy::before { content: '“' } q.envoy::after { content: '”' }
 @media (max-width: 860px) { .advise { display: none !important } }
 .introbody .introtip { margin: 10px 0; font-size: 14px; font-style: italic; padding: 8px 12px; border-radius: 8px; background: rgba(201, 166, 91, .08); box-shadow: inset 2px 0 0 var(--gold, #c9a65b) }
 .introbody .introtip b { font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold, #c9a65b); margin-right: 6px }
+.ending { margin: 12px 0 6px; font-style: italic; line-height: 1.55; color: var(--ink2, inherit); opacity: .92 }

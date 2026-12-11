@@ -555,6 +555,9 @@ function feedback() {
     // a 7's event gets its painting, when one has been made for this campaign
     const evk = EV && [['dis', EV.dis && EV.dis[0]], ['ban', EV.ban], ['har', EV.har && EV.har[0]], ['tra', EV.tra && EV.tra[0]]].find(([, t]) => t && s.startsWith(t));
     if (evk) { const pic = eventArt(MAPD.id, evk[0]); if (pic) herald({ dis: 'Disaster', ban: 'Raiders', har: 'Harvest', tra: 'Trade boom' }[evk[0]], plain(s).replace(/\.$/, ''), '#c9a65b', evk[0] === 'dis' || evk[0] === 'ban' ? 'bad' : '', pic); }
+    // a country event card gets Gemini's painting of it
+    const cards = typeof VOICES !== 'undefined' && VOICES[MAPD.id] && VOICES[MAPD.id].ev, ci = cards ? cards.findIndex(c => s.startsWith(c.n + ':')) : -1;
+    if (ci >= 0 && l.fi === me) { const c = cards[ci], bad = (c.fx.G || 0) < 0 || (c.fx.a || 0) < 0; herald(c.n, plain(s).slice(c.n.length + 2).replace(/\.$/, ''), '#c9a65b', bad ? 'bad' : '', (typeof EVART !== 'undefined' && EVART[MAPD.id] && EVART[MAPD.id][ci]) ? { src: EVART[MAPD.id][ci], alt: `Painting: ${c.n}`, status: 'ok', key: `ev-${MAPD.id}-${ci}` } : null); }
     if (/researched (.+)\.$/.test(s)) { if (l.fi === me) { SFX.play('research'); const nm = s.match(/researched (.+)\.$/)[1], t = TECH.find(x => x.n === nm); herald('Research complete', nm, '#7fb0d8', 'idea', t ? researchArt(t.id) : null); } }
     else if (/appointed (.+)\.$/.test(s)) { if (l.fi === me) { SFX.play('appoint'); herald('A new counsellor', s.match(/appointed (.+)\.$/)[1] + ' joins your council', '#c9a65b', 'idea'); } }
     else if (/ traded .* to /.test(s)) { if (hasMe(s)) SFX.play('trade'); }
@@ -585,10 +588,11 @@ function dipToast(j, r) { const n = S.f[j] ? S.f[j].name : 'They'; if (!r.ok) SF
 // the chancellor's word for the round, in a bubble over the council strip
 let adviseT = 0;
 function advise(f) {
-  const el = $('#advise'), line = typeof VOICE !== 'undefined' ? VOICE.adviser() : '';
+  const tavern = typeof VOICE !== 'undefined' && S && S.round % 3 === 0 ? VOICE.rumour() : '';
+  const el = $('#advise'), line = tavern || (typeof VOICE !== 'undefined' ? VOICE.adviser() : '');
   if (!el || !line || !S || S.over || S.hi < 0) return;
   const p = personOf(f, 'ch');
-  el.innerHTML = `<b>${esc(p.sh || p.name)}</b><span>${esc(line)}</span>`; el.hidden = false; el.onclick = () => { el.hidden = true; };
+  el.innerHTML = `<b>${tavern ? 'Overheard in a tavern' : esc(p.sh || p.name)}</b><span>${esc(line)}</span>`; el.hidden = false; el.onclick = () => { el.hidden = true; };
   clearTimeout(adviseT); adviseT = setTimeout(() => { el.hidden = true; }, 11000);
 }
 function rollToast(fi, t) {
@@ -602,7 +606,9 @@ function rollToast(fi, t) {
   if (paid.length) SFX.play('coin');
   if (t === 7) toast(`${nm} rolled 7 · ` + plain(S.evText || 'nobody is paid') + (myRev.length ? ` ${myRev.join(', ')} revolted against you!` : (S.revs || []).length ? ` ${S.revs.length} unsettled ${S.revs.length > 1 ? MAPD.units : MAPD.unit} revolted.` : ''));
   else if (paid.length) toast(`${nm} rolled ${t} · ` + paid.map(p => `${P[p].n} paid ${P[p].pr}`).join(', '));
-  else if (me) toast(`You rolled ${t} · none of your ${MAPD.units} show ${t}` + (g.G ? ` (${personOf(S.hi, 'treas').sh} adds 1 Gold)` : '') + '. Your capital still pays tribute.');
+  else if (me) { toast(`You rolled ${t} · none of your ${MAPD.units} show ${t}` + (g.G ? ` (${personOf(S.hi, 'treas').sh} adds 1 Gold)` : '') + '. Your capital still pays tribute.'); const ex = S.round % 2 && VOICE.excuse(); if (ex) setTimeout(() => toast(`A villager tells your tax collector: “${ex}”`, 9000), 2400); }
+  // a quiet 7 on your own roll: the court fills the silence with a decree
+  if (t === 7 && me && !S.lastEvent) { const dc = VOICE.decree(); if (dc) setTimeout(() => herald('A royal decree', dc, '#c9a65b', 'idea'), 1600); }
 }
 async function rollDice() { $('#dice').classList.add('rolling'); SFX.play('dice'); if (!reduce) for (let i = 0; i < 6; i++) { setDice([d6v(), d6v()]); await wait(55); } $('#dice').classList.remove('rolling'); }
 const d6v = () => 1 + Math.floor(Math.random() * 6); // display only: the real roll still comes from the game's RNG in beginTurn()
@@ -644,6 +650,7 @@ function finish() {
   $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
   <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th><th class="n">Research</th><th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td><td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td><td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
   <p class="mut">${S.stats.claim} ${MAPD.units} settled and ${S.stats.atk} battles fought, ${S.stats.cap} of them won by the attacker, and ${S.stats.rev} revolts.</p>
+  ${me >= 0 && typeof VOICE !== 'undefined' && VOICE.ending(won) ? `<p class="ending">${esc(VOICE.ending(won))}</p>` : ''}
   ${epi ? `<p class="epithet">History will call your ruler <b>${esc(epi[0])}</b>, who ${esc(epi[1])}.</p>` : ''}
   ${unlock ? `<p class="unlock">New rule for your next campaign: <b>${esc(unlock.name)}</b>. ${esc(unlock.what[0].toUpperCase() + unlock.what.slice(1))}.</p>` : ''}
   <div class="btns"><button data-act="again">Play again</button><button class="ghost" data-act="close">Look at the map</button></div>`;
