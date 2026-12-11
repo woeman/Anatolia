@@ -8993,9 +8993,9 @@ const MUSIC_TRACKS = {
   'jpn-2': { title: 'Japan II', src: '', gain: -4.9 },
   'irq-1': { title: 'Iraq', src: '', gain: -4.8 },
   'usa-1': { title: 'United States', src: '', gain: -4.8 },
-  'gbr-1': { title: 'Britain I', src: '', gain: -4.4 },
-  'gbr-2': { title: 'Britain II', src: '', gain: -4.9 },
-  'gbr-3': { title: 'Britain III', src: '', gain: -4.7 },
+  'gbr-1': { title: 'United Kingdom I', src: '', gain: -4.4 },
+  'gbr-2': { title: 'United Kingdom II', src: '', gain: -4.9 },
+  'gbr-3': { title: 'United Kingdom III', src: '', gain: -4.7 },
   'pak-1': { title: 'Pakistan I', src: '', gain: -4.7 },
   'pak-2': { title: 'Pakistan II', src: '', gain: -5.1 },
   'pak-3': { title: 'Pakistan III', src: '', gain: -4.3 },
@@ -13620,7 +13620,7 @@ function renderSettings() {
   <label class="srow"><span>Effects volume</span><input type="range" min="0" max="1" step="0.05" value="${CFG.volume}" id="vol" aria-label="Sound effects volume" ${CFG.sound ? '' : 'disabled'}></label>
   <label class="srow"><span>Music</span><span class="seg"><button class="chip" data-act="cfgb" data-k="music" aria-pressed="${CFG.music}">${uic('sound', 16)} Soundtrack</button></span></label>
   <label class="srow"><span>Music volume</span><input type="range" min="0" max="1" step="0.05" value="${CFG.musicVolume}" id="mvol" aria-label="Music volume" ${CFG.music ? '' : 'disabled'}></label>
-  <p class="small mut">Sound effects are synthesised in the browser. The soundtrack is ${MUSIC.total} recorded pieces, with music of its own for Japan, Iraq, the United States, Britain and Pakistan (${MUSIC.available()} of ${MUSIC.total} available)${MUSIC.nowPlaying() ? `; now playing <i>${esc(MUSIC.nowPlaying())}</i>` : ''}. Press M to mute or unmute the music. Nothing plays until you click or press a key.</p>
+  <p class="small mut">Sound effects are synthesised in the browser. The soundtrack is ${MUSIC.total} recorded pieces, with music of its own for Japan, Iraq, the United States, the United Kingdom and Pakistan (${MUSIC.available()} of ${MUSIC.total} available)${MUSIC.nowPlaying() ? `; now playing <i>${esc(MUSIC.nowPlaying())}</i>` : ''}. Press M to mute or unmute the music. Nothing plays until you click or press a key.</p>
   <h3 class="orn">Play</h3>
   <label class="srow"><span>Bots</span><span class="seg"><button class="chip" data-act="cfgfast" aria-pressed="${fast}">Fast bots</button></span></label>
   <label class="srow"><span>Introduction</span><span class="seg"><button class="chip" data-act="cfgb" data-k="intro" aria-pressed="${CFG.intro}">Show the campaign introduction</button><button class="chip" data-act="cfgb" data-k="guide" aria-pressed="${CFG.guide}">Guided tour in each new country</button></span></label>
