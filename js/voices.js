@@ -157,3 +157,143 @@ const VOICE = {
   // one epithet for the player's ruler, settled by how the campaign went (no dice)
   epithet() { const v = VOICE.of(); if (!v || S.hi < 0) return null; const st = S.stats || {}; return v.epi[((st.claim || 0) + 3 * (st.atk || 0) + 7 * (st.cap || 0)) % v.epi.length]; }
 };
+
+// The second batch from Grok (originals in grok-bank/), lightly edited the same way:
+//   ev      five event cards; on a 7 with "Events on a 7" on, the house that rolled sometimes draws one.
+//           fx: G gold (a loss never goes below 0), a +1 army at the capital / -1 army from the largest stack, rp research
+//   msg     a messenger's report after your own attack: win, loss (nothing destroyed), draw (lost, but took some with you)
+//   tips    three tips, one shown on the campaign introduction
+//   treaty  absurd clauses, one read out when you sign a pact
+const VOICES2 = {
+  tur: {
+    ev: [{ n: 'Silk Road revival', t: 'Caravan traffic returns to the old trade routes.', fx: { G: 2 } },
+      { n: 'Earthquake in the east', t: 'A tremor damages roads and storehouses near the frontier, and repair crews are pulled from the ranks.', fx: { a: -1 } },
+      { n: 'Scholars in Istanbul', t: 'A circle of learned men presents new writings on navigation and medicine.', fx: { rp: 1 } },
+      { n: 'Janissary review', t: 'The household troops are mustered and found in excellent order.', fx: { a: 1 } },
+      { n: 'Bosphorus toll', t: 'Busier shipping through the strait brings unexpected customs revenue.', fx: { G: 2 } }],
+    msg: { win: 'The janissaries held the ridge and the enemy’s supply wagons are now ours. The toll collectors are already arguing over who gets to count the coin.',
+      loss: 'We were winning until the river rose and took the left flank with it. The general says it was tactics; the river says it was Tuesday.',
+      draw: 'Both sides claim the hill, both sides have left the hill, and a flock of sheep now holds the strategic ground. The sheep are not accepting envoys.' },
+    tips: ['Control the straits and you control the trade. A toll on the Bosphorus has filled treasuries for centuries.',
+      'Anatolia is bigger than it looks. Moving an army from the Aegean coast to the eastern highlands takes longer than a glance suggests.',
+      'Earthquakes are not just flavour. Anatolia sits on great fault lines, so keep some gold aside for sudden repairs.'],
+    treaty: ['The Bosphorus shall belong to whichever house first herds a goat across it while the animal wears a miniature fez and refuses to look back at the Asian shore.',
+      'In memory of the Janissaries, the defeated house shall each year surrender one ceremonial kettle-drum and host a moustache-waxing contest judged by the victor’s eldest vizier.',
+      'All claims to the walls of Constantinople shall be settled by a baklava-eating race; the first house to finish three trays without spilling a drop of syrup may repaint the walls the colour of its favourite Turkish delight.']
+  },
+  irq: {
+    ev: [{ n: 'Euphrates flood', t: 'The river rises higher than expected and enriches the fields.', fx: { G: 2 } },
+      { n: 'Caravan from the south', t: 'A trading party arrives from the gulf with rare spices and news.', fx: { G: 1 } },
+      { n: 'Sandstorm', t: 'A fierce storm delays messengers and scatters a patrol.', fx: { a: -1 } },
+      { n: 'House of Wisdom', t: 'Copyists finish a new set of astronomical tables and ask for more lamps and parchment.', fx: { rp: 1 } },
+      { n: 'Date harvest', t: 'The palm groves yield an especially sweet crop, and the surplus is sold in the markets.', fx: { G: 1 } }],
+    msg: { win: 'The southern marshes swallowed their cavalry and our archers did the rest. The date merchants are already composing victory songs of questionable accuracy.',
+      loss: 'We held the canal until their engineers arrived with better shovels. Our engineers would like it noted that they asked for better shovels last season.',
+      draw: 'The battle stopped while both armies watched a dust storm. When it cleared, everyone had set up camp in the wrong place and no one wants to move first.' },
+    tips: ['The rivers are the real prize. The strip between the Tigris and Euphrates has fed cities for five thousand years; neglect the canals and the fields go quiet.',
+      'Baghdad grew where the caravan roads met the rivers. Hold the crossings and the trade comes to you.',
+      'The south is marsh and the west is desert. Armies that treat the whole land as one kind of ground learn the difference the hard way.'],
+    treaty: ['The Tigris shall pass to the house that grows a date palm tall enough for a camel to hide behind on the far bank within one lunar year; otherwise the river stays shared with the goats.',
+      'The ruined ziggurat shall go to whichever house recites the most lines of the Epic of Gilgamesh while balancing a clay tablet on its head and standing on one sandal.',
+      'At every full moon the defeated house shall send a caravan of the finest dates, with a singing boatman who praises the victor’s ancestors until the camels arrive.']
+  },
+  chn: {
+    ev: [{ n: 'Grand Canal traffic', t: 'Barges move freely along the great waterway once more.', fx: { G: 2 } },
+      { n: 'Imperial examination', t: 'A new round of examinations brings talented officials from the provinces.', fx: { rp: 1 } },
+      { n: 'Yellow River shift', t: 'The river changes course and floods low fields, and soldiers are sent to help the villages.', fx: { a: -1 } },
+      { n: 'Porcelain kilns', t: 'The kilns at Jingdezhen fire a fine batch, and foreign merchants pay high prices.', fx: { G: 2 } },
+      { n: 'Wall garrison drill', t: 'Border troops complete a hard training cycle, and the court takes note.', fx: { a: 1 } }],
+    msg: { win: 'The Grand Canal stayed open, the grain moved, and their raiders are now explaining themselves to our new governor. The governor is taking notes.',
+      loss: 'The wall held, the gate did not, and someone has misplaced the key. Reinforcements are coming; the locksmith is coming faster.',
+      draw: 'Both commanders declared victory at the same hour, then found they had been fighting over a mapping error. The real objective is three li to the east and still empty.' },
+    tips: ['The Grand Canal moved grain and taxes north long before railways. Keep it open and the capital eats; block it and the capital complains.',
+      'The coast is long, but most people and farmland hug the great rivers. A raid on the coast hurts; a flood on the Yellow River hurts more.',
+      'The examinations produced officials for over a thousand years. Research is not only for weapons; a capable government makes everything else go further.'],
+    treaty: ['The contested stretch of the Great Wall shall go to the house whose envoy first walks its length balancing a vase of tea on their head while reciting Tang poetry, without spilling a drop.',
+      'All silk merchants travelling between the houses shall dress as dragons, and the house whose dragon dances most convincingly to wind and drums wins the market rights.',
+      'The jade mines shall go to the winner of a tea-ceremony duel: the most perfect cup, served blindfolded, with chopsticks held between the toes.']
+  },
+  jpn: {
+    ev: [{ n: 'Rice tribute', t: 'The autumn rice collection beats expectations in several domains.', fx: { G: 2 } },
+      { n: 'Sword school', t: 'A renowned fencing master takes on students, and skilled retainers join the ranks.', fx: { a: 1 } },
+      { n: 'Dutch learning', t: 'Scholars in Nagasaki translate a European treatise on fortification.', fx: { rp: 1 } },
+      { n: 'Typhoon season', t: 'A late typhoon damages coastal storehouses and delays shipments.', fx: { G: -1 } },
+      { n: 'Tea ceremony', t: 'A formal gathering of lords eases old tensions, and gifts are exchanged.', fx: { G: 1 } }],
+    msg: { win: 'The ashigaru kept their ranks on the muddy slope and the enemy’s charge became a slide. The tea is already being prepared; the boasts will take longer.',
+      loss: 'We had them until the tide turned and took our boats with it. The admiral is composing a poem about impermanence, and also about replacement boats.',
+      draw: 'Night fell, both sides withdrew to count heads, and morning showed that each army had captured the other’s baggage train by mistake. Talks begin after breakfast.' },
+    tips: ['Four main islands mean four sets of problems. Honshu holds most of the people and rice; neglect Kyushu or Hokkaido and they may find ideas of their own.',
+      'Rice was currency, tax and status for centuries. A good harvest fills the storehouses; a bad one empties the ranks faster than any battle.',
+      'The islands have little iron of their own, so many swords and ships depended on what could be bought or taken from elsewhere.'],
+    treaty: ['The coastal fortress shall belong to the house whose samurai composes a perfect haiku while performing a tea ceremony, cutting the leaves with a katana mid-pour.',
+      'All envoys crossing the border shall walk backwards in reversed armour, or the peace is void and an extra cask of sake is owed.',
+      'Fishing rights shall be settled by a race of origami boats folded from the treaty paper; the first to reach the shrine afloat claims the catch for a generation.']
+  },
+  usa: {
+    ev: [{ n: 'Frontier survey', t: 'Surveyors finish maps of the western lands, and settlers move with more confidence.', fx: { rp: 1 } },
+      { n: 'Cotton boom', t: 'A strong harvest and high prices fill the southern warehouses.', fx: { G: 2 } },
+      { n: 'Canal opening', t: 'A new stretch of canal opens and inland transport gets cheaper.', fx: { G: 1 } },
+      { n: 'Militia muster', t: 'The state militias drill through the summer and the rolls grow.', fx: { a: 1 } },
+      { n: 'River flood', t: 'Spring rains overflow a great river, and levees need urgent repair.', fx: { G: -1 } }],
+    msg: { win: 'The militia held the river crossing and their regulars are now looking for a different river. The local newspaper has printed the headline; the facts will follow.',
+      loss: 'We were ahead until the powder got wet and the speeches got longer. The powder is drying; the speeches, unfortunately, are not.',
+      draw: 'Both sides advanced, both sides retreated, and a herd of cattle wandered through the middle claiming neutrality. The cattle are the only ones with a clear objective.' },
+    tips: ['The interior is vast and the rivers run the right way. The Mississippi carried settlers and goods inland long before railways; use the waterways or watch your rivals do it.',
+      'Thirteen colonies became a continental power in under a century. Expansion looks easy on the map until you count the miles from the Atlantic ports to the western claims.',
+      'Cotton, wheat and timber each took a turn paying for everything else. Lean too hard on one and a price drop can empty the treasury overnight.'],
+    treaty: ['The contested town of Libertyburg shall go to the house whose envoy recites the whole Declaration of Independence while balancing on a single eagle feather.',
+      'All disputes over the Mississippi shall be settled by an apple-pie contest in the style of the thirteen colonies, judged by a panel of very hungry village elders.']
+  },
+  gbr: {
+    ev: [{ n: 'Woollen exports', t: 'Orders for fine cloth arrive early from the Continent, and the mills run extra shifts.', fx: { G: 2 } },
+      { n: 'Naval review', t: 'The fleet assembles at Spithead and is found in good order.', fx: { a: 1 } },
+      { n: 'Royal Society paper', t: 'A paper on steam engines is read before the learned society.', fx: { rp: 1 } },
+      { n: 'Coal strike', t: 'Miners in the north stop work, and fuel shipments are delayed a fortnight.', fx: { G: -1 } },
+      { n: 'East India dividend', t: 'The company declares a healthy dividend after a good trading season.', fx: { G: 2 } }],
+    msg: { win: 'The ships kept the sea lane open and their convoy is now our convoy. The prize court is already warming up its quills.',
+      loss: 'We held the dockyard until the fog lifted and showed we were outnumbered and also slightly lost. The fog has been thanked in dispatches.',
+      draw: 'The fleets spent the afternoon manoeuvring into perfect positions, then the wind died. Everyone is now drifting in a very professional manner, awaiting orders from the weather.' },
+    tips: ['An island with a long coastline is a natural dockyard. Keep the shipyards busy and the sea lanes open.',
+      'Coal and iron lay close together in the north and the Midlands. The head start was partly an accident of geology, so guard those regions.',
+      'The realm’s reach was a trading network as much as a set of flags. Lose the merchant fleet and distant holdings become very expensive ornaments.'],
+    treaty: ['The Channel Islands shall belong to the house whose monarch hosts a full afternoon tea without once pouring the milk in first.',
+      'The disputed highlands shall go to the house whose piper plays a stirring march from start to finish while being chased by a herd of angry sheep.',
+      'The Thames shall flow only towards the house that makes the most faithful copy of Magna Carta using quills from geese raised on royal estates.']
+  },
+  irl: {
+    ev: [{ n: 'Linen markets', t: 'The linen halls report brisk sales, and weavers take on extra hands.', fx: { G: 2 } },
+      { n: 'Harbour improvement', t: 'A deeper berth is finished at a western port.', fx: { G: 1 } },
+      { n: 'Hedge school', t: 'Travelling teachers keep up their lessons, and a few bright students are noted.', fx: { rp: 1 } },
+      { n: 'Storm damage', t: 'Atlantic gales tear the roofs from warehouses along the coast.', fx: { G: -1 } },
+      { n: 'Fair day', t: 'A busy country fair brings farmers and dealers together, and cattle prices are strong.', fx: { G: 1 } }],
+    msg: { win: 'The coastal battery spoke once and their landing boats reconsidered their life choices. The lighthouse keeper has been promoted to temporary hero.',
+      loss: 'We had the high ground until the rain turned it into low ground. The rain has been added to the list of enemy commanders.',
+      draw: 'Both sides claimed the crossroads, then found a local farmer had moved it while improving his lane. The farmer is open to discussion after milking.' },
+    tips: ['The island is green for a reason: it rains. The rain makes the soil rich, but it also slows your roads and your soldiers in a wet season.',
+      'Dublin and the east have always faced Britain, and the west has always faced the Atlantic. Treat the whole island as one harbour and you will leak ships and gold.',
+      'Linen, beef and butter each became export strengths. A small island can punch above its weight if the ports stay open.'],
+    treaty: ['The disputed bogs shall go to the house whose champion finds the end of a rainbow while carrying a full keg of stout without spilling a drop.',
+      'The coastal rights shall go to the first house to dance a full jig across the Giant’s Causeway without falling into the sea.']
+  },
+  pak: {
+    ev: [{ n: 'Indus irrigation', t: 'A new canal branch brings water to dry fields, and the first crop looks promising.', fx: { G: 2 } },
+      { n: 'Busy docks', t: 'More shipping through the port raises customs receipts.', fx: { G: 1 } },
+      { n: 'Mountain passes', t: 'Surveyors mark a safer route through the northern hills, and caravans begin to use it.', fx: { rp: 1 } },
+      { n: 'Monsoon delay', t: 'The rains come late and some early plantings fail.', fx: { G: -1 } },
+      { n: 'Garrison reinforcement', t: 'More troops are posted to a key frontier fort.', fx: { a: 1 } }],
+    msg: { win: 'The pass stayed closed to them and open to our supply mules. The mules are insufferable and have earned it.',
+      loss: 'We held the fort until their guns found the range and ours found a different priority. Repairs are under way; explanations are still being drafted.',
+      draw: 'The battle paused when both commanders realised they were attacking the same allied outpost by mistake. Apologies have been exchanged; the outpost would like a quieter week.' },
+    tips: ['The Indus is the spine of the land. Every power in the valley has lived or died by how well the river and its canals were kept; a drought upstream is a crisis downstream.',
+      'The north is mountains, the south is desert and coast. Armies that march straight across without the passes or the rivers arrive late and hungry.',
+      'The coast is the land’s window on the sea. Almost everything not grown or mined comes through a port; keep the docks working and the treasury notices.'],
+    treaty: ['The Indus shall belong to the house that cooks a biryani spicy enough to make a panel of Mughal court cooks weep with joy.',
+      'The oasis shall go to the house that plants the most trees in the disputed desert during a sandstorm.']
+  }
+};
+for (const k in VOICES2) Object.assign(VOICES[k], VOICES2[k]);
+Object.assign(VOICE, {
+  tip() { const v = VOICE.of(); return v && v.tips ? v.tips[Math.floor(Math.random() * v.tips.length)] : ''; },
+  report(r) { const v = VOICE.of(); return v && v.msg ? v.msg[r.won ? 'win' : r.lostD ? 'draw' : 'loss'] : ''; },
+  treaty(a, b) { const v = VOICE.of(); return v && v.treaty ? v.treaty[(S.stats.pacts + a + b) % v.treaty.length] : ''; }
+});

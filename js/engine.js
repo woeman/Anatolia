@@ -126,6 +126,7 @@ const pactLen = (a, b) => PACT_LEN + (S.f[a].ch === 'concord' || S.f[b].ch === '
 function signPact(a, b, kind) {
   setRel(a, b, kind === 'trade' ? 2 : 1); S.stats.pacts++; S.since = S.since || {}; S.since[coolKey(a, b)] = S.round;
   log(a, `§f${a}§ and §f${b}§ signed a ${kind === 'trade' ? 'trade pact' : 'non-aggression pact'}.`);
+  if ((S.f[a].human || S.f[b].human) && typeof VOICE !== 'undefined' && VOICE.treaty(a, b)) log(a, `A clause added at the signing: “${VOICE.treaty(a, b)}”`);
 }
 function breakPact(fi, other) {
   if (!relOf(fi, other)) return false;
@@ -365,7 +366,10 @@ function event(fi) {
     log(-1, hit.length ? `${EV.ban}: ${hit.map(i => `§f${i}§`).join(', ')} lose half their stores (anyone holding more than 10).` : `${EV.ban}, but nobody is holding more than 10 goods.`);
     return { type: 'bandits' };
   }
-  if (r < 0.8) {
+  // with Grok's cards for this campaign, the top slice of a 7 becomes one of five cards for the house that rolled
+  const cards = fi >= 0 && typeof VOICES !== 'undefined' && VOICES[MAPD.id] && VOICES[MAPD.id].ev;
+  if (cards && r >= 0.86) return eventCard(fi, cards[Math.min(cards.length - 1, Math.floor((r - 0.86) / 0.14 * cards.length))]);
+  if (r < (cards ? 0.72 : 0.8)) {
     const got = [];
     S.f.forEach((f, i) => { const n = EV.har[1].filter(q => S.pv[q].o === i).length; if (n && f.alive) { f.res.F += n; got.push(`§f${i}§ +${n}`); } });
     log(-1, `${EV.har[0]}: 1 Food per ${U} there${got.length ? ' (' + got.join(', ') + ')' : ''}.`);
@@ -376,6 +380,17 @@ function event(fi) {
   const L = EV.tra[1].map(q => P[q].n), stops = L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1];
   log(-1, `${EV.tra[0]} ${stops}: 1 Gold per stop held${got.length ? ' (' + got.join(', ') + ')' : ''}.`);
   return { type: 'caravan' };
+}
+function eventCard(fi, c) {
+  const f = S.f[fi], fx = c.fx, own = ownList(fi);
+  let what;
+  if (fx.G > 0) { f.res.G += fx.G; what = `gain ${fx.G} Gold`; }
+  else if (fx.G < 0) { const l = Math.min(f.res.G, -fx.G); f.res.G -= l; what = l ? `lose ${l} Gold` : 'have no Gold to lose'; }
+  else if (fx.rp) { if (R('research')) { f.pin = (f.pin || 0) + 1; what = 'gain 1 research'; } else { f.res.G += 1; what = 'gain 1 Gold'; } }
+  else if (fx.a > 0) { const p = S.pv[f.cap].o === fi ? f.cap : own[0]; if (p !== undefined) { S.pv[p].a++; what = `raise an army in §p${p}§`; } else what = 'have nowhere to raise an army'; }
+  else { const p = own.filter(q => S.pv[q].a > 1).sort((x, y) => S.pv[y].a - S.pv[x].a)[0]; if (p !== undefined) { S.pv[p].a--; what = `lose an army in §p${p}§`; } else what = 'keep every garrison'; }
+  log(fi, `${c.n}: ${c.t} §f${fi}§ ${what}.`);
+  return { type: 'card', id: c.n };
 }
 function beginTurn() {
   const fi = S.turn, f = S.f[fi];

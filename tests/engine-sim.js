@@ -18,7 +18,7 @@ if (src.endsWith('.html')) {
   const roster = path.join(src, 'roster.js');
   // chronicle.js holds the historical moments; they only run when the 'crises' rule is on
   const chron = path.join(src, 'chronicle.js');
-  code = fs.readFileSync(path.join(src, 'maps.js'), 'utf8') + '\n' + (fs.existsSync(roster) ? fs.readFileSync(roster, 'utf8') + '\n' : '') + fs.readFileSync(path.join(src, 'engine.js'), 'utf8') + (fs.existsSync(chron) ? '\n' + fs.readFileSync(chron, 'utf8') : '');
+  code = fs.readFileSync(path.join(src, 'maps.js'), 'utf8') + '\n' + (fs.existsSync(roster) ? fs.readFileSync(roster, 'utf8') + '\n' : '') + fs.readFileSync(path.join(src, 'engine.js'), 'utf8') + (fs.existsSync(chron) ? '\n' + fs.readFileSync(chron, 'utf8') : '') + (fs.existsSync(path.join(src, 'voices.js')) ? '\n' + fs.readFileSync(path.join(src, 'voices.js'), 'utf8') : '');
 }
 const stubs = `
   const window = {}, document = { addEventListener(){}, querySelector(){ return null; } };

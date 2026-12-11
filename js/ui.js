@@ -895,6 +895,7 @@ function showIntro() {
   <div class="introbody"><div class="ih">${crest(f, 84)}<div><span class="kicker">${esc(MAPD.title)} · ${S.maxRounds} rounds${plain ? '' : ` · from ${esc(cap)}`}</span><h2>${plain ? `The ${esc(f.name)} of ${esc(cap)}` : people ? `The ${esc(f.name)}` : esc(f.name)}</h2></div></div>
   <p>${esc(f.blurb)}</p>
   <p class="mut">Rivals: ${S.f.filter((x, i) => i !== S.hi).map(x => `<span class="fn"><i style="background:${x.col}"></i>${esc(x.name)}</span>`).join(' ')}</p>
+  ${typeof VOICE !== 'undefined' && VOICE.tip() ? `<p class="tip"><b>Tip</b> ${esc(VOICE.tip())}</p>` : ''}
   <p class="mut">Win by holding every capital on the map once each one has settled, or by leading on points after round ${S.maxRounds}. Key ${MAPD.units}: ${esc(keys.join(', '))}.</p>
   <div class="introcouncil">${councilOf(S.hi).map(([seat, x]) => `<div>${medal(x, seat, 64)}<span><em>${SEATN[seat]}</em><b>${esc(x.name)}</b><small>${esc(x.ab)}</small></span></div>`).join('')}</div>
   <div class="btns"><button data-act="introgo" autofocus>Take command</button><label class="chk"><input type="checkbox" id="introSkip" ${CFG.intro ? '' : 'checked'}> Skip this next time</label></div></div>`;
@@ -1038,7 +1039,7 @@ document.addEventListener('click', e => {
   else if (a === 'recruit') act(() => doRecruit(S.hi, p));
   else if (a === 'market') act(() => doMarket(S.hi, p));
   else if (a === 'move') act(() => { if (doMove(S.hi, +b.dataset.from, +b.dataset.to, +b.dataset.k)) SFX.play('march'); S.sel = +b.dataset.to; });
-  else if (a === 'attack') act(() => { const r = doAttack(S.hi, +b.dataset.from, +b.dataset.to); if (r) { SFX.play('battle'); MUSIC.combat(); toast(r.won ? `Victory · ${P[r.to].n} is yours but unsettled for ${S.pv[r.to].un} turns (lost ${r.lostA}, destroyed ${r.lostD})` : `Repelled at ${P[r.to].n} · lost ${r.k}, destroyed ${r.lostD}`); S.sel = r.won ? r.to : r.from; } });
+  else if (a === 'attack') act(() => { const r = doAttack(S.hi, +b.dataset.from, +b.dataset.to); if (r) { SFX.play('battle'); MUSIC.combat(); const rep = VOICE.report(r); if (rep) setTimeout(() => herald('A messenger reports', rep, r.won ? '#c9a65b' : '#7a1f1f', r.won ? 'war' : 'war bad'), 1800); toast(r.won ? `Victory · ${P[r.to].n} is yours but unsettled for ${S.pv[r.to].un} turns (lost ${r.lostA}, destroyed ${r.lostD})` : `Repelled at ${P[r.to].n} · lost ${r.k}, destroyed ${r.lostD}`); S.sel = r.won ? r.to : r.from; } });
   else if (a === 'tech') act(() => doResearch(S.hi, b.dataset.id));
   else if (a === 'pnap' || a === 'ptrade') { const j = +b.dataset.j; act(() => dipToast(j, propose(S.hi, j, a === 'pnap' ? 'nap' : 'trade'))); }
   else if (a === 'pbreak') { const j = +b.dataset.j; if (breakArm !== j) { breakArm = j; renderDiplo(); return; } breakArm = -1; act(() => { if (breakPact(S.hi, j)) toast(`You broke your pact with ${S.f[j].name}. Others will not trust you for a while.`); }); }
