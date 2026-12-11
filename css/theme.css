@@ -692,5 +692,5 @@ q.envoy { display: block; margin-top: 4px; font-style: italic; font-size: 13px; 
 q.envoy::before { content: '“' } q.envoy::after { content: '”' }
 .epithet { margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--gold, #c9a65b); background: rgba(201, 166, 91, .08); border-radius: 0 8px 8px 0 }
 @media (max-width: 860px) { .advise { display: none !important } }
-.introbody .tip { font-size: 14px; font-style: italic; padding: 8px 12px; border-radius: 8px; background: rgba(201, 166, 91, .08); box-shadow: inset 2px 0 0 var(--gold, #c9a65b) }
-.introbody .tip b { font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold, #c9a65b); margin-right: 6px }
+.introbody .introtip { margin: 10px 0; font-size: 14px; font-style: italic; padding: 8px 12px; border-radius: 8px; background: rgba(201, 166, 91, .08); box-shadow: inset 2px 0 0 var(--gold, #c9a65b) }
+.introbody .introtip b { font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold, #c9a65b); margin-right: 6px }

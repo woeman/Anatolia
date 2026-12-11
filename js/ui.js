@@ -895,7 +895,7 @@ function showIntro() {
   <div class="introbody"><div class="ih">${crest(f, 84)}<div><span class="kicker">${esc(MAPD.title)} · ${S.maxRounds} rounds${plain ? '' : ` · from ${esc(cap)}`}</span><h2>${plain ? `The ${esc(f.name)} of ${esc(cap)}` : people ? `The ${esc(f.name)}` : esc(f.name)}</h2></div></div>
   <p>${esc(f.blurb)}</p>
   <p class="mut">Rivals: ${S.f.filter((x, i) => i !== S.hi).map(x => `<span class="fn"><i style="background:${x.col}"></i>${esc(x.name)}</span>`).join(' ')}</p>
-  ${typeof VOICE !== 'undefined' && VOICE.tip() ? `<p class="tip"><b>Tip</b> ${esc(VOICE.tip())}</p>` : ''}
+  ${typeof VOICE !== 'undefined' && VOICE.tip() ? `<p class="introtip"><b>Tip</b> ${esc(VOICE.tip())}</p>` : ''}
   <p class="mut">Win by holding every capital on the map once each one has settled, or by leading on points after round ${S.maxRounds}. Key ${MAPD.units}: ${esc(keys.join(', '))}.</p>
   <div class="introcouncil">${councilOf(S.hi).map(([seat, x]) => `<div>${medal(x, seat, 64)}<span><em>${SEATN[seat]}</em><b>${esc(x.name)}</b><small>${esc(x.ab)}</small></span></div>`).join('')}</div>
   <div class="btns"><button data-act="introgo" autofocus>Take command</button><label class="chk"><input type="checkbox" id="introSkip" ${CFG.intro ? '' : 'checked'}> Skip this next time</label></div></div>`;
