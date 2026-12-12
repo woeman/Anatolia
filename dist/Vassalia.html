@@ -721,6 +721,36 @@ q.envoy::before { content: '“' } q.envoy::after { content: '”' }
 .introbody .introtip b { font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold, #c9a65b); margin-right: 6px }
 .ending { margin: 12px 0 6px; font-style: italic; line-height: 1.55; color: var(--ink2, inherit); opacity: .92 }
 
+/* ---------- the tutor's backdrop (js/guide.js): a translucent floral medallion behind the figure, turning very slowly ---------- */
+/* one motif per tradition: an Islamic rosette (Turkey, Iraq), a lotus (China, Japan, Gandhara), a heraldic rose (Britain, Ireland, America) */
+:root { --motif-star: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M100.0 48.0Q90.5 27.2 100.0 8.0Q109.5 27.2 100.0 48.0Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M119.9 52.0Q119.1 29.1 135.2 15.0Q136.7 36.4 119.9 52.0Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M136.8 63.2Q144.8 41.8 165.1 34.9Q158.2 55.2 136.8 63.2Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M148.0 80.1Q163.6 63.3 185.0 64.8Q170.9 80.9 148.0 80.1Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M152.0 100.0Q172.8 90.5 192.0 100.0Q172.8 109.5 152.0 100.0Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M148.0 119.9Q170.9 119.1 185.0 135.2Q163.6 136.7 148.0 119.9Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M136.8 136.8Q158.2 144.8 165.1 165.1Q144.8 158.2 136.8 136.8Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M119.9 148.0Q136.7 163.6 135.2 185.0Q119.1 170.9 119.9 148.0Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M100.0 152.0Q109.5 172.8 100.0 192.0Q90.5 172.8 100.0 152.0Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M80.1 148.0Q80.9 170.9 64.8 185.0Q63.3 163.6 80.1 148.0Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M63.2 136.8Q55.2 158.2 34.9 165.1Q41.8 144.8 63.2 136.8Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M52.0 119.9Q36.4 136.7 15.0 135.2Q29.1 119.1 52.0 119.9Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M48.0 100.0Q27.2 109.5 8.0 100.0Q27.2 90.5 48.0 100.0Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M52.0 80.1Q29.1 80.9 15.0 64.8Q36.4 63.3 52.0 80.1Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M63.2 63.2Q41.8 55.2 34.9 34.9Q55.2 41.8 63.2 63.2Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M80.1 52.0Q63.3 36.4 64.8 15.0Q80.9 29.1 80.1 52.0Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M107.8 60.8Q104.3 44.1 113.7 31.3Q117.5 46.7 107.8 60.8Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M122.2 66.7Q125.4 50.0 138.9 41.8Q136.5 57.4 122.2 66.7Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M133.3 77.8Q142.6 63.5 158.2 61.1Q150.0 74.6 133.3 77.8Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M139.2 92.2Q153.3 82.5 168.7 86.3Q155.9 95.7 139.2 92.2Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M139.2 107.8Q155.9 104.3 168.7 113.7Q153.3 117.5 139.2 107.8Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M133.3 122.2Q150.0 125.4 158.2 138.9Q142.6 136.5 133.3 122.2Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M122.2 133.3Q136.5 142.6 138.9 158.2Q125.4 150.0 122.2 133.3Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M107.8 139.2Q117.5 153.3 113.7 168.7Q104.3 155.9 107.8 139.2Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M92.2 139.2Q95.7 155.9 86.3 168.7Q82.5 153.3 92.2 139.2Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M77.8 133.3Q74.6 150.0 61.1 158.2Q63.5 142.6 77.8 133.3Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M66.7 122.2Q57.4 136.5 41.8 138.9Q50.0 125.4 66.7 122.2Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M60.8 107.8Q46.7 117.5 31.3 113.7Q44.1 104.3 60.8 107.8Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M60.8 92.2Q44.1 95.7 31.3 86.3Q46.7 82.5 60.8 92.2Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M66.7 77.8Q50.0 74.6 41.8 61.1Q57.4 63.5 66.7 77.8Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M77.8 66.7Q63.5 57.4 61.1 41.8Q74.6 50.0 77.8 66.7Z%22 fill-opacity=%220.35%22/%3E%3Cpath d=%22M92.2 60.8Q82.5 46.7 86.3 31.3Q95.7 44.1 92.2 60.8Z%22 fill-opacity=%220.35%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2294%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-opacity=%220.6%22/%3E%3Ccircle cx=%22100.0%22 cy=%222.0%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22119.1%22 cy=%223.9%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22137.5%22 cy=%229.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22154.4%22 cy=%2218.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22169.3%22 cy=%2230.7%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22181.5%22 cy=%2245.6%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22190.5%22 cy=%2262.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22196.1%22 cy=%2280.9%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22198.0%22 cy=%22100.0%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22196.1%22 cy=%22119.1%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22190.5%22 cy=%22137.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22181.5%22 cy=%22154.4%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22169.3%22 cy=%22169.3%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22154.4%22 cy=%22181.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22137.5%22 cy=%22190.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22119.1%22 cy=%22196.1%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%22100.0%22 cy=%22198.0%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%2280.9%22 cy=%22196.1%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%2262.5%22 cy=%22190.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%2245.6%22 cy=%22181.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%2230.7%22 cy=%22169.3%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%2218.5%22 cy=%22154.4%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%229.5%22 cy=%22137.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%223.9%22 cy=%22119.1%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%222.0%22 cy=%22100.0%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%223.9%22 cy=%2280.9%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%229.5%22 cy=%2262.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%2218.5%22 cy=%2245.6%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%2230.7%22 cy=%2230.7%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%2245.6%22 cy=%2218.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%2262.5%22 cy=%229.5%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Ccircle cx=%2280.9%22 cy=%223.9%22 r=%221.6%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M100.0 50.0L111.9 71.4L135.4 64.6L128.6 88.1L150.0 100.0L128.6 111.9L135.4 135.4L111.9 128.6L100.0 150.0L88.1 128.6L64.6 135.4L71.4 111.9L50.0 100.0L71.4 88.1L64.6 64.6L88.1 71.4Z%22 fill-opacity=%220.75%22/%3E%3Cpath d=%22M111.5 72.3L113.2 86.8L127.7 88.5L118.6 100.0L127.7 111.5L113.2 113.2L111.5 127.7L100.0 118.6L88.5 127.7L86.8 113.2L72.3 111.5L81.4 100.0L72.3 88.5L86.8 86.8L88.5 72.3L100.0 81.4Z%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2220%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.5%22 stroke-opacity=%220.9%22/%3E%3C/g%3E%3C/svg%3E") }
+:root { --motif-lotus: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M100.0 70.0C79.5 8.3 100.0 -1.5 100.0 -1.5C100.0 -1.5 120.5 8.3 100.0 70.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M115.0 74.0C128.1 10.3 150.8 12.1 150.8 12.1C150.8 12.1 163.6 30.8 115.0 74.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M126.0 85.0C169.2 36.4 187.9 49.2 187.9 49.2C187.9 49.2 189.7 71.9 126.0 85.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M130.0 100.0C191.7 79.5 201.5 100.0 201.5 100.0C201.5 100.0 191.7 120.5 130.0 100.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M126.0 115.0C189.7 128.1 187.9 150.8 187.9 150.8C187.9 150.8 169.2 163.6 126.0 115.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M115.0 126.0C163.6 169.2 150.8 187.9 150.8 187.9C150.8 187.9 128.1 189.7 115.0 126.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M100.0 130.0C120.5 191.7 100.0 201.5 100.0 201.5C100.0 201.5 79.5 191.7 100.0 130.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M85.0 126.0C71.9 189.7 49.2 187.9 49.2 187.9C49.2 187.9 36.4 169.2 85.0 126.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M74.0 115.0C30.8 163.6 12.1 150.8 12.1 150.8C12.1 150.8 10.3 128.1 74.0 115.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M70.0 100.0C8.3 120.5 -1.5 100.0 -1.5 100.0C-1.5 100.0 8.3 79.5 70.0 100.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M74.0 85.0C10.3 71.9 12.1 49.2 12.1 49.2C12.1 49.2 30.8 36.4 74.0 85.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M85.0 74.0C36.4 30.8 49.2 12.1 49.2 12.1C49.2 12.1 71.9 10.3 85.0 74.0Z%22 fill-opacity=%220.45%22/%3E%3Cpath d=%22M105.7 78.7C101.5 30.0 119.6 27.0 119.6 27.0C119.6 27.0 133.7 38.6 105.7 78.7Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M115.6 84.4C136.3 40.2 153.5 46.5 153.5 46.5C153.5 46.5 159.8 63.7 115.6 84.4Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M121.3 94.3C161.4 66.3 173.0 80.4 173.0 80.4C173.0 80.4 170.0 98.5 121.3 94.3Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M121.3 105.7C170.0 101.5 173.0 119.6 173.0 119.6C173.0 119.6 161.4 133.7 121.3 105.7Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M115.6 115.6C159.8 136.3 153.5 153.5 153.5 153.5C153.5 153.5 136.3 159.8 115.6 115.6Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M105.7 121.3C133.7 161.4 119.6 173.0 119.6 173.0C119.6 173.0 101.5 170.0 105.7 121.3Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M94.3 121.3C98.5 170.0 80.4 173.0 80.4 173.0C80.4 173.0 66.3 161.4 94.3 121.3Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M84.4 115.6C63.7 159.8 46.5 153.5 46.5 153.5C46.5 153.5 40.2 136.3 84.4 115.6Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M78.7 105.7C38.6 133.7 27.0 119.6 27.0 119.6C27.0 119.6 30.0 101.5 78.7 105.7Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M78.7 94.3C30.0 98.5 27.0 80.4 27.0 80.4C27.0 80.4 38.6 66.3 78.7 94.3Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M84.4 84.4C40.2 63.7 46.5 46.5 46.5 46.5C46.5 46.5 63.7 40.2 84.4 84.4Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M94.3 78.7C66.3 38.6 80.4 27.0 80.4 27.0C80.4 27.0 98.5 30.0 94.3 78.7Z%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M100.0 90.0C86.8 60.1 100.0 54.6 100.0 54.6C100.0 54.6 113.2 60.1 100.0 90.0Z%22 fill-opacity=%220.8%22/%3E%3Cpath d=%22M107.1 92.9C118.8 62.5 132.1 67.9 132.1 67.9C132.1 67.9 137.5 81.2 107.1 92.9Z%22 fill-opacity=%220.8%22/%3E%3Cpath d=%22M110.0 100.0C139.9 86.8 145.4 100.0 145.4 100.0C145.4 100.0 139.9 113.2 110.0 100.0Z%22 fill-opacity=%220.8%22/%3E%3Cpath d=%22M107.1 107.1C137.5 118.8 132.1 132.1 132.1 132.1C132.1 132.1 118.8 137.5 107.1 107.1Z%22 fill-opacity=%220.8%22/%3E%3Cpath d=%22M100.0 110.0C113.2 139.9 100.0 145.4 100.0 145.4C100.0 145.4 86.8 139.9 100.0 110.0Z%22 fill-opacity=%220.8%22/%3E%3Cpath d=%22M92.9 107.1C81.2 137.5 67.9 132.1 67.9 132.1C67.9 132.1 62.5 118.8 92.9 107.1Z%22 fill-opacity=%220.8%22/%3E%3Cpath d=%22M90.0 100.0C60.1 113.2 54.6 100.0 54.6 100.0C54.6 100.0 60.1 86.8 90.0 100.0Z%22 fill-opacity=%220.8%22/%3E%3Cpath d=%22M92.9 92.9C62.5 81.2 67.9 67.9 67.9 67.9C67.9 67.9 81.2 62.5 92.9 92.9Z%22 fill-opacity=%220.8%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2214%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-opacity=%220.95%22/%3E%3Ccircle cx=%22100.0%22 cy=%2280.0%22 r=%221.4%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22111.8%22 cy=%2283.8%22 r=%221.4%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22119.0%22 cy=%2293.8%22 r=%221.4%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22119.0%22 cy=%22106.2%22 r=%221.4%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22111.8%22 cy=%22116.2%22 r=%221.4%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22100.0%22 cy=%22120.0%22 r=%221.4%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2288.2%22 cy=%22116.2%22 r=%221.4%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2281.0%22 cy=%22106.2%22 r=%221.4%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2281.0%22 cy=%2293.8%22 r=%221.4%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2288.2%22 cy=%2283.8%22 r=%221.4%22 fill-opacity=%220.9%22/%3E%3C/g%3E%3C/svg%3E") }
+:root { --motif-rose: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M122.3 69.3C136.1 28.6 150.8 30.1 150.8 30.1C150.8 30.1 156.7 43.6 122.3 69.3Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M136.1 111.7C179.1 112.3 182.2 126.7 182.2 126.7C182.2 126.7 171.2 136.5 136.1 111.7Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M100.0 138.0C112.7 179.0 100.0 186.4 100.0 186.4C100.0 186.4 87.3 179.0 100.0 138.0Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M63.9 111.7C28.8 136.5 17.8 126.7 17.8 126.7C17.8 126.7 20.9 112.3 63.9 111.7Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M77.7 69.3C43.3 43.6 49.2 30.1 49.2 30.1C49.2 30.1 63.9 28.6 77.7 69.3Z%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M100.0 88.0C46.5 25.1 100.0 0.6 100.0 0.6C100.0 0.6 153.5 25.1 100.0 88.0Z%22 fill-opacity=%220.42%22/%3E%3Cpath d=%22M111.4 96.3C154.7 26.0 194.5 69.3 194.5 69.3C194.5 69.3 187.7 127.7 111.4 96.3Z%22 fill-opacity=%220.42%22/%3E%3Cpath d=%22M107.1 109.7C187.3 129.2 158.4 180.4 158.4 180.4C158.4 180.4 100.8 192.0 107.1 109.7Z%22 fill-opacity=%220.42%22/%3E%3Cpath d=%22M92.9 109.7C99.2 192.0 41.6 180.4 41.6 180.4C41.6 180.4 12.7 129.2 92.9 109.7Z%22 fill-opacity=%220.42%22/%3E%3Cpath d=%22M88.6 96.3C12.3 127.7 5.5 69.3 5.5 69.3C5.5 69.3 45.3 26.0 88.6 96.3Z%22 fill-opacity=%220.42%22/%3E%3Cpath d=%22M104.7 93.5C101.6 42.0 136.8 49.3 136.8 49.3C136.8 49.3 154.6 80.5 104.7 93.5Z%22 fill-opacity=%220.62%22/%3E%3Cpath d=%22M107.6 102.5C155.6 83.6 159.6 119.4 159.6 119.4C159.6 119.4 135.4 145.9 107.6 102.5Z%22 fill-opacity=%220.62%22/%3E%3Cpath d=%22M100.0 108.0C132.7 147.9 100.0 162.6 100.0 162.6C100.0 162.6 67.3 147.9 100.0 108.0Z%22 fill-opacity=%220.62%22/%3E%3Cpath d=%22M92.4 102.5C64.6 145.9 40.4 119.4 40.4 119.4C40.4 119.4 44.4 83.6 92.4 102.5Z%22 fill-opacity=%220.62%22/%3E%3Cpath d=%22M95.3 93.5C45.4 80.5 63.2 49.3 63.2 49.3C63.2 49.3 98.4 42.0 95.3 93.5Z%22 fill-opacity=%220.62%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2218%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.5%22 stroke-opacity=%220.95%22/%3E%3Ccircle cx=%22100.0%22 cy=%2289.0%22 r=%222%22 fill-opacity=%220.95%22/%3E%3Ccircle cx=%22108.6%22 cy=%2293.1%22 r=%222%22 fill-opacity=%220.95%22/%3E%3Ccircle cx=%22110.7%22 cy=%22102.4%22 r=%222%22 fill-opacity=%220.95%22/%3E%3Ccircle cx=%22104.8%22 cy=%22109.9%22 r=%222%22 fill-opacity=%220.95%22/%3E%3Ccircle cx=%2295.2%22 cy=%22109.9%22 r=%222%22 fill-opacity=%220.95%22/%3E%3Ccircle cx=%2289.3%22 cy=%22102.4%22 r=%222%22 fill-opacity=%220.95%22/%3E%3Ccircle cx=%2291.4%22 cy=%2293.1%22 r=%222%22 fill-opacity=%220.95%22/%3E%3Ccircle cx=%22100.0%22 cy=%223.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%22130.0%22 cy=%227.7%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%22157.0%22 cy=%2221.5%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%22178.5%22 cy=%2243.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%22192.3%22 cy=%2270.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%22197.0%22 cy=%22100.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%22192.3%22 cy=%22130.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%22178.5%22 cy=%22157.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%22157.0%22 cy=%22178.5%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%22130.0%22 cy=%22192.3%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%22100.0%22 cy=%22197.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%2270.0%22 cy=%22192.3%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%2243.0%22 cy=%22178.5%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%2221.5%22 cy=%22157.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%227.7%22 cy=%22130.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%223.0%22 cy=%22100.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%227.7%22 cy=%2270.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%2221.5%22 cy=%2243.0%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%2243.0%22 cy=%2221.5%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3Ccircle cx=%2270.0%22 cy=%227.7%22 r=%221.5%22 fill-opacity=%220.55%22/%3E%3C/g%3E%3C/svg%3E") }
+.guide .gback { position: absolute; z-index: 0; left: 50%; top: 44%; width: 200px; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle, rgba(255, 246, 220, .95) 0 18%, rgba(var(--kg), .95) 42%, rgba(var(--kg), .55) 78%, rgba(var(--kg), .2));
+  -webkit-mask: var(--motif-star) center / contain no-repeat; mask: var(--motif-star) center / contain no-repeat; animation: gspin 180s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(var(--kg), .5)) }
+.guide[data-motif=lotus] .gback { -webkit-mask-image: var(--motif-lotus); mask-image: var(--motif-lotus) }
+.guide[data-motif=rose] .gback { -webkit-mask-image: var(--motif-rose); mask-image: var(--motif-rose) }
+@keyframes gspin { to { rotate: 360deg } }
+html.reduce .guide .gback { animation: none }
+/* kept within the figure's own width so it never runs under the words in the speech panel */
+@media (max-width: 860px) { .guide .gback { width: 96px; opacity: .55 } }
+
+/* ---------- the music switch: always on top, on every screen, big enough for a thumb ---------- */
+.musicbtn { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 10px; border: 0;
+  border-radius: 22px; font: 700 14px var(--title); letter-spacing: .05em; color: var(--parch); background: var(--panel); box-shadow: inset 0 0 0 1.5px var(--gold), 0 4px 14px -4px #000; cursor: pointer }
+.musicbtn .uic { flex: none; color: var(--gold2) }
+.musicbtn b { min-width: 2.3em; padding: 2px 8px; border-radius: 10px; font-size: 12px; text-align: center; color: var(--c0); background: var(--gold2) }
+.musicbtn[aria-pressed=false] { color: var(--parch2); box-shadow: inset 0 0 0 1.5px var(--line2), 0 4px 14px -4px #000 }
+.musicbtn[aria-pressed=false] .uic { color: var(--parch2) }
+.musicbtn[aria-pressed=false] b { color: var(--parch); background: rgba(255, 122, 99, .35) }
+.musicbtn:hover, .musicbtn:focus-visible { box-shadow: inset 0 0 0 2px var(--gold2), 0 0 18px -4px var(--gold) }
+/* the title screen covers the top bar, so it carries its own copy in its top right corner */
+.screen .musicbtn.tmusic { position: absolute; top: 14px; right: 14px; z-index: 2 }
+@media (max-width: 860px) { .musicbtn { padding: 0 10px 0 8px } .musicbtn .mlab { display: none } }
+@media (max-width: 520px) { .topbar .brandemb { display: none } .topbar .musicbtn { gap: 5px; padding: 0 7px 0 6px } .topbar .musicbtn b { min-width: 0; padding: 2px 6px; font-size: 11px } .screen .musicbtn.tmusic { top: 10px; right: 10px } }
+
 </style>
 </head>
 <body>
@@ -738,6 +768,7 @@ q.envoy::before { content: '“' } q.envoy::after { content: '”' }
   <div class="brand"><span id="crestSlot"></span><div><h1 id="brand">Vassalia</h1><span id="houseName" class="mut"></span></div></div><span class="brandemb" aria-hidden="true"></span>
   <div class="hud" id="hud" aria-label="Your resources, with next turn's tribute"></div>
   <div class="status"><span id="round">Round 1 of 20</span><span id="turn"><i></i>Your turn</span></div>
+  <button class="musicbtn" id="musicBtn" data-act="music" aria-label="Music"></button>
   <button class="ghost icon" id="setBtn" data-act="settings" aria-label="Settings" title="Settings"></button>
 </header>
 
@@ -13484,6 +13515,7 @@ const UIC = {
   gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', rl: '<path d="M7 7a7 7 0 11-2 5"/><path d="M7 3v4H3"/>', rr: '<path d="M17 7a7 7 0 102 5"/><path d="M17 3v4h4"/>', home: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/>',
   layers: '<path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/>', cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/>', tag: '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/>', dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>',
+  music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', musicoff: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/>',
   key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', chev: '<path d="M9 6l6 6-6 6"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', sound: '<path d="M4 10h4l5-4v12l-5-4H4z"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 7c2.8 2.8 2.8 7.2 0 10"/>',
 };
 const uic = (k, s = 20) => `<svg class="uic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UIC[k] || ''}</svg>`;
@@ -13886,6 +13918,26 @@ function eraseProgress() {
 }
 
 // ---------- title screen ----------
+// the big music switch: one in the top bar and one on the title screen, both showing whether the music is on.
+// The choice is saved with the other settings, so it holds between visits.
+function musicBtn(cls = '') {
+  const on = !!CFG.music;
+  return `<button class="musicbtn${cls ? ' ' + cls : ''}" data-act="music" aria-pressed="${on}" aria-label="${on ? 'Music is on. Turn the music off' : 'Music is off. Turn the music on'}" title="${on ? 'Turn the music off (M)' : 'Turn the music on (M)'}">${uic(on ? 'music' : 'musicoff', 20)}<span class="mlab">Music</span><b>${on ? 'On' : 'Off'}</b></button>`;
+}
+function syncMusic() {
+  const on = !!CFG.music;
+  document.querySelectorAll('.musicbtn').forEach(b => {
+    b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Music is on. Turn the music off' : 'Music is off. Turn the music on');
+    b.title = on ? 'Turn the music off (M)' : 'Turn the music on (M)';
+    b.innerHTML = `${uic(on ? 'music' : 'musicoff', 20)}<span class="mlab">Music</span><b>${on ? 'On' : 'Off'}</b>`;
+  });
+  const h = $('#musicHint'); if (h && !on) h.hidden = true;
+}
+function toggleMusic() {
+  CFG.music = !CFG.music; cfgSave(); MUSIC.setVolume(); syncMusic();
+  toast(CFG.music ? 'Music on' : 'Music off. Press the Music button again to bring it back.');
+  if (!$('#settings').hidden) renderSettings();
+}
 function renderTitle() {
   // the main menu is the same for every campaign: a quiet jade chart with a compass rose, not one country's painting
   const sv = loadSave(), inGame = S && !S.over && $('#setup').hidden && !TITLE_PREVIEW, n = Object.keys(MAPS).length;
@@ -13893,6 +13945,7 @@ function renderTitle() {
   box.classList.remove('see-through');
   const live = TITLE3D.available();
   box.innerHTML = `<div class="tart neutral${live ? ' live' : ''}" aria-hidden="true">${live ? '' : titleChart()}</div><div class="tshade"></div>
+  ${musicBtn('tmusic')}
   <div class="tcontent">
     <span class="kicker">A strategy game of ${["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || n} countries</span>
     <h1 class="ttl">Vassalia</h1>
@@ -14158,7 +14211,7 @@ function setCfg(k, v) {
   if (k === 'labels') { showNames = v === 'all'; $('#tNames').setAttribute('aria-pressed', showNames); LBL.refresh(); }
   if (k === 'motion') { applyMotion(); V3.motion(); }
   if (k === 'sound' || k === 'volume' || k === 'ambience') { SFX.setVolume(); if (k === 'ambience') SFX.ambience(v); }
-  if (k === 'music' || k === 'musicVolume') MUSIC.setVolume();
+  if (k === 'music' || k === 'musicVolume') { MUSIC.setVolume(); syncMusic(); }
   if (k === 'minimap') MINI.reset();
   if (k === 'chronicle' && S) renderLog();
   renderSettings();
@@ -14299,6 +14352,7 @@ document.addEventListener('click', e => {
   else if (a === 'setclose') $('#settings').hidden = true;
   else if (a === 'cfg') setCfg(b.dataset.k, b.dataset.v);
   else if (a === 'cfgb') setCfg(b.dataset.k, !CFG[b.dataset.k]);
+  else if (a === 'music') toggleMusic();
   else if (a === 'cfgfast') { fast = !fast; try { localStorage.setItem('anatolia81.fast', fast ? '1' : '0'); } catch (err) { } $('#tFast').setAttribute('aria-pressed', fast); renderSettings(); }
   else if (a === 'crisis') chooseCrisis(+b.dataset.k);
   else if (a === 'crisisok') { crisisShown = null; $('#crisis').hidden = true; renderAll(); }
@@ -14347,7 +14401,7 @@ document.addEventListener('keydown', e => {
     if (sideTab) { sideTab = null; renderTabs(); return; }
     return;
   }
-  if (e.key === 'm' || e.key === 'M') { CFG.music = !CFG.music; cfgSave(); MUSIC.setVolume(); toast(CFG.music ? 'Music on' : 'Music muted'); if (!$('#settings').hidden) renderSettings(); return; }
+  if (e.key === 'm' || e.key === 'M') { toggleMusic(); return; }
   if (modalOpen()) return;
   if (e.key === 'e' || e.key === 'E') endTurn();
   else if (e.key === 'h' || e.key === 'H') HINT.show();
@@ -14376,7 +14430,7 @@ if (document.fonts) Promise.all([document.fonts.load('600 16px "Cinzel"'), docum
 // rail and control icons
 $('#zIn').innerHTML = uic('plus'); $('#zOut').innerHTML = uic('minus'); $('#rotL').innerHTML = uic('rl'); $('#rotR').innerHTML = uic('rr'); $('#rHome').innerHTML = uic('home');
 $('#tView').innerHTML = uic('layers'); $('#t3d').innerHTML = uic('cube'); $('#tNames').innerHTML = uic('tag'); $('#tNums').innerHTML = uic('dice'); $('#tKey').innerHTML = uic('key');
-$('#setBtn').innerHTML = uic('gear', 20); $('#menuBtn').innerHTML = uic('menu', 20);
+$('#setBtn').innerHTML = uic('gear', 20); $('#menuBtn').innerHTML = uic('menu', 20); syncMusic();
 
 // boot: a live board behind the title screen
 preview(); renderSetup();
@@ -14392,7 +14446,7 @@ new MutationObserver(() => { for (const c of document.querySelectorAll('.stack t
 // It runs over the player's first three turns on the real board: it spotlights one thing at a time, points at it,
 // and waits until the player has done it. It can be replayed from Help or the main menu.
 // The models come from Will's AGORA game (Meshy-made, rigged and animated). tools/guide-compress.mjs shrinks each
-// one to a 768 px texture, meshopt geometry and just the five clips used here, then gzips it into assets/guides/.
+// one to a 768 px texture, meshopt geometry and just the five clips used here, then gzips it into assets/guides/. At load, calmClips() turns those into calm teaching moves.
 // The tour floats over the board and never blocks it: every step only points at a part of the screen.
 // It is presentation only; nothing here touches the rules. If WebGL or the model is unavailable, the guide's
 // painted portrait (or a drawn crest) stands in, so the tour always works.
@@ -14489,7 +14543,7 @@ const GUIDE = (() => {
     if (g) return g;
     g = document.createElement('section'); g.id = 'guide'; g.className = 'guide'; g.hidden = true;
     g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Tutorial');
-    g.innerHTML = `<div class="gfig"><canvas aria-hidden="true"></canvas><div class="gport" hidden></div><div class="gload" hidden>…</div></div>
+    g.innerHTML = `<div class="gfig"><div class="gback" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="gport" hidden></div><div class="gload" hidden>…</div></div>
       <div class="gbody"><div class="ghead"><span class="kicker"></span><b class="gname"></b><small class="mut gdates"></small><button class="ghost x" data-g="close" aria-label="Close the tutorial" title="Close (Esc)">${typeof uic === 'function' ? uic('close', 18) : '×'}</button></div>
       <p class="gtext" aria-live="polite"></p><p class="gsub"></p><p class="gdo" hidden>${typeof uic === 'function' ? uic('chev', 14) : '›'} Do it on the board to carry on.</p>
       <div class="gnav"><span class="gdots" aria-hidden="true"></span><label class="chk small"><input type="checkbox" id="guideOff"> Don't show again</label><button class="ghost" data-g="back">Back</button><button data-g="next">Next</button></div></div>`;
@@ -14598,7 +14652,7 @@ const GUIDE = (() => {
     }
     if (s.wait && !st.fired && !blocked()) {
       let ok = false; try { ok = s.wait(); } catch (e) { }
-      if (ok) { st.fired = true; if (s.done) s.done(); SFX && SFX.play && SFX.play('click'); setTimeout(() => { if (st.open && st.steps[st.i] === s) next(); }, 650); }
+      if (ok) { st.fired = true; if (s.done) s.done(); play('nod'); SFX && SFX.play && SFX.play('click'); setTimeout(() => { if (st.open && st.steps[st.i] === s) next(); }, 650); }
     }
   }
 
@@ -14609,6 +14663,8 @@ const GUIDE = (() => {
     if (!S || !MAPD || !WHO[MAPD.id] || S.hi < 0) return false;
     st.who = WHO[MAPD.id]; st.tgt = -1; st.own0 = owned(); st.arm0 = null; st.ch = null; st.cr = S.round; st.endR = S.round;
     st.steps = steps(); st.shown = new Set(); const g = el();
+    // a faint ornament turns slowly behind each tutor: a girih star for Turkey and Iraq, a lotus for China, Japan and Pakistan, a rose for Britain, Ireland and America
+    g.dataset.motif = { tur: 'star', irq: 'star', chn: 'lotus', jpn: 'lotus', pak: 'lotus', gbr: 'rose', irl: 'rose', usa: 'rose' }[MAPD.id] || 'star';
     g.querySelector('.gname').textContent = st.who.name + ' ';
     g.querySelector('.gdates').textContent = `${st.who.of} · ${st.who.dates}`;
     g.querySelector('#guideOff').checked = !CFG.guide;
@@ -14661,6 +14717,65 @@ const GUIDE = (() => {
   }
   function play(a) { if (st.three && st.loaded) st.three.act(a); }
 
+  // ---------- calm teaching moves ----------
+  // Every guide shares Meshy's library clips. Its "Idle" (action 0) is a lookout's alert stance: the hips and head
+  // swing round about 110 degrees to look behind, which read as a fighter between lines. So at load time, from the
+  // model's own clips (no new files, no Meshy credits):
+  //   idle  a still teacher's stance from the first frame of the open-handed talk, breathing, with a slow small glance
+  //   nod   two gentle nods, played when the player has done what was asked
+  //   cheer keeps the raised hand, but most of its body twist is taken out
+  // Turns are given in screen terms (x nods forward, y turns, z tilts) and converted into each bone's own frame.
+  const CALM_BODY = /^(Hips|Spine\d*|neck|Neck|Head)$/;
+  function calmClips(T, root, clips) {
+    const by = n => clips.find(c => c.name === n), base = by('talk') || by('point');
+    if (!base) return clips;
+    const PB = T.PropertyBinding, parse = t => PB.parseTrackName(t.name);
+    // the rest stance: every track's first value, and each bone's parent rotation in that stance
+    const mx = new T.AnimationMixer(root), ac = mx.clipAction(base); ac.play(); mx.setTime(0);
+    const ry = root.rotation.y; root.rotation.y = 0; root.updateMatrixWorld(true);
+    const rest = base.tracks.map(t => { const p = parse(t), v = t.createInterpolant().evaluate(t.times[0]).slice(), o = root.getObjectByName(p.nodeName);
+      return { name: t.name, node: p.nodeName, prop: p.propertyName, v, par: o && o.parent ? o.parent.getWorldQuaternion(new T.Quaternion()) : new T.Quaternion() }; });
+    ac.stop(); mx.uncacheRoot(root); root.rotation.y = ry; root.updateMatrixWorld(true);
+    const q = new T.Quaternion(), r = new T.Quaternion(), e = new T.Euler(), pi = new T.Quaternion();
+    // a clip from the rest stance, with small screen-space turns per bone over time
+    function make(name, dur, n, turn) {
+      const times = Float32Array.from({ length: n }, (_, i) => dur * i / (n - 1)), tracks = [];
+      for (const b of rest) {
+        if (b.prop !== 'quaternion' || !turn(b.node, 0)) { tracks.push(b.prop === 'quaternion' ? new T.QuaternionKeyframeTrack(b.name, [0, dur], [...b.v, ...b.v]) : new T.VectorKeyframeTrack(b.name, [0, dur], [...b.v, ...b.v])); continue; }
+        const vals = new Float32Array(n * 4); pi.copy(b.par).invert();
+        for (let i = 0; i < n; i++) {
+          const [x, y, z] = turn(b.node, times[i]); r.setFromEuler(e.set(x, y, z, 'YXZ'));
+          q.copy(pi).multiply(r).multiply(b.par).multiply(new T.Quaternion().fromArray(b.v)).normalize(); q.toArray(vals, i * 4);
+        }
+        tracks.push(new T.QuaternionKeyframeTrack(b.name, times, vals));
+      }
+      return new T.AnimationClip(name, dur, tracks);
+    }
+    const W = Math.PI * 2, s = Math.sin;
+    const idle = make('idle', 6, 61, (b, t) => {
+      if (b === 'Spine' || b === 'Spine01') return [0.012 * s(W * t / 3), 0, 0];
+      if (b === 'Head') return [0.02 * s(W * t / 3 + 0.6), 0.07 * s(W * t / 6), 0.025 * s(W * t / 6 + 1.1)];
+      if (b === 'Hips') return [0, 0.015 * s(W * t / 6 + 0.4), 0.01 * s(W * t / 6)];
+      return null;
+    });
+    const nod = make('nod', 1.3, 27, (b, t) => {
+      const k = Math.pow(s(Math.PI * t / 0.65), 2);
+      if (b === 'Head') return [0.16 * k, 0, 0];
+      if (b === 'neck' || b === 'Neck') return [0.09 * k, 0, 0];
+      if (b === 'Spine') return [0.03 * k, 0, 0];
+      return null;
+    });
+    // the cheer's body: three tenths of its own movement, the rest held at the rest stance
+    const ch = by('cheer');
+    if (ch) for (const t of ch.tracks) {
+      const p = parse(t); if (p.propertyName !== 'quaternion' || !CALM_BODY.test(p.nodeName)) continue;
+      const b = rest.find(x => x.name === t.name); if (!b) continue;
+      const r0 = new T.Quaternion().fromArray(b.v);
+      for (let i = 0; i < t.values.length; i += 4) { q.fromArray(t.values, i); r.copy(r0).slerp(q, 0.3); r.toArray(t.values, i); }
+    }
+    return [...clips.filter(c => c.name !== 'idle' && c.name !== 'nod'), idle, nod];
+  }
+
   // one small renderer of its own, drawn only while the tour is open
   function viewer(cv) {
     const T = THREE, W = 200, H = 280;
@@ -14690,17 +14805,23 @@ const GUIDE = (() => {
       let bb = bones(); const h = (bb.max.y - bb.min.y) * 1.1;
       if (h > 0.01 && (h < 1.2 || h > 2.4)) { root.scale.multiplyScalar(1.7 / h); bb = bones(); }
       const hip = root.getObjectByName('Hips'), c = hip ? hip.getWorldPosition(new T.Vector3()) : bb.getCenter(new T.Vector3());
-      root.position.x -= c.x; root.position.z -= c.z; root.position.y -= Math.min(0, bb.min.y); root.rotation.y = 0.35;
-      sc.add(root);
+      root.position.x -= c.x; root.position.z -= c.z; root.position.y -= Math.min(0, bb.min.y);
+      const clips = calmClips(T, root, gl.animations);
+      root.rotation.y = 0.35; sc.add(root);
       cam.position.set(0, 1.0, 4.5); cam.lookAt(0, 0.84, 0);
       mixer = new T.AnimationMixer(root); acts = {};
-      for (const clip of gl.animations) acts[clip.name] = mixer.clipAction(clip);
+      for (const clip of clips) acts[clip.name] = mixer.clipAction(clip);
       mixer.addEventListener('finished', () => fade('idle'));
       cur = null; fade('idle');
     }
+    // a nod is short and is let finish, so the next move waits for it
+    let nodEnd = 0, after = 0;
     function fade(name) {
       const n = acts[name] ? name : 'idle', a = acts[n]; if (!a) return;
-      const once = n === 'bow' || n === 'cheer' || n === 'point';
+      clearTimeout(after); const wait = nodEnd - performance.now();
+      if (n !== 'nod' && wait > 0) { after = setTimeout(() => fade(name), wait); return; }
+      if (n === 'nod') nodEnd = performance.now() + a.getClip().duration * 1000 / (reduce ? 0.6 : 1);
+      const once = n === 'bow' || n === 'cheer' || n === 'point' || n === 'nod';
       a.reset(); a.setLoop(once ? T.LoopOnce : T.LoopRepeat, once ? 1 : Infinity); a.clampWhenFinished = once;
       if (cur && cur !== a) { a.crossFadeFrom(cur, 0.35, false); }
       a.play(); cur = a;
@@ -14715,7 +14836,7 @@ const GUIDE = (() => {
     return {
       load, act: n => fade(n),
       run() { if (!raf) { clock.getDelta(); frame(); } },
-      stop() { cancelAnimationFrame(raf); raf = 0; clearTimeout(back); },
+      stop() { cancelAnimationFrame(raf); raf = 0; clearTimeout(back); clearTimeout(after); nodEnd = 0; },
       draw: () => rd.render(sc, cam),
       info: () => ({ lost: rd.getContext().isContextLost(), raf: !!raf, loaded: !!root, clips: Object.keys(acts), calls: rd.info.render.calls, tris: rd.info.render.triangles }),
     };

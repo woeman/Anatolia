@@ -2,7 +2,7 @@
 // It runs over the player's first three turns on the real board: it spotlights one thing at a time, points at it,
 // and waits until the player has done it. It can be replayed from Help or the main menu.
 // The models come from Will's AGORA game (Meshy-made, rigged and animated). tools/guide-compress.mjs shrinks each
-// one to a 768 px texture, meshopt geometry and just the five clips used here, then gzips it into assets/guides/.
+// one to a 768 px texture, meshopt geometry and just the five clips used here, then gzips it into assets/guides/. At load, calmClips() turns those into calm teaching moves.
 // The tour floats over the board and never blocks it: every step only points at a part of the screen.
 // It is presentation only; nothing here touches the rules. If WebGL or the model is unavailable, the guide's
 // painted portrait (or a drawn crest) stands in, so the tour always works.
@@ -99,7 +99,7 @@ const GUIDE = (() => {
     if (g) return g;
     g = document.createElement('section'); g.id = 'guide'; g.className = 'guide'; g.hidden = true;
     g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Tutorial');
-    g.innerHTML = `<div class="gfig"><canvas aria-hidden="true"></canvas><div class="gport" hidden></div><div class="gload" hidden>…</div></div>
+    g.innerHTML = `<div class="gfig"><div class="gback" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="gport" hidden></div><div class="gload" hidden>…</div></div>
       <div class="gbody"><div class="ghead"><span class="kicker"></span><b class="gname"></b><small class="mut gdates"></small><button class="ghost x" data-g="close" aria-label="Close the tutorial" title="Close (Esc)">${typeof uic === 'function' ? uic('close', 18) : '×'}</button></div>
       <p class="gtext" aria-live="polite"></p><p class="gsub"></p><p class="gdo" hidden>${typeof uic === 'function' ? uic('chev', 14) : '›'} Do it on the board to carry on.</p>
       <div class="gnav"><span class="gdots" aria-hidden="true"></span><label class="chk small"><input type="checkbox" id="guideOff"> Don't show again</label><button class="ghost" data-g="back">Back</button><button data-g="next">Next</button></div></div>`;
@@ -208,7 +208,7 @@ const GUIDE = (() => {
     }
     if (s.wait && !st.fired && !blocked()) {
       let ok = false; try { ok = s.wait(); } catch (e) { }
-      if (ok) { st.fired = true; if (s.done) s.done(); SFX && SFX.play && SFX.play('click'); setTimeout(() => { if (st.open && st.steps[st.i] === s) next(); }, 650); }
+      if (ok) { st.fired = true; if (s.done) s.done(); play('nod'); SFX && SFX.play && SFX.play('click'); setTimeout(() => { if (st.open && st.steps[st.i] === s) next(); }, 650); }
     }
   }
 
@@ -219,6 +219,8 @@ const GUIDE = (() => {
     if (!S || !MAPD || !WHO[MAPD.id] || S.hi < 0) return false;
     st.who = WHO[MAPD.id]; st.tgt = -1; st.own0 = owned(); st.arm0 = null; st.ch = null; st.cr = S.round; st.endR = S.round;
     st.steps = steps(); st.shown = new Set(); const g = el();
+    // a faint ornament turns slowly behind each tutor: a girih star for Turkey and Iraq, a lotus for China, Japan and Pakistan, a rose for Britain, Ireland and America
+    g.dataset.motif = { tur: 'star', irq: 'star', chn: 'lotus', jpn: 'lotus', pak: 'lotus', gbr: 'rose', irl: 'rose', usa: 'rose' }[MAPD.id] || 'star';
     g.querySelector('.gname').textContent = st.who.name + ' ';
     g.querySelector('.gdates').textContent = `${st.who.of} · ${st.who.dates}`;
     g.querySelector('#guideOff').checked = !CFG.guide;
@@ -271,6 +273,65 @@ const GUIDE = (() => {
   }
   function play(a) { if (st.three && st.loaded) st.three.act(a); }
 
+  // ---------- calm teaching moves ----------
+  // Every guide shares Meshy's library clips. Its "Idle" (action 0) is a lookout's alert stance: the hips and head
+  // swing round about 110 degrees to look behind, which read as a fighter between lines. So at load time, from the
+  // model's own clips (no new files, no Meshy credits):
+  //   idle  a still teacher's stance from the first frame of the open-handed talk, breathing, with a slow small glance
+  //   nod   two gentle nods, played when the player has done what was asked
+  //   cheer keeps the raised hand, but most of its body twist is taken out
+  // Turns are given in screen terms (x nods forward, y turns, z tilts) and converted into each bone's own frame.
+  const CALM_BODY = /^(Hips|Spine\d*|neck|Neck|Head)$/;
+  function calmClips(T, root, clips) {
+    const by = n => clips.find(c => c.name === n), base = by('talk') || by('point');
+    if (!base) return clips;
+    const PB = T.PropertyBinding, parse = t => PB.parseTrackName(t.name);
+    // the rest stance: every track's first value, and each bone's parent rotation in that stance
+    const mx = new T.AnimationMixer(root), ac = mx.clipAction(base); ac.play(); mx.setTime(0);
+    const ry = root.rotation.y; root.rotation.y = 0; root.updateMatrixWorld(true);
+    const rest = base.tracks.map(t => { const p = parse(t), v = t.createInterpolant().evaluate(t.times[0]).slice(), o = root.getObjectByName(p.nodeName);
+      return { name: t.name, node: p.nodeName, prop: p.propertyName, v, par: o && o.parent ? o.parent.getWorldQuaternion(new T.Quaternion()) : new T.Quaternion() }; });
+    ac.stop(); mx.uncacheRoot(root); root.rotation.y = ry; root.updateMatrixWorld(true);
+    const q = new T.Quaternion(), r = new T.Quaternion(), e = new T.Euler(), pi = new T.Quaternion();
+    // a clip from the rest stance, with small screen-space turns per bone over time
+    function make(name, dur, n, turn) {
+      const times = Float32Array.from({ length: n }, (_, i) => dur * i / (n - 1)), tracks = [];
+      for (const b of rest) {
+        if (b.prop !== 'quaternion' || !turn(b.node, 0)) { tracks.push(b.prop === 'quaternion' ? new T.QuaternionKeyframeTrack(b.name, [0, dur], [...b.v, ...b.v]) : new T.VectorKeyframeTrack(b.name, [0, dur], [...b.v, ...b.v])); continue; }
+        const vals = new Float32Array(n * 4); pi.copy(b.par).invert();
+        for (let i = 0; i < n; i++) {
+          const [x, y, z] = turn(b.node, times[i]); r.setFromEuler(e.set(x, y, z, 'YXZ'));
+          q.copy(pi).multiply(r).multiply(b.par).multiply(new T.Quaternion().fromArray(b.v)).normalize(); q.toArray(vals, i * 4);
+        }
+        tracks.push(new T.QuaternionKeyframeTrack(b.name, times, vals));
+      }
+      return new T.AnimationClip(name, dur, tracks);
+    }
+    const W = Math.PI * 2, s = Math.sin;
+    const idle = make('idle', 6, 61, (b, t) => {
+      if (b === 'Spine' || b === 'Spine01') return [0.012 * s(W * t / 3), 0, 0];
+      if (b === 'Head') return [0.02 * s(W * t / 3 + 0.6), 0.07 * s(W * t / 6), 0.025 * s(W * t / 6 + 1.1)];
+      if (b === 'Hips') return [0, 0.015 * s(W * t / 6 + 0.4), 0.01 * s(W * t / 6)];
+      return null;
+    });
+    const nod = make('nod', 1.3, 27, (b, t) => {
+      const k = Math.pow(s(Math.PI * t / 0.65), 2);
+      if (b === 'Head') return [0.16 * k, 0, 0];
+      if (b === 'neck' || b === 'Neck') return [0.09 * k, 0, 0];
+      if (b === 'Spine') return [0.03 * k, 0, 0];
+      return null;
+    });
+    // the cheer's body: three tenths of its own movement, the rest held at the rest stance
+    const ch = by('cheer');
+    if (ch) for (const t of ch.tracks) {
+      const p = parse(t); if (p.propertyName !== 'quaternion' || !CALM_BODY.test(p.nodeName)) continue;
+      const b = rest.find(x => x.name === t.name); if (!b) continue;
+      const r0 = new T.Quaternion().fromArray(b.v);
+      for (let i = 0; i < t.values.length; i += 4) { q.fromArray(t.values, i); r.copy(r0).slerp(q, 0.3); r.toArray(t.values, i); }
+    }
+    return [...clips.filter(c => c.name !== 'idle' && c.name !== 'nod'), idle, nod];
+  }
+
   // one small renderer of its own, drawn only while the tour is open
   function viewer(cv) {
     const T = THREE, W = 200, H = 280;
@@ -300,17 +361,23 @@ const GUIDE = (() => {
       let bb = bones(); const h = (bb.max.y - bb.min.y) * 1.1;
       if (h > 0.01 && (h < 1.2 || h > 2.4)) { root.scale.multiplyScalar(1.7 / h); bb = bones(); }
       const hip = root.getObjectByName('Hips'), c = hip ? hip.getWorldPosition(new T.Vector3()) : bb.getCenter(new T.Vector3());
-      root.position.x -= c.x; root.position.z -= c.z; root.position.y -= Math.min(0, bb.min.y); root.rotation.y = 0.35;
-      sc.add(root);
+      root.position.x -= c.x; root.position.z -= c.z; root.position.y -= Math.min(0, bb.min.y);
+      const clips = calmClips(T, root, gl.animations);
+      root.rotation.y = 0.35; sc.add(root);
       cam.position.set(0, 1.0, 4.5); cam.lookAt(0, 0.84, 0);
       mixer = new T.AnimationMixer(root); acts = {};
-      for (const clip of gl.animations) acts[clip.name] = mixer.clipAction(clip);
+      for (const clip of clips) acts[clip.name] = mixer.clipAction(clip);
       mixer.addEventListener('finished', () => fade('idle'));
       cur = null; fade('idle');
     }
+    // a nod is short and is let finish, so the next move waits for it
+    let nodEnd = 0, after = 0;
     function fade(name) {
       const n = acts[name] ? name : 'idle', a = acts[n]; if (!a) return;
-      const once = n === 'bow' || n === 'cheer' || n === 'point';
+      clearTimeout(after); const wait = nodEnd - performance.now();
+      if (n !== 'nod' && wait > 0) { after = setTimeout(() => fade(name), wait); return; }
+      if (n === 'nod') nodEnd = performance.now() + a.getClip().duration * 1000 / (reduce ? 0.6 : 1);
+      const once = n === 'bow' || n === 'cheer' || n === 'point' || n === 'nod';
       a.reset(); a.setLoop(once ? T.LoopOnce : T.LoopRepeat, once ? 1 : Infinity); a.clampWhenFinished = once;
       if (cur && cur !== a) { a.crossFadeFrom(cur, 0.35, false); }
       a.play(); cur = a;
@@ -325,7 +392,7 @@ const GUIDE = (() => {
     return {
       load, act: n => fade(n),
       run() { if (!raf) { clock.getDelta(); frame(); } },
-      stop() { cancelAnimationFrame(raf); raf = 0; clearTimeout(back); },
+      stop() { cancelAnimationFrame(raf); raf = 0; clearTimeout(back); clearTimeout(after); nodEnd = 0; },
       draw: () => rd.render(sc, cam),
       info: () => ({ lost: rd.getContext().isContextLost(), raf: !!raf, loaded: !!root, clips: Object.keys(acts), calls: rd.info.render.calls, tris: rd.info.render.triangles }),
     };

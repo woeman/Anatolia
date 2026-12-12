@@ -270,6 +270,7 @@ const UIC = {
   gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', rl: '<path d="M7 7a7 7 0 11-2 5"/><path d="M7 3v4H3"/>', rr: '<path d="M17 7a7 7 0 102 5"/><path d="M17 3v4h4"/>', home: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/>',
   layers: '<path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/>', cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/>', tag: '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/>', dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>',
+  music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', musicoff: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/>',
   key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', chev: '<path d="M9 6l6 6-6 6"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', sound: '<path d="M4 10h4l5-4v12l-5-4H4z"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 7c2.8 2.8 2.8 7.2 0 10"/>',
 };
 const uic = (k, s = 20) => `<svg class="uic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UIC[k] || ''}</svg>`;
@@ -672,6 +673,26 @@ function eraseProgress() {
 }
 
 // ---------- title screen ----------
+// the big music switch: one in the top bar and one on the title screen, both showing whether the music is on.
+// The choice is saved with the other settings, so it holds between visits.
+function musicBtn(cls = '') {
+  const on = !!CFG.music;
+  return `<button class="musicbtn${cls ? ' ' + cls : ''}" data-act="music" aria-pressed="${on}" aria-label="${on ? 'Music is on. Turn the music off' : 'Music is off. Turn the music on'}" title="${on ? 'Turn the music off (M)' : 'Turn the music on (M)'}">${uic(on ? 'music' : 'musicoff', 20)}<span class="mlab">Music</span><b>${on ? 'On' : 'Off'}</b></button>`;
+}
+function syncMusic() {
+  const on = !!CFG.music;
+  document.querySelectorAll('.musicbtn').forEach(b => {
+    b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Music is on. Turn the music off' : 'Music is off. Turn the music on');
+    b.title = on ? 'Turn the music off (M)' : 'Turn the music on (M)';
+    b.innerHTML = `${uic(on ? 'music' : 'musicoff', 20)}<span class="mlab">Music</span><b>${on ? 'On' : 'Off'}</b>`;
+  });
+  const h = $('#musicHint'); if (h && !on) h.hidden = true;
+}
+function toggleMusic() {
+  CFG.music = !CFG.music; cfgSave(); MUSIC.setVolume(); syncMusic();
+  toast(CFG.music ? 'Music on' : 'Music off. Press the Music button again to bring it back.');
+  if (!$('#settings').hidden) renderSettings();
+}
 function renderTitle() {
   // the main menu is the same for every campaign: a quiet jade chart with a compass rose, not one country's painting
   const sv = loadSave(), inGame = S && !S.over && $('#setup').hidden && !TITLE_PREVIEW, n = Object.keys(MAPS).length;
@@ -679,6 +700,7 @@ function renderTitle() {
   box.classList.remove('see-through');
   const live = TITLE3D.available();
   box.innerHTML = `<div class="tart neutral${live ? ' live' : ''}" aria-hidden="true">${live ? '' : titleChart()}</div><div class="tshade"></div>
+  ${musicBtn('tmusic')}
   <div class="tcontent">
     <span class="kicker">A strategy game of ${["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || n} countries</span>
     <h1 class="ttl">Vassalia</h1>
@@ -944,7 +966,7 @@ function setCfg(k, v) {
   if (k === 'labels') { showNames = v === 'all'; $('#tNames').setAttribute('aria-pressed', showNames); LBL.refresh(); }
   if (k === 'motion') { applyMotion(); V3.motion(); }
   if (k === 'sound' || k === 'volume' || k === 'ambience') { SFX.setVolume(); if (k === 'ambience') SFX.ambience(v); }
-  if (k === 'music' || k === 'musicVolume') MUSIC.setVolume();
+  if (k === 'music' || k === 'musicVolume') { MUSIC.setVolume(); syncMusic(); }
   if (k === 'minimap') MINI.reset();
   if (k === 'chronicle' && S) renderLog();
   renderSettings();
@@ -1085,6 +1107,7 @@ document.addEventListener('click', e => {
   else if (a === 'setclose') $('#settings').hidden = true;
   else if (a === 'cfg') setCfg(b.dataset.k, b.dataset.v);
   else if (a === 'cfgb') setCfg(b.dataset.k, !CFG[b.dataset.k]);
+  else if (a === 'music') toggleMusic();
   else if (a === 'cfgfast') { fast = !fast; try { localStorage.setItem('anatolia81.fast', fast ? '1' : '0'); } catch (err) { } $('#tFast').setAttribute('aria-pressed', fast); renderSettings(); }
   else if (a === 'crisis') chooseCrisis(+b.dataset.k);
   else if (a === 'crisisok') { crisisShown = null; $('#crisis').hidden = true; renderAll(); }
@@ -1133,7 +1156,7 @@ document.addEventListener('keydown', e => {
     if (sideTab) { sideTab = null; renderTabs(); return; }
     return;
   }
-  if (e.key === 'm' || e.key === 'M') { CFG.music = !CFG.music; cfgSave(); MUSIC.setVolume(); toast(CFG.music ? 'Music on' : 'Music muted'); if (!$('#settings').hidden) renderSettings(); return; }
+  if (e.key === 'm' || e.key === 'M') { toggleMusic(); return; }
   if (modalOpen()) return;
   if (e.key === 'e' || e.key === 'E') endTurn();
   else if (e.key === 'h' || e.key === 'H') HINT.show();
@@ -1162,7 +1185,7 @@ if (document.fonts) Promise.all([document.fonts.load('600 16px "Cinzel"'), docum
 // rail and control icons
 $('#zIn').innerHTML = uic('plus'); $('#zOut').innerHTML = uic('minus'); $('#rotL').innerHTML = uic('rl'); $('#rotR').innerHTML = uic('rr'); $('#rHome').innerHTML = uic('home');
 $('#tView').innerHTML = uic('layers'); $('#t3d').innerHTML = uic('cube'); $('#tNames').innerHTML = uic('tag'); $('#tNums').innerHTML = uic('dice'); $('#tKey').innerHTML = uic('key');
-$('#setBtn').innerHTML = uic('gear', 20); $('#menuBtn').innerHTML = uic('menu', 20);
+$('#setBtn').innerHTML = uic('gear', 20); $('#menuBtn').innerHTML = uic('menu', 20); syncMusic();
 
 // boot: a live board behind the title screen
 preview(); renderSetup();
