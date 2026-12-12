@@ -29,7 +29,7 @@ const COVER_ALT = {
 const opt = { map: FIRST_MAP, fid: FIRST_MAP + '0', treas: 'smith', marsh: 'alex', chan: 'locke', rounds: 12, diff: 'normal', rules: { unrest: true, research: true, diplo: true, events: true, cunning: true, crises: true } };
 // the learning path: each finished campaign switches on one more rule, in this order. Players from before the path
 // existed (they have a map or rules saved) start at the end of it, with every rule as they left it.
-const LADDER = [['events', 'Events on a 7', 'a roll of 7 brings a random event, good or bad'], ['unrest', 'Unrest and revolts', 'newly taken land stays restless for a few turns and can revolt'], ['research', 'Research trees', 'Innovation and Influence buy lasting upgrades'], ['diplo', 'Diplomacy', 'pacts and trade deals with your rivals'], ['crises', 'Historical moments', 'real events from the map’s history ask you to choose']];
+const LADDER = [['events', 'Events on a 7', 'a roll of 7 brings a random event, good or bad'], ['unrest', 'Unrest and revolts', 'newly taken land stays restless for a few turns and can revolt'], ['research', 'Research trees', 'Innovation and Influence buy lasting upgrades'], ['diplo', 'Diplomacy', 'pacts and trade deals with your rivals'], ['crises', 'Historical moments', 'real events from the map’s history ask you to choose, and story cards turn up on a 7']];
 const LKEY = 'vassalia.level';
 let level = LADDER.length;
 try {

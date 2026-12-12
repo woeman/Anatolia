@@ -2397,8 +2397,9 @@ function event(fi) {
     log(-1, hit.length ? `${EV.ban}: ${hit.map(i => `§f${i}§`).join(', ')} lose half their stores (anyone holding more than 10).` : `${EV.ban}, but nobody is holding more than 10 goods.`);
     return { type: 'bandits' };
   }
-  // with Grok's cards for this campaign, the top slice of a 7 becomes one of five cards for the house that rolled
-  const cards = fi >= 0 && typeof VOICES !== 'undefined' && VOICES[MAPD.id] && VOICES[MAPD.id].ev;
+  // with Grok's cards for this campaign, the top slice of a 7 becomes one of five cards for the house that rolled.
+  // They ride with the historical moments switch, so with it off the rules are exactly the original's.
+  const cards = fi >= 0 && R('crises') && typeof VOICES !== 'undefined' && VOICES[MAPD.id] && VOICES[MAPD.id].ev;
   if (cards && r >= 0.86) return eventCard(fi, cards[Math.min(cards.length - 1, Math.floor((r - 0.86) / 0.14 * cards.length))]);
   if (r < (cards ? 0.72 : 0.8)) {
     const got = [];
@@ -9490,17 +9491,26 @@ const MUSIC_TRACKS = {
   'turk-2': { title: 'Turkey II', src: '', gain: -4.9 },
   'usa-2': { title: 'United States II', src: '', gain: -4.5 },
   'usa-3': { title: 'United States III', src: '', gain: -4.7 },
+  'gbr-4': { title: 'United Kingdom IV', src: '', gain: -5.2 },
+  'usa-4': { title: 'United States IV', src: '', gain: -5.3 },
+  'usa-5': { title: 'United States V', src: '', gain: -4.6 },
+  'jpn-3': { title: 'Japan III', src: '', gain: -5.3 },
+  'jpn-4': { title: 'Japan IV', src: '', gain: -4.9 },
+  'jpn-5': { title: 'Japan V', src: '', gain: -5.6 },
+  'irq-3': { title: 'Iraq III', src: '', gain: -4.7 },
+  'irq-4': { title: 'Iraq IV', src: '', gain: -4.8 },
+  'irq-5': { title: 'Iraq V', src: '', gain: -5.4 },
 };
 const MUSIC_SETS = {
   default: { menu: ['tur-menu'], peace: ['tur-peace', 'tur-peace-02', 'tur-peace-03'], war: ['tur-war'], victory: ['tur-victory'], defeat: ['tur-defeat'] },
-  jpn: { peace: ['jpn-1', 'jpn-2'] },
-  irq: { peace: ['irq-1', 'irq-2'] },
-  usa: { peace: ['usa-1', 'usa-2', 'usa-3'] },
+  jpn: { peace: ['jpn-1', 'jpn-2', 'jpn-3', 'jpn-4', 'jpn-5'] },
+  irq: { peace: ['irq-1', 'irq-2', 'irq-3', 'irq-4', 'irq-5'] },
+  usa: { peace: ['usa-1', 'usa-2', 'usa-3', 'usa-4', 'usa-5'] },
   chn: { peace: ['chn-1', 'chn-2', 'chn-3', 'chn-4', 'chn-5'] },
   irl: { peace: ['irl-1', 'irl-2', 'irl-3', 'irl-4', 'irl-5'] },
   // Turkey keeps the shared Anatolian pieces (and their war piece) and adds two of its own
   tur: { peace: ['tur-peace', 'tur-peace-02', 'tur-peace-03', 'turk-1', 'turk-2'], war: ['tur-war'] },
-  gbr: { peace: ['gbr-1', 'gbr-2', 'gbr-3'] },
+  gbr: { peace: ['gbr-1', 'gbr-2', 'gbr-3', 'gbr-4'] },
   pak: { peace: ['pak-1', 'pak-2', 'pak-3', 'pak-4', 'pak-5'] },
 };
 
@@ -13274,7 +13284,7 @@ const COVER_ALT = {
 const opt = { map: FIRST_MAP, fid: FIRST_MAP + '0', treas: 'smith', marsh: 'alex', chan: 'locke', rounds: 12, diff: 'normal', rules: { unrest: true, research: true, diplo: true, events: true, cunning: true, crises: true } };
 // the learning path: each finished campaign switches on one more rule, in this order. Players from before the path
 // existed (they have a map or rules saved) start at the end of it, with every rule as they left it.
-const LADDER = [['events', 'Events on a 7', 'a roll of 7 brings a random event, good or bad'], ['unrest', 'Unrest and revolts', 'newly taken land stays restless for a few turns and can revolt'], ['research', 'Research trees', 'Innovation and Influence buy lasting upgrades'], ['diplo', 'Diplomacy', 'pacts and trade deals with your rivals'], ['crises', 'Historical moments', 'real events from the map’s history ask you to choose']];
+const LADDER = [['events', 'Events on a 7', 'a roll of 7 brings a random event, good or bad'], ['unrest', 'Unrest and revolts', 'newly taken land stays restless for a few turns and can revolt'], ['research', 'Research trees', 'Innovation and Influence buy lasting upgrades'], ['diplo', 'Diplomacy', 'pacts and trade deals with your rivals'], ['crises', 'Historical moments', 'real events from the map’s history ask you to choose, and story cards turn up on a 7']];
 const LKEY = 'vassalia.level';
 let level = LADDER.length;
 try {

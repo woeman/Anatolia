@@ -366,8 +366,9 @@ function event(fi) {
     log(-1, hit.length ? `${EV.ban}: ${hit.map(i => `§f${i}§`).join(', ')} lose half their stores (anyone holding more than 10).` : `${EV.ban}, but nobody is holding more than 10 goods.`);
     return { type: 'bandits' };
   }
-  // with Grok's cards for this campaign, the top slice of a 7 becomes one of five cards for the house that rolled
-  const cards = fi >= 0 && typeof VOICES !== 'undefined' && VOICES[MAPD.id] && VOICES[MAPD.id].ev;
+  // with Grok's cards for this campaign, the top slice of a 7 becomes one of five cards for the house that rolled.
+  // They ride with the historical moments switch, so with it off the rules are exactly the original's.
+  const cards = fi >= 0 && R('crises') && typeof VOICES !== 'undefined' && VOICES[MAPD.id] && VOICES[MAPD.id].ev;
   if (cards && r >= 0.86) return eventCard(fi, cards[Math.min(cards.length - 1, Math.floor((r - 0.86) / 0.14 * cards.length))]);
   if (r < (cards ? 0.72 : 0.8)) {
     const got = [];
