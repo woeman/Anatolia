@@ -52,17 +52,26 @@ const MUSIC_TRACKS = {
   'turk-2': { title: 'Turkey II', src: 'audio/music/turk-2.mp3', gain: -4.9 },
   'usa-2': { title: 'United States II', src: 'audio/music/usa-2.mp3', gain: -4.5 },
   'usa-3': { title: 'United States III', src: 'audio/music/usa-3.mp3', gain: -4.7 },
+  'gbr-4': { title: 'United Kingdom IV', src: 'audio/music/gbr-4.mp3', gain: -5.2 },
+  'usa-4': { title: 'United States IV', src: 'audio/music/usa-4.mp3', gain: -5.3 },
+  'usa-5': { title: 'United States V', src: 'audio/music/usa-5.mp3', gain: -4.6 },
+  'jpn-3': { title: 'Japan III', src: 'audio/music/jpn-3.mp3', gain: -5.3 },
+  'jpn-4': { title: 'Japan IV', src: 'audio/music/jpn-4.mp3', gain: -4.9 },
+  'jpn-5': { title: 'Japan V', src: 'audio/music/jpn-5.mp3', gain: -5.6 },
+  'irq-3': { title: 'Iraq III', src: 'audio/music/irq-3.mp3', gain: -4.7 },
+  'irq-4': { title: 'Iraq IV', src: 'audio/music/irq-4.mp3', gain: -4.8 },
+  'irq-5': { title: 'Iraq V', src: 'audio/music/irq-5.mp3', gain: -5.4 },
 };
 const MUSIC_SETS = {
   default: { menu: ['tur-menu'], peace: ['tur-peace', 'tur-peace-02', 'tur-peace-03'], war: ['tur-war'], victory: ['tur-victory'], defeat: ['tur-defeat'] },
-  jpn: { peace: ['jpn-1', 'jpn-2'] },
-  irq: { peace: ['irq-1', 'irq-2'] },
-  usa: { peace: ['usa-1', 'usa-2', 'usa-3'] },
+  jpn: { peace: ['jpn-1', 'jpn-2', 'jpn-3', 'jpn-4', 'jpn-5'] },
+  irq: { peace: ['irq-1', 'irq-2', 'irq-3', 'irq-4', 'irq-5'] },
+  usa: { peace: ['usa-1', 'usa-2', 'usa-3', 'usa-4', 'usa-5'] },
   chn: { peace: ['chn-1', 'chn-2', 'chn-3', 'chn-4', 'chn-5'] },
   irl: { peace: ['irl-1', 'irl-2', 'irl-3', 'irl-4', 'irl-5'] },
   // Turkey keeps the shared Anatolian pieces (and their war piece) and adds two of its own
   tur: { peace: ['tur-peace', 'tur-peace-02', 'tur-peace-03', 'turk-1', 'turk-2'], war: ['tur-war'] },
-  gbr: { peace: ['gbr-1', 'gbr-2', 'gbr-3'] },
+  gbr: { peace: ['gbr-1', 'gbr-2', 'gbr-3', 'gbr-4'] },
   pak: { peace: ['pak-1', 'pak-2', 'pak-3', 'pak-4', 'pak-5'] },
 };
 
