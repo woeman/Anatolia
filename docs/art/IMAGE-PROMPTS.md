@@ -1799,6 +1799,215 @@ Portrait: Sher Shah Suri, marshal. Emperor of the 1540s. Beard, turban, robes. G
 Portrait: Vasubandhu, chancellor. Buddhist philosopher of Gandhara, 4th century. Shaved head, saffron robes. Peshawar monastery behind.
 ```
 
+### 5j. New advisers from the history research (32)
+
+Added in December 2026 from the research on each country's history. Until these paintings exist, each one shows the drawn emblem like any other adviser without art. All are Treasurers (T) or Chancellors (C).
+
+**`croesus.png`** · Croesus, Treasurer (Turkey).
+
+```text
+Portrait: Croesus, treasurer. King of Lydia at Sardis, about 550 BC. Curled dark beard, purple robe with gold borders, a simple gold diadem. Small electrum and gold coins stamped with a lion and a bull in his palm. Sardis acropolis and the river Pactolus behind.
+```
+
+**`katip-celebi.png`** · Kâtip Çelebi, Treasurer (Turkey).
+
+```text
+Portrait: Kâtip Çelebi, treasurer. Ottoman clerk and scholar of the 1650s. Neat dark beard, white turban, sober scholar's robe. Stacks of bound manuscripts and an open ledger with blank pages; Istanbul rooftops through a window.
+```
+
+**`strabo.png`** · Strabo, Chancellor (Turkey).
+
+```text
+Portrait: Strabo, chancellor. Greek geographer from Amaseia (Amasya), about AD 20. Middle-aged, short grey beard, himation. A papyrus roll and a traveller's staff; the rock-cut tombs above the river at Amasya behind.
+```
+
+**`mimar-sinan.png`** · Mimar Sinan, Chancellor (Turkey).
+
+```text
+Portrait: Mimar Sinan, chancellor. Chief Ottoman architect of the 16th century, elderly. White beard, tall white turban, fur-lined kaftan. Compass and a drawing board with blank plans; the domes of the Süleymaniye Mosque rising behind.
+```
+
+**`piri-reis.png`** · Piri Reis, Chancellor (Turkey).
+
+```text
+Portrait: Piri Reis, chancellor. Ottoman admiral and mapmaker about 1520. Greying beard, turban, naval kaftan. A large map on gazelle-skin parchment with coastlines but no lettering; galleys in the harbour of Gallipoli behind.
+```
+
+**`nizam-al-mulk.png`** · Nizam al-Mulk, Treasurer (Iraq).
+
+```text
+Portrait: Nizam al-Mulk, treasurer. Seljuk vizier of the 1080s. Long grey beard, large turban, rich Persian robes. A bound book of government and a pen case; a college courtyard in Baghdad behind.
+```
+
+**`enheduanna.png`** · Enheduanna, Chancellor (Iraq).
+
+```text
+Portrait: Enheduanna, chancellor. High priestess at Ur, about 2250 BC. A woman in a flounced woollen robe and a rolled-brim headdress, hair in a long braid. A clay tablet without readable signs in her hands; the ziggurat of Ur at dusk behind.
+```
+
+**`al-khwarizmi.png`** · Al-Khwarizmi, Chancellor (Iraq).
+
+```text
+Portrait: Al-Khwarizmi, chancellor. Mathematician of Baghdad’s House of Wisdom, about 830. Dark beard, turban, scholar's robe. An astrolabe and a page of geometric diagrams without writing; shelves of books and lamplight behind.
+```
+
+**`al-jahiz.png`** · Al-Jahiz, Chancellor (Iraq).
+
+```text
+Portrait: Al-Jahiz, chancellor. Essayist of Basra, about 850. Elderly, wry smile, prominent eyes, simple robe and turban. An open book with drawings of animals and no text; the canals and palms of Basra behind.
+```
+
+**`al-jazari.png`** · Al-Jazari, Chancellor (Iraq).
+
+```text
+Portrait: Al-Jazari, chancellor. Engineer of the upper Tigris, about 1206. Trimmed beard, turban, craftsman's robe with rolled sleeves. A brass water-clock with small figures beside him; a water wheel on the river behind.
+```
+
+**`bi-sheng.png`** · Bi Sheng, Chancellor (China).
+
+```text
+Portrait: Bi Sheng, chancellor. Song dynasty craftsman of the 1040s. Plain cotton robe and cap, practical hands. A tray of small baked-clay type blocks with blank faces; a printing workshop with paper drying behind.
+```
+
+**`shen-kuo.png`** · Shen Kuo, Chancellor (China).
+
+```text
+Portrait: Shen Kuo, chancellor. Song statesman and scientist, about 1080. Thin beard, official's black hat and robe. A magnetic needle floating in a bowl of water; a garden pool and willows behind.
+```
+
+**`zheng-he.png`** · Zheng He, Chancellor (China).
+
+```text
+Portrait: Zheng He, chancellor. Ming admiral about 1410. Tall and broad, clean-shaven, red official robe with an embroidered badge. A sea chart with no lettering; great nine-masted treasure ships at anchor behind.
+```
+
+**`arai-hakuseki.png`** · Arai Hakuseki, Treasurer (Japan).
+
+```text
+Portrait: Arai Hakuseki, treasurer. Shogunate adviser about 1715. Shaven pate with topknot, dark kamishimo. Gold koban coins on a lacquer tray; Edo castle walls behind.
+```
+
+**`miura-baien.png`** · Miura Baien, Treasurer (Japan).
+
+```text
+Portrait: Miura Baien, treasurer. Physician and philosopher of Kyushu, about 1770. Elderly, plain dark kimono. A brush, a blank scroll and a few copper coins; a quiet mountain village behind.
+```
+
+**`ogyu-sorai.png`** · Ogyū Sorai, Chancellor (Japan).
+
+```text
+Portrait: Ogyū Sorai, chancellor. Confucian scholar of Edo about 1720. Shaven head of a scholar, dark robe. Classical Chinese books stacked beside him, pages blank; a study with sliding paper screens behind.
+```
+
+**`ishida-baigan.png`** · Ishida Baigan, Chancellor (Japan).
+
+```text
+Portrait: Ishida Baigan, chancellor. Teacher of townspeople in Kyoto, about 1735. Middle-aged, simple merchant's kimono. An abacus and a small lecture desk; a Kyoto merchant street behind.
+```
+
+**`hiraga-gennai.png`** · Hiraga Gennai, Chancellor (Japan).
+
+```text
+Portrait: Hiraga Gennai, chancellor. Inventor and botanist of Edo, 1770s. Lively face, colourful kimono. A wooden box electrical machine (elekiter) with a crank; pressed plants and Dutch books behind.
+```
+
+**`alexander-hamilton.png`** · Alexander Hamilton, Treasurer (United States).
+
+```text
+Portrait: Alexander Hamilton, treasurer. First Secretary of the Treasury, 1790. Clean-shaven, powdered hair tied back, dark coat with a white cravat. A ledger of public accounts with blank pages; Federal Hall in New York behind.
+```
+
+**`henry-george.png`** · Henry George, Treasurer (United States).
+
+```text
+Portrait: Henry George, treasurer. Economist about 1880. Bald crown, full reddish beard, dark frock coat. A book in hand with a blank cover; San Francisco hills and fields behind.
+```
+
+**`irving-fisher.png`** · Irving Fisher, Treasurer (United States).
+
+```text
+Portrait: Irving Fisher, treasurer. Yale economist about 1910. Trim grey beard, round spectacles, three-piece suit. A desk with an index-card file and a chart of rising and falling lines; Yale's Gothic halls behind.
+```
+
+**`elinor-ostrom.png`** · Elinor Ostrom, Chancellor (United States).
+
+```text
+Portrait: Elinor Ostrom, chancellor. Political economist, about 2000. A warm-faced older woman with short grey hair and a colourful scarf. A field notebook with blank pages; a mountain meadow, irrigation channel and fishing boats behind.
+```
+
+**`john-dewey.png`** · John Dewey, Chancellor (United States).
+
+```text
+Portrait: John Dewey, chancellor. Philosopher and educator about 1900. Moustache, round spectacles, tweed suit. A child's wooden workbench with tools; a bright schoolroom in Chicago behind.
+```
+
+**`thomas-gresham.png`** · Thomas Gresham, Treasurer (United Kingdom).
+
+```text
+Portrait: Thomas Gresham, treasurer. Tudor financier about 1565. Dark beard, black velvet cap, black doublet with a white ruff. A gold grasshopper badge; the arcaded courtyard of the Royal Exchange behind.
+```
+
+**`ada-lovelace.png`** · Ada Lovelace, Chancellor (United Kingdom).
+
+```text
+Portrait: Ada Lovelace, chancellor. Mathematician in 1843. A young woman with dark hair parted in the middle, a satin evening gown and shawl. Brass gears of Babbage's engine and sheets of notes without readable writing; a London drawing room behind.
+```
+
+**`horace-plunkett.png`** · Horace Plunkett, Treasurer (Ireland).
+
+```text
+Portrait: Horace Plunkett, treasurer. Founder of Irish farm co-operatives, about 1895. Lean, neat moustache, tweed suit. A milk churn and a co-operative creamery behind, green fields of Limerick beyond.
+```
+
+**`maria-edgeworth.png`** · Maria Edgeworth, Chancellor (Ireland).
+
+```text
+Portrait: Maria Edgeworth, chancellor. Novelist about 1810. A small woman with curled dark hair, high-waisted Regency dress. A writing desk with blank pages; Edgeworthstown House and its fields behind.
+```
+
+**`jonathan-swift.png`** · Jonathan Swift, Chancellor (Ireland).
+
+```text
+Portrait: Jonathan Swift, chancellor. Dean of St Patrick's, Dublin, about 1725. Clean-shaven, white wig, black clerical gown and bands. A small pile of copper halfpence and a quill; St Patrick's Cathedral behind.
+```
+
+**`panini.png`** · Pāṇini, Chancellor (Pakistan).
+
+```text
+Portrait: Pāṇini, chancellor. Grammarian of Gandhara about 400 BC. Lean, long dark hair tied up, plain white cloth. Palm-leaf manuscripts with no readable script; the hills near the Indus behind.
+```
+
+**`ahmad-lahori.png`** · Ahmad Lahori, Chancellor (Pakistan).
+
+```text
+Portrait: Ahmad Lahori, chancellor. Mughal architect of the 1640s. Grey beard, white turban, fine jama. Architect's compass and plans with no lettering; Lahore's red sandstone and white marble domes behind.
+```
+
+**`shah-abdul-latif-bhittai.png`** · Shah Abdul Latif Bhittai, Chancellor (Pakistan).
+
+```text
+Portrait: Shah Abdul Latif Bhittai, chancellor. Sindhi Sufi poet about 1740. Long dark beard, simple dark robe and cap. A long-necked tambooro lute; sand dunes and a lake at Bhit Shah behind.
+```
+
+**`ganga-ram.png`** · Ganga Ram, Chancellor (Pakistan).
+
+```text
+Portrait: Ganga Ram, chancellor. Engineer of Lahore about 1900. Grey moustache, turban, dark coat. Surveyor's level and plans with no lettering; Lahore's red brick buildings and green irrigated fields behind.
+```
+
+### 5k. New historical moments (33, optional)
+
+Thirty-three new moment cards were added at the same time. Each uses its campaign's existing event painting until it has its own, so these are optional. If you want them, name each file after the campaign and moment, as `tur-sardis.png`, landscape, no text:
+
+- **Turkey:** `tur-sardis` (Lydian goldsmiths striking the first coins), `tur-royalroad` (a Persian post station with fresh horses), `tur-hagiasophia` (builders raising the great dome).
+- **Iraq:** `irq-stele` (Hammurabi’s black law stone in a courtyard), `irq-ishtar` (the blue Ishtar Gate), `irq-nahrawandig` (diggers lengthening the Nahrawan canal), `irq-roundcity` (the round walls of Baghdad from above).
+- **China:** `chn-dujiangyan` (the weir splitting the Min River), `chn-suicanal` (crowds digging the Grand Canal), `chn-champa` (farmers planting new rice), `chn-jiaozi` (merchants trading paper notes), `chn-flood1344` (the Yellow River over its dykes), `chn-haijin` (junks idle in a closed harbour).
+- **United States:** `usa-erie` (a canal boat on the Erie Canal), `usa-morrill` (a new college on the prairie), `usa-goldenspike` (two locomotives meeting at Promontory Summit), `usa-whitecity` (the 1893 fair lit at night).
+- **Japan:** `jpn-seventeen` (Prince Shōtoku's court), `jpn-tenpyo` (a quiet road in a time of sickness), `jpn-daibutsu` (founders casting the Great Buddha), `jpn-tomioka` (the brick silk mill at Tomioka).
+- **Ireland:** `irl-sihtric` (a Norse mint in Dublin), `irl-drapier` (shopkeepers refusing copper coins), `irl-corkbutter` (butter casks graded in Cork), `irl-blight` (a family in a blighted potato field), `irl-creameries` (farmers bringing milk to a creamery).
+- **United Kingdom:** `gbr-boe` (merchants subscribing to the Bank of England), `gbr-stockton` (Locomotion No. 1 with coal wagons), `gbr-cornlaws` (cheap grain unloaded at a mill town), `gbr-crystal` (the Crystal Palace in Hyde Park).
+- **Pakistan:** `pak-mohenjo` (a brick city on the Indus), `pak-kanishka` (caravans at Purushapura), `pak-thatta` (a silted river port).
+
 ---
 
 ## Where each file goes
@@ -1814,4 +2023,4 @@ You don't need this if you send the images to me. It is here for reference, and 
 
 Every folder also gets a `meta.json` with the status, a short description for screen readers, and a credit line saying the image was generated with an image generator from these prompts. After adding files, `node tools/scan-artwork.js` registers them and updates ARTWORK-COVERAGE.md, and `python3 tools/build-standalone.py` refreshes the single-file build.
 
-**Not covered here.** The 32 event pictures, 18 research pictures and 3 resource icons are optional and still use text or drawn fallbacks. Prompts for those can be added the same way if you want them.
+**Not covered here.** Apart from the new moments in 5k, the event pictures, 18 research pictures and 3 resource icons are optional and still use text or drawn fallbacks. Prompts for those can be added the same way if you want them.

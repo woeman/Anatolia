@@ -41,7 +41,7 @@ const CABIL = {
   rousseau: { late: 1, tx: 'Territory you settle starts with 2 armies instead of 1.' },
 };
 const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const person = AB => ([id, name, bio, ab, sh, w]) => ({ id, k: slug(name), name, bio, ab, sh: sh || name, w: !!w, ...AB[id] });
+const person = AB => ([id, name, bio, ab, sh, w, x]) => ({ id, k: slug(name), name, bio, ab, sh: sh || name, w: !!w, ...(x ? { x: 1 } : {}), ...AB[id] });
 // f.treas / f.ch hold the ability (what the code checks); f.tp / f.cp hold which person fills the seat
 const PK = { treas: 'tp', ch: 'cp' };
 const findP = (list, v) => list.find(x => x.k === v) || list.find(x => x.id === v && !x.late) || list.find(x => x.id === v);
@@ -257,7 +257,8 @@ function newGame(o) {
     const F = FACTIONS[fx], h = k < hum.length ? hum[k] : null;
     // bots take thinkers nobody else has picked, so one person never serves two houses (unless the list runs out)
     const free = (list, seat) => {
-      const l = list.filter(x => !x.late), key = x => PK[seat] ? x.k : x.id;
+      // people added in roster.js (x) join bots' councils only with historical moments on, so classic rule sets deal as before
+      const l = list.filter(x => !x.late && (!x.x || R('crises'))), key = x => PK[seat] ? x.k : x.id;
       const used = new Set([...S.f.map(g => seatKey(g, seat)), ...hum.map(q => { const p = findP(list, q[seat]); return p && key(p); })]);
       const u = l.filter(x => !used.has(key(x))), pool = u.length ? u : l, own = pool.filter(x => !x.w);
       return pick(own.length && RNG() < 0.6 ? own : pool); // bots lean towards the country's own thinkers
