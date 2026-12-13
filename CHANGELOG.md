@@ -1,5 +1,16 @@
 # Changelog
 
+## New advisers and historical moments from the history research (13 December 2026)
+
+### Added
+- **32 new council members** across all eight campaigns, from the research doc "Vassalia Research - Regions, Houses and Advisers" (Gemini Deep Research), with facts checked and a few corrected (Maria Edgeworth was born in 1768, not 1767). Among them Croesus and Mimar Sinan for Turkey, Enheduanna and Al-Khwarizmi for Iraq, Zheng He for China, Alexander Hamilton and Elinor Ostrom for the United States, Ishida Baigan for Japan, Jonathan Swift for Ireland, Ada Lovelace for the United Kingdom and Pāṇini for Pakistan. They sit in `js/roster.js` (`ROSTER_ADDS`), each in an existing Treasurer or Chancellor seat with its ability, so no new rule comes with them. Seven of them (Piri Reis, Shen Kuo, Arai Hakuseki, Hiraga Gennai, Hamilton, Lovelace, Ganga Ram) hold late seats and join through Enlightenment. Nobody already on a map is added twice.
+- **33 new historical moments**, 3 to 6 per campaign (Turkey 9, Iraq 10, China 12, United States 10, Japan 10, Ireland 11, United Kingdom 10, Pakistan 9), each with three answers in the existing effects. All are set before 1900. Fifteen research events were left out: twelve are already in the game, Iraq's salt-damaged fields is close to the Nahrawan card, and the Dust Bowl (1935) and Ganga Ram's lift irrigation (1917) fall after 1900.
+- Portrait prompts for the 32 people, and optional picture names for the 33 moments, in `docs/art/IMAGE-PROMPTS.md` (5j, 5k). Until painted, they show the drawn emblem and the campaign's event painting.
+
+### Changed
+- Bots choose the new people only while **Historical moments** is on (`engine.js` `free()`); a player can pick any of them at setup either way. With the rule off, councils are dealt exactly as before: `node tests/engine-sim.js js` still gives 7c47a663ab2a27939f4a0b41c844e8f39e4e9389.
+- Region facts and noble houses from the research were not used: the game's regions and houses are drawn from the map data and have no slot for them.
+
 ## A smaller file and a smoother harbour and board (29 November 2026)
 
 ### Changed

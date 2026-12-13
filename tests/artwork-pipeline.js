@@ -30,6 +30,6 @@ ok(portraitFor('Karl Marx', 'card', 'gbr').src.endsWith('karl-marx/avatar.webp')
 ok(portraitFor('John Maynard Keynes', 'avatar', 'gbr') === null, 'a person without art gets no picture (so the drawn emblem shows)');
 // every roster entry resolves only to its own folder
 let wrong = 0; for (const m of Object.keys(c.X.MAPS)) { const C = c.X.council(m); for (const x of [...C.treas, ...C.marsh, ...C.ch]) for (const sh of ['avatar', 'card', 'full']) { const a = portraitFor(x.name, sh, m); if (a && !a.src.includes(`/characters/${c.X.slug(x.name)}/`)) wrong++; } }
-ok(wrong === 0, 'all 224 roster entries resolve only to their own portrait folder');
+ok(wrong === 0, 'every roster entry resolves only to their own portrait folder');
 fs.rmSync(T, { recursive: true });
 console.log(fails ? `${fails} failed` : 'all passed'); process.exit(fails ? 1 : 0);
