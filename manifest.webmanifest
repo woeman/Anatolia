@@ -1,0 +1,36 @@
+{
+ "name": "Vassalia",
+ "short_name": "Vassalia",
+ "description": "A strategy game played on the real provinces of Turkey and seven other countries.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#04140f",
+ "theme_color": "#0f3b2e",
+ "icons": [
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icons/icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "assets/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

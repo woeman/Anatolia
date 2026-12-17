@@ -4,7 +4,7 @@
 Usage: python3 tools/build-site.py [out-dir]   ->  _site/ by default
 
     _site/index.html          the landing page (from site/)
-    _site/play/               the multi-file game: index.html, css, fonts, js, assets, audio/music
+    _site/play/               the multi-file game: index.html, manifest.webmanifest, css, fonts, js, assets, audio/music
     _site/download/Vassalia.html   the single-file build, for playing offline (if dist/ has it)
 
 Only what the game loads is copied. Concept art, screenshots, the untouched recordings in audio/originals,
@@ -14,7 +14,7 @@ import os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, '_site'))
-GAME = ['index.html', 'css', 'fonts', 'js', 'assets', 'audio/music']
+GAME = ['index.html', 'manifest.webmanifest', 'css', 'fonts', 'js', 'assets', 'audio/music']
 
 def copy(src, dst):
     src = os.path.join(ROOT, src)
@@ -33,6 +33,8 @@ def main():
     game = os.path.join(OUT, 'play', 'index.html')
     html = open(game, encoding='utf-8').read()
     hide = '<style>/* website build: online play needs claude.ai */ h3:has(+ #online), #online { display: none !important; }</style>\n</head>'
+    # the web manifest (home-screen name and icons) is linked only here: opened from disk, browsers refuse it with a console error
+    hide = '<link rel="manifest" href="manifest.webmanifest">\n' + hide
     open(game, 'w', encoding='utf-8').write(html.replace('</head>', hide, 1))
     single = os.path.join(ROOT, 'dist', 'Vassalia.html')
     if os.path.exists(single) and os.path.getsize(single) > 1_000_000:

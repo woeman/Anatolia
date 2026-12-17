@@ -65,6 +65,8 @@ def inline_assets(js):
 def main():
     html = read('index.html')
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: '<style>\n%s\n</style>' % inline_css(m.group(1)), html)
+    # the tab icon and home-screen icon (made by tools/build-icons.py)
+    html = re.sub(r'(<link rel="(?:icon|apple-touch-icon)"[^>]*? href=")(assets/icons/[\w.-]+\.png)(")', lambda m: m.group(1) + data_url(m.group(2)) + m.group(3), html)
     def script(m):
         js = inline_assets(read(m.group(1))).replace('</script', '<\\/script')
         return '<script>\n%s\n</script>' % js
