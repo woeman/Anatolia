@@ -320,6 +320,8 @@ function renderHeader() {
   const eb = $('#endBtn'); eb.disabled = !myTurn(); $('#hintBtn').disabled = !myTurn(); $('#hintBtn').hidden = S.hi < 0 || !!ONLINE;
   eb.innerHTML = `<span>${S.over ? 'Campaign over' : myTurn() ? 'End turn' : S.turn === S.hi ? 'Rolling…' : 'Rivals moving'}</span>${uic('chev', 22)}`;
   eb.title = myTurn() ? 'End your turn (E)' : waitWhy();
+  // easy games: when nothing is affordable, the End turn button glows brighter
+  eb.classList.toggle('nudge', easyOn() && myTurn() && S.hi >= 0 && ![claimCost, recruitCost, marketCost].some(c => has(S.hi, c(S.hi))));
   const me = S.hi >= 0 ? S.f[S.hi] : null;
   $('#crestSlot').innerHTML = me ? crest(me, 30) : crest({ col: '#8b8475', dk: '#3b362e', name: '' }, 30);
   $('#houseName').textContent = me ? `${me.name} · ${P[me.cap].n}` : 'Watching';
@@ -627,10 +629,11 @@ async function runTurn() {
   flash = { t, until: Date.now() + 1600 };
   rollToast(fi, t);
   if (f.human) { rollBanner(t, fi); SFX.play('turn'); if (!easyOn()) setTimeout(() => advise(f), 1400); }
-  if (f.human && S.lastTrib && S.lastTrib.tr.up) setTimeout(() => toast(`${personOf(f, 'ch').sh}’s standing army costs ${S.lastTrib.tr.up} Food this turn.`), 2600);
+  const up = f.human && !easyOn() && S.lastTrib && S.lastTrib.tr.up, who = up && personOf(f, 'ch').sh; // read now: a new game may start before the toast
+  if (up) setTimeout(() => toast(`${who}’s standing army costs ${up} Food this turn.`), 2600);
   if (f.human) { busy = false; save(); renderAll(); if (easyOn()) EASY.myTurn(); return; }
   renderAll(); await wait(spd(650));
-  for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; renderAll(); await wait(spd(420)); }
+  for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; if (easyOn()) EASY.rivalMove(fi, p); renderAll(); await wait(spd(420)); if (easyOn()) await EASY.hold(); }
   botFlash = -1;
   if (S.over || !nextTurn()) return finish();
   runTurn();
@@ -658,7 +661,7 @@ function finish() {
   ${me >= 0 && typeof VOICE !== 'undefined' && VOICE.ending(won) ? `<p class="ending">${esc(VOICE.ending(won))}</p>` : ''}
   ${epi ? `<p class="epithet">History will call your ruler <b>${esc(epi[0])}</b>, who ${esc(epi[1])}.</p>` : ''}
   ${unlock ? `<p class="unlock">New rule for your next campaign: <b>${esc(unlock.name)}</b>. ${esc(unlock.what[0].toUpperCase() + unlock.what.slice(1))}.</p>` : ''}
-  <div class="btns"><button data-act="again">Play again</button><button class="ghost" data-act="close">Look at the map</button></div>`;
+  <div class="btns">${easyOn() ? EASY.overButtons() : '<button data-act="again">Play again</button><button class="ghost" data-act="close">Look at the map</button>'}</div>`;
   $('#over').hidden = false;
   SFX.play(won ? 'victory' : 'defeat'); MUSIC.ended(won);
 }
@@ -850,7 +853,7 @@ function renderSetup() {
   $('#oC').innerHTML = grouped(CO.ch, 'pc', opt.chan, 'ch');
   $('#oR').innerHTML = `<div class="seg"><button class="chip" data-act="rscholar" aria-pressed="${scholarOn}">Scholar mode: questions as you play</button>${[['unrest', 'Unrest and revolts'], ['research', 'Research trees'], ['diplo', 'Diplomacy'], ['events', 'Events on a 7'], ['cunning', 'Cunning rivals'], ['crises', 'Historical moments']].map(([k, l]) => `<button class="chip" data-act="rtog" data-k="${k}" aria-pressed="${opt.rules[k]}">${l}</button>`).join('')}</div>${level < LADDER.length ? `<p class="mut small ladder">New to Vassalia? Your first games keep to the core rules: settle land, build, and fight. Each campaign you finish switches on one more rule. Next up: <b>${esc(LADDER[level][1])}</b>, where ${esc(LADDER[level][2])}. You can switch any rule on or off here yourself.</p>` : ''}`;
   $('#oG').innerHTML = `<div class="seg"><span class="lbl">Length</span>${[[12, 'Short · 12 rounds'], [20, 'Standard · 20 rounds']].map(([n, l]) => `<button class="chip" data-act="len" data-n="${n}" aria-pressed="${opt.rounds === n}">${l}</button>`).join('')}</div>
-  <div class="seg"><span class="lbl">Rival bots</span>${Object.entries(DIFF).map(([k, d]) => `<button class="chip" data-act="dif" data-id="${k}" aria-pressed="${opt.diff === k}">${d.name}</button>`).join('')}</div>`;
+  <div class="seg"><span class="lbl">Rival bots</span>${Object.entries(DIFF).filter(([k]) => k !== 'gentle').map(([k, d]) => `<button class="chip" data-act="dif" data-id="${k}" aria-pressed="${opt.diff === k}">${d.name}</button>`).join('')}</div>`;
 }
 function centreOn(p) {
   if (p < 0 || !P[p]) return;
@@ -859,12 +862,14 @@ function centreOn(p) {
 }
 function preview() { if (quiz) closeQuiz(); const keep = RNG; setMap(opt.map); newGame({ map: opt.map, fid: opt.fid, treas: opt.treas, marsh: opt.marsh, chan: opt.chan, rounds: opt.rounds, rules: opt.rules }); RNG = keep; S.sel = -1; resize(); renderAll(); }
 function resumeSave() {
-  const sv = loadSave(); if (!sv) return false;
+  const sv = loadSave(); if (!sv) return false; leaveEasy();
   setMap(sv.map); S = sv; TITLE_PREVIEW = false; logSeen = null; $('#setup').hidden = true; $('#title').hidden = true; busy = false; resize(); if (V3.on) V3.reset(); renderAll(); centreOn(S.f[S.hi].cap); toast(`Welcome back · round ${S.round}, your turn`);
   return true;
 }
 // the tutorial (guide.js) needs a game on the board. It never throws away progress: it runs on the campaign you are
 // playing, or on your saved one; only with neither does it start a fresh campaign, against relaxed rivals.
+// leaving an easy game for the full one: stop Watch and bring back the player's Scholar setting
+function leaveEasy() { if (typeof EASY !== 'undefined') EASY.quiet(); try { const v = localStorage.getItem('anatolia81.scholarOn'); scholarOn = v === null ? true : v === '1'; } catch (e) { } }
 function startTutorial() {
   if (ONLINE) return toast('The tutorial is for games on this computer. Leave the online game first.');
   GUIDE.close(); sideTab = null; renderTabs(); $('#settings').hidden = true;
@@ -874,6 +879,7 @@ function startTutorial() {
   try { begin(true); } finally { opt.diff = keep; }
 }
 function begin(tutorial) {
+  leaveEasy();
   GUIDE.close(); closeQuiz(); setMap(opt.map); newGame(opt); S.sel = -1; TITLE_PREVIEW = false;
   try { localStorage.setItem('anatolia81.map', opt.map); } catch (e) { }
   $('#setup').hidden = true; $('#over').hidden = true; $('#title').hidden = true;
@@ -1097,7 +1103,7 @@ document.addEventListener('click', e => {
   else if (a === 'again' && easyOn()) { $('#over').hidden = true; EASY.pick(false); }
   else if (a === 'again') { $('#over').hidden = true; leaveOnline(); TITLE_PREVIEW = true; renderSetup(); $('#setup').hidden = false; }
   else if (a === 'close') $('#over').hidden = true;
-  else if (a === 'newgame') { $('#title').hidden = true; if (ONLINE) { leaveOnline(); renderSetup(); $('#setup').hidden = false; } else if (S && !S.over && !TITLE_PREVIEW) { $('#confirmNew').hidden = false; } else { renderSetup(); $('#setup').hidden = false; } }
+  else if (a === 'newgame') { $('#title').hidden = true; $('#over').hidden = true; if (ONLINE) { leaveOnline(); renderSetup(); $('#setup').hidden = false; } else if (S && !S.over && !TITLE_PREVIEW) { $('#confirmNew').hidden = false; } else { renderSetup(); $('#setup').hidden = false; } }
   else if (a === 'erase') { const sv = loadSave(), live = S && !S.over && !TITLE_PREVIEW && !ONLINE; $('#eraseWhat').textContent = live ? `Your ${MAPS[S.map].name} campaign, round ${S.round}, will be deleted and the game will start fresh next time.` : sv ? `Your ${MAPS[sv.map].name} campaign as the ${sv.f[sv.hi].name}, round ${sv.round}, will be deleted and the game will start fresh next time.` : 'Nothing is saved right now.'; $('#confirmErase').hidden = false; $('#confirmErase [data-act=eraseno]').focus(); }
   else if (a === 'eraseno') $('#confirmErase').hidden = true;
   else if (a === 'eraseyes') eraseProgress();
@@ -1107,12 +1113,14 @@ document.addEventListener('click', e => {
   else if (a === 'menu') showTitle();
   else if (a === 'tclose') $('#title').hidden = true;
   else if (a === 'tutor') startTutorial();
-  else if (a === 'easy' || a === 'watch') EASY.pick(a === 'watch');
+  else if (a === 'easy' || a === 'watch') { $('#over').hidden = true; EASY.pick(a === 'watch'); }
   else if (a === 'easymap') EASY.start(b.dataset.id, b.dataset.watch === '1');
   else if (a === 'easyresume') EASY.resume();
   else if (a === 'easyclose') { $('#easyPick').hidden = true; showTitle(); }
   else if (a === 'takeover') EASY.takeOver();
   else if (a === 'watchme') EASY.watchNow();
+  else if (a === 'wpause') EASY.togglePause();
+  else if (a === 'wspeed') EASY.toggleSpeed();
   else if (a === 'thelp') { if (TITLE_PREVIEW) { $('#title').hidden = true; } sideTab = 'help'; renderTabs(); }
   else if (a === 'setupback') { $('#setup').hidden = true; showTitle(); }
   else if (a === 'settings') { renderSettings(); $('#settings').hidden = false; }

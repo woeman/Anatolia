@@ -72,7 +72,8 @@ const HINT = (() => {
     if (!myTurn()) return toast('Wait for your turn, then ask for a hint.');
     const h = pick(S.hi);
     if (h.p >= 0) { if (S.sel !== h.p) pickTerr(h.p); centreOn(h.p); }
-    toast(h.t, 9000); SFX.play('click');
+    const easy = typeof easyOn === 'function' && easyOn();
+    toast(easy ? EASY.shortHint(h.t) : h.t, easy ? 4500 : 9000); SFX.play('click');
   }
   return { pick, show };
 })();
