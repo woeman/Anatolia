@@ -320,8 +320,8 @@ function renderHeader() {
   const eb = $('#endBtn'); eb.disabled = !myTurn(); $('#hintBtn').disabled = !myTurn(); $('#hintBtn').hidden = S.hi < 0 || !!ONLINE;
   eb.innerHTML = `<span>${S.over ? 'Campaign over' : myTurn() ? 'End turn' : S.turn === S.hi ? 'Rolling…' : 'Rivals moving'}</span>${uic('chev', 22)}`;
   eb.title = myTurn() ? 'End your turn (E)' : waitWhy();
-  // easy games: when nothing is affordable, the End turn button glows brighter
-  eb.classList.toggle('nudge', easyOn() && myTurn() && S.hi >= 0 && ![claimCost, recruitCost, marketCost].some(c => has(S.hi, c(S.hi))));
+  // easy games: the End turn button glows brighter when the Hint would say to end the turn (it counts trades with the bank)
+  eb.classList.toggle('nudge', easyOn() && myTurn() && S.hi >= 0 && !EASY.watching && HINT.saysEnd(S.hi));
   const me = S.hi >= 0 ? S.f[S.hi] : null;
   $('#crestSlot').innerHTML = me ? crest(me, 30) : crest({ col: '#8b8475', dk: '#3b362e', name: '' }, 30);
   $('#houseName').textContent = me ? `${me.name} · ${P[me.cap].n}` : 'Watching';

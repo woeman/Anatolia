@@ -45,12 +45,26 @@ const GUIDE = (() => {
   const goodsWord = p => `${esc(P[p].pr)} (${RN[P[p].res]})`;
   const price = c => { const p = RES.filter(r => c[r] > 0).map(r => `${c[r]} ${RN[r]}`); return p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0] || 'nothing'; };
   const tn = () => st.tgt >= 0 ? esc(P[st.tgt].n) : '';
+  // what settling actually did to your score, read from the board before and after (land, key land, a whole region)
+  function gained() {
+    const a = scoreOf(mine()), b = st.sc0 || a, d = a.total - b.total, why = [];
+    if (a.prov > b.prov) why.push(`${a.prov - b.prov} for the land`);
+    if (a.key > b.key) why.push(`${(a.key - b.key) * 3} because it is key land`);
+    if (a.cap > b.cap) why.push(`${(a.cap - b.cap) * 2} for a capital`);
+    if (a.regions.length > b.regions.length) why.push(`${(a.regions.length - b.regions.length) * 3} for holding a whole region`);
+    const n = d === 1 ? '1 point' : `${d} points`;
+    return d <= 0 ? 'and it now counts towards your score.' : `and your score went up by ${n}${why.length > 1 ? ': ' + why.slice(0, -1).join(', ') + ' and ' + why[why.length - 1] : ''}.`;
+  }
+  // the buttons on the left that are switched on in this game, in the words on them
+  const railWords = () => { const on = TABS.filter(([k]) => tabOn(k) && k !== 'help').map(t => t[1]); return on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on[on.length - 1] : on[0] || 'your House'; };
+  // land you conquer may pay nothing for a few turns while it settles, unless unrest is switched off
+  const settleWords = () => { const n = unrestTurns(mine()); return n ? `Land you conquer pays nothing for ${n} turn${n === 1 ? '' : 's'} while it settles down.` : 'Land you conquer pays you from the very next roll.'; };
   function steps() {
     const f = S.f[mine()], capP = f.cap, cap = esc(P[capP].n), u = esc(MAPD.unit), us = esc(MAPD.units), w = st.who, N = S.maxRounds;
     const canClaim = () => myTurn() && claimable().length > 0 && has(mine(), claimCost(mine()));
     const canArmy = () => myTurn() && has(mine(), recruitCost(mine()));
     const pickCap = () => { centreOn(capP); if (S.sel !== capP) pickTerr(capP); };
-    const aimClaim = () => { st.tgt = bestClaim(); st.own0 = owned(); if (S.sel >= 0) pickTerr(S.sel); if (st.tgt >= 0) centreOn(st.tgt); };
+    const aimClaim = () => { st.tgt = bestClaim(); st.own0 = owned(); st.sc0 = scoreOf(mine()); if (S.sel >= 0) pickTerr(S.sel); if (st.tgt >= 0) centreOn(st.tgt); };
     // if the player skipped the tap, open the card for them so the button to press is there
     const openTgt = () => { if (st.tgt < 0 || S.pv[st.tgt].o !== -1) st.tgt = bestClaim(); if (st.tgt >= 0 && S.sel !== st.tgt) { pickTerr(st.tgt); centreOn(st.tgt); } };
     const endStep = (txt) => ({ a: 'point', at: '#endBtn', end: true, go: () => { st.endR = S.round; if (S.sel >= 0) pickTerr(S.sel); }, wait: () => S.round > st.endR && myTurn(), t: txt, busyT: 'Your rivals are taking their turns now. Watch the map: their colours spread as they settle and fight.' });
@@ -64,7 +78,7 @@ const GUIDE = (() => {
         t: () => `Let's grow. Tap <b>${tn()}</b>, the empty ${u} ${mkSettle()} next to your land.`, sub: `That mark means you can settle it: claim it peacefully as your own.` },
       { ch: 1, a: 'point', at: '#card [data-act="claim"]', when: canClaim, go: openTgt, wait: () => owned() > st.own0,
         t: () => `This card tells you about ${tn()}. Press <b>Settle</b> to make it yours.`, sub: `Settling costs ${price(claimCost(mine()))}.` },
-      { ch: 1, a: 'cheer', at: () => ({ p: st.tgt }), when: () => st.tgt >= 0 && S.pv[st.tgt].o === mine(), t: () => `Well done! <b>${tn()}</b> is yours, and your score went up by 1.`, sub: () => `It produces ${goodsWord(st.tgt)}, and it pays you when the dice roll ${S.pv[st.tgt].num}. More on dice next turn.` },
+      { ch: 1, a: 'cheer', at: () => ({ p: st.tgt }), when: () => st.tgt >= 0 && S.pv[st.tgt].o === mine(), t: () => `Well done! <b>${tn()}</b> is yours, ${gained()}`, sub: () => `It produces ${goodsWord(st.tgt)}, and it pays you when the dice roll ${S.pv[st.tgt].num}. More on dice next turn.` },
       { ch: 1, a: 'talk', when: () => !canClaim() && st.tgt < 0, t: `Normally you would settle new land now, but you can't this turn.`, sub: `Settling costs ${price(claimCost(mine()))}, and you need an empty ${u} next to your land.` },
       endStep(`That's all for your first turn. Press <b>End turn</b> to let your rivals move.`),
       // ----- turn 2: dice, income, armies -----
@@ -83,11 +97,11 @@ const GUIDE = (() => {
       endStep('Press <b>End turn</b> again.'),
       // ----- turn 3: fighting, settling alone, the rest of the screen -----
       { ch: 3, a: 'talk', t: () => `Rival land you can attack ${mkAttack()} once you tap one of your ${us} next to it. Its card then shows Attack buttons.`, sub: 'A battle is a dice duel. The lower roll loses an army, and the defender wins a tie.' },
-      { ch: 3, a: 'talk', t: `One army always stays home. So to attack from a ${u}, it needs at least 2 armies.`, sub: 'Land you conquer pays nothing for 3 turns while it settles down.' },
+      { ch: 3, a: 'talk', t: `One army always stays home. So to attack from a ${u}, it needs at least 2 armies.`, sub: settleWords },
       { ch: 3, a: 'point', at: () => ({ p: st.tgt }), when: canClaim, go: aimClaim, wait: () => owned() > st.own0,
         t: () => `Your turn to try alone: settle another ${on3d() ? 'green' : 'striped'} ${u}. <b>${tn()}</b> is a good one.`, sub: 'Tap it, then press Settle in its card.' },
       { ch: 3, a: 'point', at: '#councilStrip', when: () => { const c = $('#councilStrip'); return !!c && !c.hidden && c.getClientRects().length > 0; }, t: 'These three advisers are your <b>council</b>. Each one bends a rule in your favour.', sub: 'Tap a portrait to read what they do.' },
-      { ch: 3, a: 'point', at: '.rail', t: 'These buttons open more of the game: your House, Research, Diplomacy and the Standings.', sub: 'You can ignore them for your first game.' },
+      { ch: 3, a: 'point', at: '.rail', t: () => `These buttons open more of the game: ${railWords()}.`, sub: 'You can ignore them for your first game.' },
       { ch: 3, a: 'point', at: '#stabs [data-tab="help"]', when: () => !!$('#stabs [data-tab="help"]'), t: '<b>Help</b> has every rule. You can replay this tutorial from there, or from the main menu.' },
       { ch: 3, a: w.end || 'cheer', t: `You're ready! Settle new land, raise armies to protect it, and keep your score climbing until round ${N}.`, sub: 'Good luck.' },
     ];
