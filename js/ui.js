@@ -158,6 +158,8 @@ const SEAC = [33, 70, 101], SEA2 = [44, 88, 122], SHL = [66, 122, 136], FOR = [1
 let RC = {};
 const HATCH = [WHT, [214, 69, 47], [79, 179, 217]];
 
+// easy games (js/easy.js) mark S.easy: core rules, gentle rivals, few words, and a Watch mode
+const easyOn = () => !!(S && S.easy);
 function myTurn() { return S && !S.over && !busy && S.turn === S.hi && !crisisPending(S.hi); }
 function hatchMap() {
   const h = new Int8Array(NP).fill(-1);
@@ -271,6 +273,7 @@ const UIC = {
   plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', rl: '<path d="M7 7a7 7 0 11-2 5"/><path d="M7 3v4H3"/>', rr: '<path d="M17 7a7 7 0 102 5"/><path d="M17 3v4h4"/>', home: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/>',
   layers: '<path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/>', cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/>', tag: '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/>', dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>',
   music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', musicoff: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/>',
+  eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', chev: '<path d="M9 6l6 6-6 6"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', sound: '<path d="M4 10h4l5-4v12l-5-4H4z"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 7c2.8 2.8 2.8 7.2 0 10"/>',
 };
 const uic = (k, s = 20) => `<svg class="uic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UIC[k] || ''}</svg>`;
@@ -523,6 +526,7 @@ let helpKey = '';
 function renderAll() {
   if (!S) return; const hk = MAPD.id + RULES.map(R).join(''); if (hk !== helpKey) { helpKey = hk; renderHelp(); }
   renderOnlinePanel(); renderHeader(); renderTreasury(); renderCard(); renderTrade(); renderResearch(); renderDiplo(); renderScholar(); renderQuiz(); renderRivals(); renderLog(); renderTabs(); renderCouncilStrip(); renderCrisis();
+  document.body.classList.toggle('easy', easyOn());
   feedback(); MINI.draw(); paint();
 }
 // ---------- notices: the dispatch line (toast) and the herald for big moments ----------
@@ -591,7 +595,7 @@ let adviseT = 0;
 function advise(f) {
   const tavern = typeof VOICE !== 'undefined' && S && S.round % 3 === 0 ? VOICE.rumour() : '';
   const el = $('#advise'), line = tavern || (typeof VOICE !== 'undefined' ? VOICE.adviser() : '');
-  if (!el || !line || !S || S.over || S.hi < 0) return;
+  if (!el || !line || !S || S.over || S.hi < 0 || easyOn()) return;
   const p = personOf(f, 'ch');
   el.innerHTML = `<b>${tavern ? 'Overheard in a tavern' : esc(p.sh || p.name)}</b><span>${esc(line)}</span>`; el.hidden = false; el.onclick = () => { el.hidden = true; };
   clearTimeout(adviseT); adviseT = setTimeout(() => { el.hidden = true; }, 11000);
@@ -607,24 +611,24 @@ function rollToast(fi, t) {
   if (paid.length) SFX.play('coin');
   if (t === 7) toast(`${nm} rolled 7 · ` + plain(S.evText || 'nobody is paid') + (myRev.length ? ` ${myRev.join(', ')} revolted against you!` : (S.revs || []).length ? ` ${S.revs.length} unsettled ${S.revs.length > 1 ? MAPD.units : MAPD.unit} revolted.` : ''));
   else if (paid.length) toast(`${nm} rolled ${t} · ` + paid.map(p => `${P[p].n} paid ${P[p].pr}`).join(', '));
-  else if (me) { toast(`You rolled ${t} · none of your ${MAPD.units} show ${t}` + (g.G ? ` (${personOf(S.hi, 'treas').sh} adds 1 Gold)` : '') + '. Your capital still pays tribute.'); const ex = S.round % 2 && VOICE.excuse(); if (ex) setTimeout(() => toast(`A villager tells your tax collector: “${ex}”`, 9000), 2400); }
+  else if (me) { toast(`You rolled ${t} · none of your ${MAPD.units} show ${t}` + (g.G ? ` (${personOf(S.hi, 'treas').sh} adds 1 Gold)` : '') + '. Your capital still pays tribute.'); const ex = S.round % 2 && !easyOn() && VOICE.excuse(); if (ex) setTimeout(() => toast(`A villager tells your tax collector: “${ex}”`, 9000), 2400); }
   // a quiet 7 on your own roll: the court fills the silence with a decree
-  if (t === 7 && me && !S.lastEvent) { const dc = VOICE.decree(); if (dc) setTimeout(() => herald('A royal decree', dc, '#c9a65b', 'idea'), 1600); }
+  if (t === 7 && me && !S.lastEvent && !easyOn()) { const dc = VOICE.decree(); if (dc) setTimeout(() => herald('A royal decree', dc, '#c9a65b', 'idea'), 1600); }
 }
 async function rollDice() { $('#dice').classList.add('rolling'); SFX.play('dice'); if (!reduce) for (let i = 0; i < 6; i++) { setDice([d6v(), d6v()]); await wait(55); } $('#dice').classList.remove('rolling'); }
 const d6v = () => 1 + Math.floor(Math.random() * 6); // display only: the real roll still comes from the game's RNG in beginTurn()
 async function runTurn() {
   const fi = S.turn, f = S.f[fi];
   if (S.hi >= 0 && S.round > 1 && (S.vr || 1) < S.round) { VOICE.chronicle(S.round - 1); S.vr = S.round; }
-  busy = true; renderHeader();
+  busy = true; renderHeader(); if (easyOn() && !f.human) EASY.rivalTurn(fi);
   await rollDice();
   const t = beginTurn();
   if (S.over) return finish();
   flash = { t, until: Date.now() + 1600 };
   rollToast(fi, t);
-  if (f.human) { rollBanner(t, fi); SFX.play('turn'); setTimeout(() => advise(f), 1400); }
+  if (f.human) { rollBanner(t, fi); SFX.play('turn'); if (!easyOn()) setTimeout(() => advise(f), 1400); }
   if (f.human && S.lastTrib && S.lastTrib.tr.up) setTimeout(() => toast(`${personOf(f, 'ch').sh}’s standing army costs ${S.lastTrib.tr.up} Food this turn.`), 2600);
-  if (f.human) { busy = false; save(); renderAll(); return; }
+  if (f.human) { busy = false; save(); renderAll(); if (easyOn()) EASY.myTurn(); return; }
   renderAll(); await wait(spd(650));
   for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; renderAll(); await wait(spd(420)); }
   botFlash = -1;
@@ -635,7 +639,7 @@ function endTurn() { if (!myTurn() && !(quiz && quizEnd)) return; SFX.play('clic
 function endTurnNow() { if (!myTurn()) return; if (ONLINE) return onlineEndTurn(); if (!nextTurn()) return finish(); runTurn(); }
 function act(fnc) { if (!myTurn()) return; fnc(); if (ONLINE) { onlineChanged(); if (S.over) return finish(); return renderAll(); } if (S.over) return finish(); save(); renderAll(); }
 function finish() {
-  busy = false; if (!ONLINE) clearSave(); renderAll();
+  busy = false; if (easyOn()) EASY.ended(); else if (!ONLINE) clearSave(); renderAll();
   const unlock = S.hi >= 0 && !S.laddered ? (S.laddered = 1, stepLadder()) : null;
   const rk = ranking(), o = S.over || { type: 'rounds' }, me = S.hi, epi = me >= 0 && typeof VOICE !== 'undefined' ? VOICE.epithet() : null;
   let head, sub, won = false;
@@ -658,7 +662,7 @@ function finish() {
   $('#over').hidden = false;
   SFX.play(won ? 'victory' : 'defeat'); MUSIC.ended(won);
 }
-function save() { if (ONLINE) return; try { localStorage.setItem(SAVE, JSON.stringify(S)); localStorage.setItem('anatolia81.map', S.map); } catch (e) { } }
+function save() { if (ONLINE) return; if (easyOn()) return EASY.save(); try { localStorage.setItem(SAVE, JSON.stringify(S)); localStorage.setItem('anatolia81.map', S.map); } catch (e) { } }
 function loadSave() { try { const s = localStorage.getItem(SAVE); const o = s ? JSON.parse(s) : null; if (o && !o.map) o.map = 'tur'; if (o && !o.rules) o.rules = { unrest: true, research: true, diplo: true, events: true }; if (o && o.f) { if (o && o.f && !Array.isArray(o.rel) || (o && o.rel && o.rel.length !== o.f.length)) { o.rel = o.f.map(() => o.f.map(() => 0)); o.offers = []; o.cool = {}; o.since = {}; o.oid = 1; }
   o.f.forEach(f => { if (!f.ch) f.ch = 'locke'; f.tech = f.tech || {}; f.pin = f.pin || 0; f.pif = f.pif || 0; f.loans = f.loans || []; }); o.pv.forEach(v => { v.un = v.un || 0; }); if (o.stats && o.stats.rev == null) o.stats.rev = 0; } return o && !o.over && o.f && o.f[o.turn] && o.f[o.turn].human && MAPS[o.map] ? o : null; } catch (e) { return null; } }
 function clearSave() { try { localStorage.removeItem(SAVE); } catch (e) { } }
@@ -708,6 +712,7 @@ function renderTitle() {
     <div class="tbtns">
       ${inGame ? `<button data-act="tclose">Return to the campaign</button>` : sv ? `<button data-act="resume">Continue: ${esc(MAPS[sv.map].name)}, round ${sv.round}</button>` : ''}
       <button class="${inGame || sv ? 'ghost' : ''}" data-act="newgame">New campaign</button>
+      <span class="teasy"><button class="ghost" data-act="easy">Easy game</button><button class="ghost" data-act="watch">${uic('eye', 16)} Watch a game</button></span>
       <button class="ghost" data-act="settings">Settings</button>
       <button class="ghost" data-act="tutor">${tutSeen() ? 'Replay the tutorial' : 'Play the tutorial'}</button>
       <button class="ghost" data-act="thelp">How to play</button>
@@ -1089,6 +1094,7 @@ document.addEventListener('click', e => {
   else if (a === 'rtog') { const k = b.dataset.k; opt.rules[k] = !opt.rules[k]; try { localStorage.setItem('anatolia81.rules', JSON.stringify(opt.rules)); } catch (e) { } renderSetup(); }
   else if (a === 'begin') { SFX.play('turn'); begin(); }
   else if (a === 'resume') { if (!resumeSave()) renderSetup(); }
+  else if (a === 'again' && easyOn()) { $('#over').hidden = true; EASY.pick(false); }
   else if (a === 'again') { $('#over').hidden = true; leaveOnline(); TITLE_PREVIEW = true; renderSetup(); $('#setup').hidden = false; }
   else if (a === 'close') $('#over').hidden = true;
   else if (a === 'newgame') { $('#title').hidden = true; if (ONLINE) { leaveOnline(); renderSetup(); $('#setup').hidden = false; } else if (S && !S.over && !TITLE_PREVIEW) { $('#confirmNew').hidden = false; } else { renderSetup(); $('#setup').hidden = false; } }
@@ -1101,6 +1107,12 @@ document.addEventListener('click', e => {
   else if (a === 'menu') showTitle();
   else if (a === 'tclose') $('#title').hidden = true;
   else if (a === 'tutor') startTutorial();
+  else if (a === 'easy' || a === 'watch') EASY.pick(a === 'watch');
+  else if (a === 'easymap') EASY.start(b.dataset.id, b.dataset.watch === '1');
+  else if (a === 'easyresume') EASY.resume();
+  else if (a === 'easyclose') { $('#easyPick').hidden = true; showTitle(); }
+  else if (a === 'takeover') EASY.takeOver();
+  else if (a === 'watchme') EASY.watchNow();
   else if (a === 'thelp') { if (TITLE_PREVIEW) { $('#title').hidden = true; } sideTab = 'help'; renderTabs(); }
   else if (a === 'setupback') { $('#setup').hidden = true; showTitle(); }
   else if (a === 'settings') { renderSettings(); $('#settings').hidden = false; }
