@@ -1,5 +1,15 @@
 # Changelog
 
+## Phone layout and the Crown Race quick game (18 December 2026, branch claude/phone-mode, not yet merged)
+
+### Added
+- **Phone layout** (`js/phone.js`, `css/phone.css`) for the full game, on touch screens whose short side is under 600px, or with `?phone=1`, or Settings > Phone layout. Portrait: a slim top bar with your stores and score; a dock at the bottom with whose turn it is, the round, the dice, Hint and a big End turn, and the panel tabs under it; panels and the territory card open as bottom sheets that swipe down to close (tap the handle for a taller sheet; tap outside to close); map controls in a column on the right edge, with Find as a native picker. Landscape: tabs as a left rail, panels as side sheets. Two-finger pinch zooms the flat atlas; the 3D board pinches and drags as before. The Android back button closes the top-most sheet or dialog. Light vibration on battles, wins and turns (Android). No hover-only information. Desktop, laptop and tablet layouts are unchanged: every rule is scoped to `body.mob`.
+- **The Crown Race** (`js/quick.js`, `css/quick.css`), a quick game from the title screen: a small map (Iraq, Ireland, China or Pakistan), a house dealt for you from the fair starts, a council chosen for you, core rules only, fast bots. First house to the target score (25 or 26) wins at once, otherwise the leader after 8 rounds. Each round a Crown sits on a province next to your land; whoever holds it when the round ends earns +2. Rivals chase the Crown too. A race strip shows everyone's progress to the target, the round and the Crown; a gold pin marks the Crown on the map. Its own save slot, so a saved campaign is never touched; it never moves the new-player rule ladder on. Result screen with crowns and the time played, Race again and Another land.
+- `tests/quick-sim.js` (Crown Race balance, no browser), `tests/phone-smoke.js` (whole game in jsdom at a phone size: a full race and a campaign), `tests/phone-layout.js` (Playwright layout sweep at phone sizes, not yet run).
+
+### Unchanged
+- `js/engine.js` and the campaign rules: the engine fingerprint is still 7c47a663ab2a27939f4a0b41c844e8f39e4e9389. The quick game wraps engine functions and changes nothing unless a race is being played.
+
 ## New advisers and historical moments from the history research (13 December 2026)
 
 ### Added

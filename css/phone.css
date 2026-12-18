@@ -1,0 +1,145 @@
+/* ---------- Phone layout ----------
+   Every rule here sits under body.mob, which js/phone.js sets only on a touch screen whose short side is under
+   600px (or with ?phone=1, or Settings > Phone layout). Laptops, desktops and tablets never get these rules.
+   The shape follows Agora's phone layer: a slim top bar, a turn bar and tabs docked at the bottom within thumb
+   reach, panels as bottom sheets that swipe down to close, and nothing that needs a mouse to hover. */
+
+/* outside the phone layout, the two pieces phone.js adds stay out of the way */
+.mwho { display: none } .mapctl .mfind { display: contents } .mapctl .mfind > svg { display: none }
+
+body.mob {
+  --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px);
+  --top: calc(54px + var(--sat)); --rail: 0px; --tbar: 58px; --tabs: 56px; --dock: calc(var(--tbar) + var(--tabs) + var(--sab)); --race: 0px;
+  --insp: 100vw;
+  overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; touch-action: manipulation;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+body.mob.quick { --race: 108px }
+body.mob button, body.mob [data-act], body.mob select { touch-action: manipulation; -webkit-user-select: none; user-select: none }
+body.mob select, body.mob input, body.mob textarea { font-size: 16px } /* under 16px, iPhone Safari zooms the page into the field */
+body.mob .mapwrap { position: fixed; inset: 0 }
+body.mob .mapscroll { touch-action: pan-x pan-y; overscroll-behavior: contain } /* one finger drags the atlas (ui.js); two fingers zoom (phone.js) */
+body.mob canvas { touch-action: none }
+
+/* ---- top bar: menu, crest, your stores and score, the round, settings ---- */
+body.mob .topbar { height: var(--top); min-height: var(--top); padding: var(--sat) calc(6px + var(--sar)) 0 calc(6px + var(--sal)); gap: 4px; flex-wrap: nowrap; align-content: center }
+body.mob .topbar .brand h1, body.mob .topbar #houseName, body.mob .topbar .brandemb, body.mob .topbar #turn { display: none }
+body.mob .topbar .brand { flex: none; gap: 0 }
+body.mob .topbar .icon { width: 44px; min-height: 44px; flex: none }
+body.mob .hud { order: 0; flex: 1; flex-basis: auto; min-width: 0; justify-content: flex-start; gap: 3px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 }
+body.mob .hud::-webkit-scrollbar { display: none }
+body.mob .hud .res { padding: 3px 6px 3px 4px; column-gap: 3px; border-radius: 9px; flex: none }
+body.mob .hud .res .ic { width: 18px; height: 18px }
+body.mob .hud b { font-size: 16px }
+body.mob .hud em, body.mob .hud small { display: none }
+body.mob .hud .sep { display: none }
+body.mob .status { margin-left: 0; flex: none }
+body.mob.port .status, body.mob.port .topbar .musicbtn { display: none } /* the round moves to the turn bar; music stays in Settings */
+body.mob #round { font-size: 12px; padding: 4px 8px; white-space: nowrap }
+body.mob #round .long { display: none } body.mob #round .short { display: inline }
+body.mob .topbar .musicbtn { width: 40px; min-width: 40px; padding: 0; justify-content: center; flex: none }
+body.mob .topbar .musicbtn .mlab, body.mob .topbar .musicbtn b { display: none }
+
+/* ---- the dock: the turn bar on top, the panel tabs under it ---- */
+body.mob .rail { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: calc(var(--tabs) + var(--sab)); padding: 0 calc(4px + var(--sar)) var(--sab) calc(4px + var(--sal)); border: 0; border-top: 1px solid var(--line); z-index: 11; background: linear-gradient(180deg, rgba(var(--k1), .98), rgba(var(--k1), .94)) }
+body.mob #stabs { flex-direction: row; justify-content: space-around; align-items: stretch; height: 100%; gap: 2px }
+body.mob #stabs button { flex: 1; width: auto; min-width: 0; min-height: var(--tabs); padding: 4px 2px; gap: 2px; border-radius: 10px; font-size: 11px }
+body.mob #stabs button span { font-size: 11px; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100% }
+body.mob #stabs button[aria-selected=true] { background: rgba(var(--kg), .16); box-shadow: inset 0 2px 0 var(--gold) }
+
+body.mob .turnctl { left: 0; right: 0; top: auto; bottom: calc(var(--tabs) + var(--sab)); height: var(--tbar); border-radius: 0; padding: 6px calc(8px + var(--sar)) 6px calc(8px + var(--sal)); gap: 8px; z-index: 11;
+  background: linear-gradient(180deg, rgba(var(--k1), .9), rgba(var(--k1), .98)); box-shadow: 0 -1px 0 var(--line), 0 -14px 30px -18px rgba(0, 0, 0, .7) }
+body.mob .turnctl .dice { flex: none }
+body.mob .turnctl .die { width: 24px; height: 24px; padding: 4px }
+body.mob #diceTotal { display: none }
+body.mob .mwho { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; font: 600 14px/1.15 var(--body); color: var(--parch); overflow: hidden }
+body.mob .mwho i { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px rgba(0, 0, 0, .3), 0 0 8px currentColor }
+body.mob .mwho span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+body.mob .mwho.mine span { color: var(--gold2); font-family: var(--title); letter-spacing: .04em }
+body.mob .mwho small { flex: none; font: 600 11.5px/1 var(--body); color: var(--parch2); padding: 3px 6px; border-radius: 6px; background: rgba(0, 0, 0, .25) }
+body.mob.land .mwho small { display: none }
+body.mob .hintbtn { min-height: 44px; padding: 4px 12px; font-size: 14px; flex: none }
+body.mob .endturn { min-height: 46px; padding: 4px 8px 4px 16px; font-size: 16px; flex: none; border-radius: 12px }
+body.mob .endturn svg { width: 18px; height: 18px }
+
+/* ---- map controls: a column on the right edge, in thumb reach; pinch and drag replace the zoom and turn buttons ---- */
+body.mob .mapctl { left: auto; right: calc(8px + var(--sar)); top: calc(var(--top) + var(--race) + 10px); bottom: auto; transform: none; flex-direction: column; flex-wrap: nowrap; gap: 4px; padding: 5px; max-width: none; border-radius: 16px }
+body.mob .mapctl .div, body.mob .mapctl #zOut, body.mob .mapctl #zIn, body.mob .mapctl #zLbl, body.mob .mapctl #rotL, body.mob .mapctl #rotR, body.mob .mapctl #tNums, body.mob .mapctl #tFast { display: none !important }
+body.mob .mapctl span.v3only { flex-direction: column }
+body.mob .mapctl button.icon { width: 44px; min-height: 44px }
+body.mob .mapctl .mfind { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: var(--parch) }
+body.mob .mapctl .mfind svg { width: 22px; height: 22px; pointer-events: none }
+body.mob .mapctl select#find { display: block !important; position: absolute; inset: 0; width: 100%; min-height: 0; height: 100%; opacity: 0; font-size: 16px } /* the native list, over the icon */
+body.mob .legendpop { left: 8px; right: 8px; transform: none; max-width: none; bottom: calc(var(--dock) + 10px) }
+body.mob .council-strip, body.mob .minimap, body.mob .events, body.mob .advise { display: none !important }
+body.mob .tip { display: none !important } /* the hover card: a tap opens the full card instead */
+
+/* ---- bottom sheets: the panels and the selected territory ---- */
+body.mob .drawer, body.mob .inspector {
+  left: 0; right: 0; top: auto; bottom: var(--dock); width: auto; max-height: min(62vh, calc(100vh - var(--top) - var(--dock) - 20px)); max-height: min(62dvh, calc(100dvh - var(--top) - var(--dock) - 20px));
+  border-radius: 20px 20px 0 0; border: 0; border-top: 1px solid var(--gold-d); padding: 22px calc(14px + var(--sar)) 18px calc(14px + var(--sal)); z-index: 10;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, .8) }
+body.mob .drawer.tall, body.mob .inspector.tall { max-height: calc(100vh - var(--top) - var(--dock) - 8px); max-height: calc(100dvh - var(--top) - var(--dock) - 8px) }
+body.mob.port .drawer, body.mob.port .inspector { background: linear-gradient(rgba(var(--kg), .5), rgba(var(--kg), .5)) center 9px / 44px 4px no-repeat, var(--panel) } /* the grab handle */
+body.mob .sheet-drag { transition: none !important }
+body.mob .drawer, body.mob .inspector { transition: transform .22s ease-out }
+body.mob .drawer .dclose { top: 8px; right: 8px; width: 40px; min-height: 40px }
+body.mob .mscrim { position: fixed; inset: 0 0 var(--dock) 0; z-index: 9; background: rgba(var(--k0), .38); opacity: 0; pointer-events: none; transition: opacity .2s }
+body.mob.drawer-open .mscrim { opacity: 1; pointer-events: auto }
+body.mob .inspector .row, body.mob .inspector button, body.mob .drawer button { min-height: 44px }
+body.mob .inspector { font-size: 15px }
+body.mob .drawer .panel { padding: 2px 0 }
+body.mob .drawer h2 { font-size: 22px }
+body.mob .stack thead { display: none } body.mob .stack tr { display: grid; padding-block: 8px; border-bottom: 1px solid var(--line2) } body.mob .stack td { display: flow-root; border: 0; padding: 3px 0 3px 7.5em } body.mob .stack td::before { content: attr(data-l); float: left; width: 7em; margin-left: -7.5em; color: var(--mut) } body.mob .stack td:empty { display: none }
+
+/* ---- messages: clear of the dock and the race strip ---- */
+body.mob .toast { bottom: calc(var(--dock) + 12px); max-width: calc(100vw - 24px); font-size: 15px }
+body.mob.sheet .toast, body.mob.drawer-open .toast { bottom: auto; top: calc(var(--top) + var(--race) + 10px) }
+body.mob .herald { top: calc(var(--top) + var(--race) + 24px); width: calc(100vw - 28px) }
+body.mob .quiz, body.mob .quiz.left { left: 8px; right: 8px; width: auto; top: calc(var(--top) + var(--race) + 8px); bottom: auto; z-index: 12 }
+body.mob .guide, body.mob.drawer-open .guide { left: calc(6px + var(--sal)); right: calc(6px + var(--sar)); width: auto; bottom: calc(var(--dock) + 6px) }
+body.mob .guide.gtop { bottom: auto; top: calc(var(--top) + 6px) }
+body.mob .guide .gfig, body.mob .guide canvas { width: 76px; height: 106px }
+body.mob .guide .gfig { margin-right: -14px }
+body.mob .guide .gtext { font-size: 15.5px } body.mob .guide .gsub { font-size: 13.5px }
+body.mob .guide .gnav button { min-height: 44px }
+
+/* ---- full screens: the title, setup and every dialog fill the phone, inside the notch and home bar ---- */
+body.mob .modal { padding: calc(10px + var(--sat)) calc(8px + var(--sar)) calc(16px + var(--sab)) calc(8px + var(--sal)); place-items: start stretch; overscroll-behavior: contain }
+body.mob .box { border-radius: 16px; padding: 18px 14px 20px }
+body.mob .box h2 { font-size: 26px }
+body.mob #over .box .btns, body.mob #qsetup .box .btns { position: sticky; bottom: 0; margin: 16px -14px -20px; padding: 12px 14px calc(14px + var(--sab)); background: linear-gradient(180deg, transparent, var(--c1) 30%); display: flex; flex-wrap: wrap; gap: 8px; z-index: 3 }
+body.mob .box .btns button { flex: 1 1 140px; min-height: 50px }
+body.mob .screen .tcontent { margin: calc(14px + var(--sat)) 12px calc(14px + var(--sab)); padding: 22px 18px }
+body.mob .screen .tbtns button { min-height: 52px; width: 100% }
+body.mob .screen .musicbtn.tmusic { top: calc(10px + var(--sat)); right: calc(10px + var(--sar)) }
+body.mob .opt { min-height: 48px }
+body.mob .chip { min-height: 44px; padding-inline: 14px }
+body.mob .srow { grid-template-columns: 1fr }
+body.mob .introbox { grid-template-columns: 1fr } body.mob .introart { min-height: 170px }
+
+/* ---- landscape phone: the tabs become a rail on the left, panels open as side sheets ---- */
+body.mob.land { --top: calc(46px + var(--sat)); --tabs: 0px; --tbar: 0px; --dock: 0px; --sideL: calc(64px + var(--sal)) }
+body.mob.land.quick { --race: 0px }
+body.mob.land .rail { top: var(--top); bottom: 0; right: auto; width: var(--sideL); height: auto; padding: 4px 0 var(--sab) var(--sal); border-top: 0; border-right: 1px solid var(--line) }
+body.mob.land #stabs { flex-direction: column; justify-content: flex-start; overflow-y: auto }
+body.mob.land #stabs button { flex: none; min-height: 48px; width: 60px }
+body.mob.land #stabs button span { font-size: 10px }
+body.mob.land .turnctl { left: auto; right: calc(8px + var(--sar)); bottom: calc(8px + var(--sab)); width: auto; height: auto; border-radius: 16px; padding: 5px 5px 5px 10px }
+body.mob.land .mwho { max-width: 34vw }
+body.mob.land .mapctl { left: calc(var(--sideL) + 8px); right: auto; top: calc(var(--top) + 8px); flex-direction: row }
+body.mob.land .mapctl span.v3only { flex-direction: row }
+body.mob.land .drawer { left: var(--sideL); right: auto; top: var(--top); bottom: 0; width: min(380px, 52vw); max-height: none; border-radius: 0 18px 18px 0; border-top: 0; border-right: 1px solid var(--gold-d); padding: 14px 14px calc(14px + var(--sab)) }
+body.mob.land .inspector { left: auto; right: calc(8px + var(--sar)); top: calc(var(--top) + 8px); bottom: calc(76px + var(--sab)); width: min(360px, 46vw); max-height: none; border-radius: 18px; border: 1px solid var(--gold-d); padding: 14px }
+body.mob.land .mscrim { inset: 0 }
+body.mob.land .toast { bottom: calc(80px + var(--sab)) }
+body.mob.land .guide, body.mob.land.drawer-open .guide { left: calc(var(--sideL) + 6px); right: auto; width: min(520px, 60vw); bottom: calc(76px + var(--sab)) }
+body.mob.land .race { left: auto; right: calc(var(--insp-l, 0px) + 8px); top: auto; bottom: calc(80px + var(--sab)); width: 230px }
+body.mob.land.sheet .race { display: none }
+
+/* ---- the Crown Race strip: on a phone it sits under the top bar ---- */
+body.mob .race { top: var(--top); left: 0; right: 0; width: auto; transform: none; border-radius: 0 0 14px 14px; padding: 5px calc(10px + var(--sar)) 6px calc(10px + var(--sal)); min-height: var(--race) }
+body.mob .race .rhead { margin-bottom: 4px; font-size: 12px }
+body.mob .race .rbars { grid-template-columns: 1fr 1fr; gap: 3px 8px }
+body.mob .race .rbar { height: 20px; font-size: 12px }
+body.mob .race .rcrown { min-height: 32px; margin-top: 5px }
