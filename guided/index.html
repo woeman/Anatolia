@@ -108,6 +108,13 @@ header{grid-area:top;display:flex;gap:7px;align-items:center;padding:10px 10px 8
 @keyframes sunglow{0%,100%{opacity:.75}50%{opacity:1}}
 .twinkle{animation:tw 3s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.3}50%{opacity:1}}
+#say .why{display:block;font-size:14.5px;color:var(--ink2);margin-top:2px}
+#say .cap{font-size:21px;color:#3a2340}
+.live{display:none;align-items:center;gap:5px;color:#c9372b;text-transform:uppercase;font-size:11.5px;letter-spacing:.6px}
+.live i{width:8px;height:8px;border-radius:50%;background:#e2473a;animation:tw 1.2s ease-in-out infinite}
+body.watching .live{display:flex}
+body.watching .moves{display:none}
+body.watching .cell{cursor:default}
 @media (min-width:860px) and (min-aspect-ratio:1/1){
  #app{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "map sheet"}
  #sheet{align-self:end;margin:0 14px 14px 4px}
@@ -138,7 +145,7 @@ header{grid-area:top;display:flex;gap:7px;align-items:center;padding:10px 10px 8
   <div class="guide">
    <div class="portrait" id="por"></div>
    <div class="speech">
-    <div class="who"><span>Ishme · royal scribe</span><span class="moves" id="moves"></span></div>
+    <div class="who"><span>Ishme · royal scribe</span><span class="moves" id="moves"></span><span class="live"><i></i>Watching</span></div>
     <p id="say"></p>
    </div>
   </div>
@@ -154,6 +161,7 @@ header{grid-area:top;display:flex;gap:7px;align-items:center;padding:10px 10px 8
   <div class="tags"><span>Guided</span><span>Easy</span><span>About 5 minutes</span></div>
   <p>Rule Babylon. Grow your realm across Mesopotamia, with your scribe beside you every step.</p>
   <button class="btn main" id="play">Play<small>start a new game</small></button>
+  <button class="btn alt wide" id="watch">Watch<small>see it play itself</small></button>
   <button class="btn alt wide" id="cont" hidden>Continue<small id="contsub">your saved game</small></button>
  </div>
 </div></div>
@@ -186,6 +194,7 @@ header{grid-area:top;display:flex;gap:7px;align-items:center;padding:10px 10px 8
   <p id="etext"></p>
   <div class="stats" id="estats"></div>
   <button class="btn main" id="again">Play again</button>
+  <button class="btn alt wide" id="ewatch" hidden>Watch again</button>
  </div>
 </div></div>
 
@@ -194,6 +203,14 @@ header{grid-area:top;display:flex;gap:7px;align-items:center;padding:10px 10px 8
  <p>Your game is saved as you play.</p>
  <button class="btn main" id="mresume">Back to the game</button>
  <button class="btn alt wide" id="mnew">Start a new game</button>
+</div></div></div>
+
+<div class="over" id="yourturn"><div class="card"><div class="body">
+ <div id="ypor" style="width:84px;height:84px;margin:4px auto 6px"></div>
+ <h2 class="serif">Your turn</h2>
+ <p>Take over from here, or watch again.</p>
+ <button class="btn main" id="ytake">Take over</button>
+ <button class="btn alt wide" id="yagain">Watch again</button>
 </div></div></div>
 
 <script>
@@ -218,7 +235,7 @@ var GOAL=10,TURNS=12,KEY="vassalia.guided.v1",ME=0,HOME=11;
 // label nudges so names don't collide
 var LBL={};
 
-var S=null;
+var S=null,WATCH=0,WANT="",CAP="",WT=-1,WATCH_TURNS=6;
 function nm(i){return P[i][0]}
 function owned(h){var a=[];for(var i=0;i<N;i++)if(S.own[i]===h)a.push(i);return a}
 function count(h){var c=0;for(var i=0;i<N;i++)if(S.own[i]===h)c++;return c}
@@ -235,7 +252,7 @@ function newGame(nosave){
  HOUSES.forEach(function(h,k){S.own[h.cap]=k;S.tr[h.cap]=3});
  if(!nosave)save();
 }
-function save(){try{if(S&&!S.over)localStorage.setItem(KEY,JSON.stringify(S));else localStorage.removeItem(KEY)}catch(e){}}
+function save(){if(WATCH)return;try{if(S&&!S.over)localStorage.setItem(KEY,JSON.stringify(S));else localStorage.removeItem(KEY)}catch(e){}}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.own&&s.own.length===N)return s}catch(e){}return null}
 
 // ---------- rules ----------
@@ -355,7 +372,7 @@ function render(){
 function outline(path,i){path.setAttribute("d",i>=0?PATH[i]:"")}
 function bump(id){var e=document.getElementById(id);e.classList.add("bump");setTimeout(function(){e.classList.remove("bump")},260)}
 var toastT=0;
-function toast(msg){var t=document.getElementById("toast");t.innerHTML=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},FAST?1:1900)}
+function toast(msg){if(WATCH){cap(msg.replace(/^The /,""));return}var t=document.getElementById("toast");t.innerHTML=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},FAST?1:1900)}
 function floatAt(i,txt,col){var r=svg.getBoundingClientRect(),vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||!r.width)return;
  var s=Math.min(r.width/vb.width,r.height/vb.height),ox=(r.width-vb.width*s)/2,oy=(r.height-vb.height*s)/2;
  var d=document.createElement("div");d.className="float";d.textContent=txt;if(col)d.style.color=col;
@@ -417,6 +434,7 @@ function refresh(){
  while(CAN.firstChild)CAN.removeChild(CAN.firstChild);
  outline(SEL,S.sel);outline(HINT,-1);
  if(S.over)return;
+ if(WATCH){outline(HINT,WT);say(CAP);watchBtns();return}
  if(busy){say(S.news||"Your rivals are making their moves…");return}
  // tutorial, turn 1
  if(S.tut===1){outline(HINT,12);say("Empty land is free to claim. <b>Tap the glowing province, Karbala.</b>");return}
@@ -446,9 +464,9 @@ function selectedSheet(i,sg){provCard(i);var o=S.own[i],g=S.gold[ME];
   if(s<0){var nb=ADJ[i].some(function(j){return S.own[j]===ME});say(nb?"To attack you need <b>2 or more troops</b> in a province next to it. Train first.":"Not next to your land yet. You can only attack <b>neighbours</b>.")}
   else{var p=odds(s,i);say("Attack from <b>"+nm(s)+"</b>? You'd win about <b>"+Math.round(p*100)+"%</b> of the time."+(p<.5?" That's risky.":"")+(isCap(i)?" Take a capital and all their land is yours.":""));btn(p>=.5?"main":"red","Attack "+nm(i),Math.round(p*100)+"% chance",function(){act({k:"attack",t:i,s:s})})}}
  btn("alt","Back","",back)}
-function selectNone(){if(busy||S.over||S.tut)return;S.sel=-1;refresh()}
+function selectNone(){if(WATCH||busy||S.over||S.tut)return;S.sel=-1;refresh()}
 function tap(i){
- if(busy||!S||S.over)return;
+ if(WATCH||busy||!S||S.over)return;
  if(S.tut===1){if(i===12){S.tut=2;S.sel=12;refresh()}else nudge();return}
  if(S.tut===3){if(i===HOME){S.tut=4;S.sel=HOME;refresh()}else nudge();return}
  if(S.tut){nudge();return}
@@ -528,12 +546,46 @@ function finish(){
  if(me>top)over(true,"Babylon leads the land","Twelve turns are over and you hold the most land, "+me+" provinces.");
  else over(false,"The "+HOUSES[c[1]>=c[2]?1:2].name+" lead","Twelve turns are over. You hold "+me+" provinces to their "+top+". So close. Settle faster next time.")}
 function over(win,title,text){
- S.over=1;S.won=win?1:0;save();render();refresh();
+ var wasW=WATCH;document.getElementById("ewatch").hidden=!wasW;stopWatch();
+ S.over=1;S.won=win?1:0;if(!wasW)save();render();refresh();
  document.getElementById("endart").innerHTML=endArt(win);
  document.getElementById("etitle").textContent=title;
  document.getElementById("etext").textContent=text;
  document.getElementById("estats").innerHTML="<div><b>"+count(ME)+"</b>provinces</div><div><b>"+Math.min(S.turn,TURNS)+"</b>turns</div><div><b>"+S.battles+"</b>battles</div>";
  setTimeout(function(){show("end",true);if(win)vib([30,60,30,60,80])},FAST?0:700)}
+
+// ---------- watch mode: the game plays itself, with a few words on each move ----------
+function cap(a,b){CAP='<span class="cap">'+a+'</span>'+(b?'<span class="why">'+b+'</span>':'');if(WATCH)say(CAP)}
+function why(m){
+ if(m.k==="settle")return ["Settle "+nm(m.t),"Empty land. More gold."];
+ if(m.k==="attack"){var p=Math.round(odds(m.s,m.t)*100);return ["Attack "+nm(m.t),isCap(m.t)?"Their capital. Win it all.":p+"% chance to win"]}
+ if(m.k==="train"){if(m.t===HOME&&threatOn(HOME)>=S.tr[HOME])return ["Guard Babil","Enemies next door"];
+  var tg=ADJ[m.t].filter(function(j){return S.own[j]>=0&&S.own[j]!==ME}).sort(function(a,b){return S.tr[a]-S.tr[b]})[0];
+  return ["Train in "+nm(m.t),tg!==undefined?"Getting ready for "+nm(tg):"More troops"]}
+ return ["End turn",S.gold[ME]<2?"Out of gold":"Collect gold"]}
+function watchBtns(){
+ var a=document.createElement("button");a.className="btn main";a.innerHTML="Take over<small>play from here</small>";a.addEventListener("click",function(){WANT="take"});actsEl.appendChild(a);
+ var b=document.createElement("button");b.className="btn alt";b.textContent="Stop";b.addEventListener("click",function(){WANT="stop"});actsEl.appendChild(b)}
+function stopWatch(){WATCH=0;WT=-1;CAP="";document.body.classList.remove("watching")}
+async function pause(ms){for(var t=0;t<ms&&!WANT;t+=100)await wait(100)}
+var watchRun=0;
+async function watch(){
+ var run=++watchRun;WANT="";
+ newGame(true);S.tut=0;S.intro=0;lastOwn=[];WATCH=1;document.body.classList.add("watching");
+ show("title",false);show("end",false);show("yourturn",false);
+ WT=HOME;cap("Babylon plays itself","Watch "+WATCH_TURNS+" turns");refresh();await pause(2200);
+ while(run===watchRun&&WATCH&&!S.over&&!WANT){
+  if(S.turn>WATCH_TURNS){WT=-1;refresh();show("yourturn",true);return}
+  var m=suggest(),w=why(m);WT=m.t!==undefined?m.t:-1;cap(w[0],w[1]);refresh();
+  await pause(m.k==="end"?1100:1600);if(WANT||run!==watchRun)break;
+  WT=-1;
+  if(m.k==="end"){await endTurn();if(WATCH&&!S.over){WT=HOME;refresh()}await pause(1300)}
+  else{await act(m);await pause(900)}
+ }
+ if(run!==watchRun||!WATCH)return;
+ if(WANT==="take")takeOver();else if(WANT==="stop"){stopWatch();show("yourturn",false);titleScreen()}
+ WANT=""}
+function takeOver(){show("yourturn",false);stopWatch();S.sel=-1;S.news="";save();refresh();toast("Your realm now. Good luck!")}
 
 // ---------- screens ----------
 function show(id,on){document.getElementById(id).classList.toggle("on",!!on)}
@@ -541,20 +593,25 @@ function titleScreen(){var s=load();var c=document.getElementById("cont");c.hidd
 document.getElementById("titleart").innerHTML=sceneSVG(1);
 document.getElementById("por").innerHTML=portrait();
 document.getElementById("wpor").innerHTML=portrait();
+document.getElementById("ypor").innerHTML=portrait();
+document.getElementById("watch").addEventListener("click",function(){watch()});
+document.getElementById("ewatch").addEventListener("click",function(){watch()});
+document.getElementById("yagain").addEventListener("click",function(){watch()});
+document.getElementById("ytake").addEventListener("click",takeOver);
 document.getElementById("play").addEventListener("click",function(){newGame();lastOwn=[];render();refresh();show("title",false);show("welcome",true)});
 document.getElementById("cont").addEventListener("click",function(){S=load();if(!S)return;S.sel=-1;lastOwn=[];busy=false;show("title",false);refresh()});
 document.getElementById("begin").addEventListener("click",function(){show("welcome",false);refresh()});
 document.getElementById("again").addEventListener("click",function(){show("end",false);newGame();lastOwn=[];refresh();show("welcome",true)});
-document.getElementById("home").addEventListener("click",function(){if(busy)return;show("menu",true)});
+document.getElementById("home").addEventListener("click",function(){if(WATCH){WANT="stop";return}if(busy)return;show("menu",true)});
 document.getElementById("mresume").addEventListener("click",function(){show("menu",false)});
 document.getElementById("mnew").addEventListener("click",function(){show("menu",false);newGame();lastOwn=[];refresh();show("welcome",true)});
 build();
 newGame(true);render();refresh();
 var hot=window.claude&&window.claude.hot;
-try{if(hot&&hot.snapshot)hot.snapshot(function(){return S&&!S.over&&!S.tut&&!busy?{S:S}:{}})}catch(e){}
+try{if(hot&&hot.snapshot)hot.snapshot(function(){return S&&!S.over&&!S.tut&&!busy&&!WATCH?{S:S}:{}})}catch(e){}
 function boot(d){if(d&&d.S&&d.S.own&&d.S.own.length===N){S=d.S;S.sel=-1;busy=false;lastOwn=[];refresh();return}titleScreen()}
 if(hot&&hot.ready)hot.ready(boot);else boot({});
-window.VG={get S(){return S},suggest:suggest,act:act,endTurn:endTurn,tap:tap,get busy(){return busy},newGame:function(){newGame();lastOwn=[];refresh()}};
+window.VG={watch:watch,get watching(){return WATCH},get want(){return WANT},set want(v){WANT=v},get caption(){return CAP},get S(){return S},suggest:suggest,act:act,endTurn:endTurn,tap:tap,get busy(){return busy},newGame:function(){newGame();lastOwn=[];refresh()}};
 })();
 </script>
 </body>
