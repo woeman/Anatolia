@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Vassalia">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/easy.css">
 </head>
 <body>
 <a class="skip" href="#endBtn">Skip to the turn control</a>
@@ -77,10 +78,12 @@
 
 <div class="turnctl">
   <div class="dice" id="dice" role="img" aria-label="Dice"><div class="die"></div><div class="die"></div><b id="diceTotal"></b></div>
+  <button id="watchBtn" class="ghost hintbtn easyonly" data-act="watchme" title="Let the game play your house for a while">Watch</button>
   <button id="hintBtn" class="ghost hintbtn" title="Show me a good move (H)">Hint</button>
   <button id="endBtn" class="endturn">End turn</button>
 </div>
 
+<div class="watchbar" id="watchBar" hidden role="status" aria-live="polite"><span class="wcap"></span><button data-act="takeover">Take over</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="herald" id="herald" aria-live="polite"></div>
 <div class="rollbanner" id="rollBanner" hidden aria-hidden="true"></div>
@@ -104,6 +107,7 @@
     <div class="go"><button data-act="begin" class="big">Begin campaign</button></div>
   </div>
 </div>
+<div class="modal" id="easyPick" hidden role="dialog" aria-label="Easy game"><div class="box easybox"></div></div>
 <div class="modal" id="intro" hidden role="dialog" aria-label="Campaign introduction"><div class="box introbox"></div></div>
 <div class="modal" id="settings" hidden role="dialog" aria-label="Settings"><div class="box setbox"></div></div>
 <div class="modal" id="crisis" hidden role="alertdialog" aria-labelledby="crisisH"><div class="box introbox crisisbox"></div></div>
@@ -138,5 +142,6 @@
 <script src="js/ui.js"></script>
 <script src="js/guide.js"></script>
 <script src="js/hint.js"></script>
+<script src="js/easy.js"></script>
 </body>
 </html>

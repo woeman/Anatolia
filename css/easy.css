@@ -1,0 +1,33 @@
+/* Easy Vassalia (js/easy.js): the same board and look, with a quieter screen and the Watch caption bar */
+
+/* the main menu: Easy game and Watch a game sit side by side under New campaign */
+.teasy { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.teasy button { justify-content: center !important; gap: 8px; padding: 10px 10px !important; white-space: nowrap; font-size: 15px !important; letter-spacing: .04em !important }
+
+/* picking a country */
+.easybox { max-width: 980px; text-align: center }
+.easybox > .x { position: absolute; right: 16px; top: 16px }
+.easybox .eresume { margin: 10px auto 4px; min-height: 46px; padding: 8px 22px; font: 600 15px var(--title); letter-spacing: .05em }
+.emaps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px }
+.emap { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0 0 10px; border-radius: 14px; overflow: hidden; background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line); text-align: center; transition: transform .18s, box-shadow .18s }
+.emap:hover, .emap:focus-visible { transform: translateY(-3px); box-shadow: inset 0 0 0 2px var(--gold), 0 14px 30px -16px #000 }
+.emap .eimg { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--c1) }
+.emap .eimg img, .emap .eimg .svgart, .emap .eimg svg { width: 100%; height: 100%; object-fit: cover; display: block }
+.emap b { font: 600 16px var(--title); color: var(--parch); margin-top: 6px }
+.emap:first-child { box-shadow: inset 0 0 0 1px var(--gold-d) }
+
+/* in an easy game: fewer controls and fewer words on the board */
+.easyonly { display: none }
+body.easy .easyonly { display: inline-flex }
+body.easy #events, body.easy #advise, body.easy .oddsnote,
+body.easy #tView, body.easy #tNames, body.easy #tNums, body.easy #tKey, body.easy #rotL, body.easy #rotR { display: none !important }
+
+/* Watch mode: one short caption and a Take over button, above the turn controls */
+.watchbar { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px; padding: 7px 7px 7px 20px; border-radius: 16px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--gold-d), var(--shadow) }
+.watchbar[hidden] { display: none }
+.watchbar .wcap { display: flex; align-items: center; gap: 10px; min-width: 220px; font: 600 18px var(--title); letter-spacing: .04em; color: var(--parch); white-space: nowrap }
+.watchbar .wcap i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, .4) }
+.watchbar button { min-height: 44px; padding: 6px 18px; font: 700 15px var(--title); letter-spacing: .06em; border-radius: 11px }
+body.watching .turnctl #endBtn, body.watching .turnctl #hintBtn, body.watching .turnctl #watchBtn { display: none }
+body.watching .mapctl { display: none }
+body.watching .toast { display: none }
