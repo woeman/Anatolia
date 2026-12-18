@@ -4,7 +4,8 @@
 //   * the core rules only (settle, build, fight): no events, unrest, research, diplomacy or historical moments
 //   * gentle rival bots (DIFF.gentle), 12 rounds, and a small head start of goods
 //   * no tutorial, advisers, decrees or scholar questions, and a quieter screen (see body.easy in css/easy.css)
-// It keeps its own save slot, so it never touches the saved full campaign.
+// It keeps its own save slot, so it never touches the saved full campaign. Each easy game carries an id (S.eid), and a game
+// that ends clears the slot only if the slot holds that same game, so finishing a Watch game never wipes your saved one.
 // Watch mode plays your house for you, one move at a time, with a few words per move, until you press Take over.
 const EASY = (() => {
   const SLOT = 'vassalia.easy.v1';
@@ -40,7 +41,7 @@ const EASY = (() => {
     const CO = council(map);
     setMap(map);
     newGame({ map, fid: MAPS[map].houses[0].id, treas: CO.treas[0].k, marsh: CO.marsh[0].id, chan: CO.ch[0].k, rounds: 12, diff: 'gentle', rules: Object.fromEntries(RULES.map(k => [k, false])) });
-    S.easy = 1; S.laddered = 1; S.sel = -1; TITLE_PREVIEW = false;
+    S.easy = 1; S.eid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); S.laddered = 1; S.sel = -1; TITLE_PREVIEW = false;
     const me = S.f[S.hi]; for (const r of RES) me.res[r] += 2; // a gentle head start
     $('#setup').hidden = true; $('#over').hidden = true; $('#title').hidden = true;
     sideTab = null; renderTabs();
@@ -62,7 +63,8 @@ const EASY = (() => {
     go(); setTimeout(go, 700);
   }
   function save() { if (W.on) return; try { localStorage.setItem(SLOT, JSON.stringify(S)); } catch (e) { } }
-  function ended() { W.on = false; W.paused = false; pace(); bar(''); try { localStorage.removeItem(SLOT); } catch (e) { } }
+  // only the game that is in the slot may clear it (a save from before ids existed has none, and matches a game without one)
+  function ended() { W.on = false; W.paused = false; pace(); bar(''); try { const o = JSON.parse(localStorage.getItem(SLOT) || 'null'); if (o && o.eid === S.eid) localStorage.removeItem(SLOT); } catch (e) { } }
 
   // ---------- the caption bar ----------
   // one line: an icon (or the house's coat of arms), a few words, and the controls: pause, speed, Take over
@@ -150,6 +152,7 @@ const EASY = (() => {
   function takeOver() {
     W.on = false; W.paused = false; W.run++; botFlash = -1; pace(); bar(''); if (S) S.took = 1;
     if (S && !S.over && S.turn === S.hi) busy = false;
+    if (S && !S.over) save(); // the game is yours now, so it is kept straight away
     renderAll();
     if (S && !S.over && S.turn === S.hi) herald('Your move', '', S.f[S.hi].col);
   }
@@ -174,8 +177,9 @@ const EASY = (() => {
   }
   // a short hint: the first words of the full Hint, without the reasons
   function shortHint(t) {
-    const m = t.match(/^Trade .*?, then (.*)$/); let s = m ? 'Trade first, then ' + m[1] : t;
-    s = s.split(/[:.]/)[0].replace(/ with the bank \(in Trade\)/, '');
+    if (/^(Save up|Nothing is worth)/.test(t)) return 'End your turn and save up';
+    // keep the exact trade, drop where the bank is and the reasons: "Trade 2 Gold for 1 Materials, then build a market in Saladin"
+    const s = t.replace(/ with the bank \(in House\)/, '').split(/[:.]/)[0];
     return s[0].toUpperCase() + s.slice(1);
   }
 

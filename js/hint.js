@@ -17,7 +17,7 @@ const HINT = (() => {
     const rate = tradeRate(me);
     return Object.entries(n).map(([k, c]) => `${rate * c} ${RN[k[0]]} for ${c} ${RN[k[1]]}`).join(' and ');
   }
-  const first = (me, tr, what) => tr.length ? `Trade ${tradeWords(me, tr)} with the bank (in Trade), then ${what}` : what[0].toUpperCase() + what.slice(1);
+  const first = (me, tr, what) => tr.length ? `Trade ${tradeWords(me, tr)} with the bank (in House), then ${what}` : what[0].toUpperCase() + what.slice(1);
   const odds = n => n === 6 || n === 8 ? 'one of the most rolled numbers' : n === 5 || n === 9 ? 'an often rolled number' : 'a less common number';
   function pick(me) {
     const f = S.f[me], mine = ownList(me), cap = f.cap;
@@ -64,16 +64,20 @@ const HINT = (() => {
       const tr = plan(me, recruitCost(me));
       if (tr) return { p: edge, t: first(me, tr, `raise an army in ${P[edge].n}, your border that rivals press hardest.`) };
     }
-    if (claim !== undefined) return { p: claim, t: `Save up. When you have the goods, settle ${P[claim].n}. End your turn for now.` };
-    return { p: -1, t: 'Nothing is worth buying right now. End your turn and keep your goods for next time.' };
+    if (claim !== undefined) return { p: claim, end: true, t: `Save up. When you have the goods, settle ${P[claim].n}. End your turn for now.` };
+    return { p: -1, end: true, t: 'Nothing is worth buying right now. End your turn and keep your goods for next time.' };
   }
   function show() {
     if (!S || S.hi < 0 || S.over) return;
     if (!myTurn()) return toast('Wait for your turn, then ask for a hint.');
     const h = pick(S.hi);
     if (h.p >= 0) { if (S.sel !== h.p) pickTerr(h.p); centreOn(h.p); }
+    // a hint that starts with a trade opens the House panel and scrolls down to the bank
+    if (/^Trade /.test(h.t)) { if (sideTab !== 'realm') { sideTab = 'realm'; renderTabs(); renderAll(); } const b = $('#trade'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     const easy = typeof easyOn === 'function' && easyOn();
     toast(easy ? EASY.shortHint(h.t) : h.t, easy ? 4500 : 9000); SFX.play('click');
   }
-  return { pick, show };
+  // does the hint say to end the turn? (the End turn button glows in easy games only then, so the two always agree)
+  const saysEnd = me => !!pick(me).end;
+  return { pick, show, saysEnd };
 })();
