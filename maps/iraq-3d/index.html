@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Vassalia · Mesopotamia 19 — Painterly 3D Iraq Map</title>
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand-card">
+      <div class="crest-dot" aria-hidden="true">19</div>
+      <div>
+        <h1>Mesopotamia 19 · Iraq</h1>
+        <p id="regionDesc">Painterly 3D map for Vassalia guided mode — drag to pan, right-drag to rotate, scroll to zoom.</p>
+      </div>
+    </div>
+    <nav class="region-bar" id="regionBar" aria-label="Geographic camera views"></nav>
+  </header>
+
+  <section class="guide-card" id="guideCard" hidden aria-live="polite">
+    <div class="gkick" id="guideKick">Guided Mode · Avicenna (Ibn Sina)</div>
+    <h3 id="guideTitle">Between the Two Rivers</h3>
+    <p id="guideText"></p>
+    <div class="guide-nav">
+      <button class="chip" id="guidePrev">Back</button>
+      <span id="guideStep" style="font-size:12px;color:var(--mut)"></span>
+      <button class="btn-gold" id="guideNext">Next</button>
+    </div>
+  </section>
+
+  <aside class="inspector" id="inspector" hidden aria-live="polite">
+    <button class="close-btn" id="insClose" aria-label="Close">×</button>
+    <div class="kicker" id="insRegion"></div>
+    <h2 id="insTitle"></h2>
+    <div class="native" id="insNative"></div>
+    <div class="meta-row" id="insMeta"></div>
+    <p class="note" id="insNote"></p>
+    <div class="actions" id="insActions"></div>
+  </aside>
+
+  <div class="controls-bar" role="toolbar" aria-label="Map display controls">
+    <button class="chip" id="btnGuided" aria-pressed="true" title="Toggle Vassalia Guided Mode demo (G)">Guided Mode</button>
+    <button class="chip" id="btnPolitical" aria-pressed="false" title="Toggle political colours (P)">Political</button>
+    <button class="chip" id="btnBorders" aria-pressed="true" title="Toggle governorate borders (B)">Borders</button>
+    <button class="chip" id="btnLabels" aria-pressed="true" title="Toggle city & province labels (L)">Labels</button>
+    <span class="sep"></span>
+    <button class="chip" id="btnRotL" title="Rotate left">↺</button>
+    <button class="chip" id="btnRotR" title="Rotate right">↻</button>
+    <button class="chip" id="btnZOut" title="Zoom out">−</button>
+    <button class="chip" id="btnZIn" title="Zoom in">+</button>
+    <button class="chip" id="btnReset" title="Reset view (R)">Reset</button>
+  </div>
+
+  <!-- Load Vassalia's own Three.js r147 bundle and canonical MAPS.irq data from main -->
+  <script src="../../js/vendor/three-r14x-orbit.js"></script>
+  <script src="../../js/maps.js"></script>
+  <!-- Load our painterly Iraq 3D map modules -->
+  <script src="iraq-geo-data.js"></script>
+  <script src="iraq-terrain.js"></script>
+  <script src="iraq-cities.js"></script>
+  <script src="iraq3d-map.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const q = new URLSearchParams(location.search);
+      if (q.get('clean') === '1') document.body.classList.add('clean-ui');
+
+      const mapd = MAPS.irq;
+      const GEO = IRAQ_GEO;
+      const RN = { F: 'Food', M: 'Materials', G: 'Gold' };
+
+      // Build an authentic Vassalia Guided-Mode starting state on MAPS.irq:
+      // Babylonians (player, Babil = idx 11), Adiabene (Erbil = idx 2), Characene (Basra = idx 18)
+      const DICE = [5, 8, 9, 4, 6, 11, 6, 8, 10, 8, 6, 5, 9, 4, 10, 3, 6, 5, 8];
+      function makeGuidedState() {
+        const pv = mapd.p.map((_, i) => ({ o: -1, a: 0, sp: 0, mk: 0, num: DICE[i] || 6, un: 0 }));
+        const houses = [mapd.houses[0], mapd.houses[4], mapd.houses[5]]; // Babylonians (Babil), Adiabene (Erbil), Characene (Basra)
+        const caps = [11, 2, 18];
+        const f = houses.map((h, fi) => ({
+          id: h.id, name: h.name, col: h.col, dk: h.dk, cap: caps[fi], alive: true, human: fi === 0
+        }));
+        caps.forEach((capIdx, fi) => { pv[capIdx].o = fi; pv[capIdx].a = fi === 0 ? 3 : 2; });
+        return { map: 'irq', round: 1, maxRounds: 12, hi: 0, sel: -1, pv, f };
+      }
+
+      let guidedOn = q.get('guided') !== '0';
+      let politicalOn = q.get('political') === '1';
+      let bordersOn = q.get('borders') !== '0';
+      let labelsOn = q.get('labels') !== '0';
+      let simState = makeGuidedState();
+
+      function computeHatch(S) {
+        const h = new Int8Array(mapd.p.length).fill(-1);
+        if (!guidedOn || !S) return h;
+        // Mark empty governorates adjacent to player's held land as settleable (0 = green)
+        for (let p = 0; p < mapd.p.length; p++) {
+          if (S.pv[p].o === -1 && mapd.p[p].adj.some(nb => S.pv[nb].o === S.hi)) h[p] = 0;
+        }
+        if (S.sel >= 0 && S.pv[S.sel].o === S.hi) {
+          for (const nb of mapd.p[S.sel].adj) {
+            const o = S.pv[nb].o;
+            if (o >= 0 && o !== S.hi) h[nb] = 1; // attackable (red)
+            else if (o === S.hi) h[nb] = 2;      // marchable (blue)
+          }
+        }
+        return h;
+      }
+
+      const map3d = Iraq3DMap.create({
+        container: document.getElementById('stage'),
+        labelLayer: document.getElementById('labels'),
+        mapd,
+        quality: q.get('quality') || 'high',
+        view: politicalOn ? 'political' : 'immersive',
+        showBorders: bordersOn,
+        showLabels: labelsOn,
+        showPieces: guidedOn,
+        preserveDrawingBuffer: q.get('snap') === '1',
+        onPick: idx => selectProvince(idx),
+      });
+
+      function refresh() {
+        map3d.setPiecesVisible(guidedOn);
+        map3d.sync(guidedOn ? simState : { map: 'irq', sel: simState.sel, pv: mapd.p.map(() => ({ o: -1, a: 0, num: 0 })), f: [] }, computeHatch(simState));
+        renderInspector();
+      }
+
+      // ---------- Geographic Camera Presets ----------
+      const regionBar = document.getElementById('regionBar');
+      const regionDesc = document.getElementById('regionDesc');
+      const presetButtons = {};
+      for (const key of Object.keys(GEO.CAMERA_PRESETS)) {
+        const pr = GEO.CAMERA_PRESETS[key];
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (key === 'overview' ? ' active' : '');
+        btn.textContent = pr.label;
+        btn.addEventListener('click', () => {
+          Object.values(presetButtons).forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          regionDesc.textContent = pr.desc;
+          map3d.flyTo(key);
+        });
+        regionBar.appendChild(btn);
+        presetButtons[key] = btn;
+      }
+
+      // ---------- Province Inspector ----------
+      const insEl = document.getElementById('inspector');
+      function selectProvince(idx) {
+        simState.sel = (idx === simState.sel) ? -1 : idx;
+        refresh();
+        if (simState.sel >= 0) map3d.focus(simState.sel);
+      }
+
+      function renderInspector() {
+        const idx = simState.sel;
+        if (idx < 0 || !mapd.p[idx]) { insEl.hidden = true; return; }
+        const p = mapd.p[idx];
+        const c = GEO.CITIES[idx];
+        const pv = simState.pv[idx];
+        const hatch = computeHatch(simState);
+        const owner = guidedOn && pv.o >= 0 ? simState.f[pv.o] : null;
+        const isKey = mapd.keys.includes(idx);
+
+        document.getElementById('insRegion').textContent = `${mapd.reg[p.r]} · Governorate ${idx + 1} of 19`;
+        document.getElementById('insTitle').textContent = c.city === p.n ? p.n : `${c.city} (${p.n})`;
+        document.getElementById('insNative').textContent = c.native;
+
+        const pills = [
+          `<span class="pill">${p.pr} (${RN[p.res]})</span>`,
+          p.h ? `<span class="pill">Zagros Highlands (+1 def)</span>` : '',
+          isKey ? `<span class="pill key">Key Governorate · 2× yield</span>` : '',
+          guidedOn && owner ? `<span class="pill" style="border-color:${owner.col}">${owner.name} · ${pv.a} armies</span>` : '',
+          guidedOn && !owner ? `<span class="pill">Dice number: ${pv.num}</span>` : '',
+        ].filter(Boolean);
+        document.getElementById('insMeta').innerHTML = pills.join('');
+        document.getElementById('insNote').textContent = c.note;
+
+        const acts = document.getElementById('insActions');
+        acts.innerHTML = '';
+        if (guidedOn && hatch[idx] === 0) {
+          const btn = document.createElement('button');
+          btn.className = 'btn-gold';
+          btn.textContent = `Settle ${p.n}`;
+          btn.addEventListener('click', () => {
+            simState.pv[idx].o = simState.hi;
+            simState.pv[idx].a = 1;
+            map3d.burst(idx, simState.f[simState.hi].col, 1.45);
+            refresh();
+          });
+          acts.appendChild(btn);
+        } else if (guidedOn && pv.o === simState.hi) {
+          const btn = document.createElement('button');
+          btn.className = 'btn-gold';
+          btn.textContent = 'Raise army (+1)';
+          btn.addEventListener('click', () => {
+            simState.pv[idx].a += 1;
+            map3d.ring(idx, '#ffc21a', 1.1, 0.9);
+            refresh();
+          });
+          acts.appendChild(btn);
+        }
+        insEl.hidden = false;
+      }
+
+      document.getElementById('insClose').addEventListener('click', () => {
+        simState.sel = -1;
+        refresh();
+      });
+
+      // ---------- Guided Mode (Avicenna's Iraq Tour) ----------
+      const GUIDE_STEPS = [
+        {
+          title: 'Between the Tigris and Euphrates',
+          text: 'Welcome to Mesopotamia 19. In Vassalia’s guided mode, you begin as the <span class="g-gold">Babylonians</span> in <b>Babil</b> (Hillah &amp; ancient Babylon on the Euphrates), with rivals in <b>Erbil</b> beneath the Zagros and <b>Basra</b> on the Shatt al-Arab.',
+          action: () => { map3d.flyTo('overview'); },
+        },
+        {
+          title: 'Settle Along the Twin Rivers',
+          text: 'Empty governorates glowing <span class="g-green">green</span> — like <b>Baghdad</b>, <b>Karbala</b>, <b>Najaf</b>, or <b>Wasit</b> — border your realm and can be settled peacefully. Click any green governorate and press <b>Settle</b>.',
+          action: () => { simState.sel = 11; refresh(); map3d.flyTo('baghdad'); },
+        },
+        {
+          title: 'The Zagros Foothills & Kurdistan',
+          text: 'In the north-east, folded ridges of the <b>Zagros</b> shelter Duhok, Erbil, Sulaymaniyah, and Halabja. Highland governorates give defenders a +1 bonus in battle.',
+          action: () => { simState.sel = 2; refresh(); map3d.flyTo('zagros'); },
+        },
+        {
+          title: 'The Southern Marshes & Basra',
+          text: 'Where the Tigris and Euphrates meet at Al-Qurnah, the reedbeds and lagoons of <b>Al-Ahwar</b> spread across Maysan, Dhi Qar, and Basra before flowing past date palm groves to the Persian Gulf.',
+          action: () => { simState.sel = 18; refresh(); map3d.flyTo('marshes'); },
+        },
+        {
+          title: 'The Western Desert Plateau',
+          text: 'West of the Euphrates rises Al-Anbar’s sunlit limestone plateau, carved by dry wadis like Wadi Hauran, while Ramadi and Haditha anchor settlement along the river.',
+          action: () => { simState.sel = 8; refresh(); map3d.flyTo('desert'); },
+        },
+      ];
+      let guideIdx = 0;
+      const guideCard = document.getElementById('guideCard');
+      function renderGuide() {
+        guideCard.hidden = !guidedOn;
+        if (!guidedOn) return;
+        const stp = GUIDE_STEPS[guideIdx];
+        document.getElementById('guideTitle').textContent = stp.title;
+        document.getElementById('guideText').innerHTML = stp.text;
+        document.getElementById('guideStep').textContent = `Step ${guideIdx + 1} of ${GUIDE_STEPS.length}`;
+        document.getElementById('guidePrev').disabled = guideIdx === 0;
+        document.getElementById('guideNext').textContent = guideIdx === GUIDE_STEPS.length - 1 ? 'Overview' : 'Next';
+      }
+      document.getElementById('guidePrev').addEventListener('click', () => {
+        if (guideIdx > 0) { guideIdx--; renderGuide(); GUIDE_STEPS[guideIdx].action(); }
+      });
+      document.getElementById('guideNext').addEventListener('click', () => {
+        guideIdx = (guideIdx + 1) % GUIDE_STEPS.length;
+        renderGuide();
+        GUIDE_STEPS[guideIdx].action();
+      });
+
+      // ---------- Toolbar Controls & Keyboard Shortcuts ----------
+      const btnGuided = document.getElementById('btnGuided');
+      const btnPolitical = document.getElementById('btnPolitical');
+      const btnBorders = document.getElementById('btnBorders');
+      const btnLabels = document.getElementById('btnLabels');
+
+      function syncToolbar() {
+        btnGuided.setAttribute('aria-pressed', String(guidedOn));
+        btnPolitical.setAttribute('aria-pressed', String(politicalOn));
+        btnBorders.setAttribute('aria-pressed', String(bordersOn));
+        btnLabels.setAttribute('aria-pressed', String(labelsOn));
+      }
+
+      btnGuided.addEventListener('click', () => { guidedOn = !guidedOn; syncToolbar(); renderGuide(); refresh(); });
+      btnPolitical.addEventListener('click', () => { politicalOn = !politicalOn; map3d.setView(politicalOn ? 'political' : 'immersive'); syncToolbar(); });
+      btnBorders.addEventListener('click', () => { bordersOn = !bordersOn; map3d.setBordersVisible(bordersOn); syncToolbar(); });
+      btnLabels.addEventListener('click', () => { labelsOn = !labelsOn; map3d.setLabelsVisible(labelsOn); syncToolbar(); });
+      document.getElementById('btnRotL').addEventListener('click', () => map3d.turn(-Math.PI / 8));
+      document.getElementById('btnRotR').addEventListener('click', () => map3d.turn(Math.PI / 8));
+      document.getElementById('btnZIn').addEventListener('click', () => map3d.zoomBy(0.78));
+      document.getElementById('btnZOut').addEventListener('click', () => map3d.zoomBy(1.28));
+      document.getElementById('btnReset').addEventListener('click', () => {
+        Object.values(presetButtons).forEach(b => b.classList.remove('active'));
+        presetButtons.overview.classList.add('active');
+        regionDesc.textContent = GEO.CAMERA_PRESETS.overview.desc;
+        map3d.reset();
+      });
+
+      window.addEventListener('resize', () => map3d.resize());
+      document.addEventListener('keydown', e => {
+        if (e.key === 'p' || e.key === 'P') btnPolitical.click();
+        else if (e.key === 'b' || e.key === 'B') btnBorders.click();
+        else if (e.key === 'l' || e.key === 'L') btnLabels.click();
+        else if (e.key === 'g' || e.key === 'G') btnGuided.click();
+        else if (e.key === 'r' || e.key === 'R') document.getElementById('btnReset').click();
+        else if (e.key === '+' || e.key === '=') map3d.zoomBy(0.8);
+        else if (e.key === '-') map3d.zoomBy(1.25);
+        else if (e.key === 'ArrowLeft') map3d.pan(-1, 0);
+        else if (e.key === 'ArrowRight') map3d.pan(1, 0);
+        else if (e.key === 'ArrowUp') map3d.pan(0, 1);
+        else if (e.key === 'ArrowDown') map3d.pan(0, -1);
+      });
+
+      syncToolbar();
+      renderGuide();
+      refresh();
+
+      // Apply optional query-param camera preset immediately for inspection/screenshots
+      const wantPreset = q.get('preset');
+      if (wantPreset && GEO.CAMERA_PRESETS[wantPreset]) {
+        map3d.flyTo(wantPreset, true);
+        Object.values(presetButtons).forEach(b => b.classList.remove('active'));
+        if (presetButtons[wantPreset]) presetButtons[wantPreset].classList.add('active');
+        regionDesc.textContent = GEO.CAMERA_PRESETS[wantPreset].desc;
+      }
+
+      window.__iraq3d = map3d;
+    })();
+  </script>
+</body>
+</html>
