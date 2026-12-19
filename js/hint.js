@@ -80,5 +80,5 @@ const HINT = (() => {
   }
   // does the hint say to end the turn? (the End turn button glows in easy games only then, so the two always agree)
   const saysEnd = me => !!pick(me).end;
-  return { pick, show, saysEnd };
+  return { pick, show, saysEnd, plan, tradeWords };
 })();

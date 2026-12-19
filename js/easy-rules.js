@@ -6,17 +6,18 @@
 //   * gives every house that trails the leader a few extra goods at the start of its turn (catchUp), and
 //   * lets the rivals raid in the last rounds (RAIDS), when the leader is the juiciest target (botAttack adds +2 for it).
 const EASY_RULES = (() => {
-  // rounds per map: about two rounds past the point where free land usually runs out
-  const ROUNDS = { irq: 7, irl: 8, chn: 8, pak: 9, jpn: 10, usa: 10, tur: 12, gbr: 12 };
+  // rounds per map: about two rounds past the point where free land usually runs out (Pakistan's and Turkey's first houses
+  // ran away with longer games, so theirs are shorter)
+  const ROUNDS = { irq: 7, irl: 8, chn: 8, pak: 7, jpn: 10, usa: 10, tur: 10, gbr: 12 };
   // the player's head start, in goods of each kind on top of the usual 2, per map. Tuned with tests/easy-balance.js so a
   // player who follows the Hint wins about 6 games in 10 (Pakistan's and Turkey's first houses start strong, so they
   // get fewer goods; China's starts boxed in, so it gets many more)
-  const HEAD = { irq: 4, irl: 4, chn: 8, pak: -2, jpn: 6, usa: 2, tur: -1, gbr: 7 };
+  const HEAD = { irq: 3, irl: 3, chn: 7, pak: -2, jpn: 5, usa: 1, tur: -1, gbr: 6 };
   // raids: rivals may attack in the last K.raids rounds, at win odds of K.thr or better, at most K.atk times a turn, and
   // raise at most K.rec armies a turn for it (a raid, not an invasion: when rivals could hoard armies all game, they
   // overran a new player's land on small maps).
   // catch-up: a trailing house gets 1 good for every K.step points behind the leader, at most K.cap a turn.
-  const K = { raids: 3, thr: 0.75, atk: 1, rec: 1, step: 4, cap: 2 };
+  const K = { raids: 3, thr: 0.75, atk: 1, rec: 1, step: 3, cap: 3 };
   // gentle rivals: they settle, build and guard like any bot, and attack only late, at good odds
   DIFF.gentle = { name: 'Gentle', thr: K.thr, start: 13, bonus: 0 };
   const rounds = map => ROUNDS[map] || 12;

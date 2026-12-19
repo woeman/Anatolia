@@ -287,6 +287,9 @@ const pl = p => `<button class="pl" data-act="sel" data-p="${p}">${esc(P[p].n)}<
 const md = s => esc(s).replace(/§f(\d+)§/g, (_, i) => fn(+i)).replace(/§p(\d+)§/g, (_, p) => P[+p] ? pl(+p) : '');
 const plain = s => s.replace(/§f(\d+)§/g, (_, i) => S.f[+i] ? S.f[+i].name : '').replace(/§p(\d+)§/g, (_, p) => P[+p] ? P[+p].n : '');
 const pad = n => String(n).padStart(2, '0');
+// easy games: when a bank trade would pay for a move, offer the trade and the move as one button ("Trade 3 Gold for
+// 1 Food, then settle"), so the bank is found where it is needed
+const tradeBtn = (act, p, c, what) => { if (!easyOn() || typeof HINT === 'undefined') return ''; const tr = HINT.plan(S.hi, c); return tr && tr.length ? `<button class="ghost tradego" data-act="${act}" data-p="${p}">Trade ${esc(HINT.tradeWords(S.hi, tr))}, then ${what}</button>` : ''; };
 const need = (fi, c) => { const m = RES.filter(r => S.f[fi].res[r] < (c[r] || 0)).map(r => `${c[r] - S.f[fi].res[r]} ${RN[r]}`); return m.length ? 'Need ' + m.join(', ') : ''; };
 function pct(x) { return Math.round(x * 100) + '%'; }
 // the chance to win a whole fight, as a coloured pill: green a good bet, amber a gamble, red a long shot
@@ -435,11 +438,11 @@ function renderCard() {
   const acts = [], dis = (ok, why) => ok ? '' : `disabled title="${esc(why)}"`;
   if (me < 0) acts.push('<p class="mut">You are watching this game.</p>');
   else if (v.o < 0) {
-    if (adjOwned(me, p)) { const c = claimCost(me), ok = can && has(me, c), why = !can ? waitWhy() : need(me, c); acts.push(`<button data-act="claim" data-p="${p}" ${dis(ok, why)}>Settle ${cost(c)}</button>${!ok ? `<p class="mut small why">${why}</p>` : ''}`); }
+    if (adjOwned(me, p)) { const c = claimCost(me), ok = can && has(me, c), why = !can ? waitWhy() : need(me, c), tb = can && !ok ? tradeBtn('tclaim', p, c, 'settle') : ''; acts.push(`<button data-act="claim" data-p="${p}" ${dis(ok, why)}>Settle ${cost(c)}</button>${tb}${!ok && !tb ? `<p class="mut small why">${why}</p>` : ''}`); }
     else acts.push(`<p class="mut">Not next to your land yet.</p>`);
   } else if (v.o === me) {
     const rc = recruitCost(me), mc = marketCost(me), rOk = can && has(me, rc), mOk = can && has(me, mc);
-    acts.push(`<div class="btns"><button data-act="recruit" data-p="${p}" ${dis(rOk, !can ? waitWhy() : need(me, rc))}>Raise army ${cost(rc)}</button>${v.mk ? '' : `<button data-act="market" data-p="${p}" ${dis(mOk, !can ? waitWhy() : need(me, mc))}>Build market ${cost(mc)}</button>`}</div>${!can ? `<p class="mut small why">${waitWhy()}</p>` : !rOk || (!v.mk && !mOk) ? `<p class="mut small why">${[!rOk ? 'Army: ' + need(me, rc) : '', !v.mk && !mOk ? 'Market: ' + need(me, mc) : ''].filter(Boolean).join(' · ')}</p>` : ''}`);
+    acts.push(`<div class="btns"><button data-act="recruit" data-p="${p}" ${dis(rOk, !can ? waitWhy() : need(me, rc))}>Raise army ${cost(rc)}</button>${v.mk ? '' : `<button data-act="market" data-p="${p}" ${dis(mOk, !can ? waitWhy() : need(me, mc))}>Build market ${cost(mc)}</button>`}</div>${can && !v.mk && !mOk ? tradeBtn('tmarket', p, mc, 'build the market') : ''}${!can ? `<p class="mut small why">${waitWhy()}</p>` : !rOk || (!v.mk && !mOk) ? `<p class="mut small why">${[!rOk ? 'Army: ' + need(me, rc) : '', !v.mk && !mOk ? 'Market: ' + need(me, mc) : ''].filter(Boolean).join(' · ')}</p>` : ''}`);
     const en = enemyAdj(me, p).filter(q => !relOf(me, S.pv[q].o)), k = ready(p);
     if (en.length) acts.push(`<h3>Attack from here</h3>` + ODDS_NOTE + en.map(q => { const [ab, db] = bonuses(me, q), pr = winProb(k, S.pv[q].a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${esc(S.f[S.pv[q].o].name)}, ${S.pv[q].a}</span></span><button class="atk" data-act="attack" data-from="${p}" data-to="${q}" ${dis(can && k, !can ? waitWhy() : 'No army is ready here: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${S.pv[q].a} · ${oddsTag(pr)}` : 'No one ready'}</button></div>`; }).join(''));
     const src = P[p].adj.filter(q => S.pv[q].o === me && ready(q) > 0);
@@ -1079,6 +1082,8 @@ document.addEventListener('click', e => {
   if (a === 'sel') { S.sel = p; renderAll(); centreOn(p); }
   else if (a === 'desel') { S.sel = -1; renderCard(); paint(); }
   else if (a === 'claim') act(() => doClaim(S.hi, p));
+  else if (a === 'tclaim') act(() => { if (tryAfford(S.hi, claimCost(S.hi))) doClaim(S.hi, p); });
+  else if (a === 'tmarket') act(() => { if (tryAfford(S.hi, marketCost(S.hi))) doMarket(S.hi, p); });
   else if (a === 'recruit') act(() => doRecruit(S.hi, p));
   else if (a === 'market') act(() => doMarket(S.hi, p));
   else if (a === 'move') act(() => { if (doMove(S.hi, +b.dataset.from, +b.dataset.to, +b.dataset.k)) SFX.play('march'); S.sel = +b.dataset.to; });

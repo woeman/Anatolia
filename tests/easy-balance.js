@@ -66,16 +66,17 @@ module.exports = run;
 if (require.main === module) {
   const maps = (process.argv[2] || 'irq,irl,chn,pak,jpn,usa,tur,gbr').split(','), pols = (process.argv[3] || 'hint,plan,random,idle').split(','), N = +process.argv[4] || 40;
   const lead = s => s.indexOf(Math.max(...s));
-  console.log('map  style   wins   settled at  lead changed after half-time  idle turns  rival raids  wiped');
+  console.log('map  style   wins   settled at  lead changed after half-time  close finish (≤2 pts)  blowout (≥8)  idle turns  rival raids  wiped');
   for (const m of maps) for (const pol of pols) {
-    let win = 0, dec = 0, flip = 0, idle = 0, turns = 0, raids = 0, wiped = 0;
+    let win = 0, dec = 0, flip = 0, idle = 0, turns = 0, raids = 0, wiped = 0, close = 0, blow = 0;
     for (let i = 0; i < N; i++) {
       const r = run(m, 1000 + i * 7919, pol, { old: process.env.OLD === '1' });
+      const fin = [...r.scores].sort((a, b) => b - a), mg = fin[0] - fin[1]; if (mg <= 2) close++; if (mg >= 8) blow++;
       if (r.place === 1) win++; if (r.wiped) wiped++; raids += r.rivalAtk;
       const T = r.traj; let d = T.length - 1; while (d > 0 && lead(T[d - 1]) === r.win) d--; dec += d / (T.length - 1);
       if (lead(T[Math.floor((T.length - 1) / 2)]) !== r.win) flip++;
       for (const n of r.acts) { turns++; if (!n) idle++; }
     }
-    console.log(`${m.padEnd(4)} ${pol.padEnd(7)} ${String(win).padStart(3)}/${N}   ${(100 * dec / N).toFixed(0).padStart(4)}%       ${(100 * flip / N).toFixed(0).padStart(4)}% of games               ${(100 * idle / turns).toFixed(0).padStart(4)}%     ${(raids / N).toFixed(1).padStart(5)}      ${wiped}`);
+    console.log(`${m.padEnd(4)} ${pol.padEnd(7)} ${String(win).padStart(3)}/${N}   ${(100 * dec / N).toFixed(0).padStart(4)}%       ${(100 * flip / N).toFixed(0).padStart(4)}% of games               ${(100 * close / N).toFixed(0).padStart(4)}%              ${(100 * blow / N).toFixed(0).padStart(4)}%     ${(100 * idle / turns).toFixed(0).padStart(4)}%     ${(raids / N).toFixed(1).padStart(5)}      ${wiped}`);
   }
 }

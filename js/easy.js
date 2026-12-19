@@ -161,8 +161,21 @@ const EASY = (() => {
     endTurnNow();
   }
   // news at the start of your turn in an easy game: catch-up goods, the raid warning, and (twice a game) a bank-trade tip
+  // raids on you that failed since your last turn, from the game's log (land you lose already gets its own banner
+  // as it falls, but a raid you held off only made a sound, so your guards never got the credit)
+  function heldOff(me) {
+    const held = [];
+    for (const l of S.log.slice(1)) { // [0] is this turn's roll
+      if (l.fi === me) break; // your own last move or roll: everything newer is the rivals'
+      const m = /attacked §p(\d+)§ from §p\d+§ but §f(\d+)§ held/.exec(l.s);
+      if (m && +m[2] === me && !held.includes(P[+m[1]].n)) held.unshift(P[+m[1]].n);
+    }
+    return held;
+  }
   function turnNews(cu) {
     const me = S.hi, f = S.f[me];
+    const held = heldOff(me);
+    if (held.length) setTimeout(() => herald('Raid held off', `Your guards held ${held.join(' and ')}`, f.col), 700);
     if (cu) { const got = RES.filter(r => cu[r]).map(r => `+${cu[r]} ${RN[r]}`).join(', '); setTimeout(() => toast(`Behind the leader: ${got} to help you catch up`), 2600); }
     if (S.round === DIFF.gentle.start - 1 && !S.raidWarn) { S.raidWarn = 1; setTimeout(() => herald('Rivals are arming', `They may raid your land in the last ${S.maxRounds - S.round} rounds. Guard your borders.`, '#b8473a', 'bad'), 1200); }
     else if (!W.on && (S.tradeTips || 0) < 2 && /^Trade /.test(HINT.pick(me).t)) { S.tradeTips = (S.tradeTips || 0) + 1; setTimeout(() => toast('Tip: swap spare goods at the bank in House. Press Hint to see the trade.', 6000), 4200); }

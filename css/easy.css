@@ -50,3 +50,6 @@ body.wpaused .watchbar .wtxt { opacity: .55 }
 html.reduce .endturn.nudge { animation: none }
 /* the result screen of an easy game: the table and the buttons, without the long chronicle lines */
 body.easy #over .ending, body.easy #over .epithet, body.easy #over .box > p.mut { display: none }
+
+/* the "Trade …, then settle" button under an unaffordable Settle or Build market (easy games) */
+body.easy .tradego { display: block; width: 100%; margin-top: 8px; font-size: 0.92rem; white-space: normal; line-height: 1.3; }
