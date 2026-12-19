@@ -22,12 +22,13 @@ const HINT = (() => {
   function pick(me) {
     const f = S.f[me], mine = ownList(me), cap = f.cap;
     const held = new Set(mine.map(p => P[p].res));
-    // 1. a capital or key land that rival armies next door outnumber
-    const danger = mine.filter(p => (isCap(p) || isKey(p)) && hostileAdj(me, p).length && threatAt(me, p) >= 1)
+    // 1. a capital or key land that rival armies next door outnumber (in an easy game's raid rounds, any land: see js/easy-rules.js)
+    const raids = typeof EASY_RULES !== 'undefined' && EASY_RULES.raidSoon();
+    const danger = mine.filter(p => (raids || isCap(p) || isKey(p)) && hostileAdj(me, p).length && threatAt(me, p) >= 1)
       .sort((a, b) => (b === cap) - (a === cap) || threatAt(me, b) - threatAt(me, a));
     for (const p of danger) {
       const tr = plan(me, recruitCost(me));
-      if (tr) return { p, t: first(me, tr, `raise an army in ${P[p].n}. Rival armies next door outnumber yours there, and ${p === cap ? 'it is your capital' : 'it is key land'}.`) };
+      if (tr) return { p, t: first(me, tr, `raise an army in ${P[p].n}. Rival armies next door outnumber yours there, and ${p === cap ? 'it is your capital' : isKey(p) ? 'it is key land' : 'rivals raid in the last rounds'}.`) };
     }
     // 2. good empty land next to yours: a common dice number, key land, and goods you do not make yet
     const open = []; for (let p = 0; p < NP; p++) if (S.pv[p].o === -1 && adjOwned(me, p)) open.push(p);

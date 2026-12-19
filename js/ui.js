@@ -624,8 +624,10 @@ async function runTurn() {
   if (S.hi >= 0 && S.round > 1 && (S.vr || 1) < S.round) { VOICE.chronicle(S.round - 1); S.vr = S.round; }
   busy = true; renderHeader(); if (easyOn() && !f.human) EASY.rivalTurn(fi);
   await rollDice();
+  const cu = easyOn() ? EASY_RULES.catchUp(fi) : null; // easy games: goods for a house that trails the leader
   const t = beginTurn();
   if (S.over) return finish();
+  if (easyOn()) { EASY_RULES.turnBegun(fi); if (f.human) EASY.turnNews(cu); }
   flash = { t, until: Date.now() + 1600 };
   rollToast(fi, t);
   if (f.human) { rollBanner(t, fi); SFX.play('turn'); if (!easyOn()) setTimeout(() => advise(f), 1400); }
@@ -653,10 +655,11 @@ function finish() {
     // a tie on points is settled by who holds more land; say so, or the result looks arbitrary
     const tied = rk.filter(x => x.s.total === rk[0].s.total);
     if (tied.length > 1) sub += ` ${tied.map(x => x.i === me ? 'You' : S.f[x.i].name).join(' and ')} tied on ${rk[0].s.total}, so the house with more ${MAPD.units} wins${rk[0].s.prov === rk[1].s.prov ? ' (and they held the same number, so the first in the standings takes it)' : ''}.`; }
+  const noRes = easyOn() && !R('research'); // easy games play without research, so its column would only show zeros
   const meF = me >= 0 ? S.f[me] : null, scene = campaignArt(MAPD.id, won ? 'victory' : 'defeat') || (won && meF ? houseScene(meF.fid, MAPD.id) : null) || (won ? campaignArt(MAPD.id, 'title') : null);
   const own = !!campaignArt(MAPD.id, won ? 'victory' : 'defeat');
   $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
-  <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th><th class="n">Research</th><th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td><td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td><td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
+  <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th>${noRes ? '' : '<th class="n">Research</th>'}<th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td>${noRes ? '' : `<td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td>`}<td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
   <p class="mut">${S.stats.claim} ${MAPD.units} settled and ${S.stats.atk} battles fought, ${S.stats.cap} of them won by the attacker, and ${S.stats.rev} revolts.</p>
   ${me >= 0 && typeof VOICE !== 'undefined' && VOICE.ending(won) ? `<p class="ending">${esc(VOICE.ending(won))}</p>` : ''}
   ${epi ? `<p class="epithet">History will call your ruler <b>${esc(epi[0])}</b>, who ${esc(epi[1])}.</p>` : ''}
