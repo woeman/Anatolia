@@ -287,6 +287,13 @@ const pl = p => `<button class="pl" data-act="sel" data-p="${p}">${esc(P[p].n)}<
 const md = s => esc(s).replace(/§f(\d+)§/g, (_, i) => fn(+i)).replace(/§p(\d+)§/g, (_, p) => P[+p] ? pl(+p) : '');
 const plain = s => s.replace(/§f(\d+)§/g, (_, i) => S.f[+i] ? S.f[+i].name : '').replace(/§p(\d+)§/g, (_, p) => P[+p] ? P[+p].n : '');
 const pad = n => String(n).padStart(2, '0');
+// easy games: when a bank trade would pay for a move, offer the trade and the move as one button ("Trade 3 Gold for
+// 1 Food, then settle"), so the bank is found where it is needed
+// easy games: what a move is worth before you make it ("+4 points" for a key city), counted from the board itself
+const ptsIf = (p, kind) => { if (!easyOn()) return ''; const v = S.pv[p], o = v.o, mk = v.mk, before = scoreOf(S.hi).total;
+  if (kind === 'claim') v.o = S.hi; else v.mk = 1; const n = scoreOf(S.hi).total - before; v.o = o; v.mk = mk;
+  return n > 0 ? ` <span class="pts">+${n} point${n > 1 ? 's' : ''}</span>` : ''; };
+const tradeBtn = (act, p, c, what) => { if (!easyOn() || typeof HINT === 'undefined') return ''; const tr = HINT.plan(S.hi, c); return tr && tr.length ? `<button class="ghost tradego" data-act="${act}" data-p="${p}">Trade ${esc(HINT.tradeWords(S.hi, tr))}, then ${what}</button>` : ''; };
 const need = (fi, c) => { const m = RES.filter(r => S.f[fi].res[r] < (c[r] || 0)).map(r => `${c[r] - S.f[fi].res[r]} ${RN[r]}`); return m.length ? 'Need ' + m.join(', ') : ''; };
 function pct(x) { return Math.round(x * 100) + '%'; }
 // the chance to win a whole fight, as a coloured pill: green a good bet, amber a gamble, red a long shot
@@ -334,10 +341,10 @@ function renderHud() {
   const net = r => (tp[r] || 0) - (r === 'G' ? (tp.debt || 0) + (tp.prem || 0) : 0);
   el.innerHTML = RES.map(r => `<span class="res" data-r="${r}" tabindex="0" title="${RN[r]}: ${f.res[r]}. Next turn's tribute: ${net(r) >= 0 ? '+' : ''}${net(r)}${r === 'G' && (tp.debt || tp.prem) ? ' after debts and insurance' : ''}. Dice pay about ${de[r].toFixed(1)} a round on average.">${icon(r, 22)}<span class="v"><b>${f.res[r]}</b>${gain(r, net(r))}</span><em>${RN[r]}</em></span>`).join('')
     + (ri ? `<span class="sep"></span><span class="res" title="Innovation: ${f.pin || 0}, +${ri.IN} a turn">${icon('IN', 20)}<span class="v"><b>${f.pin || 0}</b>${gain('IN', ri.IN)}</span><em>Innovation</em></span><span class="res" title="Influence: ${f.pif || 0}, +${ri.IF} a turn">${icon('IF', 20)}<span class="v"><b>${f.pif || 0}</b>${gain('IF', ri.IF)}</span><em>Influence</em></span>` : '')
-    + `<span class="sep"></span><span class="res score" title="Score">${icon('SC', 20)}<span class="v"><b>${sc.total}</b></span><em>Score</em></span>`;
+    + `<span class="sep"></span><span class="res score" data-r="SC" title="Score">${icon('SC', 20)}<span class="v"><b>${sc.total}</b></span><em>Score</em></span>`;
   // count-up feedback when stores change
-  const now = { ...f.res, IN: f.pin || 0, IF: f.pif || 0 };
-  if (lastRes && lastRes.hi === S.hi && lastRes.map === S.map) for (const k of ['F', 'M', 'G']) {
+  const now = { ...f.res, IN: f.pin || 0, IF: f.pif || 0, SC: sc.total };
+  if (lastRes && lastRes.hi === S.hi && lastRes.map === S.map) for (const k of ['F', 'M', 'G', 'SC']) {
     const dlt = now[k] - lastRes[k]; if (!dlt) continue;
     const s = el.querySelector(`[data-r="${k}"]`); if (!s) continue;
     s.classList.add(dlt > 0 ? 'gain' : 'loss'); if (!reduce) { const fl = document.createElement('i'); fl.className = 'float ' + (dlt > 0 ? 'up' : 'dn'); fl.textContent = (dlt > 0 ? '+' : '') + dlt; s.appendChild(fl); }
@@ -435,11 +442,11 @@ function renderCard() {
   const acts = [], dis = (ok, why) => ok ? '' : `disabled title="${esc(why)}"`;
   if (me < 0) acts.push('<p class="mut">You are watching this game.</p>');
   else if (v.o < 0) {
-    if (adjOwned(me, p)) { const c = claimCost(me), ok = can && has(me, c), why = !can ? waitWhy() : need(me, c); acts.push(`<button data-act="claim" data-p="${p}" ${dis(ok, why)}>Settle ${cost(c)}</button>${!ok ? `<p class="mut small why">${why}</p>` : ''}`); }
+    if (adjOwned(me, p)) { const c = claimCost(me), ok = can && has(me, c), why = !can ? waitWhy() : need(me, c), tb = can && !ok ? tradeBtn('tclaim', p, c, 'settle') : ''; acts.push(`<button data-act="claim" data-p="${p}" ${dis(ok, why)}>Settle ${cost(c)}${ptsIf(p, 'claim')}</button>${tb}${!ok && !tb ? `<p class="mut small why">${why}</p>` : ''}`); }
     else acts.push(`<p class="mut">Not next to your land yet.</p>`);
   } else if (v.o === me) {
     const rc = recruitCost(me), mc = marketCost(me), rOk = can && has(me, rc), mOk = can && has(me, mc);
-    acts.push(`<div class="btns"><button data-act="recruit" data-p="${p}" ${dis(rOk, !can ? waitWhy() : need(me, rc))}>Raise army ${cost(rc)}</button>${v.mk ? '' : `<button data-act="market" data-p="${p}" ${dis(mOk, !can ? waitWhy() : need(me, mc))}>Build market ${cost(mc)}</button>`}</div>${!can ? `<p class="mut small why">${waitWhy()}</p>` : !rOk || (!v.mk && !mOk) ? `<p class="mut small why">${[!rOk ? 'Army: ' + need(me, rc) : '', !v.mk && !mOk ? 'Market: ' + need(me, mc) : ''].filter(Boolean).join(' · ')}</p>` : ''}`);
+    acts.push(`<div class="btns"><button data-act="recruit" data-p="${p}" ${dis(rOk, !can ? waitWhy() : need(me, rc))}>Raise army ${cost(rc)}</button>${v.mk ? '' : `<button data-act="market" data-p="${p}" ${dis(mOk, !can ? waitWhy() : need(me, mc))}>Build market ${cost(mc)}${ptsIf(p, 'market')}</button>`}</div>${can && !rOk ? tradeBtn('trecruit', p, rc, 'raise the army') : ''}${can && !v.mk && !mOk ? tradeBtn('tmarket', p, mc, 'build the market') : ''}${!can ? `<p class="mut small why">${waitWhy()}</p>` : !rOk || (!v.mk && !mOk) ? `<p class="mut small why">${[!rOk ? 'Army: ' + need(me, rc) : '', !v.mk && !mOk ? 'Market: ' + need(me, mc) : ''].filter(Boolean).join(' · ')}</p>` : ''}`);
     const en = enemyAdj(me, p).filter(q => !relOf(me, S.pv[q].o)), k = ready(p);
     if (en.length) acts.push(`<h3>Attack from here</h3>` + ODDS_NOTE + en.map(q => { const [ab, db] = bonuses(me, q), pr = winProb(k, S.pv[q].a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${esc(S.f[S.pv[q].o].name)}, ${S.pv[q].a}</span></span><button class="atk" data-act="attack" data-from="${p}" data-to="${q}" ${dis(can && k, !can ? waitWhy() : 'No army is ready here: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${S.pv[q].a} · ${oddsTag(pr)}` : 'No one ready'}</button></div>`; }).join(''));
     const src = P[p].adj.filter(q => S.pv[q].o === me && ready(q) > 0);
@@ -619,13 +626,17 @@ function rollToast(fi, t) {
 }
 async function rollDice() { $('#dice').classList.add('rolling'); SFX.play('dice'); if (!reduce) for (let i = 0; i < 6; i++) { setDice([d6v(), d6v()]); await wait(55); } $('#dice').classList.remove('rolling'); }
 const d6v = () => 1 + Math.floor(Math.random() * 6); // display only: the real roll still comes from the game's RNG in beginTurn()
+// in an easy game you play (not Watch), a rival's settling and building goes by quickly; its attacks keep the full pause
+const quickMove = () => easyOn() && !EASY.watching && !/stormed|attacked/.test((S.log[0] || {}).s || '');
 async function runTurn() {
   const fi = S.turn, f = S.f[fi];
   if (S.hi >= 0 && S.round > 1 && (S.vr || 1) < S.round) { VOICE.chronicle(S.round - 1); S.vr = S.round; }
   busy = true; renderHeader(); if (easyOn() && !f.human) EASY.rivalTurn(fi);
   await rollDice();
+  const cu = easyOn() ? EASY_RULES.catchUp(fi) : null; // easy games: goods for a house that trails the leader
   const t = beginTurn();
   if (S.over) return finish();
+  if (easyOn()) { EASY_RULES.turnBegun(fi); if (f.human) EASY.turnNews(cu); }
   flash = { t, until: Date.now() + 1600 };
   rollToast(fi, t);
   if (f.human) { rollBanner(t, fi); SFX.play('turn'); if (!easyOn()) setTimeout(() => advise(f), 1400); }
@@ -633,7 +644,7 @@ async function runTurn() {
   if (up) setTimeout(() => toast(`${who}’s standing army costs ${up} Food this turn.`), 2600);
   if (f.human) { busy = false; save(); renderAll(); if (easyOn()) EASY.myTurn(); return; }
   renderAll(); await wait(spd(650));
-  for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; if (easyOn()) EASY.rivalMove(fi, p); renderAll(); await wait(spd(420)); if (easyOn()) await EASY.hold(); }
+  for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; if (easyOn()) EASY.rivalMove(fi, p); renderAll(); await wait(spd(quickMove() ? 220 : 420)); if (easyOn()) await EASY.hold(); }
   botFlash = -1;
   if (S.over || !nextTurn()) return finish();
   runTurn();
@@ -652,11 +663,13 @@ function finish() {
   else { const w = rk[0].i; won = w === me; head = w === me ? 'Victory on points' : `${S.f[w].name} win on points`; sub = `After ${S.maxRounds} rounds, the highest score takes it.`;
     // a tie on points is settled by who holds more land; say so, or the result looks arbitrary
     const tied = rk.filter(x => x.s.total === rk[0].s.total);
+    if (easyOn()) sub = EASY.story(); // an easy game tells the story of the race instead
     if (tied.length > 1) sub += ` ${tied.map(x => x.i === me ? 'You' : S.f[x.i].name).join(' and ')} tied on ${rk[0].s.total}, so the house with more ${MAPD.units} wins${rk[0].s.prov === rk[1].s.prov ? ' (and they held the same number, so the first in the standings takes it)' : ''}.`; }
+  const noRes = easyOn() && !R('research'); // easy games play without research, so its column would only show zeros
   const meF = me >= 0 ? S.f[me] : null, scene = campaignArt(MAPD.id, won ? 'victory' : 'defeat') || (won && meF ? houseScene(meF.fid, MAPD.id) : null) || (won ? campaignArt(MAPD.id, 'title') : null);
   const own = !!campaignArt(MAPD.id, won ? 'victory' : 'defeat');
   $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
-  <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th><th class="n">Research</th><th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td><td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td><td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
+  <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th>${noRes ? '' : '<th class="n">Research</th>'}<th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td>${noRes ? '' : `<td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td>`}<td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
   <p class="mut">${S.stats.claim} ${MAPD.units} settled and ${S.stats.atk} battles fought, ${S.stats.cap} of them won by the attacker, and ${S.stats.rev} revolts.</p>
   ${me >= 0 && typeof VOICE !== 'undefined' && VOICE.ending(won) ? `<p class="ending">${esc(VOICE.ending(won))}</p>` : ''}
   ${epi ? `<p class="epithet">History will call your ruler <b>${esc(epi[0])}</b>, who ${esc(epi[1])}.</p>` : ''}
@@ -1076,6 +1089,9 @@ document.addEventListener('click', e => {
   if (a === 'sel') { S.sel = p; renderAll(); centreOn(p); }
   else if (a === 'desel') { S.sel = -1; renderCard(); paint(); }
   else if (a === 'claim') act(() => doClaim(S.hi, p));
+  else if (a === 'tclaim') act(() => { if (tryAfford(S.hi, claimCost(S.hi))) doClaim(S.hi, p); });
+  else if (a === 'tmarket') act(() => { if (tryAfford(S.hi, marketCost(S.hi))) doMarket(S.hi, p); });
+  else if (a === 'trecruit') act(() => { if (tryAfford(S.hi, recruitCost(S.hi))) doRecruit(S.hi, p); });
   else if (a === 'recruit') act(() => doRecruit(S.hi, p));
   else if (a === 'market') act(() => doMarket(S.hi, p));
   else if (a === 'move') act(() => { if (doMove(S.hi, +b.dataset.from, +b.dataset.to, +b.dataset.k)) SFX.play('march'); S.sel = +b.dataset.to; });

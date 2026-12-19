@@ -2,18 +2,15 @@
 // An easy game is an ordinary campaign (same maps, art, board and engine) started with a fixed, gentle setup:
 //   * your country's first house, with its first counsellors: no council to choose
 //   * the core rules only (settle, build, fight): no events, unrest, research, diplomacy or historical moments
-//   * gentle rival bots (DIFF.gentle), 12 rounds, and a small head start of goods
+//   * gentle rival bots (DIFF.gentle) that raid only in the last rounds, a length and head start fitted to the map, and
+//     extra goods for any house that trails the leader (all in js/easy-rules.js, tuned with tests/easy-balance.js)
 //   * no tutorial, advisers, decrees or scholar questions, and a quieter screen (see body.easy in css/easy.css)
 // It keeps its own save slot, so it never touches the saved full campaign. Each easy game carries an id (S.eid), and a game
 // that ends clears the slot only if the slot holds that same game, so finishing a Watch game never wipes your saved one.
-// Watch mode plays your house for you, one move at a time, with a few words per move, until you press Take over.
+// Watch mode plays your house for you the way the Hint button says, one move at a time, with a few words per move,
+// until you press Take over.
 const EASY = (() => {
   const SLOT = 'vassalia.easy.v1';
-  // gentle rivals, for easy games only: they settle, build markets and guard their borders like any bot, but never
-  // start a war (their first attack round, 13, is past the 12-round game). An easy game is a race for land and
-  // markets, and any fighting is yours to start. (Tried: attacks from round 9 or 11; the hoarded armies then
-  // overran a new player's land on small maps such as Iraq.)
-  DIFF.gentle = { name: 'Gentle', thr: 0.9, start: 13, bonus: 0 };
   const W = { on: false, paused: false, run: 0 };
   const gap = () => (window.EASY_GAP || (typeof reduce !== 'undefined' && reduce ? 900 : 1300));
 
@@ -40,20 +37,20 @@ const EASY = (() => {
     GUIDE.close(); closeQuiz(); scholarOn = false;
     const CO = council(map);
     setMap(map);
-    newGame({ map, fid: MAPS[map].houses[0].id, treas: CO.treas[0].k, marsh: CO.marsh[0].id, chan: CO.ch[0].k, rounds: 12, diff: 'gentle', rules: Object.fromEntries(RULES.map(k => [k, false])) });
-    S.easy = 1; S.eid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); S.laddered = 1; S.sel = -1; TITLE_PREVIEW = false;
-    const me = S.f[S.hi]; for (const r of RES) me.res[r] += 2; // a gentle head start
+    newGame({ map, fid: MAPS[map].houses[0].id, treas: CO.treas[0].k, marsh: CO.marsh[0].id, chan: CO.ch[0].k, rounds: EASY_RULES.rounds(map), diff: 'gentle', rules: Object.fromEntries(RULES.map(k => [k, false])) });
+    S.easy = 1; EASY_RULES.setup(); S.eid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); S.laddered = 1; S.sel = -1; TITLE_PREVIEW = false;
+    const me = S.f[S.hi], hs = EASY_RULES.head(map); for (const r of RES) me.res[r] = Math.max(0, me.res[r] + hs); // a head start fitted to the map
     $('#setup').hidden = true; $('#over').hidden = true; $('#title').hidden = true;
     sideTab = null; renderTabs();
     resize(); renderAll(); frame(me.cap);
     W.on = !!watch; W.paused = false; S.watched = watch ? 1 : 0; pace(); bar('Watching', -1, 'eye');
-    if (!watch) setTimeout(() => herald(theName(S.hi), `Most points after ${S.maxRounds} rounds wins`, me.col), 900);
+    if (!watch) setTimeout(() => herald(theName(S.hi), `Most points after ${S.maxRounds} rounds wins. Rivals raid in the last ${EASY_RULES.K.raids}.`, me.col), 900);
     runTurn();
   }
   function resume() {
     const sv = saved(); if (!sv) return pick(false);
     $('#easyPick').hidden = true; GUIDE.close(); closeQuiz(); scholarOn = false;
-    setMap(sv.map); S = sv; TITLE_PREVIEW = false; logSeen = null; busy = false; W.on = false; W.paused = false; pace(); bar('');
+    setMap(sv.map); S = sv; EASY_RULES.setup(); TITLE_PREVIEW = false; logSeen = null; busy = false; W.on = false; W.paused = false; pace(); bar('');
     $('#setup').hidden = true; $('#title').hidden = true;
     resize(); renderAll(); frame(S.f[S.hi].cap);
   }
@@ -75,6 +72,7 @@ const EASY = (() => {
     attack: '<path d="M4 4l10 10M14 14l2 2M15 18l3-3M4 20l5-5"/><path d="M20 4L10 14M10 14l-2 2M9 18l-3-3M20 20l-5-5"/>',
     march: '<path d="M4 12h14M13 6l6 6-6 6"/>',
     market: '<path d="M4 10l2-5h12l2 5M4 10h16M5 10v10h14V10M9 20v-5h6v5"/>',
+    trade: '<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
     end: '<path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9"/>',
     eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     pause: '<path d="M9 5v14M15 5v14"/>', play: '<path d="M8 5l11 7-11 7z"/>'
@@ -118,25 +116,41 @@ const EASY = (() => {
   // while paused, every step of the game waits here (your moves and the rivals')
   async function hold() { while (W.on && W.paused) await wait(150); }
   const step = () => gap() / speed;
+  // one move the Hint would make, done for you: a bank trade first when one is needed (shown as its own step, since
+  // trading is the move new players miss), then the move. Returns false when the Hint says to end the turn.
+  async function hintMove(id, me) {
+    const h = HINT.pick(me); if (h.end || h.p < 0) return false;
+    const p = h.p, v = S.pv[p], n = P[p].n, raid = EASY_RULES.raidSoon();
+    const kind = v.o === -1 ? 'settle' : v.o !== me ? 'attack' : /market/.test(h.t) ? 'market' : 'army';
+    const cost = { settle: claimCost(me), market: marketCost(me), army: recruitCost(me) }[kind];
+    if (cost && !has(me, cost)) {
+      const before = { ...S.f[me].res }; if (!tryAfford(me, cost)) return false;
+      const gave = RES.filter(r => S.f[me].res[r] < before[r]).map(r => RN[r]).join(' and '), got = RES.filter(r => S.f[me].res[r] > before[r]).map(r => RN[r]).join(' and ');
+      bar(`Trade ${gave} for ${got} at the bank`, me, 'trade'); renderAll();
+      await wait(step()); await hold(); if (!W.on || id !== W.run || S.over) return false;
+    }
+    let t;
+    if (kind === 'settle') { if (!doClaim(me, p)) return false; t = [`Settle ${n} · ${P[p].pr}`, 'settle']; }
+    else if (kind === 'market') { if (!doMarket(me, p)) return false; t = [`Market in ${n} · more goods`, 'market']; }
+    else if (kind === 'army') { if (!doRecruit(me, p)) return false; t = [`Guard ${n} · ${raid ? 'raids coming' : 'rivals near'}`, 'guard']; }
+    else {
+      const a = P[p].adj.filter(q => S.pv[q].o === me).sort((x, y) => ready(y) - ready(x))[0];
+      const r = a !== undefined && doAttack(me, a, p); if (!r) return false;
+      t = [r.won ? `Took ${n}!` : `Attack on ${n} fails`, 'attack'];
+    }
+    bar(t[0], me, t[1]);
+    botFlash = p; centreOn(p); renderAll();
+    if (kind === 'settle' || t[0].startsWith('Took')) V3.burst(p, S.f[me].col);
+    await wait(step()); await hold();
+    return true;
+  }
   async function play() {
-    const id = ++W.run, me = S.hi, f = S.f[me];
+    const id = ++W.run, me = S.hi;
     busy = true; renderHeader(); S.sel = -1;
-    // while the gentle rivals hold back, one guard a turn is plenty; the rest goes on growing
-    if (!f.bc.def && S.round < DIFF.gentle.start - 1) f.bc.def = 2;
     bar('Your turn', me); await wait(step()); await hold();
     for (let n = 0; n < 40; n++) {
       if (!W.on || id !== W.run || S.over) break;
-      const top = S.log[0], diff = S.diff;
-      S.diff = 'normal'; // your house plays a little bolder than the relaxed rivals
-      let p; try { p = botStep(me); } finally { S.diff = diff; }
-      if (p === null) break;
-      const phase = f.bp; // botStep stops on the phase that acted
-      const fresh = []; for (const l of S.log) { if (l === top) break; fresh.push(l); }
-      const [t, k] = words(phase, p, fresh, true);
-      bar(t, me, k);
-      botFlash = p; centreOn(p); renderAll();
-      if (k === 'settle' || t.startsWith('Took')) V3.burst(p, f.col);
-      await wait(step()); await hold();
+      if (!(await hintMove(id, me))) break;
     }
     botFlash = -1;
     if (!W.on || id !== W.run) return;
@@ -145,6 +159,27 @@ const EASY = (() => {
     if (!W.on || id !== W.run) return;
     busy = false;
     endTurnNow();
+  }
+  // news at the start of your turn in an easy game: catch-up goods, the raid warning, and (twice a game) a bank-trade tip
+  // raids on you that failed since your last turn, from the game's log (land you lose already gets its own banner
+  // as it falls, but a raid you held off only made a sound, so your guards never got the credit)
+  function heldOff(me) {
+    const held = [];
+    for (const l of S.log.slice(1)) { // [0] is this turn's roll
+      if (l.fi === me) break; // your own last move or roll: everything newer is the rivals'
+      const m = /attacked §p(\d+)§ from §p\d+§ but §f(\d+)§ held/.exec(l.s);
+      if (m && +m[2] === me && !held.includes(P[+m[1]].n)) held.unshift(P[+m[1]].n);
+    }
+    return held;
+  }
+  function turnNews(cu) {
+    const me = S.hi, f = S.f[me];
+    if (S.round > 1) (S.leads = S.leads || [])[S.round - 2] = leader(); // who led after each round, for the story at the end
+    const held = heldOff(me);
+    if (held.length) setTimeout(() => herald('Raid held off', `Your guards held ${held.join(' and ')}`, f.col), 700);
+    if (cu) { const got = RES.filter(r => cu[r]).map(r => `+${cu[r]} ${RN[r]}`).join(', '); setTimeout(() => toast(`Behind the leader: ${got} to help you catch up`), 2600); }
+    if (S.round === DIFF.gentle.start - 1 && !S.raidWarn) { S.raidWarn = 1; setTimeout(() => herald('Rivals are arming', `They may raid your land in the last ${S.maxRounds - S.round} rounds. Guard your borders.`, '#b8473a', 'bad'), 1200); }
+    else if (!W.on && (S.tradeTips || 0) < 2 && /^Trade /.test(HINT.pick(me).t)) { S.tradeTips = (S.tradeTips || 0) + 1; setTimeout(() => toast('Tip: swap spare goods at the bank in House. Press Hint to see the trade.', 6000), 4200); }
   }
   function myTurn() { if (W.on && !S.over) play(); }
   function rivalTurn(fi) { if (W.on) bar(S.f[fi].name, fi); }
@@ -175,11 +210,26 @@ const EASY = (() => {
       ? `<button data-act="easymap" data-id="${S.map}" data-watch="0">Play ${esc(name)} yourself</button><button class="ghost" data-act="easy">Another country</button><button class="ghost" data-act="close">Look at the map</button>`
       : `<button data-act="easymap" data-id="${S.map}" data-watch="0">Play again</button><button class="ghost" data-act="easy">Another country</button><button class="ghost" data-act="newgame">Try the full game</button>`;
   }
+  // the story of the race, for the result screen: who led when, and by how much it ended ("You overtook Characene in
+  // round 5 and won by 2 points."). Close finishes are the point of an easy game, so the result says how close it was.
+  function story() {
+    const me = S.hi, rk = ranking(), fin = rk[0].i, L = (S.leads || []).filter(x => x !== undefined).concat(fin);
+    const m = rk[0].s.total - rk[1].s.total, pts = n => `${n} point${n === 1 ? '' : 's'}`, nm = i => S.f[i].name;
+    const by = m ? `by ${pts(m)}` : 'on a tie-break';
+    // L[i] is the leader after round i + 1, and the last entry the final result
+    let k = L.length - 1; while (k > 0 && L[k - 1] === fin) k--; // from L[k] on, the winner led for good
+    const when = k === L.length - 1 ? 'in the last round' : `in round ${k + 1}`;
+    if (fin === me) return k === 0 ? `You led from the first turn and won ${by}.` : `You overtook ${nm(L[k - 1])} ${when} and won ${by}.`;
+    const mine = rk.find(x => x.i === me), gap = rk[0].s.total - (mine ? mine.s.total : 0);
+    const j = L.lastIndexOf(me);
+    if (j >= 0) return `${nm(L[j + 1])} overtook you in round ${j + 2}${L[j + 1] === fin ? '' : `, and ${nm(fin)} won`}. You finished ${pts(gap)} behind.`;
+    return `${nm(fin)} led ${k === 0 ? 'from the first round' : `from round ${k + 1}`}. You finished ${pts(gap)} behind.`;
+  }
   // a short hint: the first words of the full Hint, without the reasons
   function shortHint(t) {
     if (/^(Save up|Nothing is worth)/.test(t)) return 'End your turn and save up';
     // keep the exact trade, drop where the bank is and the reasons: "Trade 2 Gold for 1 Materials, then build a market in Saladin"
-    const s = t.replace(/ with the bank \(in House\)/, '').split(/[:.]/)[0];
+    const s = t.replace(/ with the bank \(in House\)/, ' at the bank').split(/[:.]/)[0];
     return s[0].toUpperCase() + s.slice(1);
   }
 
@@ -190,6 +240,6 @@ const EASY = (() => {
     const map = MAPS[m] ? m : FIRST_MAP;
     setTimeout(() => start(map, w), 300);
   }
-  return { pick, start, resume, save, ended, myTurn, rivalTurn, rivalMove, takeOver, watchNow, togglePause, toggleSpeed, hold, overButtons, shortHint, quiet, boot, get watching() { return W.on; } };
+  return { pick, start, resume, save, ended, myTurn, turnNews, rivalTurn, rivalMove, takeOver, watchNow, togglePause, toggleSpeed, hold, overButtons, story, shortHint, quiet, boot, get watching() { return W.on; } };
 })();
 EASY.boot();
