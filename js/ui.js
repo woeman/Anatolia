@@ -622,6 +622,8 @@ function rollToast(fi, t) {
 }
 async function rollDice() { $('#dice').classList.add('rolling'); SFX.play('dice'); if (!reduce) for (let i = 0; i < 6; i++) { setDice([d6v(), d6v()]); await wait(55); } $('#dice').classList.remove('rolling'); }
 const d6v = () => 1 + Math.floor(Math.random() * 6); // display only: the real roll still comes from the game's RNG in beginTurn()
+// in an easy game you play (not Watch), a rival's settling and building goes by quickly; its attacks keep the full pause
+const quickMove = () => easyOn() && !EASY.watching && !/stormed|attacked/.test((S.log[0] || {}).s || '');
 async function runTurn() {
   const fi = S.turn, f = S.f[fi];
   if (S.hi >= 0 && S.round > 1 && (S.vr || 1) < S.round) { VOICE.chronicle(S.round - 1); S.vr = S.round; }
@@ -638,7 +640,7 @@ async function runTurn() {
   if (up) setTimeout(() => toast(`${who}’s standing army costs ${up} Food this turn.`), 2600);
   if (f.human) { busy = false; save(); renderAll(); if (easyOn()) EASY.myTurn(); return; }
   renderAll(); await wait(spd(650));
-  for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; if (easyOn()) EASY.rivalMove(fi, p); renderAll(); await wait(spd(420)); if (easyOn()) await EASY.hold(); }
+  for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; if (easyOn()) EASY.rivalMove(fi, p); renderAll(); await wait(spd(quickMove() ? 220 : 420)); if (easyOn()) await EASY.hold(); }
   botFlash = -1;
   if (S.over || !nextTurn()) return finish();
   runTurn();

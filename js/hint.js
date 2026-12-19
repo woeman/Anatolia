@@ -24,7 +24,8 @@ const HINT = (() => {
     const held = new Set(mine.map(p => P[p].res));
     // 1. a capital or key land that rival armies next door outnumber (in an easy game's raid rounds, any land: see js/easy-rules.js)
     const raids = typeof EASY_RULES !== 'undefined' && EASY_RULES.raidSoon();
-    const danger = mine.filter(p => (raids || isCap(p) || isKey(p)) && hostileAdj(me, p).length && threatAt(me, p) >= 1)
+    // (and in raid rounds your capital is kept a step ahead, since a rival raises an army just before it raids)
+    const danger = mine.filter(p => (raids || isCap(p) || isKey(p)) && hostileAdj(me, p).length && threatAt(me, p) >= (raids && p === cap ? 0 : 1))
       .sort((a, b) => (b === cap) - (a === cap) || threatAt(me, b) - threatAt(me, a));
     for (const p of danger) {
       const tr = plan(me, recruitCost(me));
@@ -46,7 +47,10 @@ const HINT = (() => {
     // 3. a battle you are likely to win
     let best = null;
     for (const a of mine) { const k = ready(a); if (!k) continue;
+      // never empty your capital while another rival stands next to it: it would be left with one army to hold it
+      const others = q => a === cap && hostileAdj(me, a).some(z => z !== q);
       for (const q of hostileAdj(me, a)) {
+        if (others(q)) continue;
         const [ab, db] = bonuses(me, q), pr = winProb(k, S.pv[q].a, ab, db);
         if (pr < 0.6) continue;
         const v = pr * (pips(S.pv[q].num) + (isKey(q) ? 3 : 0) + (isCap(q) ? 6 : 0) + 1);
