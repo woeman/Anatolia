@@ -53,3 +53,7 @@ body.easy #over .ending, body.easy #over .epithet, body.easy #over .box > p.mut 
 
 /* the "Trade …, then settle" button under an unaffordable Settle or Build market (easy games) */
 body.easy .tradego { display: block; width: 100%; margin-top: 8px; font-size: 0.92rem; white-space: normal; line-height: 1.3; }
+
+/* what a move is worth, on its button (easy games): "+4 points" */
+body.easy .pts { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(201, 166, 91, .22); color: var(--gold); font-weight: 700; font-size: .85em; white-space: nowrap; }
+body.easy button:not(.ghost) .pts { background: rgba(58, 29, 6, .2); color: inherit; }
