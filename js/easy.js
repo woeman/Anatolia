@@ -174,6 +174,7 @@ const EASY = (() => {
   }
   function turnNews(cu) {
     const me = S.hi, f = S.f[me];
+    if (S.round > 1) (S.leads = S.leads || [])[S.round - 2] = leader(); // who led after each round, for the story at the end
     const held = heldOff(me);
     if (held.length) setTimeout(() => herald('Raid held off', `Your guards held ${held.join(' and ')}`, f.col), 700);
     if (cu) { const got = RES.filter(r => cu[r]).map(r => `+${cu[r]} ${RN[r]}`).join(', '); setTimeout(() => toast(`Behind the leader: ${got} to help you catch up`), 2600); }
@@ -209,6 +210,21 @@ const EASY = (() => {
       ? `<button data-act="easymap" data-id="${S.map}" data-watch="0">Play ${esc(name)} yourself</button><button class="ghost" data-act="easy">Another country</button><button class="ghost" data-act="close">Look at the map</button>`
       : `<button data-act="easymap" data-id="${S.map}" data-watch="0">Play again</button><button class="ghost" data-act="easy">Another country</button><button class="ghost" data-act="newgame">Try the full game</button>`;
   }
+  // the story of the race, for the result screen: who led when, and by how much it ended ("You overtook Characene in
+  // round 5 and won by 2 points."). Close finishes are the point of an easy game, so the result says how close it was.
+  function story() {
+    const me = S.hi, rk = ranking(), fin = rk[0].i, L = (S.leads || []).filter(x => x !== undefined).concat(fin);
+    const m = rk[0].s.total - rk[1].s.total, pts = n => `${n} point${n === 1 ? '' : 's'}`, nm = i => S.f[i].name;
+    const by = m ? `by ${pts(m)}` : 'on a tie-break';
+    // L[i] is the leader after round i + 1, and the last entry the final result
+    let k = L.length - 1; while (k > 0 && L[k - 1] === fin) k--; // from L[k] on, the winner led for good
+    const when = k === L.length - 1 ? 'in the last round' : `in round ${k + 1}`;
+    if (fin === me) return k === 0 ? `You led from the first turn and won ${by}.` : `You overtook ${nm(L[k - 1])} ${when} and won ${by}.`;
+    const mine = rk.find(x => x.i === me), gap = rk[0].s.total - (mine ? mine.s.total : 0);
+    const j = L.lastIndexOf(me);
+    if (j >= 0) return `${nm(L[j + 1])} overtook you in round ${j + 2}${L[j + 1] === fin ? '' : `, and ${nm(fin)} won`}. You finished ${pts(gap)} behind.`;
+    return `${nm(fin)} led ${k === 0 ? 'from the first round' : `from round ${k + 1}`}. You finished ${pts(gap)} behind.`;
+  }
   // a short hint: the first words of the full Hint, without the reasons
   function shortHint(t) {
     if (/^(Save up|Nothing is worth)/.test(t)) return 'End your turn and save up';
@@ -224,6 +240,6 @@ const EASY = (() => {
     const map = MAPS[m] ? m : FIRST_MAP;
     setTimeout(() => start(map, w), 300);
   }
-  return { pick, start, resume, save, ended, myTurn, turnNews, rivalTurn, rivalMove, takeOver, watchNow, togglePause, toggleSpeed, hold, overButtons, shortHint, quiet, boot, get watching() { return W.on; } };
+  return { pick, start, resume, save, ended, myTurn, turnNews, rivalTurn, rivalMove, takeOver, watchNow, togglePause, toggleSpeed, hold, overButtons, story, shortHint, quiet, boot, get watching() { return W.on; } };
 })();
 EASY.boot();

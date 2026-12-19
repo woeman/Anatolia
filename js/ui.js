@@ -659,6 +659,7 @@ function finish() {
   else { const w = rk[0].i; won = w === me; head = w === me ? 'Victory on points' : `${S.f[w].name} win on points`; sub = `After ${S.maxRounds} rounds, the highest score takes it.`;
     // a tie on points is settled by who holds more land; say so, or the result looks arbitrary
     const tied = rk.filter(x => x.s.total === rk[0].s.total);
+    if (easyOn()) sub = EASY.story(); // an easy game tells the story of the race instead
     if (tied.length > 1) sub += ` ${tied.map(x => x.i === me ? 'You' : S.f[x.i].name).join(' and ')} tied on ${rk[0].s.total}, so the house with more ${MAPD.units} wins${rk[0].s.prov === rk[1].s.prov ? ' (and they held the same number, so the first in the standings takes it)' : ''}.`; }
   const noRes = easyOn() && !R('research'); // easy games play without research, so its column would only show zeros
   const meF = me >= 0 ? S.f[me] : null, scene = campaignArt(MAPD.id, won ? 'victory' : 'defeat') || (won && meF ? houseScene(meF.fid, MAPD.id) : null) || (won ? campaignArt(MAPD.id, 'title') : null);
