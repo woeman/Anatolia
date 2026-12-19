@@ -1,0 +1,61 @@
+{
+ "irq#0": {
+  "pageErrors": [],
+  "consoleErrors": [],
+  "layout": {},
+  "stuck": [],
+  "clicks": 52,
+  "clickFails": [],
+  "fps": [
+   61,
+   61
+  ],
+  "turns": 13,
+  "clicked": {
+   "sel": 29,
+   "market": 1,
+   "drawerclose": 1,
+   "move": 3,
+   "recruit": 3,
+   "desel": 10,
+   "give": 2,
+   "attack": 2,
+   "get": 1
+  },
+  "result": {
+   "over": "rounds",
+   "round": 8,
+   "overShown": true,
+   "rank": "Adiabene:19 Characene:15 Babylonians:4"
+  },
+  "seconds": 43
+ },
+ "chn#0": {
+  "pageErrors": [],
+  "consoleErrors": [],
+  "layout": {},
+  "stuck": [],
+  "clicks": 52,
+  "clickFails": [],
+  "fps": [
+   61,
+   61
+  ],
+  "turns": 13,
+  "clicked": {
+   "market": 1,
+   "move": 3,
+   "sel": 26,
+   "desel": 17,
+   "give": 3,
+   "attack": 2
+  },
+  "result": {
+   "over": "rounds",
+   "round": 8,
+   "overShown": true,
+   "rank": "Tibetan Empire:20 Southern Song:20 Yuan:11 Qin:3"
+  },
+  "seconds": 51
+ }
+}

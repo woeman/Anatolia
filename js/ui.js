@@ -446,7 +446,7 @@ function renderCard() {
     else acts.push(`<p class="mut">Not next to your land yet.</p>`);
   } else if (v.o === me) {
     const rc = recruitCost(me), mc = marketCost(me), rOk = can && has(me, rc), mOk = can && has(me, mc);
-    acts.push(`<div class="btns"><button data-act="recruit" data-p="${p}" ${dis(rOk, !can ? waitWhy() : need(me, rc))}>Raise army ${cost(rc)}</button>${v.mk ? '' : `<button data-act="market" data-p="${p}" ${dis(mOk, !can ? waitWhy() : need(me, mc))}>Build market ${cost(mc)}${ptsIf(p, 'market')}</button>`}</div>${can && !v.mk && !mOk ? tradeBtn('tmarket', p, mc, 'build the market') : ''}${!can ? `<p class="mut small why">${waitWhy()}</p>` : !rOk || (!v.mk && !mOk) ? `<p class="mut small why">${[!rOk ? 'Army: ' + need(me, rc) : '', !v.mk && !mOk ? 'Market: ' + need(me, mc) : ''].filter(Boolean).join(' · ')}</p>` : ''}`);
+    acts.push(`<div class="btns"><button data-act="recruit" data-p="${p}" ${dis(rOk, !can ? waitWhy() : need(me, rc))}>Raise army ${cost(rc)}</button>${v.mk ? '' : `<button data-act="market" data-p="${p}" ${dis(mOk, !can ? waitWhy() : need(me, mc))}>Build market ${cost(mc)}${ptsIf(p, 'market')}</button>`}</div>${can && !rOk ? tradeBtn('trecruit', p, rc, 'raise the army') : ''}${can && !v.mk && !mOk ? tradeBtn('tmarket', p, mc, 'build the market') : ''}${!can ? `<p class="mut small why">${waitWhy()}</p>` : !rOk || (!v.mk && !mOk) ? `<p class="mut small why">${[!rOk ? 'Army: ' + need(me, rc) : '', !v.mk && !mOk ? 'Market: ' + need(me, mc) : ''].filter(Boolean).join(' · ')}</p>` : ''}`);
     const en = enemyAdj(me, p).filter(q => !relOf(me, S.pv[q].o)), k = ready(p);
     if (en.length) acts.push(`<h3>Attack from here</h3>` + ODDS_NOTE + en.map(q => { const [ab, db] = bonuses(me, q), pr = winProb(k, S.pv[q].a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${esc(S.f[S.pv[q].o].name)}, ${S.pv[q].a}</span></span><button class="atk" data-act="attack" data-from="${p}" data-to="${q}" ${dis(can && k, !can ? waitWhy() : 'No army is ready here: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${S.pv[q].a} · ${oddsTag(pr)}` : 'No one ready'}</button></div>`; }).join(''));
     const src = P[p].adj.filter(q => S.pv[q].o === me && ready(q) > 0);
@@ -1091,6 +1091,7 @@ document.addEventListener('click', e => {
   else if (a === 'claim') act(() => doClaim(S.hi, p));
   else if (a === 'tclaim') act(() => { if (tryAfford(S.hi, claimCost(S.hi))) doClaim(S.hi, p); });
   else if (a === 'tmarket') act(() => { if (tryAfford(S.hi, marketCost(S.hi))) doMarket(S.hi, p); });
+  else if (a === 'trecruit') act(() => { if (tryAfford(S.hi, recruitCost(S.hi))) doRecruit(S.hi, p); });
   else if (a === 'recruit') act(() => doRecruit(S.hi, p));
   else if (a === 'market') act(() => doMarket(S.hi, p));
   else if (a === 'move') act(() => { if (doMove(S.hi, +b.dataset.from, +b.dataset.to, +b.dataset.k)) SFX.play('march'); S.sel = +b.dataset.to; });
