@@ -3,3 +3,5 @@ tests/out/guide-*.png
 # eyes-on review screenshots (tests/review-shots.js)
 tests/out/review/
 _site/
+# Easy/Watch UI playtest screenshots (tests/easy-ui-playtest.js)
+tests/out/easy-ui/

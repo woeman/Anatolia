@@ -179,7 +179,7 @@ const EASY = (() => {
     if (held.length) setTimeout(() => herald('Raid held off', `Your guards held ${held.join(' and ')}`, f.col), 700);
     if (cu) { const got = RES.filter(r => cu[r]).map(r => `+${cu[r]} ${RN[r]}`).join(', '); setTimeout(() => toast(`Behind the leader: ${got} to help you catch up`), 2600); }
     if (S.round === DIFF.gentle.start - 1 && !S.raidWarn) { S.raidWarn = 1; setTimeout(() => herald('Rivals are arming', `They may raid your land in the last ${S.maxRounds - S.round} rounds. Guard your borders.`, '#b8473a', 'bad'), 1200); }
-    else if (!W.on && (S.tradeTips || 0) < 2 && /^Trade /.test(HINT.pick(me).t)) { S.tradeTips = (S.tradeTips || 0) + 1; setTimeout(() => toast('Tip: swap spare goods at the bank in House. Press Hint to see the trade.', 6000), 4200); }
+    else if (!W.on && (S.tradeTips || 0) < 2 && /^Trade /.test(HINT.pick(me).t)) { S.tradeTips = (S.tradeTips || 0) + 1; setTimeout(() => toast('Tip: short of a good? Press Hint, and the card offers a bank trade that pays for the move.', 6000), 4200); }
   }
   function myTurn() { if (W.on && !S.over) play(); }
   function rivalTurn(fi) { if (W.on) bar(S.f[fi].name, fi); }

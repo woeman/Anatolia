@@ -77,9 +77,10 @@ const HINT = (() => {
     if (!myTurn()) return toast('Wait for your turn, then ask for a hint.');
     const h = pick(S.hi);
     if (h.p >= 0) { if (S.sel !== h.p) pickTerr(h.p); centreOn(h.p); }
-    // a hint that starts with a trade opens the House panel and scrolls down to the bank
-    if (/^Trade /.test(h.t)) { if (sideTab !== 'realm') { sideTab = 'realm'; renderTabs(); renderAll(); } const b = $('#trade'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     const easy = typeof easyOn === 'function' && easyOn();
+    // a hint that starts with a trade opens the House panel and scrolls down to the bank (an easy game's province card
+    // already has a "Trade …, then settle" button, so the wordy House panel stays shut and the board stays clear)
+    if (/^Trade /.test(h.t) && !easy) { if (sideTab !== 'realm') { sideTab = 'realm'; renderTabs(); renderAll(); } const b = $('#trade'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     toast(easy ? EASY.shortHint(h.t) : h.t, easy ? 4500 : 9000); SFX.play('click');
   }
   // does the hint say to end the turn? (the End turn button glows in easy games only then, so the two always agree)
