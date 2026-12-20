@@ -216,7 +216,7 @@ html.reduce .endturn { animation: none }
 .hd { pointer-events: auto; cursor: pointer; display: grid; justify-items: center; gap: 2px; padding: 12px 30px 12px; min-width: 300px; border-radius: 4px; text-align: center;
   background: linear-gradient(180deg, #f8ecd0, #ead6a8); color: #2a1c0c; box-shadow: 0 0 0 1.5px var(--c), 0 0 0 4px #f8ecd0, 0 0 0 5.5px var(--gold-d), 0 20px 40px -14px rgba(0, 0, 0, .8); animation: hd .45s cubic-bezier(.2, 1.4, .4, 1) }
 .hd b { font: 700 20px var(--title); letter-spacing: .05em } .hd span { font-size: 15px; color: #5a4523 }
-.hd.war b { color: #6a1414 } .hd.bad { background: linear-gradient(180deg, #f3dccf, #e2c1ad) } .hd.idea b { color: #1b3a5a } .hd.dip b { color: #154a5a }
+.hd.war b { color: #6a1414 } .hd.bad { background: linear-gradient(180deg, #f3dccf, #e2c1ad); color: #2a1c0c } .hd.bad b { color: #7a1f1f } .hd.idea b { color: #1b3a5a } .hd.dip b { color: #154a5a }
 .hd.out { opacity: 0; transform: translateY(-10px); transition: opacity .45s, transform .45s }
 @keyframes hd { from { opacity: 0; transform: scale(.85) translateY(10px) } }
 html.reduce .hd { animation: none }

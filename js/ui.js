@@ -10,7 +10,7 @@ let bx, img, OTH, CO, ED, SC_;
 // The game was called Anatolia 81 before it became Vassalia; its Turkey campaign now goes by Turkey 81, like the others (China 34, Japan 47)
 if (MAPS.tur && MAPS.tur.title === 'Anatolia 81') MAPS.tur.title = 'Turkey 81';
 const SAVE = 'anatolia81.v1'; // the original save slot: saves move freely between the original and this build
-let rtab = 'pro', breakArm = -1, swapF = { to: -1, gn: 1, gr: 'F', wn: 1, wr: 'G' }, Sc = 4, zoom = 1, showNames = false, showNums = false, fast = false, busy = false, hoverP = -1, botFlash = -1, flash = null, trGive = 'F', trGet = 'M', toastT = 0;
+let rtab = 'pro', breakArm = -1, swapF = { to: -1, gn: 1, gr: 'F', wn: 1, wr: 'G' }, Sc = 4, Cpx = 4, zoom = 1, showNames = false, showNums = false, fast = false, busy = false, hoverP = -1, botFlash = -1, flash = null, trGive = 'F', trGet = 'M', toastT = 0;
 const ZL = [1, 1.5, 2, 3];
 // a first game is short (12 rounds) on a small map (Iraq), with only the core rules: settle, build, fight
 const FIRST_MAP = MAPS.irq ? 'irq' : 'tur';
@@ -242,10 +242,14 @@ function proj2d(i) {
 }
 function resize() {
   if (V3.on) { V3.resize(); return; }
-  const wrap = $('#mapwrap'), CW = wrap.clientWidth, CH = wrap.clientHeight, dpr = devicePixelRatio || 1;
-  const fit = Math.min(CW * 0.94 / W, (CH - 150) * 0.94 / H);
-  Sc = Math.max(1, Math.floor(fit * dpr * zoom));
-  cv.width = W * Sc; cv.height = H * Sc; cv.style.width = (W * Sc / dpr) + 'px'; cv.style.height = (H * Sc / dpr) + 'px';
+  // fill the space the frame leaves free (inside .mapscroll's padding), at any scale: the canvas is drawn at the next whole
+  // number of device pixels per cell and the browser shrinks it a little, still pixelated (rounding the scale down
+  // instead left a tall map such as the UK's at half the screen)
+  const ms = $('.mapscroll'), cs = getComputedStyle(ms), dpr = devicePixelRatio || 1;
+  const aw = ms.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ah = ms.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  Cpx = Math.max(1 / dpr, Math.min(aw / W, ah / H) * zoom);
+  Sc = Math.max(1, Math.ceil(Cpx * dpr - 0.05));
+  cv.width = W * Sc; cv.height = H * Sc; cv.style.width = (W * Cpx) + 'px'; cv.style.height = (H * Cpx) + 'px';
   $('#zLbl').textContent = ZL[ZL.indexOf(zoom)] + '×';
   paint();
 }
@@ -543,6 +547,8 @@ function toast(t, ms) { const el = $('#toast'); el.textContent = t; el.classList
 function herald(title, sub, col, kind = '', pic = null) {
   const box = $('#herald'); const d = document.createElement('div'); d.className = 'hd ' + kind; d.style.setProperty('--c', col || '#c9a65b'); d.setAttribute('role', 'status');
   d.innerHTML = (pic ? `<span class="hpic">${artImg(pic, { cls: 'scene', eager: true })}</span>` : '') + `<b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}`; if (pic) d.classList.add('pic');
+  // the same news twice in a row (two quick attacks, say) shows once
+  for (const o of box.children) if (!o.classList.contains('out') && o.innerHTML === d.innerHTML) return;
   d.addEventListener('click', () => d.remove()); box.prepend(d);
   while (box.children.length > 3) box.lastChild.remove();
   setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 500); }, reduce ? 3000 : 3800);
@@ -871,7 +877,7 @@ function renderSetup() {
 function centreOn(p) {
   if (p < 0 || !P[p]) return;
   if (V3.on) return V3.focus(p);
-  const sc = $('.mapscroll'), dpr = devicePixelRatio || 1; sc.scrollLeft = (P[p].lx + 0.5) * Sc / dpr - sc.clientWidth / 2; sc.scrollTop = (P[p].ly + 0.5) * Sc / dpr - sc.clientHeight / 2;
+  const sc = $('.mapscroll'), dpr = devicePixelRatio || 1; sc.scrollLeft = (P[p].lx + 0.5) * Cpx - sc.clientWidth / 2; sc.scrollTop = (P[p].ly + 0.5) * Cpx - sc.clientHeight / 2;
 }
 function preview() { if (quiz) closeQuiz(); const keep = RNG; setMap(opt.map); newGame({ map: opt.map, fid: opt.fid, treas: opt.treas, marsh: opt.marsh, chan: opt.chan, rounds: opt.rounds, rules: opt.rules }); RNG = keep; S.sel = -1; resize(); renderAll(); }
 function resumeSave() {
@@ -1076,7 +1082,7 @@ const MINI = (() => {
   }
   function click(e) {
     const r = $('#mini').getBoundingClientRect(), gx = (e.clientX - r.left) / r.width * W, gz = (e.clientY - r.top) / r.height * H;
-    if (V3.on) V3.focus(-1, gx, gz); else { const sc = $('.mapscroll'), dpr = devicePixelRatio || 1; sc.scrollLeft = gx * Sc / dpr - sc.clientWidth / 2; sc.scrollTop = gz * Sc / dpr - sc.clientHeight / 2; view(); }
+    if (V3.on) V3.focus(-1, gx, gz); else { const sc = $('.mapscroll'), dpr = devicePixelRatio || 1; sc.scrollLeft = gx * Cpx - sc.clientWidth / 2; sc.scrollTop = gz * Cpx - sc.clientHeight / 2; view(); }
   }
   return { reset, draw, view, click };
 })();
@@ -1095,7 +1101,7 @@ document.addEventListener('click', e => {
   else if (a === 'recruit') act(() => doRecruit(S.hi, p));
   else if (a === 'market') act(() => doMarket(S.hi, p));
   else if (a === 'move') act(() => { if (doMove(S.hi, +b.dataset.from, +b.dataset.to, +b.dataset.k)) SFX.play('march'); S.sel = +b.dataset.to; });
-  else if (a === 'attack') act(() => { const r = doAttack(S.hi, +b.dataset.from, +b.dataset.to); if (r) { SFX.play('battle'); MUSIC.combat(); const rep = VOICE.report(r); if (rep) setTimeout(() => herald('A messenger reports', rep, r.won ? '#c9a65b' : '#7a1f1f', r.won ? 'war' : 'war bad'), 1800); toast(r.won ? `Victory · ${P[r.to].n} is yours but unsettled for ${S.pv[r.to].un} turns (lost ${r.lostA}, destroyed ${r.lostD})` : `Repelled at ${P[r.to].n} · lost ${r.k}, destroyed ${r.lostD}`); S.sel = r.won ? r.to : r.from; } });
+  else if (a === 'attack') act(() => { const r = doAttack(S.hi, +b.dataset.from, +b.dataset.to); if (r) { SFX.play('battle'); MUSIC.combat(); const rep = !easyOn() && VOICE.report(r); if (rep) setTimeout(() => herald('A messenger reports', rep, r.won ? '#c9a65b' : '#7a1f1f', r.won ? 'war' : 'war bad'), 1800); toast(r.won ? `Victory · ${P[r.to].n} is yours but unsettled for ${S.pv[r.to].un} turns (lost ${r.lostA}, destroyed ${r.lostD})` : `Repelled at ${P[r.to].n} · lost ${r.k}, destroyed ${r.lostD}`); S.sel = r.won ? r.to : r.from; } });
   else if (a === 'tech') act(() => doResearch(S.hi, b.dataset.id));
   else if (a === 'pnap' || a === 'ptrade') { const j = +b.dataset.j; act(() => dipToast(j, propose(S.hi, j, a === 'pnap' ? 'nap' : 'trade'))); }
   else if (a === 'pbreak') { const j = +b.dataset.j; if (breakArm !== j) { breakArm = j; renderDiplo(); return; } breakArm = -1; act(() => { if (breakPact(S.hi, j)) toast(`You broke your pact with ${S.f[j].name}. Others will not trust you for a while.`); }); }
