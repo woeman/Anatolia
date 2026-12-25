@@ -1,7 +1,8 @@
 // models3d.js: the sculpted landmark models on the 3D map (made with Meshy, baked by tools/meshy-bake.py).
-// Each model is a tiny glTF binary: 16-bit positions (KHR_mesh_quantization) and one sRGB colour per facet,
-// no textures, so it shades exactly like the map's own flat-shaded scenery. world3d.js draws every copy of
-// a model in one instanced draw call. If a model is missing or fails to load, world3d.js builds that piece
+// Each model is a small glTF binary (tools/meshy-bake-textured.py): 16-bit positions, normals, and one painted
+// 512-pixel picture. The older kind, one flat colour per facet, still loads (the title screen's port uses it).
+// Only the country on the table is loaded, about 1.5 MB. world3d.js draws every copy of a model in one instanced
+// draw call. If a model is missing or fails to load, world3d.js builds that piece
 // from primitives instead, as it always did. Scenery only: nothing here touches the rules.
 const MODELS3D = (() => {
   // w: widest footprint side, h: tallest height, both in units of the province's scenery scale
@@ -27,9 +28,28 @@ const MODELS3D = (() => {
     'irl-town': ['assets/models/irl-town.glb', 1.15], 'irl-village': ['assets/models/irl-village.glb', 0.95], 'irl-farm': ['assets/models/irl-farm.glb', 1.0], 'irl-mine': ['assets/models/irl-mine.glb', 0.95],
     'gbr-town': ['assets/models/gbr-town.glb', 1.15], 'gbr-village': ['assets/models/gbr-village.glb', 0.95], 'gbr-farm': ['assets/models/gbr-farm.glb', 1.0], 'gbr-mine': ['assets/models/gbr-mine.glb', 0.95],
   };
+  // Will's own picks from the Meshy community (all CC0, free for any use). One model may serve several countries.
+  // A name with ~2, ~3 is another version of the same piece: world3d.js deals the versions out across the map.
+  const PICK = {
+    redroof: 'assets/models/pick-redroof.glb', sunbaked: 'assets/models/pick-sunbaked.glb', citadel: 'assets/models/pick-citadel.glb', keep: 'assets/models/pick-keep.glb', oasis: 'assets/models/pick-oasis.glb', spice: 'assets/models/pick-spice.glb',
+    victorian: 'assets/models/pick-victorian.glb', barn: 'assets/models/pick-barn.glb', tractor: 'assets/models/pick-tractor.glb', hacienda: 'assets/models/pick-hacienda.glb', timberrow: 'assets/models/pick-timberrow.glb', market: 'assets/models/pick-market.glb',
+    gatehouse: 'assets/models/pick-gatehouse.glb', cottage: 'assets/models/pick-cottage.glb', timber: 'assets/models/pick-timber.glb', windmill: 'assets/models/pick-windmill.glb', mosskeep: 'assets/models/pick-mosskeep.glb', chapel: 'assets/models/pick-chapel.glb', dragon: 'assets/models/pick-dragon.glb',
+    jpnhouse: 'assets/models/jpn-house.glb', chnhouse: 'assets/models/chn-house.glb', irlhouse: 'assets/models/irl-house.glb',
+  };
+  const MORE = {
+    'tur-house': ['redroof', 0.5], 'tur-house~2': ['sunbaked', 0.52], 'tur-village~2': ['citadel', 0.8],
+    'irq-house': ['oasis', 0.56], 'irq-house~2': ['sunbaked', 0.52], 'irq-castle~2': ['keep', 1.05], 'irq-stall': ['spice', 0.34],
+    'pak-house': ['sunbaked', 0.52], 'pak-house~2': ['oasis', 0.54], 'pak-castle~2': ['keep', 1.05], 'pak-stall': ['spice', 0.34],
+    'chn-house': ['chnhouse', 0.72], 'chn-sign~2': ['dragon', 0.62],
+    'jpn-house': ['jpnhouse', 0.56],
+    'usa-house': ['victorian', 0.52], 'usa-dryhouse': ['hacienda', 0.68], 'usa-farm~2': ['barn', 0.85], 'usa-tractor': ['tractor', 0.3],
+    'gbr-house': ['cottage', 0.5], 'gbr-house~2': ['timber', 0.52], 'gbr-village~2': ['timberrow', 1.0], 'gbr-town~2': ['market', 0.85], 'gbr-castle~2': ['gatehouse', 0.62], 'gbr-shrine~2': ['chapel', 0.62], 'gbr-mill': ['windmill', 0.5],
+    'irl-house': ['irlhouse', 0.7], 'irl-house~2': ['cottage', 0.48], 'irl-castle~2': ['mosskeep', 0.62], 'irl-shrine~2': ['chapel', 0.62], 'irl-mill': ['windmill', 0.5],
+  };
+  for (const k in MORE) LIST[k] = [PICK[MORE[k][0]], MORE[k][1], 9];
   for (const k in COUNTRY) LIST[k] = [COUNTRY[k][0], COUNTRY[k][1], 9];
   const BIG = 1.3; // sculpted pieces stand a little larger than the primitive ones they replace, so they read from afar
-  const st = { geo: {}, size: {}, ready: false, failed: [], onReady: null, ms: 0 };
+  const st = { geo: {}, size: {}, pic: {}, ready: false, failed: [], onReady: null, ms: 0 };
   const CT = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
   const NC = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
   const toLin = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
@@ -68,30 +88,62 @@ const MODELS3D = (() => {
     g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
     return g;
   }
+  // a painted model: one indexed mesh with normals and picture coordinates. The arrays go to the graphics card as they
+  // are stored, small; the node's scale is applied by the vertex positions being read out as floats here.
+  function parsePainted(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf), jl = dv.getUint32(12, true), j = JSON.parse(new TextDecoder().decode(u8.subarray(20, 20 + jl)));
+    if (!j.images) return null;
+    const bo = 20 + jl, bin = u8.subarray(bo + 8, bo + 8 + dv.getUint32(bo, true)), node = j.nodes.find(n => n.mesh !== undefined), pr = j.meshes[node.mesh].primitives[0], s = node.scale || [1, 1, 1], t = node.translation || [0, 0, 0];
+    const p = read(j, bin, pr.attributes.POSITION).v; for (let i = 0; i < p.length; i++) p[i] = p[i] * s[i % 3] + t[i % 3];
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(read(j, bin, pr.attributes.NORMAL).v, 3)); g.setAttribute('uv', new THREE.BufferAttribute(read(j, bin, pr.attributes.TEXCOORD_0).v, 2));
+    const ia = j.accessors[pr.indices], ib = j.bufferViews[ia.bufferView], o = bin.byteOffset + (ib.byteOffset || 0) + (ia.byteOffset || 0), A = CT[ia.componentType];
+    g.setIndex(new THREE.BufferAttribute(new A(bin.buffer.slice(o, o + ia.count * A.BYTES_PER_ELEMENT)), 1));
+    g.computeBoundingBox(); g.computeBoundingSphere();
+    const im = j.images[0], iv = j.bufferViews[im.bufferView];
+    return { g, pic: new Blob([bin.slice(iv.byteOffset || 0, (iv.byteOffset || 0) + iv.byteLength)], { type: im.mimeType }) };
+  }
+  async function picture(blob) {
+    const t = new THREE.Texture(); t.flipY = false; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    const url = URL.createObjectURL(blob), im = new Image(); im.src = url;
+    try { await im.decode(); } finally { URL.revokeObjectURL(url); }
+    t.image = im; t.needsUpdate = true; return t;
+  }
+  const byUrl = {}; // two countries sharing a model share its data
   async function loadOne(key) {
-    const [url] = LIST[key];
+    const url = LIST[key][0], m = await (byUrl[url] || (byUrl[url] = fetchModel(url)));
+    st.geo[key] = m.g; st.size[key] = m.g.boundingBox.max.y; if (m.t) st.pic[key] = m.t;
+  }
+  async function fetchModel(url) {
     // a page opened straight from disk can't fetch its neighbours; the single-file build embeds them as data: URLs
     if (location.protocol === 'file:' && !/^data:/.test(url)) throw new Error('file');
     const r = await fetch(url); if (!r.ok) throw new Error(r.status);
     // the single-file build ships each model gzipped (about a third of the size); unpack it here
-    const g = parse(/^data:application\/gzip/.test(url) ? await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : await r.arrayBuffer());
-    st.geo[key] = g; st.size[key] = g.boundingBox.max.y;
+    const buf = /^data:application\/gzip/.test(url) ? await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : await r.arrayBuffer();
+    const m = parsePainted(buf); return m ? { g: m.g, t: await picture(m.pic) } : { g: parse(buf) };
   }
-  st.load = async () => {
-    if (!window.THREE || st.loading) return st.loading;
-    const t0 = performance.now();
-    st.loading = Promise.all(Object.keys(LIST).map(k => loadOne(k).catch(() => st.failed.push(k))));
-    await st.loading;
-    st.ready = true; st.ms = Math.round(performance.now() - t0);
-    if (st.onReady) st.onReady();
+  // load one country's models (once); world3d.js asks for them as it lays out the board, the setup screen a little before
+  const asked = {};
+  st.need = id => {
+    if (!window.THREE) return Promise.resolve();
+    if (asked[id]) return asked[id];
+    const t0 = performance.now(), keys = Object.keys(LIST).filter(k => k.startsWith(id + '-'));
+    st.ready = false;
+    return asked[id] = Promise.all(keys.map(k => loadOne(k).catch(() => st.failed.push(k)))).then(() => {
+      st.done[id] = true; st.ready = Object.keys(asked).every(k => st.done[k]); st.ms = Math.round(performance.now() - t0);
+      if (st.onReady) st.onReady(id);
+    });
   };
+  st.done = {};
   // the geometry and its scale for a given footprint scale s, or null to fall back to primitives
   st.get = (key, s) => {
     const g = st.geo[key]; if (!g) return null;
     const [, w, h] = LIST[key]; return { g, k: BIG * Math.min(w * s, h * s / Math.max(0.05, st.size[key])) };
   };
+  // the versions of a piece that this country has: 'castle' gives castle, castle~2...
+  const versions = {};
+  st.versions = (id, piece) => versions[id + piece] || (versions[id + piece] = Object.keys(LIST).filter(k => k === `${id}-${piece}` || k.startsWith(`${id}-${piece}~`)));
   st.keys = () => Object.keys(LIST);
   st.parse = parse;
-  st.load();
   return st;
 })();
