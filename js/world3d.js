@@ -19,7 +19,7 @@ const V3 = (() => {
   let Q = QUAL[qualityNow()] || QUAL.medium;
   let renderer, scene, camera, controls, el, sun, hemi, fill, waterMat, root, linkG, home = null, ms = 1, landA = 100, top0 = 1.42;
   let tiles = [], fx = [], ships = [], smoke = [], lastFlash = null, down = null, hovered = -1, frameT = 0, info = [], TH = THEMES.tur;
-  let terrainTex = null, foreignMesh = null, fkeep = null, focusAnim = null, camSig = '', needLabels = true, hoverRaf = 0, lastMove = null;
+  let skyEnv = null, terrainTex = null, groundKey = '', foreignMesh = null, fkeep = null, focusAnim = null, camSig = '', needLabels = true, hoverRaf = 0, lastMove = null;
   const C = h => new T.Color(h), lin = h => new T.Color(h).convertSRGBToLinear();
   const tex = {}, geo = {};
   const FX = BOARDFX; // the sea, the weather, the flags and the capitals' arms (js/boardfx.js)
@@ -328,7 +328,7 @@ const V3 = (() => {
     sun = new T.DirectionalLight(lin("#ffe2b8"), 2.4); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.16; sun.shadow.radius = 2.2;
     scene.add(sun, sun.target);
     fill = new T.DirectionalLight(lin('#9fb6d8'), 0.16); fill.position.set(1, 0.6, -1); scene.add(fill);
-    scene.environment = LK.sky(renderer); lens = LK.lens(renderer);
+    skyEnv = LK.sky(renderer); lens = LK.lens(renderer);
     controls = new T.OrbitControls(camera, el);
     controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = false;
     controls.minPolarAngle = 0.28; controls.maxPolarAngle = 1.18; controls.rotateSpeed = 0.55; controls.zoomSpeed = 0.9;
@@ -355,6 +355,8 @@ const V3 = (() => {
     const sh = !!Q.shadow; renderer.shadowMap.enabled = sh; sun.castShadow = sh;
     // with the lens on, the scene is drawn in raw light and the lens does the filmic curve at the very end
     setLens(!!(lens && Q.lens && !DR.plain));
+    // Low lights everything with a plain sky and ground colour, which is far cheaper than reflecting a whole sky
+    scene.environment = Q.lens ? skyEnv : null; hemi.intensity = Q.lens ? 0.16 : 0.95;
     if (sh) { sun.shadow.mapSize.set(Q.shadow, Q.shadow); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
   }
   // dynamic resolution, for "Auto" quality only: when the board keeps missing its frame budget (laptop integrated
@@ -1422,7 +1424,6 @@ const V3 = (() => {
     scene.remove(root);
     const keep = new Set(Object.values(geo).concat(MD ? Object.values(MD.geo) : [], Object.values(LK.shapes)));
     root.traverse(o => { if (o.geometry && !keep.has(o.geometry)) o.geometry.dispose(); const ms_ = Array.isArray(o.material) ? o.material : o.material ? [o.material] : []; for (const m of ms_) if (!Object.values(MAT).includes(m) && !Object.values(tokMat).flat().includes(m)) { if (m.map && m.map !== terrainTex && !Object.values(tex).includes(m.map)) m.map.dispose(); m.dispose(); } });
-    if (terrainTex) { terrainTex.dispose(); terrainTex = null; }
     if (waterMat) { waterMat.uniforms.uDist.value.dispose(); waterMat.dispose(); }
   }
   function build() {
@@ -1435,7 +1436,8 @@ const V3 = (() => {
     let land = 0; for (let k = 0; k < W * H; k++) if (G[k] > 0) land++;
     landA = land / NP; ms = Math.max(1.1, Math.min(3.0, Math.sqrt(landA) * 0.27));
     analyse();
-    terrainTex = paintGround(Q.tex);
+    // the ground depends only on the map and the texture size, so a rebuild of the same board keeps it (painting takes about a second)
+    const gk = MAPD.id + Q.tex; if (!terrainTex || groundKey !== gk) { if (terrainTex) terrainTex.dispose(); terrainTex = paintGround(Q.tex); groundKey = gk; }
     // a dark earthen base under all the land, so the joins between territories read as carved grooves
     const baseLoops = traceLoops((x, y) => G[y * W + x] > 0);
     const base = new T.Mesh(slab(baseLoops, 0.95, -0.05, 0.2), [new T.MeshStandardMaterial({ color: lin('#3e3122'), roughness: 1 }), new T.MeshStandardMaterial({ color: lin('#8a7356'), roughness: 1 })]);

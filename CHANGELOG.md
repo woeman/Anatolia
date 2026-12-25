@@ -12,7 +12,7 @@
 - All 56 country landmarks are repainted in full colour from their original textures.
 - Each campaign loads only its own models. A second version of a landmark is used where there is one, so neighbouring towns differ.
 - Territory borders glow in the house's colour; the open sea is calmer.
-- Low quality leaves out the lens and clouds. On Automatic, a laptop that is still slow at the smallest picture size drops the lens by itself.
+- Low quality leaves out the lens, the clouds and the sky lighting. The painted ground is kept when a board is rebuilt. On Automatic, a laptop that is still slow at the smallest picture size drops the lens by itself.
 
 ## Spectacular map: living sea, wind and the houses' arms (25 December 2026)
 
