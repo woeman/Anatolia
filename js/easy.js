@@ -228,7 +228,7 @@ const EASY = (() => {
   function shortHint(t) {
     if (/^(Save up|Nothing is worth)/.test(t)) return 'End your turn and save up';
     // keep the exact trade, drop where the bank is and the reasons: "Trade 2 Gold for 1 Materials, then build a market in Saladin"
-    const s = t.replace(/ with the bank \(in House\)/, ' at the bank').split(/[:.]/)[0];
+    const s = t.replace(/ with the bank \(in the Market\)/, ' at the bank').split(/[:.]/)[0];
     return s[0].toUpperCase() + s.slice(1);
   }
 

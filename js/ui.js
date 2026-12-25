@@ -95,6 +95,7 @@ function renderHelp() {
   <div class="htut">
     <p><b>New to Vassalia?</b> The tutorial teaches you on the real map over your first three turns. It shows you exactly what to tap, one step at a time.</p>
     <button data-act="tutor" id="tutorBtn">${seen ? 'Replay the tutorial' : 'Play the tutorial'}</button>
+    ${S && S.hi >= 0 && !TITLE_PREVIEW && !S.over ? '<button class="ghost" data-act="howtowin" id="howtoBtn">Show me how to win</button>' : ''}
   </div>
   ${sec('The goal', `<p class="hlead">You lead one house in ${esc(MAPD.name)}. Grow out from your capital, take more ${us} than your rivals, and have the <b>highest score</b> when round ${rounds} ends.</p>
     <p class="mut small">You also win at once if you hold every capital on the map, once each one has settled.</p>`)}
@@ -139,6 +140,8 @@ function renderHelp() {
     <li>Keep at least 2 armies in your capital.</li>
     <li>Build markets on your best-paying land.</li></ul>`)}
   ${sec('Extra rules', `<p class="mut small">You can switch each of these off when you start a new campaign.</p>
+    ${more('Market', `<p>Short of a good? The Market tab trades with the bank: 3 of one good for 1 of another, or 2 for 1 with a trade pact. It also shows which trade would pay for your next move${R('diplo') ? ', and lets you swap goods with other houses' : ''}.</p>`)}
+    ${scholarOn ? more('The question at the end of your turn', `<p>You have ${QUIZ_SECS} seconds. A right answer in time pays 1 Gold${R('research') ? ' and 1 Influence' : ''}, and 1 more of your scarcest good if you did not look the place up.</p>`) : ''}
     ${R('research') ? more('Research', `<p>Each turn you earn Innovation (from markets and key ${us}) and Influence (from settled land and capitals). Spend them in the Research panel on the Progress and Ideas trees. Banking unlocks loans, and Insurance protects you from disasters and raiders.</p>`) : ''}
     ${R('diplo') ? more('Diplomacy', `<p>Offer other houses a non-aggression pact (nobody attacks either way) or a trade pact (Gold each turn and the 2-for-1 bank rate). Pacts last ${PACT_LEN} rounds. Breaking one makes every house distrust you for a while. You can also swap goods with other houses.</p>`) : ''}
     ${R('cunning') ? more('Cunning rivals', '<p>Computer houses remember who attacked them. If one house pulls far ahead, the others gang up on it. A rival may break a pact, but you will see it massing troops on your border a turn before. On Relaxed they never gang up on you or betray you.</p>') : ''}
@@ -271,7 +274,7 @@ function icon(k, s = 18) { const a = RES.includes(k) ? resourceArt(k) : null; if
 // line icons for the command rail and controls
 const UIC = {
   realm: '<path d="M5 20V9l7-5 7 5v11M9 20v-6h6v6M3 20h18"/>', research: '<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="8" ry="3.2" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="8" ry="3.2" transform="rotate(30 12 12)"/>',
-  diplo: '<path d="M4 12l4-4 4 3 4-3 4 4-6 6-2-2-2 2z"/><path d="M8 8L5 5M16 8l3-3"/>', stand: '<path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/>', scholar: '<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
+  market: '<path d="M4 10l2-5h12l2 5M4 10h16M5 10v10h14V10M9 20v-5h6v5"/><path d="M4 10a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 10"/>', diplo: '<path d="M4 12l4-4 4 3 4-3 4 4-6 6-2-2-2 2z"/><path d="M8 8L5 5M16 8l3-3"/>', stand: '<path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/>', scholar: '<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
   online: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 015 1c0 2-2.5 2-2.5 4M12 17.5v.5"/>',
   gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', rl: '<path d="M7 7a7 7 0 11-2 5"/><path d="M7 3v4H3"/>', rr: '<path d="M17 7a7 7 0 102 5"/><path d="M17 3v4h4"/>', home: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/>',
@@ -291,13 +294,13 @@ const pl = p => `<button class="pl" data-act="sel" data-p="${p}">${esc(P[p].n)}<
 const md = s => esc(s).replace(/§f(\d+)§/g, (_, i) => fn(+i)).replace(/§p(\d+)§/g, (_, p) => P[+p] ? pl(+p) : '');
 const plain = s => s.replace(/§f(\d+)§/g, (_, i) => S.f[+i] ? S.f[+i].name : '').replace(/§p(\d+)§/g, (_, p) => P[+p] ? P[+p].n : '');
 const pad = n => String(n).padStart(2, '0');
-// easy games: when a bank trade would pay for a move, offer the trade and the move as one button ("Trade 3 Gold for
+// when a bank trade would pay for a move, offer the trade and the move as one button ("Trade 3 Gold for
 // 1 Food, then settle"), so the bank is found where it is needed
-// easy games: what a move is worth before you make it ("+4 points" for a key city), counted from the board itself
-const ptsIf = (p, kind) => { if (!easyOn()) return ''; const v = S.pv[p], o = v.o, mk = v.mk, before = scoreOf(S.hi).total;
+// what a move is worth before you make it ("+4 points" for a key city), counted from the board itself
+const ptsIf = (p, kind) => { const v = S.pv[p], o = v.o, mk = v.mk, before = scoreOf(S.hi).total;
   if (kind === 'claim') v.o = S.hi; else v.mk = 1; const n = scoreOf(S.hi).total - before; v.o = o; v.mk = mk;
   return n > 0 ? ` <span class="pts">+${n} point${n > 1 ? 's' : ''}</span>` : ''; };
-const tradeBtn = (act, p, c, what) => { if (!easyOn() || typeof HINT === 'undefined') return ''; const tr = HINT.plan(S.hi, c); return tr && tr.length ? `<button class="ghost tradego" data-act="${act}" data-p="${p}">Trade ${esc(HINT.tradeWords(S.hi, tr))}, then ${what}</button>` : ''; };
+const tradeBtn = (act, p, c, what) => { if (typeof HINT === 'undefined') return ''; const tr = HINT.plan(S.hi, c); return tr && tr.length ? `<button class="ghost tradego" data-act="${act}" data-p="${p}">Trade ${esc(HINT.tradeWords(S.hi, tr))}, then ${what}</button>` : ''; };
 const need = (fi, c) => { const m = RES.filter(r => S.f[fi].res[r] < (c[r] || 0)).map(r => `${c[r] - S.f[fi].res[r]} ${RN[r]}`); return m.length ? 'Need ' + m.join(', ') : ''; };
 function pct(x) { return Math.round(x * 100) + '%'; }
 // the chance to win a whole fight, as a coloured pill: green a good bet, amber a gamble, red a long shot
@@ -356,9 +359,9 @@ function renderHud() {
   lastRes = { ...now, hi: S.hi, map: S.map };
 }
 // ---------- command rail and drawer ----------
-const TABS = [['realm', 'House'], ['research', 'Research'], ['diplo', 'Diplomacy'], ['stand', 'Standings'], ['scholar', 'Scholar'], ['online', 'Online'], ['help', 'Help']];
+const TABS = [['realm', 'House'], ['market', 'Market'], ['research', 'Research'], ['diplo', 'Diplomacy'], ['stand', 'Standings'], ['scholar', 'Scholar'], ['online', 'Online'], ['help', 'Help']];
 let sideTab = null; try { const v = localStorage.getItem('anatolia81.drawer'); sideTab = v && v !== 'null' ? v : null; } catch (e) { }
-const tabOn = k => k === 'realm' || k === 'research' || k === 'diplo' ? !!S && S.hi >= 0 && (k === 'realm' || R(k)) : k === 'scholar' ? scholarOn && !!S : k === 'online' ? !!ONLINE : true;
+const tabOn = k => k === 'realm' || k === 'market' || k === 'research' || k === 'diplo' ? !!S && S.hi >= 0 && (k === 'realm' || k === 'market' || R(k)) : k === 'scholar' ? scholarOn && !!S : k === 'online' ? !!ONLINE : true;
 function renderTabs() {
   const on = TABS.filter(([k]) => tabOn(k)); if (sideTab && !on.some(([k]) => k === sideTab)) sideTab = null;
   const me = S ? S.hi : -1;
@@ -415,7 +418,7 @@ function renderTreasury() {
   const row = (seat, x, txt) => { const a = portraitOf(x.name); return `<div class="councilrow">${medal(x, seat, 56)}<div><span class="seat">${SEATN[seat]}</span><b>${esc(x.name)}</b><span class="ab">${esc(x.ab)}</span><span class="mut small">${txt}</span>${x.bio ? `<span class="bio">${esc(x.bio)}</span>` : ''}</div></div>`; };
   $('#treasury').innerHTML = `<div class="housebanner">${scene ? artImg(scene, { cls: 'scene', fallback: fb }) : fb}<div class="hb">${crest(f, 56)}<div><h2>${esc(f.name)}</h2><span class="mut">${esc(f.blurb || '')}</span></div></div></div>
   <p class="score">${icon('SC', 18)} Score <b>${sc.total}</b> <span class="mut">${sc.prov} ${sc.prov === 1 ? MAPD.unit : MAPD.units}${sc.mk ? ` · ${sc.mk} markets` : ''}${sc.key ? ` · ${sc.key} key ${sc.key > 1 ? MAPD.units : MAPD.unit}` : ''}${sc.cap ? ` · ${sc.cap} capital${sc.cap > 1 ? 's' : ''}` : ''}${sc.regions.length ? ` · ${sc.regions.map(r => REG[r]).join(', ')}` : ''}${sc.tech ? ` · ${sc.tech} researched` : ''}${sc.trees ? ` · ${sc.trees} tree${sc.trees > 1 ? 's' : ''} complete` : ''}</span></p>
-  ${(f.loans || []).length || loanOK(me) ? `<div class="row"><span class="small">${(f.loans || []).length ? `Debt: ${f.loans.length} loan${f.loans.length > 1 ? 's' : ''}, ${f.loans.reduce((a, b) => a + b, 0)} Gold left to repay` : 'No debts'}${f.insured ? ' · insured this turn' : ''}</span>${loanOK(me) ? `<button class="ghost" data-act="loan" ${myTurn() ? '' : `disabled title="${waitWhy()}"`}>Borrow 5 Gold</button>` : ''}</div>` : f.insured ? '<p class="small mut">Insured this turn.</p>' : ''}
+  ${f.insured ? '<p class="small mut">Insured this turn.</p>' : ''}
   <h3 class="orn">Your council</h3>
   <div class="council">${row('treas', T, esc(T.tx))}${row('marsh', M, esc(M.tx))}${row('ch', C, C.id === 'khaldun' ? `+1 to attack and defence while you hold ${khaldunCap()} or fewer ${MAPD.units} (you hold ${sc.prov}).` : esc(C.tx))}</div>
   ${hasT(me, 'sch') ? `<div class="swap"><span class="small mut">Schools: replace one member for 3 Gold, once a turn${f.swapped ? ' (done this turn)' : ''}.${!myTurn() ? ' ' + waitWhy() : f.res.G < 3 ? ' You need 3 Gold.' : ''}</span>${[['treas', 'Treasurer', TREAS, T], ['marsh', 'Marshal', MARSH, M], ['ch', 'Chancellor', PHIL, C]].map(([k, lbl, list, cur]) => `<label>${lbl}<select data-swap="${k}" ${myTurn() && !f.swapped && f.res.G >= 3 ? '' : 'disabled'}>${(K => list.filter(x => (!x.late || hasT(me, 'enl')) && (K(x) === K(cur) || !takenBy(me, k, K(x)))).map(x => `<option value="${K(x)}" ${K(x) === K(cur) ? 'selected' : ''}>${esc(x.name)}</option>`).join(''))(x => k === 'marsh' ? x.id : x.k)}</select></label>`).join('')}</div>` : ''}`;
@@ -464,15 +467,6 @@ function renderCard() {
   }
   el.innerHTML = h + `<div class="acts">${acts.join('')}</div>`;
 }
-function renderTrade() {
-  if (S.hi < 0) { $('#trade').innerHTML = ''; return; }
-  const me = S.hi, f = S.f[me], r = tradeRate(me), ok = myTurn() && f.res[trGive] >= r && trGive !== trGet;
-  const why = !myTurn() ? waitWhy() : f.res[trGive] < r ? `You need ${r} ${RN[trGive]} to trade.` : '';
-  $('#trade').innerHTML = `<h3 class="orn">The bank <span class="mut">${r} for 1</span></h3>
-  <div class="tr"><span class="lbl">Give ${r}</span>${RES.map(x => `<button class="chip" data-act="give" data-r="${x}" aria-pressed="${trGive === x}">${icon(x, 18)}${RN[x]}</button>`).join('')}</div>
-  <div class="tr"><span class="lbl">Get 1</span>${RES.map(x => `<button class="chip" data-act="get" data-r="${x}" aria-pressed="${trGet === x}" ${x === trGive ? 'disabled' : ''}>${icon(x, 18)}${RN[x]}</button>`).join('')}</div>
-  <button data-act="trade" ${ok ? '' : `disabled title="${esc(why)}"`}>Trade with the bank</button>${!ok && why ? `<p class="mut small why">${why}</p>` : ''}`;
-}
 function renderDiplo() {
   const el = $('#diplo'); if (!el) return;
   el.hidden = !R('diplo'); if (el.hidden) return;
@@ -490,12 +484,8 @@ function renderDiplo() {
   ${others.map(j => { const r = relOf(me, j), cool = cooling(me, j);
     const why = !can ? waitWhy() : cool ? 'It is too soon after a broken pact.' : distrusted(me) ? 'Nobody trusts you since you broke a pact.' : '';
     const btn = (act, label, ghost) => `<button class="${ghost ? 'ghost' : ''}" data-act="${act}" data-j="${j}" ${can && !cool && !distrusted(me) ? '' : `disabled title="${esc(why)}"`}>${label}</button>`;
-    return `<div class="row dip">${scene(j)}<span class="dn">${fn(j)}<br><span class="small ${r ? 'pact' : 'mut'}">${RELN[r]}${r ? ` · lapses in ${left(j)} round${left(j) === 1 ? '' : 's'}` : ''}${distrusted(j) ? ' · broke a pact' : ''}${cool ? ' · too soon to deal' : ''}</span></span><span class="btns">${r === 0 ? btn('pnap', 'Non-aggression', 1) + btn('ptrade', 'Trade pact', 1) : r === 1 ? btn('ptrade', 'Trade pact', 1) + `<button class="ghost danger" data-act="pbreak" data-j="${j}" ${can ? '' : `disabled title="${waitWhy()}"`}>${breakArm === j ? 'Confirm break' : 'Break'}</button>` : `<button class="ghost danger" data-act="pbreak" data-j="${j}" ${can ? '' : `disabled title="${waitWhy()}"`}>${breakArm === j ? 'Confirm break' : 'Break'}</button>`}</span></div>`; }).join('')}
-  <details class="swapbox"><summary>Swap goods with another house</summary>
-    <div class="swapform"><label>With<select data-sw="to">${others.map(j => `<option value="${j}" ${swapF.to === j ? 'selected' : ''}>${esc(S.f[j].name)}</option>`).join('')}</select></label>
-    <label>Give<span><select data-sw="gn">${[1, 2, 3, 4, 5, 6].map(n => `<option ${swapF.gn === n ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-sw="gr">${RES.map(r => `<option value="${r}" ${swapF.gr === r ? 'selected' : ''}>${RN[r]}</option>`).join('')}</select></span></label>
-    <label>Get<span><select data-sw="wn">${[1, 2, 3, 4, 5, 6].map(n => `<option ${swapF.wn === n ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-sw="wr">${RES.map(r => `<option value="${r}" ${swapF.wr === r ? 'selected' : ''}>${RN[r]}</option>`).join('')}</select></span></label>
-    <button data-act="pswap" ${can ? '' : `disabled title="${waitWhy()}"`}>Offer swap</button></div></details>
+    return `<div class="row dip">${scene(j)}<span class="dn">${fn(j)}<br><span class="small ${r ? 'pact' : 'mut'}">${RELN[r]}${r ? ` · lapses in ${left(j)} round${left(j) === 1 ? '' : 's'}` : ''}${distrusted(j) ? ' · broke a pact' : ''}${cool ? ' · too soon to deal' : ''}</span>${borders(me, j) ? `<br><span class="small mut">${esc(threatOf(me, j).w.split(' · ')[1])}</span>` : ''}</span><span class="btns">${r === 0 ? btn('pnap', 'Non-aggression', 1) + btn('ptrade', 'Trade pact', 1) : r === 1 ? btn('ptrade', 'Trade pact', 1) + `<button class="ghost danger" data-act="pbreak" data-j="${j}" ${can ? '' : `disabled title="${waitWhy()}"`}>${breakArm === j ? 'Confirm break' : 'Break'}</button>` : `<button class="ghost danger" data-act="pbreak" data-j="${j}" ${can ? '' : `disabled title="${waitWhy()}"`}>${breakArm === j ? 'Confirm break' : 'Break'}</button>`}</span></div>`; }).join('')}
+  <button class="ghost mkjump" data-act="gomarket">${uic('market', 18)} Swap goods with a house in the Market</button>
   <p class="small mut">Pacts stop both sides attacking and last ${PACT_LEN} rounds. Trade pacts also pay you Gold each turn and give you the 2-for-1 bank rate. Breaking one costs you trust.</p>`;
 }
 // a painted header for a drawer page. Each nation can have its own painting for the page (campaign slots research,
@@ -524,11 +514,6 @@ function renderResearch() {
     return `<div class="node${done ? ' done' : open ? '' : ' locked'}"><div><b>${t.n}</b><span class="small">${esc(t.tx)}</span>${open && !done && why ? `<span class="small mut why">${why}</span>` : ''}</div>${done ? '<span class="tick" aria-label="Researched">✓</span>' : open ? `<button data-act="tech" data-id="${t.id}" ${can && pool >= TCOST[tier] ? '' : `disabled title="${esc(why)}"`}>Research</button>` : `<span class="small mut">Needs ${req.n}</span>`}</div>`; }).join('')}</div>`).join('')}
   <p class="small mut">Each step researched scores 1, and finishing a whole tree scores 3 more.</p>`;
 }
-function renderRivals() {
-  const rk = ranking();
-  $('#rivals').innerHTML = `${pageHero('Standings', '86% 40%', 'standings')}<table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1, 4)}.</th><th class="n">Armies</th><th class="n">Goods</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => { const f = S.f[i]; const ar = ownList(i).reduce((a, p) => a + S.pv[p].a, 0); return `<tr class="${f.alive ? '' : 'dead'}"><td><div class="sthouse">${houseThumb(i, 24)}<div>${fn(i)}${S.hi >= 0 && i !== S.hi && relOf(S.hi, i) ? ` <span class="small pact">${relOf(S.hi, i) === 2 ? 'trade pact' : 'pact'}</span>` : ''}<br><span class="mut small">${esc(P[f.cap].n)} · ${esc(personOf(f, 'treas').sh)}, ${esc((MARSH.find(m => m.id === f.marsh) || MARSH[0]).name)}, ${esc(personOf(f, 'ch').sh)}</span></div></div></td><td class="n">${s.prov}</td><td class="n">${ar}</td><td class="n">${total(i)}</td><td class="n"><b>${s.total}</b></td></tr>`; }).join('')}</tbody></table><p class="small mut">Research steps: ${rk.map(({ i, s }) => `${esc(S.f[i].name)} ${s.tech}`).join(' · ')}</p>`;
-  const ch = $('#chronHero'), chk = MAPD.id; if (ch.dataset.k !== chk) { ch.dataset.k = chk; ch.innerHTML = pageHero('Chronicle', '30% 62%', 'chronicle'); }
-}
 function renderLog() {
   $('#log').innerHTML = S.log.slice(0, 40).map(l => `<li class="${logKind(l.s)}"><span class="rd">R${l.r}</span><span>${md(l.s)}</span></li>`).join('');
   const ev = $('#events');
@@ -538,7 +523,7 @@ function renderLog() {
 const logKind = s => /stormed|attacked|has fallen|wiped/.test(s) ? 'k-war' : /revolt|earthquake|raid|lose half|famine|broke/i.test(s) ? 'k-bad' : /signed|offered|traded|pact/.test(s) ? 'k-dip' : /researched|appointed|answered/.test(s) ? 'k-idea' : /settled|market|raised/.test(s) ? 'k-build' : 'k-roll';
 let helpKey = '';
 function renderAll() {
-  if (!S) return; const hk = MAPD.id + RULES.map(R).join(''); if (hk !== helpKey) { helpKey = hk; renderHelp(); }
+  if (!S) return; const hk = MAPD.id + RULES.map(R).join('') + (TITLE_PREVIEW || S.over || S.hi < 0 ? 0 : 1); if (hk !== helpKey) { helpKey = hk; renderHelp(); }
   renderOnlinePanel(); renderHeader(); renderTreasury(); renderCard(); renderTrade(); renderResearch(); renderDiplo(); renderScholar(); renderQuiz(); renderRivals(); renderLog(); renderTabs(); renderCouncilStrip(); renderCrisis();
   document.body.classList.toggle('easy', easyOn()); if (typeof FRIENDS !== 'undefined') FRIENDS.sync();
   feedback(); MINI.draw(); paint();
@@ -862,7 +847,7 @@ function renderSetup() {
   $('#mapShow').innerHTML = cov ? `<figure class="gallery"><div class="frame"><img src="${cov}" alt="${esc(COVER_ALT[opt.map] || cm.name)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(cm.name)}</b><span>${esc(cm.blurb)}</span><i>Painted by Will with Gemini, 2026</i></figcaption></figure>` : '';
   $('#oF').innerHTML = MAPS[opt.map].houses.map(f => `<button class="opt" data-act="pf" data-id="${f.id}" aria-pressed="${opt.fid === f.id}"><span class="art" aria-hidden="true">${houseArt(f, opt.map)}</span><b><i class="sw" style="background:${f.col};color:${f.col}"></i>${esc(f.name)}</b><span class="mut small">${esc(f.cap)}</span><span class="more">${esc(f.blurb)}</span></button>`).join('');
   const hf = MAPS[opt.map].houses.find(h => h.id === opt.fid) || MAPS[opt.map].houses[0], ha = sceneFor(opt.map, hf.id);
-  $('#houseShow').innerHTML = `<div class="hsart">${ha ? artImg(ha, { cls: 'scene', fallback: `<span class="svgart">${houseArt(hf, opt.map)}</span>` }) : `<span class="svgart">${houseArt(hf, opt.map)}</span>`}</div><div class="hstext">${crest(hf, 60, opt.map)}<div><h4>${esc(hf.name)}</h4><span class="mut">Capital ${esc(hf.cap)}</span><p>${esc(hf.blurb)}</p></div></div>`;
+  $('#houseShow').innerHTML = `<div class="hsart">${ha ? artImg(ha, { cls: 'scene', fallback: `<span class="svgart">${houseArt(hf, opt.map)}</span>` }) : `<span class="svgart">${houseArt(hf, opt.map)}</span>`}</div><div class="hstext">${crest(hf, 60, opt.map)}<div><h4>${esc(hf.name)}</h4><span class="mut">Capital ${esc(hf.cap)}</span><p>${esc(hf.blurb)}</p></div></div><button class="howto" data-act="howto">${uic('eye', 18)} Show me how to win with this house</button>`;
   $('#setupIntro').textContent = `Every ${MAPS[opt.map].unit} pays out its real product, so you learn the map by playing it. ${matchMedia('(hover: none)').matches ? 'Tap' : 'Hover over'} a card for details.`;
   const CO = council(opt.map);
   const khal = `+1 to attack and defence while you hold ${Math.max(5, Math.round(MAPS[opt.map].p.length / 6))} or fewer ${MAPS[opt.map].units}.`;
@@ -1023,10 +1008,10 @@ const LBL = (() => {
     if (!S || !els.length || els.length !== NP || S.pv.length !== NP || S.map !== MAPD.id) return;
     for (let i = 0; i < NP; i++) {
       const v = S.pv[i], cap = isCap(i), key = isKey(i), own = v.o >= 0 ? S.f[v.o] : null;
-      const sig = [v.o, cap, key, P[i].n, i === S.sel].join('|'); if (lastSig[i] === sig) continue; lastSig[i] = sig;
+      const nm = quizHides(i) ? '?' : esc(P[i].n), sig = [v.o, cap, key, nm, i === S.sel].join('|'); if (lastSig[i] === sig) continue; lastSig[i] = sig;
       const e = els[i]; e.className = 'lb' + (cap ? ' cap' : key ? ' key' : '') + (own ? ' own' : '') + (i === S.sel ? ' sel' : '') + (meta[i].on ? ' on' : '');
       e.style.setProperty('--c', own ? own.col : '#8b8475');
-      e.innerHTML = cap && own ? `<i class="sh"></i><span>${esc(P[i].n)}</span>` : key ? `<span>★ ${esc(P[i].n)}</span>` : `<span>${esc(P[i].n)}</span>`;
+      e.innerHTML = cap && own ? `<i class="sh"></i><span>${nm}</span>` : key ? `<span>★ ${nm}</span>` : `<span>${nm}</span>`;
       meta[i].w = 0;
     }
   }
@@ -1109,7 +1094,7 @@ document.addEventListener('click', e => {
   else if (a === 'move') act(() => { if (doMove(S.hi, +b.dataset.from, +b.dataset.to, +b.dataset.k)) SFX.play('march'); S.sel = +b.dataset.to; });
   else if (a === 'attack') act(() => { const r = doAttack(S.hi, +b.dataset.from, +b.dataset.to); if (r) { SFX.play('battle'); MUSIC.combat(); const rep = !easyOn() && VOICE.report(r); if (rep) setTimeout(() => herald('A messenger reports', rep, r.won ? '#c9a65b' : '#7a1f1f', r.won ? 'war' : 'war bad'), 1800); toast(r.won ? `Victory · ${P[r.to].n} is yours but unsettled for ${S.pv[r.to].un} turns (lost ${r.lostA}, destroyed ${r.lostD})` : `Repelled at ${P[r.to].n} · lost ${r.k}, destroyed ${r.lostD}`); S.sel = r.won ? r.to : r.from; } });
   else if (a === 'tech') act(() => doResearch(S.hi, b.dataset.id));
-  else if (a === 'pnap' || a === 'ptrade') { const j = +b.dataset.j; act(() => dipToast(j, propose(S.hi, j, a === 'pnap' ? 'nap' : 'trade'))); }
+  else if (a === 'pnap' || a === 'ptrade') { const j = +b.dataset.j; COACH.noteAsk(j); act(() => dipToast(j, propose(S.hi, j, a === 'pnap' ? 'nap' : 'trade'))); }
   else if (a === 'pbreak') { const j = +b.dataset.j; if (breakArm !== j) { breakArm = j; renderDiplo(); return; } breakArm = -1; act(() => { if (breakPact(S.hi, j)) toast(`You broke your pact with ${S.f[j].name}. Others will not trust you for a while.`); }); }
   else if (a === 'oyes' || a === 'ono') act(() => { const r = answerOffer(S.hi, +b.dataset.id, a === 'oyes'); if (!r.ok) toast(r.why); });
   else if (a === 'pswap') { const j = swapF.to >= 0 ? swapF.to : S.f.findIndex((x, k) => k !== S.hi && x.alive); if (swapF.gr === swapF.wr) return toast('Pick two different goods.'); act(() => dipToast(j, offerSwap(S.hi, j, { [swapF.gr]: swapF.gn }, { [swapF.wr]: swapF.wn }))); }
@@ -1117,7 +1102,7 @@ document.addEventListener('click', e => {
   else if (a === 'rtab') { rtab = b.dataset.t; renderResearch(); }
   else if (a === 'give') { trGive = b.dataset.r; if (trGet === trGive) trGet = RES.find(x => x !== trGive); renderTrade(); }
   else if (a === 'get') { trGet = b.dataset.r; renderTrade(); }
-  else if (a === 'trade') act(() => { if (doTrade(S.hi, trGive, trGet)) SFX.play('trade'); });
+  else if (a === 'trade') act(() => { let n = 0; while (n < trQty && doTrade(S.hi, trGive, trGet)) n++; if (n) SFX.play('trade'); trQty = 1; });
   else if (a === 'pf') { opt.fid = b.dataset.id; renderSetup(); }
   else if (a === 'pmap') { opt.map = b.dataset.id; opt.fid = opt.map + '0'; preview(); renderSetup(); }
   else if (a === 'pt') { opt.treas = b.dataset.id; renderSetup(); }
@@ -1141,6 +1126,9 @@ document.addEventListener('click', e => {
   else if (a === 'menu') showTitle();
   else if (a === 'tclose') $('#title').hidden = true;
   else if (a === 'tutor') startTutorial();
+  else if (a === 'howto') GUIDE.council();
+  else if (a === 'howtowin' && friendsOn()) { sideTab = null; renderTabs(); HINT.show(); } // the tour follows one player; at a shared laptop the Hint gives the same advice
+  else if (a === 'howtowin') { if (ONLINE) return toast('This is for games on this computer.'); sideTab = null; renderTabs(); GUIDE.close(); GUIDE.win(); }
   else if (a === 'easy' || a === 'watch') { $('#over').hidden = true; EASY.pick(a === 'watch'); }
   else if (a === 'easymap') EASY.start(b.dataset.id, b.dataset.watch === '1');
   else if (a === 'easyresume') EASY.resume();
@@ -1150,7 +1138,7 @@ document.addEventListener('click', e => {
   else if (a === 'wpause') EASY.togglePause();
   else if (a === 'wspeed') EASY.toggleSpeed();
   else if (a === 'thelp') { if (TITLE_PREVIEW) { $('#title').hidden = true; } sideTab = 'help'; renderTabs(); }
-  else if (a === 'setupback') { $('#setup').hidden = true; showTitle(); }
+  else if (a === 'setupback') { GUIDE.close(); $('#setup').hidden = true; showTitle(); }
   else if (a === 'settings') { renderSettings(); $('#settings').hidden = false; }
   else if (a === 'setclose') $('#settings').hidden = true;
   else if (a === 'cfg') setCfg(b.dataset.k, b.dataset.v);
@@ -1169,7 +1157,7 @@ $('#hintBtn').addEventListener('click', () => HINT.show());
 document.addEventListener('change', e => { const w = e.target.closest('[data-sw]'); if (w) { const k = w.dataset.sw; swapF[k] = k === 'gr' || k === 'wr' ? w.value : +w.value; return; } });
 document.addEventListener('change', e => { const s = e.target.closest('[data-swap]'); if (!s || !S) return; act(() => doSwap(S.hi, s.dataset.swap, s.value)); });
 document.addEventListener('input', e => { if (e.target.id === 'vol') { CFG.volume = +e.target.value; cfgSave(); SFX.setVolume(); } else if (e.target.id === 'mvol') { CFG.musicVolume = +e.target.value; cfgSave(); MUSIC.setVolume(); } });
-function pickTerr(p) { if (!S) return; S.sel = p === S.sel ? -1 : p; if (p >= 0) SFX.play('click'); renderCard(); LBL.content(); paint(); }
+function pickTerr(p) { if (!S) return; if (quizHides(p)) quizLooked(); S.sel = p === S.sel ? -1 : p; if (p >= 0) SFX.play('click'); renderCard(); LBL.content(); paint(); }
 // 2D: click to select, drag to pan when zoomed in
 let drag2 = null;
 cv.addEventListener('pointerdown', e => { const sc = $('.mapscroll'); drag2 = { x: e.clientX, y: e.clientY, l: sc.scrollLeft, t: sc.scrollTop, moved: false }; });
@@ -1180,6 +1168,7 @@ $('.mapscroll').addEventListener('scroll', () => { if (!V3.on) { LBL.place(proj2
 function tipAt(p, e) {
   const tip = $('#tip');
   if (p < 0 || !S) { tip.hidden = true; return; }
+  if (quizHides(p)) { tip.innerHTML = 'The scholar is asking about this one.'; tip.hidden = false; const r0 = $('#mapwrap').getBoundingClientRect(); tip.style.left = Math.min(e.clientX - r0.left + 16, r0.width - tip.offsetWidth - 6) + 'px'; tip.style.top = e.clientY - r0.top + 20 + 'px'; return; }
   const v = S.pv[p], r = $('#mapwrap').getBoundingClientRect();
   tip.innerHTML = `<b>${esc(P[p].n)}</b>${P[p].a ? ` <span class="mut">${esc(P[p].a)}</span>` : ''} · ${icon(P[p].res, 15)} ${esc(P[p].pr)} <span class="mut">(${RN[P[p].res]})</span><br><span class="mut">${REG[P[p].r]} · ${v.o < 0 ? `unclaimed · dice ${v.num}` : esc(S.f[v.o].name) + ', ' + v.a + (v.a > 1 ? ' armies' : ' army')}</span>`;
   tip.hidden = false;
@@ -1208,13 +1197,14 @@ document.addEventListener('keydown', e => {
   if (modalOpen()) return;
   if (e.key === 'e' || e.key === 'E') endTurn();
   else if (e.key === 'h' || e.key === 'H') HINT.show();
-  else if (/^[1-7]$/.test(e.key)) { const on = TABS.filter(([k]) => tabOn(k)), t = on[+e.key - 1]; if (t) openTab(t[0]); }
+  else if (/^[1-8]$/.test(e.key)) { const on = TABS.filter(([k]) => tabOn(k)), t = on[+e.key - 1]; if (t) openTab(t[0]); }
   else if (e.key === '+' || e.key === '=') $('#zIn').click();
   else if (e.key === '-' || e.key === '_') $('#zOut').click();
   else if ((e.key === 'p' || e.key === 'P') && V3.on) $('#tView').click();
   else if (e.key.startsWith('Arrow') && V3.on) { e.preventDefault(); V3.pan(e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0, e.key === 'ArrowUp' ? 1 : e.key === 'ArrowDown' ? -1 : 0); }
 });
 const find = $('#find');
+for (const ev of ['pointerdown', 'keydown', 'change']) find.addEventListener(ev, e => { if (ev !== 'keydown' || e.key !== 'Tab') quizLooked(); });
 find.addEventListener('change', () => { if (S && find.value !== '') { S.sel = +find.value; renderCard(); LBL.content(); paint(); centreOn(S.sel); } find.value = ''; });
 const tog = (id, fnc) => $(id).addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); fnc(on); paint(); });
 tog('#tNames', v => { showNames = v; LBL.refresh(); }); tog('#tNums', v => showNums = v); tog('#tFast', v => { fast = v; try { localStorage.setItem('anatolia81.fast', fast ? '1' : '0'); } catch (err) { } }); tog('#tKey', v => document.body.classList.toggle('keyon', v));

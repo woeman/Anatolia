@@ -144,7 +144,7 @@ const FRIENDS = (() => {
   function park(i) { tabs[i] = sideTab; S.f[i].left = { own: ownList(i), top: S.log[0] ? S.log[0].r + '|' + S.log[0].s : '', paid: 0 }; }
   function quietBoard() {
     S.sel = -1; sideTab = null; breakArm = -1; swapF = { to: -1, gn: 1, gr: 'F', wn: 1, wr: 'G' }; hoverP = -1;
-    closeQuiz(); $('#toast').classList.remove('show'); $('#herald').innerHTML = ''; $('#advise').hidden = true; $('#tip').hidden = true;
+    GUIDE.close(); closeQuiz(); $('#toast').classList.remove('show'); $('#herald').innerHTML = ''; $('#advise').hidden = true; $('#tip').hidden = true;
   }
   function news(fi) {
     const f = S.f[fi], L = f.left, out = []; if (!L) return null;
