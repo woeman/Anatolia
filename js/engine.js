@@ -292,7 +292,8 @@ function scoreOf(fi) {
   const prov = mine.length, mk = mine.filter(p => S.pv[p].mk).length;
   const key = mine.filter(isKey).length, cap = mine.filter(isCap).length;
   const tech = TECH.filter(t => hasT(fi, t.id)), trees = ['pro', 'ide'].filter(k => TECH.filter(t => t.t === k).every(t => hasT(fi, t.id))).length;
-  return { prov, mk, key, cap, regions, tech: tech.length, trees, total: prov + mk + key * 3 + cap * 2 + regions.length * 3 + tech.length + trees * 3 };
+  const crown = S.crown && S.pv[S.crown.p].o === fi ? S.crown.v : 0; // easy games only: the crown of the last rounds (js/easy-rules.js)
+  return { prov, mk, key, cap, regions, tech: tech.length, trees, crown, total: prov + mk + key * 3 + cap * 2 + regions.length * 3 + tech.length + trees * 3 + crown };
 }
 function ranking() {
   return S.f.map((f, i) => ({ i, s: scoreOf(i) })).sort((a, b) => b.s.total - a.s.total || b.s.prov - a.s.prov);
@@ -732,7 +733,7 @@ function botAttack(fi) {
       if (ally && !betray) continue;
       const [ab, db] = bonuses(fi, q), pr = winProb(k, S.pv[q].a, ab, db);
       if (pr < (ally ? Math.max(0.85, thr) : thr)) continue;
-      const v = pr * (2 + pips(S.pv[q].num) + (isCap(q) ? 5 : 0) + (isKey(q) ? 4 : 0) + (S.pv[q].o === lead ? 2 : 0)) - (1 - pr) * k * 0.5;
+      const v = pr * (2 + pips(S.pv[q].num) + (isCap(q) ? 5 : 0) + (isKey(q) ? 4 : 0) + (S.pv[q].o === lead ? 2 : 0) + (S.crown && S.crown.p === q ? 8 : 0)) - (1 - pr) * k * 0.5;
       if (v > bv) { bv = v; best = [p, q]; }
     }
   }

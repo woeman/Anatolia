@@ -51,6 +51,9 @@ const SFX = (() => {
     trade: t => { bell(988, t, 0.09, 0.4); bell(1175, t + 0.08, 0.09, 0.4); bell(1480, t + 0.16, 0.08, 0.5); },
     pact: t => { [294, 370, 440].forEach((f, i) => tone(f, t + i * 0.02, { type: 'triangle', d: 1.0, v: 0.07, filt: 1800 })); },
     deny: t => { tone(220, t, { type: 'triangle', d: 0.12, v: 0.12 }); tone(185, t + 0.1, { type: 'triangle', d: 0.18, v: 0.1 }); },
+    // an easy game's last rounds (js/easy-fx.js): the crown is raised, and the last round begins
+    crown: t => { tone(65, t, { d: 1.6, v: 0.45, to: 48 }); [392, 523, 659, 784, 1047].forEach((f, i) => { tone(f, t + 0.25 + i * 0.1, { type: 'sawtooth', d: 0.8, v: 0.055, filt: 2400 }); bell(f * 2, t + 0.25 + i * 0.1, 0.05, 1.6); }); },
+    last: t => { for (let i = 0; i < 4; i++) { tone(62, t + i * 0.42, { d: 0.4, v: 0.5, to: 44 }); noise(t + i * 0.42, { d: 0.09, v: 0.12, f: 240, q: 1, type: 'lowpass' }); } [196, 247, 294].forEach(f => tone(f, t + 1.26, { type: 'sawtooth', d: 1.1, v: 0.06, filt: 1400 })); },
     turn: t => { bell(523, t, 0.1, 0.9); },
     victory: t => { [262, 330, 392, 523, 659, 784].forEach((f, i) => { tone(f, t + i * 0.12, { type: 'sawtooth', d: 0.9, v: 0.06, filt: 2200 }); bell(f * 2, t + i * 0.12, 0.05, 1.2); }); tone(65, t, { d: 1.5, v: 0.4 }); },
     defeat: t => { [220, 196, 175, 147].forEach((f, i) => tone(f, t + i * 0.3, { type: 'sawtooth', d: 0.8, v: 0.07, filt: 900 })); },

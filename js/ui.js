@@ -434,6 +434,7 @@ function renderCard() {
   const v = S.pv[p], st = P[p], tags = [];
   if (isCap(p)) tags.push(`Capital of ${esc(S.f[capOf(p)].name)}`);
   if (isKey(p)) tags.push(`Key ${MAPD.unit}: pays double, +3 score`);
+  if (S.crown && S.crown.p === p) tags.push(`The crown: +${S.crown.v} points at the end`);
   if (st.h) tags.push('Mountains: +1 defence');
   if (v.mk) tags.push('Market');
   if (v.un > 0) tags.push(`Unsettled: ${v.un} more turn${v.un > 1 ? 's' : ''}`);
@@ -522,7 +523,7 @@ function renderLog() {
 const logKind = s => /stormed|attacked|has fallen|wiped/.test(s) ? 'k-war' : /revolt|earthquake|raid|lose half|famine|broke/i.test(s) ? 'k-bad' : /signed|offered|traded|pact/.test(s) ? 'k-dip' : /researched|appointed|answered/.test(s) ? 'k-idea' : /settled|market|raised/.test(s) ? 'k-build' : 'k-roll';
 let helpKey = '';
 function renderAll() {
-  if (!S) return; const hk = MAPD.id + RULES.map(R).join('') + (TITLE_PREVIEW || S.over ? 0 : 1); if (hk !== helpKey) { helpKey = hk; renderHelp(); }
+  if (!S) return; const hk = MAPD.id + RULES.map(R).join('') + (TITLE_PREVIEW || S.over || S.hi < 0 ? 0 : 1); if (hk !== helpKey) { helpKey = hk; renderHelp(); }
   renderOnlinePanel(); renderHeader(); renderTreasury(); renderCard(); renderTrade(); renderResearch(); renderDiplo(); renderScholar(); renderQuiz(); renderRivals(); renderLog(); renderTabs(); renderCouncilStrip(); renderCrisis();
   document.body.classList.toggle('easy', easyOn()); if (typeof FRIENDS !== 'undefined') FRIENDS.sync();
   feedback(); MINI.draw(); paint();
@@ -618,26 +619,27 @@ function rollToast(fi, t) {
 }
 async function rollDice() { $('#dice').classList.add('rolling'); SFX.play('dice'); if (!reduce) for (let i = 0; i < 6; i++) { setDice([d6v(), d6v()]); await wait(55); } $('#dice').classList.remove('rolling'); }
 const d6v = () => 1 + Math.floor(Math.random() * 6); // display only: the real roll still comes from the game's RNG in beginTurn()
-// in an easy game you play (not Watch), a rival's settling and building goes by quickly; its attacks keep the full pause
-const quickMove = () => (friendsOn() || easyOn() && !EASY.watching) && !/stormed|attacked/.test((S.log[0] || {}).s || '');
+// friends on one laptop: a rival's settling and building goes by quickly; its attacks keep the full pause
+const quickMove = () => friendsOn() && !/stormed|attacked/.test((S.log[0] || {}).s || '');
 async function runTurn() {
   const fi = S.turn, f = S.f[fi], game = S; // another game can be started from the menu during a pause: then this one's loop stops
   if (friendsOn() && !(await FRIENDS.handover(fi))) return; // friends on one laptop: pass it on before the dice
   if (S.hi >= 0 && S.round > 1 && (S.vr || 1) < S.round) { VOICE.chronicle(S.round - 1); S.vr = S.round; }
+  const swift = easyOn() && !f.human && !EASY.watching; // in an easy game you play, rivals move fast and are summed up in one line
   busy = true; renderHeader(); if (easyOn() && !f.human) EASY.rivalTurn(fi);
-  await rollDice(); if (S !== game) return;
+  if (!swift) await rollDice(); if (S !== game) return;
   const cu = easyOn() ? EASY_RULES.catchUp(fi) : null; // easy games: goods for a house that trails the leader
   const t = beginTurn();
   if (S.over) return finish();
   if (easyOn()) { EASY_RULES.turnBegun(fi); if (f.human) EASY.turnNews(cu); }
   flash = { t, until: Date.now() + 1600 };
-  rollToast(fi, t);
+  if (!swift) rollToast(fi, t);
   if (f.human) { rollBanner(t, fi); SFX.play('turn'); if (!easyOn()) setTimeout(() => advise(f), 1400); }
   const up = f.human && !easyOn() && S.lastTrib && S.lastTrib.tr.up, who = up && personOf(f, 'ch').sh; // read now: a new game may start before the toast
   if (up) setTimeout(() => toast(`${who}’s standing army costs ${up} Food this turn.`), 2600);
   if (f.human) { busy = false; save(); renderAll(); if (easyOn()) EASY.myTurn(); return; }
-  renderAll(); await wait(spd(650)); if (S !== game) return;
-  for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; if (easyOn()) EASY.rivalMove(fi, p); if (friendsOn()) FRIENDS.rivalMove(fi); renderAll(); await wait(spd(quickMove() ? 220 : 420)); if (easyOn()) await EASY.hold(); if (S !== game) return; }
+  renderAll(); await wait(spd(swift ? 120 : 650)); if (S !== game) return;
+  for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; if (easyOn()) EASY.rivalMove(fi, p); if (friendsOn()) FRIENDS.rivalMove(fi); renderAll(); await wait(spd(swift ? EASY.rivalPause(p) : quickMove() ? 220 : 420)); if (easyOn()) await EASY.hold(); if (S !== game) return; }
   botFlash = -1;
   if (S.over || !nextTurn()) return finish();
   runTurn();
@@ -663,7 +665,7 @@ function finish() {
   const meF = me >= 0 ? S.f[me] : null, scene = campaignArt(MAPD.id, won ? 'victory' : 'defeat') || (won && meF ? houseScene(meF.fid, MAPD.id) : null) || (won ? campaignArt(MAPD.id, 'title') : null);
   const own = !!campaignArt(MAPD.id, won ? 'victory' : 'defeat');
   $('#over .box').innerHTML = `<div class="overhero ${won ? 'won' : 'lost'}${own ? ' own' : ''}">${scene ? artImg(scene, { cls: 'scene', fallback: `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`, eager: true }) : `<span class="svgart">${mapArt(MAPD.id, 'o')}</span>`}<div class="ovt">${meF ? crest(meF, 80) : ''}<div><span class="kicker">${won ? 'Triumph' : o.type === 'defeat' ? 'Defeat' : 'The campaign ends'}</span><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>
-  <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th>${noRes ? '' : '<th class="n">Research</th>'}<th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td>${noRes ? '' : `<td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td>`}<td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b></td></tr>`).join('')}</tbody></table>
+  <table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1)}</th><th class="n">Markets</th><th class="n">Key</th><th class="n">Capitals</th>${noRes ? '' : '<th class="n">Research</th>'}<th>Regions</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => `<tr class="${i === me ? 'me' : ''}"><td>${fn(i)}</td><td class="n">${s.prov}</td><td class="n">${s.mk}</td><td class="n">${s.key}</td><td class="n">${s.cap}</td>${noRes ? '' : `<td class="n">${s.tech}${s.trees ? ` (+${s.trees * 3})` : ''}</td>`}<td>${s.regions.map(r => REG[r]).join(', ')}</td><td class="n"><b>${s.total}</b>${s.crown ? ` <span class="crpts" title="Holding the crown">crown +${s.crown}</span>` : ''}</td></tr>`).join('')}</tbody></table>
   <p class="mut">${S.stats.claim} ${MAPD.units} settled and ${S.stats.atk} battles fought, ${S.stats.cap} of them won by the attacker, and ${S.stats.rev} revolts.</p>
   ${me >= 0 && typeof VOICE !== 'undefined' && VOICE.ending(won) ? `<p class="ending">${esc(VOICE.ending(won))}</p>` : ''}
   ${epi ? `<p class="epithet">History will call your ruler <b>${esc(epi[0])}</b>, who ${esc(epi[1])}.</p>` : ''}
