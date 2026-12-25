@@ -6,23 +6,41 @@
 /* en, en2: the enamel of the frames, used for whatever is chosen or active */
 :root { --u-gold: url(../assets/ui/common/btn-gold.webp); --u-ruby: url(../assets/ui/common/btn-ruby.webp); --u-rim: url(../assets/ui/common/btn-rim.webp); --u-end: url(../assets/ui/common/btn-end.webp); --u-parch: url(../assets/ui/common/parchment.webp) }
 html[data-campaign=tur] { --en: #0c7580; --en2: #074049; --u-frame: url(../assets/ui/tur/frame.webp); --u-panel: url(../assets/ui/tur/panel.webp); --u-band: url(../assets/ui/tur/band.webp); --u-bandv: url(../assets/ui/tur/bandv.webp);
-  --u-rl: url(../assets/ui/tur/rule-l.webp); --u-rr: url(../assets/ui/tur/rule-r.webp); --u-medal: url(../assets/ui/tur/medal.webp); --u-ring: url(../assets/ui/tur/ring.webp); --u-cloth: url(../assets/ui/tur/cloth.webp) }
+  --u-rl: url(../assets/ui/tur/rule-l.webp); --u-rr: url(../assets/ui/tur/rule-r.webp); --u-medal: url(../assets/ui/tur/medal.webp); --u-ring: url(../assets/ui/tur/ring.webp); --u-cloth: url(../assets/ui/tur/cloth.webp);
+  --u-canopy: url(../assets/ui/tur/canopy.webp); --u-crest: url(../assets/ui/tur/crest.webp); --u-apron: url(../assets/ui/tur/apron.webp); --u-pt: url(../assets/ui/tur/pillar-top.webp); --u-pm: url(../assets/ui/tur/pillar-mid.webp);
+  --u-pf: url(../assets/ui/tur/pillar-foot.webp); --u-lamp: url(../assets/ui/tur/pendant.webp); --u-swag: url(../assets/ui/tur/swag.webp); --u-fringe: url(../assets/ui/tur/fringe.webp); --u-plaque: url(../assets/ui/tur/plaque.webp) }
 html[data-campaign=irq] { --en: #1c55bd; --en2: #0c2b6e; --u-frame: url(../assets/ui/irq/frame.webp); --u-panel: url(../assets/ui/irq/panel.webp); --u-band: url(../assets/ui/irq/band.webp); --u-bandv: url(../assets/ui/irq/bandv.webp);
-  --u-rl: url(../assets/ui/irq/rule-l.webp); --u-rr: url(../assets/ui/irq/rule-r.webp); --u-medal: url(../assets/ui/irq/medal.webp); --u-ring: url(../assets/ui/irq/ring.webp); --u-cloth: url(../assets/ui/irq/cloth.webp) }
+  --u-rl: url(../assets/ui/irq/rule-l.webp); --u-rr: url(../assets/ui/irq/rule-r.webp); --u-medal: url(../assets/ui/irq/medal.webp); --u-ring: url(../assets/ui/irq/ring.webp); --u-cloth: url(../assets/ui/irq/cloth.webp);
+  --u-canopy: url(../assets/ui/irq/canopy.webp); --u-crest: url(../assets/ui/irq/crest.webp); --u-apron: url(../assets/ui/irq/apron.webp); --u-pt: url(../assets/ui/irq/pillar-top.webp); --u-pm: url(../assets/ui/irq/pillar-mid.webp);
+  --u-pf: url(../assets/ui/irq/pillar-foot.webp); --u-lamp: url(../assets/ui/irq/pendant.webp); --u-swag: url(../assets/ui/irq/swag.webp); --u-fringe: url(../assets/ui/irq/fringe.webp); --u-plaque: url(../assets/ui/irq/plaque.webp) }
 html[data-campaign=chn] { --en: #c22a18; --en2: #78130a; --u-frame: url(../assets/ui/chn/frame.webp); --u-panel: url(../assets/ui/chn/panel.webp); --u-band: url(../assets/ui/chn/band.webp); --u-bandv: url(../assets/ui/chn/bandv.webp);
-  --u-rl: url(../assets/ui/chn/rule-l.webp); --u-rr: url(../assets/ui/chn/rule-r.webp); --u-medal: url(../assets/ui/chn/medal.webp); --u-ring: url(../assets/ui/chn/ring.webp); --u-cloth: url(../assets/ui/chn/cloth.webp) }
+  --u-rl: url(../assets/ui/chn/rule-l.webp); --u-rr: url(../assets/ui/chn/rule-r.webp); --u-medal: url(../assets/ui/chn/medal.webp); --u-ring: url(../assets/ui/chn/ring.webp); --u-cloth: url(../assets/ui/chn/cloth.webp);
+  --u-canopy: url(../assets/ui/chn/canopy.webp); --u-crest: url(../assets/ui/chn/crest.webp); --u-apron: url(../assets/ui/chn/apron.webp); --u-pt: url(../assets/ui/chn/pillar-top.webp); --u-pm: url(../assets/ui/chn/pillar-mid.webp);
+  --u-pf: url(../assets/ui/chn/pillar-foot.webp); --u-lamp: url(../assets/ui/chn/pendant.webp); --u-swag: url(../assets/ui/chn/swag.webp); --u-fringe: url(../assets/ui/chn/fringe.webp); --u-plaque: url(../assets/ui/chn/plaque.webp) }
 html[data-campaign=jpn] { --en: #b83220; --en2: #6d160c; --u-frame: url(../assets/ui/jpn/frame.webp); --u-panel: url(../assets/ui/jpn/panel.webp); --u-band: url(../assets/ui/jpn/band.webp); --u-bandv: url(../assets/ui/jpn/bandv.webp);
-  --u-rl: url(../assets/ui/jpn/rule-l.webp); --u-rr: url(../assets/ui/jpn/rule-r.webp); --u-medal: url(../assets/ui/jpn/medal.webp); --u-ring: url(../assets/ui/jpn/ring.webp); --u-cloth: url(../assets/ui/jpn/cloth.webp) }
+  --u-rl: url(../assets/ui/jpn/rule-l.webp); --u-rr: url(../assets/ui/jpn/rule-r.webp); --u-medal: url(../assets/ui/jpn/medal.webp); --u-ring: url(../assets/ui/jpn/ring.webp); --u-cloth: url(../assets/ui/jpn/cloth.webp);
+  --u-canopy: url(../assets/ui/jpn/canopy.webp); --u-crest: url(../assets/ui/jpn/crest.webp); --u-apron: url(../assets/ui/jpn/apron.webp); --u-pt: url(../assets/ui/jpn/pillar-top.webp); --u-pm: url(../assets/ui/jpn/pillar-mid.webp);
+  --u-pf: url(../assets/ui/jpn/pillar-foot.webp); --u-lamp: url(../assets/ui/jpn/pendant.webp); --u-swag: url(../assets/ui/jpn/swag.webp); --u-fringe: url(../assets/ui/jpn/fringe.webp); --u-plaque: url(../assets/ui/jpn/plaque.webp) }
 html[data-campaign=usa] { --en: #244a92; --en2: #10264f; --u-frame: url(../assets/ui/usa/frame.webp); --u-panel: url(../assets/ui/usa/panel.webp); --u-band: url(../assets/ui/usa/band.webp); --u-bandv: url(../assets/ui/usa/bandv.webp);
-  --u-rl: url(../assets/ui/usa/rule-l.webp); --u-rr: url(../assets/ui/usa/rule-r.webp); --u-medal: url(../assets/ui/usa/medal.webp); --u-ring: url(../assets/ui/usa/ring.webp); --u-cloth: url(../assets/ui/usa/cloth.webp) }
+  --u-rl: url(../assets/ui/usa/rule-l.webp); --u-rr: url(../assets/ui/usa/rule-r.webp); --u-medal: url(../assets/ui/usa/medal.webp); --u-ring: url(../assets/ui/usa/ring.webp); --u-cloth: url(../assets/ui/usa/cloth.webp);
+  --u-canopy: url(../assets/ui/usa/canopy.webp); --u-crest: url(../assets/ui/usa/crest.webp); --u-apron: url(../assets/ui/usa/apron.webp); --u-pt: url(../assets/ui/usa/pillar-top.webp); --u-pm: url(../assets/ui/usa/pillar-mid.webp);
+  --u-pf: url(../assets/ui/usa/pillar-foot.webp); --u-lamp: url(../assets/ui/usa/pendant.webp); --u-swag: url(../assets/ui/usa/swag.webp); --u-fringe: url(../assets/ui/usa/fringe.webp); --u-plaque: url(../assets/ui/usa/plaque.webp) }
 html[data-campaign=gbr] { --en: #6a2a99; --en2: #37124f; --u-frame: url(../assets/ui/gbr/frame.webp); --u-panel: url(../assets/ui/gbr/panel.webp); --u-band: url(../assets/ui/gbr/band.webp); --u-bandv: url(../assets/ui/gbr/bandv.webp);
-  --u-rl: url(../assets/ui/gbr/rule-l.webp); --u-rr: url(../assets/ui/gbr/rule-r.webp); --u-medal: url(../assets/ui/gbr/medal.webp); --u-ring: url(../assets/ui/gbr/ring.webp); --u-cloth: url(../assets/ui/gbr/cloth.webp) }
+  --u-rl: url(../assets/ui/gbr/rule-l.webp); --u-rr: url(../assets/ui/gbr/rule-r.webp); --u-medal: url(../assets/ui/gbr/medal.webp); --u-ring: url(../assets/ui/gbr/ring.webp); --u-cloth: url(../assets/ui/gbr/cloth.webp);
+  --u-canopy: url(../assets/ui/gbr/canopy.webp); --u-crest: url(../assets/ui/gbr/crest.webp); --u-apron: url(../assets/ui/gbr/apron.webp); --u-pt: url(../assets/ui/gbr/pillar-top.webp); --u-pm: url(../assets/ui/gbr/pillar-mid.webp);
+  --u-pf: url(../assets/ui/gbr/pillar-foot.webp); --u-lamp: url(../assets/ui/gbr/pendant.webp); --u-swag: url(../assets/ui/gbr/swag.webp); --u-fringe: url(../assets/ui/gbr/fringe.webp); --u-plaque: url(../assets/ui/gbr/plaque.webp) }
 html[data-campaign=irl] { --en: #118047; --en2: #074526; --u-frame: url(../assets/ui/irl/frame.webp); --u-panel: url(../assets/ui/irl/panel.webp); --u-band: url(../assets/ui/irl/band.webp); --u-bandv: url(../assets/ui/irl/bandv.webp);
-  --u-rl: url(../assets/ui/irl/rule-l.webp); --u-rr: url(../assets/ui/irl/rule-r.webp); --u-medal: url(../assets/ui/irl/medal.webp); --u-ring: url(../assets/ui/irl/ring.webp); --u-cloth: url(../assets/ui/irl/cloth.webp) }
+  --u-rl: url(../assets/ui/irl/rule-l.webp); --u-rr: url(../assets/ui/irl/rule-r.webp); --u-medal: url(../assets/ui/irl/medal.webp); --u-ring: url(../assets/ui/irl/ring.webp); --u-cloth: url(../assets/ui/irl/cloth.webp);
+  --u-canopy: url(../assets/ui/irl/canopy.webp); --u-crest: url(../assets/ui/irl/crest.webp); --u-apron: url(../assets/ui/irl/apron.webp); --u-pt: url(../assets/ui/irl/pillar-top.webp); --u-pm: url(../assets/ui/irl/pillar-mid.webp);
+  --u-pf: url(../assets/ui/irl/pillar-foot.webp); --u-lamp: url(../assets/ui/irl/pendant.webp); --u-swag: url(../assets/ui/irl/swag.webp); --u-fringe: url(../assets/ui/irl/fringe.webp); --u-plaque: url(../assets/ui/irl/plaque.webp) }
 html[data-campaign=pak] { --en: #12806d; --en2: #074a40; --u-frame: url(../assets/ui/pak/frame.webp); --u-panel: url(../assets/ui/pak/panel.webp); --u-band: url(../assets/ui/pak/band.webp); --u-bandv: url(../assets/ui/pak/bandv.webp);
-  --u-rl: url(../assets/ui/pak/rule-l.webp); --u-rr: url(../assets/ui/pak/rule-r.webp); --u-medal: url(../assets/ui/pak/medal.webp); --u-ring: url(../assets/ui/pak/ring.webp); --u-cloth: url(../assets/ui/pak/cloth.webp) }
+  --u-rl: url(../assets/ui/pak/rule-l.webp); --u-rr: url(../assets/ui/pak/rule-r.webp); --u-medal: url(../assets/ui/pak/medal.webp); --u-ring: url(../assets/ui/pak/ring.webp); --u-cloth: url(../assets/ui/pak/cloth.webp);
+  --u-canopy: url(../assets/ui/pak/canopy.webp); --u-crest: url(../assets/ui/pak/crest.webp); --u-apron: url(../assets/ui/pak/apron.webp); --u-pt: url(../assets/ui/pak/pillar-top.webp); --u-pm: url(../assets/ui/pak/pillar-mid.webp);
+  --u-pf: url(../assets/ui/pak/pillar-foot.webp); --u-lamp: url(../assets/ui/pak/pendant.webp); --u-swag: url(../assets/ui/pak/swag.webp); --u-fringe: url(../assets/ui/pak/fringe.webp); --u-plaque: url(../assets/ui/pak/plaque.webp) }
 :root:not([data-campaign]), #title { --en: #13695f; --en2: #083a35; --u-frame: url(../assets/ui/port/frame.webp); --u-panel: url(../assets/ui/port/panel.webp); --u-band: url(../assets/ui/port/band.webp); --u-bandv: url(../assets/ui/port/bandv.webp);
-  --u-rl: url(../assets/ui/port/rule-l.webp); --u-rr: url(../assets/ui/port/rule-r.webp); --u-medal: url(../assets/ui/port/medal.webp); --u-ring: url(../assets/ui/port/ring.webp); --u-cloth: url(../assets/ui/port/cloth.webp) }
+  --u-rl: url(../assets/ui/port/rule-l.webp); --u-rr: url(../assets/ui/port/rule-r.webp); --u-medal: url(../assets/ui/port/medal.webp); --u-ring: url(../assets/ui/port/ring.webp); --u-cloth: url(../assets/ui/port/cloth.webp);
+  --u-canopy: url(../assets/ui/port/canopy.webp); --u-crest: url(../assets/ui/port/crest.webp); --u-apron: url(../assets/ui/port/apron.webp); --u-pt: url(../assets/ui/port/pillar-top.webp); --u-pm: url(../assets/ui/port/pillar-mid.webp);
+  --u-pf: url(../assets/ui/port/pillar-foot.webp); --u-lamp: url(../assets/ui/port/pendant.webp); --u-swag: url(../assets/ui/port/swag.webp); --u-fringe: url(../assets/ui/port/fringe.webp); --u-plaque: url(../assets/ui/port/plaque.webp) }
 
 /* ---------- lettering ---------- */
 /* large titles are gilded; the gradient is clipped to the letters, so the text stays real text */
@@ -144,7 +162,7 @@ html.reduce .endturn { animation: none !important; filter: drop-shadow(0 3px 4px
 
 /* ---------- dialogs: brocade in a grand frame, with the nation's medallion at the head ---------- */
 .modal { padding: 62px 30px 44px; background: radial-gradient(90% 70% at 50% 30%, rgba(var(--k0), .55), rgba(0, 0, 0, .9)); -webkit-backdrop-filter: none; backdrop-filter: none }
-#setup, #easyPick, #friendsSetup { background: radial-gradient(75% 90% at 50% 40%, rgba(var(--k0), .1), rgba(0, 0, 0, .8)), var(--u-cloth) center top / 170px auto, var(--c0) }
+#setup, #easyPick, #friendsSetup { background: radial-gradient(75% 90% at 50% 40%, rgba(var(--k0), .1), rgba(0, 0, 0, .5)), var(--u-cloth) center top / 170px auto, var(--c0) }
 html[data-campaign] .box, html[data-motif] .box { border: 0; border-radius: 0; box-shadow: 0 50px 120px -30px #000, 0 0 0 1px #000; padding: 40px clamp(34px, 3.6vw, 52px);
   background: linear-gradient(180deg, rgba(var(--k0), .5), rgba(var(--k0), .74)), var(--u-cloth) center top / 150px auto, var(--c0) }
 html[data-campaign] .box::before, html[data-motif] .box::before { inset: -20px; opacity: 1; z-index: 4; background: none; border: 1px solid transparent; border-radius: 0; border-image: var(--u-frame) 224 / 112px round; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .7)) }
@@ -220,3 +238,61 @@ body.drawer-open .toast { left: calc(50% + (var(--rail) + var(--drawer)) / 2); m
 .inspector .acts .btns > button { flex: 1 1 100% } .minimap { bottom: 112px }
 @media (max-width: 1500px) { .mapctl select { width: 132px } .cm .medal { width: 44px; height: 44px } .council-strip { gap: 11px; padding: 8px 11px } .endturn, .endturn:disabled { min-width: 186px; font-size: 16.5px; padding: 0 12px 2px } .turnctl { padding-left: 8px; gap: 8px } .hintbtn { padding: 3px 7px !important } .die { width: 36px; height: 36px } .mapctl button.icon { width: 34px } }
 .guide { width: min(610px, calc(100vw - var(--rail) - var(--insp) - 60px)) } .guide .gnav { flex-wrap: nowrap; gap: 6px } .guide .gnav button { padding: 1px 9px !important } .guide .gnav .chk { font-size: 13px; margin-left: 0; white-space: nowrap } body.guiding .advise { visibility: hidden }
+
+/* ==================== the hall: architecture and drapery around everything ==================== */
+/* --cs scales the canopy, which holds the medallion's middle at 230,138 of its 460 x 170 */
+:root { --cs: 1 } @media (max-height: 820px) { :root { --cs: .76 } } @media (max-height: 740px) { :root { --cs: .64 } }
+/* every dialog opens in a hall: gilded pillars at both sides, silk swags overhead and lit lanterns */
+.modal { padding-top: calc(138px * var(--cs) + 14px) }
+.modal > .box { z-index: 1 }
+.modal:not(.handover)::before, #title::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--u-pt) 14px 0 / 88px 96px no-repeat, var(--u-pt) right 14px top 0 / 88px 96px no-repeat, var(--u-pf) left 14px bottom 0 / 88px 52px no-repeat, var(--u-pf) right 14px bottom 0 / 88px 52px no-repeat, var(--u-pm) 14px 0 / 88px 96px repeat-y, var(--u-pm) right 14px top 0 / 88px 96px repeat-y, linear-gradient(90deg, rgba(0, 0, 0, .7), transparent 190px calc(100% - 190px), rgba(0, 0, 0, .7)); filter: drop-shadow(0 0 16px rgba(0, 0, 0, .8)) }
+.modal:not(.handover)::after, #title::after { content: ''; position: fixed; left: 102px; right: 102px; top: 0; height: 226px; z-index: 0; pointer-events: none;
+  background: var(--u-swag) 0 0 / 300px 92px round no-repeat, var(--u-lamp) 8px 14px / 76px 210px no-repeat, var(--u-lamp) right 8px top 14px / 76px 210px no-repeat; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .6)) }
+/* the canopy crowns the frame, with the medallion set into it */
+html[data-campaign] .box::after, #title .tcontent::after { inset: calc(-138px * var(--cs) - 2px) auto auto 50%; top: calc(-138px * var(--cs) - 2px); width: calc(460px * var(--cs)); height: calc(170px * var(--cs)); border-radius: 0;
+  background: var(--u-medal) center calc(138px * var(--cs) - 48px) / 96px 96px no-repeat, var(--u-canopy) center top / 100% 100% no-repeat; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .75)) }
+html[data-campaign] .box::after { pointer-events: none }
+html[data-campaign] .box.confirm::after { --cs: .7 }
+.crisisbox, .introbox, .confirm { margin-top: 0 !important }
+
+/* headings sit on enamel plaques between scrolling rules */
+html[data-campaign] h3.orn, h3.orn { display: block; position: relative; box-sizing: border-box; width: fit-content; max-width: 100%; margin-inline: auto; min-height: 42px; padding: 0 5px; line-height: 21px; font-size: 14px; color: #fff3cf; text-shadow: 0 1px 2px rgba(0, 0, 0, .9); border: solid transparent; border-width: 11px 32px 10px; border-image: var(--u-plaque) 34 68 fill / 17px 34px }
+html[data-campaign] h3.orn::before, html[data-campaign] h3.orn::after, h3.orn::before, h3.orn::after { content: ''; position: absolute; top: 0; width: 152px; height: 22px; flex: none }
+html[data-campaign] h3.orn::before { right: calc(100% + 32px) } html[data-campaign] h3.orn::after { left: calc(100% + 32px) }
+.drawer h3.orn::before, .drawer h3.orn::after { width: 54px !important } .drawer h3.orn { letter-spacing: .1em !important; font-size: 13px !important } .drawer { overflow-x: hidden } .setbox .shead h2 { flex: 1; text-align: center; padding: 14px 0 0 }
+.box h3.orn { font-size: 18px !important; margin: 40px auto 20px !important }
+.go { position: relative } .go:has(> .big:only-child)::before, .go:has(> .big:only-child)::after { content: ''; width: 210px; height: 30px } .go:has(> .big:only-child)::before { background: var(--u-rl) right center / auto 100% no-repeat } .go:has(> .big:only-child)::after { background: var(--u-rr) left center / auto 100% no-repeat }
+
+/* ---------- in the game ---------- */
+/* bullion fringe hangs from the top bar */
+html[data-motif] .topbar::after { bottom: -26px; height: 32px; background: var(--u-band) center 0 / auto 15px repeat-x, var(--u-fringe) center 12px / 48px 20px repeat-x }
+/* a crest stands on every panel of the board */
+html[data-campaign] .council-strip::before, html[data-campaign] .turnctl::before, html[data-campaign] .minimap::before, html[data-motif] .mapctl::before { content: ''; display: block; position: absolute; left: 50%; top: -35px; width: 180px; height: 36px; margin: 0; translate: -50% 0; opacity: 1; border: 0; pointer-events: none; background: var(--u-crest) center / 100% 100% no-repeat; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .7)) }
+html[data-campaign] .minimap::before { width: 150px; height: 30px; top: -29px }
+body.inspecting::before { content: ''; position: fixed; z-index: 8; right: calc(14px + var(--insp) / 2 - 90px); top: calc(var(--top) + 23px); width: 180px; height: 36px; pointer-events: none; background: var(--u-crest) center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .7)) }
+body.inspecting .inspector { top: calc(var(--top) + 56px); max-height: calc(100vh - var(--top) - 196px) }
+body.dock-lift.inspecting .inspector { max-height: calc(100vh - var(--top) - var(--dockb, 96px) - 92px) }
+/* a lantern hangs at the foot of the rail when there is room for it */
+@media (min-height: 760px) { .rail::after { content: ''; position: absolute; left: calc(50% - 32px); bottom: 10px; width: 56px; height: 155px; pointer-events: none; background: var(--u-lamp) center / contain no-repeat; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .7)) } }
+/* a silk swag over the painting at the head of each drawer */
+.pagehero, .housebanner { position: relative } .pagehero::before, .housebanner::before { background: var(--u-swag) 0 0 / 104px 32px round no-repeat padding-box }
+/* the chosen card is crowned */
+html[data-campaign] .opt[aria-pressed=true]::before { content: ''; position: absolute; left: 50%; top: -38px; width: 160px; height: 32px; translate: -50% 0; z-index: 3; pointer-events: none; background: var(--u-crest) center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .8)) }
+.opts { row-gap: 26px }
+
+.events::before { content: ''; position: absolute; left: 50%; top: -32px; width: 150px; height: 30px; translate: -50% 0; pointer-events: none; background: var(--u-crest) center / 100% 100% no-repeat } .events { overflow: visible }
+/* the passing notice clears the crests below it */
+.toast { bottom: 118px } body.drawer-open .toast { bottom: 124px } body.drawer-open .advise { bottom: 206px }
+
+/* ---------- the main menu stands in the same hall ---------- */
+#title::before { z-index: 1; filter: none } #title::after { z-index: 1; background: var(--u-swag) 0 0 / 300px 92px round no-repeat, var(--u-lamp) right 8px top 14px / 76px 210px no-repeat }
+#title .tcontent { z-index: 2; margin: calc(138px * var(--cs) + 8px) 0 34px 156px }
+.screen .musicbtn.tmusic { top: auto; bottom: 22px; right: 124px; z-index: 2 }
+@media (max-height: 820px) { #title .tcontent { padding: 34px 54px 16px; margin-bottom: 26px } #title .tbtns button { min-height: 40px } #title .tbtns button:not(.ghost) { min-height: 48px } #title .tbtns { gap: 5px; margin: 8px 0 4px } }
+
+/* ---------- living touches (js/flourish.js) ---------- */
+#flourish { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 21; pointer-events: none }
+.glint { position: fixed; z-index: 19; width: 46px; height: 46px; margin: -23px; pointer-events: none; background: radial-gradient(closest-side, #fff, rgba(255, 236, 180, .55) 16%, transparent 42%), linear-gradient(90deg, transparent 6%, #fffbe6 50%, transparent 94%) center / 100% 2px no-repeat, linear-gradient(0deg, transparent 6%, #fffbe6 50%, transparent 94%) center / 2px 100% no-repeat; animation: glint 1s ease-in-out both }
+@keyframes glint { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0) } 45% { opacity: 1; transform: scale(1) rotate(35deg) } }
+html.reduce #flourish, html.reduce .glint { display: none }

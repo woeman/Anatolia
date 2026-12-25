@@ -53,6 +53,27 @@ const FILS = {
 };
 FILS.tur = sym(leaf(2, 3, 26, 4.2, 4)) + tulip(11, 11, .72, 135); FILS.pak = sym(P('M1 20Q2 13 7 12Q7 7 12 7Q13 2 20 1H26', 2.2)) + petal(12.5, 12.5, 5, 6);
 
+// the canopy that crowns a dialog. Drawn as its right half, from the middle of the medallion at 0,0; up is negative
+const fan = (k, r, a0, a1, f) => Array.from({ length: k }, (_, i) => { const a = k > 1 ? a0 + (a1 - a0) * i / (k - 1) : a0; return G(`rotate(${n(a)}) translate(${typeof r === 'function' ? n(r(i)) : r} 0)`, f(i)); }).join('');
+const FX = 'scale(1 -1)', garland = (L, h, o) => G(FX, arm(L, { h, r: 12, ...o }));
+const plume = (x, y, l, w, a) => leaf(x, y, l, w, a, -.5);
+const wings = s => fan(9, 50, -4, -62, i => plume(0, 0, (152 - i * 13) * s, 7.5, 0)) + fan(8, 47, -8, -64, i => plume(0, 0, (92 - i * 7) * s, 6.4, 0));
+const sprig = G('translate(46 6) scale(1.95)', garland(80, 17)) + G('translate(40 -10) rotate(-21) scale(1.35)', garland(80, 18)) + G('translate(20 -34) rotate(-48) scale(.95)', garland(78, 18));
+const CANOPY = {
+  port: sprig + fan(7, 52, -90, -30, i => P(`M0-3.4L${i % 2 ? 34 : 58} 0L0 3.4Z`)) + star(0, -112, 9, 3.6, 4),
+  tur: sprig + fan(4, 60, -90, -24, i => G(`scale(${[2.5, 2, 1.75, 1.5][i]}) rotate(90)`, tulip(0, -6, 1, 0) + P('M0 0V8', 2))) + C(88, -52, 3) + C(52, -84, 3),
+  irq: wings(1) + fan(5, 52, -90, -40, i => leaf(0, 0, 46 - i * 4, 8, 0, 0)) + G('translate(0 -106)', petal(0, 0, 14, 8)) + P('M46 8H206V13H190V18H172V23H150V28H46Z'),
+  chn: P('M0-122C5-114 8-106 12-100L44-92C62-86 82-88 98-104C95-86 80-74 60-74H0Z') + P('M0-68H66L98-54C126-46 156-50 184-74C182-46 156-26 118-26H0Z') + P('M0-118V-124', 5) + [84, 112, 140, 168].map((x, i) => P(`M${x}-24C${x - 10}-20 ${x - 10}-4 ${x + 2}-4C${x + 14}-2 ${x + 18}-16 ${x + 8}-18C${x + 1}-18 ${x + 1}-10 ${x + 6}-10`, 3.6)).join('') + P('M50 2H206V7H50Z') + C(184, -76, 4) + C(98, -106, 3.6),
+  jpn: P('M0-112C34-112 46-88 66-66C84-46 116-38 176-40C190-40 200-46 208-56C206-32 190-20 168-20C110-18 78-28 56-52C38-74 26-92 0-92Z') + [38, 28, 18].map(r => P(`M${118 - r} 8A${r} ${r} 0 0 1 ${118 + r} 8`, 4.4)).join('') + [30, 21, 12].map(r => P(`M${176 - r} 8A${r} ${r} 0 0 1 ${176 + r} 8`, 4)).join('') + G('translate(0 -76)', petal(0, 0, 17, 5, .52)) + G('translate(66 -86)', petal(0, 0, 13, 5, .5, 20)) + G('translate(116 -56)', petal(0, 0, 9, 5, .5, 50)) + P('M50 11H206V15H50Z'),
+  usa: wings(1) + fan(6, 82, -90, -18, () => G('rotate(90)', star(0, 0, 9, 3.7, 5))) + star(0, -112, 15, 6.2, 5) + G('translate(52 12) scale(1.5)', garland(90, 12)),
+  gbr: sprig + P('M0-56H54L62-84L48-74L38-98L22-78L0-108') + P('M0-108C40-116 66-100 62-84', 4) + C(0, -117, 8) + C(38, -101, 5) + C(63, -88, 5) + G('translate(122 -34)', petal(0, 0, 15, 5, .52) + C(0, 0, 4)) + G('translate(174 -6)', petal(0, 0, 11, 5, .52)),
+  irl: P('M46 6C74-34 104-34 118-12C130 8 104 18 96-2C86-30 128-52 158-34C184-18 176 10 156 6C138 2 146-22 166-18C186-16 192 0 208-2', 7) + P('M34-40C60-84 96-76 98-56C98-38 72-40 76-60C82-86 124-84 140-62', 6) + taper(spiral(0, -82, 25, 1, 90, -560, 90), t => 7.5 - 3 * t) + C(118, -12, 4) + C(150, -58, 5) + C(44, -78, 4.6),
+  pak: sprig + P('M0-122C5-108 20-104 32-92C44-80 40-66 46-54H0Z') + P('M0-126V-130', 5) + G('translate(74 -66)', petal(0, 0, 14, 8)) + G('translate(118 -40)', petal(0, 0, 12, 8)) + G('translate(160 -20)', petal(0, 0, 10, 8)),
+};
+// a small crest that stands on the edge of the in-game panels, 180 x 36
+const CREST = id => { const half = id === 'irq' || id === 'usa' ? G('translate(0 -2)', fan(5, 13, -2, -26, i => plume(0, 0, 74 - i * 10, 3.4, 0))) : id === 'chn' ? P('M12-3H78V-11H60V-6M46-3V-14H28V-8H36M12-3V-18H20', 2.6) : id === 'jpn' ? [22, 40, 58, 74].map((x, i) => [11 - i * 1.6, 6 - i].map(r => P(`M${n(x - r)}-2A${n(r)} ${n(r)} 0 0 1 ${n(x + r)}-2`, 2.4)).join('')).join('') : G('translate(9 -1)', garland(78, 17));
+  return G('translate(90 33)', half + G('scale(-1 1)', half) + P('M-86 0H86', 2.6) + { tur: tulip(0, -16, 1.5, 0), irq: petal(0, -14, 13, 8), chn: P('M0-29L13-14L0-1L-13-14Z'), jpn: petal(0, -14, 14, 5, .52), usa: star(0, -14, 14, 5.8, 5), gbr: petal(0, -14, 13, 5, .52), irl: taper(spiral(0, -14, 12, 1, 90, -500, 60), t => 4.6 - 2 * t), pak: petal(0, -14, 13, 6), port: star(0, -14, 15, 4.6, 4) }[id]); };
+
 const PORT = { band: [40, P('M0 10C6 10 8 4 14 4S20 10 14 10.5C10 10.5 10 7 13 7M20 10C26 10 28 4 34 4S40 10 34 10.5C30 10.5 30 7 33 7', 1.9)], emblem: rot(32, 32, 8, i => i % 2 ? P('M32 32L29.4 27 32 15 34.6 27Z') : P('M32 32L27.4 25 32 5 36.6 25Z')) + C(32, 32, 19, 2) + C(32, 32, 4.4) + C(32, 32, 29, 2.2), pattern: [48, rot(24, 24, 4, () => P('M24 24L21.6 19.6 24 10 26.4 19.6Z')) + C(24, 24, 13, 1.2) + C(0, 0, 3) + C(48, 0, 3) + C(0, 48, 3) + C(48, 48, 3)] };
 
 // a woven textile tile: the nation's figure inside an ogee lattice, set brick fashion so that it repeats without a seam
@@ -85,6 +106,10 @@ const cloth = id => {
     const bk = 1.2, reps2 = Math.max(2, Math.round(120 / (bw * bk))), bl = Math.round(bw * bk * reps2), kb = bl / reps2 / bw; await ras(id + '-band', bl, 26, Array.from({ length: reps2 + 2 }, (_, i) => G(`translate(${n((i - 1) * bw * kb)} ${n(13 - 7 * kb)}) scale(${n(kb * 100) / 100})`, band)).join(''));
     // section divider: a scroll that thins to nothing
     await ras(id + '-rule', 180, 26, G('translate(4 13)', C(4, 0, 3.6) + taper([[8, 0], [60, 0], [172, 0]], t => 3.2 * (1 - t)) + [1, -1].map(q => G(`scale(1 ${q})`, taper([...bez([[8, 0], [22, 1], [26, 11], [42, 8]], 18), ...spiral(42, 4.4, 3.8, .8, 90, -250, 20)], t => 1 + 2.4 * Math.sin(Math.PI * Math.min(1, t + .1))) + leaf(30, 7, 22, 3, 6) + leaf(52, 1, 34, 3.4, 8))).join('')));
+    // the canopy is 460 x 150 with the medallion's middle at 230,130
+    await ras(id + '-canopy', 460, 170, G('translate(230 138)', CANOPY[id] + G('scale(-1 1)', CANOPY[id])));
+    await ras(id + '-crest', 180, 36, CREST(id));
+    await ras(id + '-capital', 88, 60, G('translate(44 56)', [-1, 1].map(q => G(`scale(${q} 1)`, G('translate(4 0) scale(.5 .8)', garland(74, 26)) + leaf(6, -2, 40, 8, -62, -.3) + leaf(10, -2, 32, 7, -34, -.3))).join('') + leaf(0, 0, 44, 9, -90, 0)));
     const [cw, ch, cs] = cloth(id); await ras(id + '-cloth', cw, ch, cs);
     meta[id] = { frame: big, panel: sm, band: bl, cloth: [cw, ch] };
   }
