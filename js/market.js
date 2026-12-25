@@ -39,14 +39,15 @@ function swapSection() {
   if (!R('diplo') || !S.rel || !S.rel.length) return '';
   const me = S.hi, can = myTurn(), others = S.f.map((x, j) => j).filter(j => j !== me && S.f[j].alive); if (!others.length) return '';
   const j = others.includes(swapF.to) ? swapF.to : others[0], x = S.f[j], same = swapF.gr === swapF.wr;
-  const v = same ? { ok: false, why: 'pick two different goods' } : judgeSwap(me, j, { [swapF.gr]: swapF.gn }, { [swapF.wr]: swapF.wn });
-  const cover = S.f[me].res[swapF.gr] < swapF.gn ? `you only have ${S.f[me].res[swapF.gr]} ${RN[swapF.gr]}` : x.res[swapF.wr] < swapF.wn ? `they only have ${x.res[swapF.wr]} ${RN[swapF.wr]}` : v.why;
-  const word = v.ok ? v.human ? 'They will answer on their turn.' : 'They would accept this.' : `No deal: ${cover}.`;
+  const person = !!x.pname, short = S.f[me].res[swapF.gr] < swapF.gn; // a friend's stores stay private: they check the swap on their own turn
+  const v = same ? { ok: false, why: 'pick two different goods' } : person ? { ok: !short, human: true } : judgeSwap(me, j, { [swapF.gr]: swapF.gn }, { [swapF.wr]: swapF.wn });
+  const cover = short ? `you only have ${S.f[me].res[swapF.gr]} ${RN[swapF.gr]}` : x.res[swapF.wr] < swapF.wn ? `they only have ${x.res[swapF.wr]} ${RN[swapF.wr]}` : v.why;
+  const word = v.ok ? v.human ? person ? `If ${x.pname} can cover it, they will answer on their turn.` : 'They will answer on their turn.' : 'They would accept this.' : `No deal: ${cover}.`;
   const num = (k, cur) => `<select data-sw="${k}" aria-label="How many">${[1, 2, 3, 4, 5, 6].map(n => `<option ${cur === n ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
   const good = (k, cur) => `<select data-sw="${k}" aria-label="Which good">${RES.map(r => `<option value="${r}" ${cur === r ? 'selected' : ''}>${RN[r]}</option>`).join('')}</select>`;
   return `<h3 class="orn">Swap with a house</h3>
-  <div class="mkhouses">${others.map(k => `<button class="chip" data-act="swto" data-j="${k}" aria-pressed="${k === j}">${crest(S.f[k], 22)}${esc(S.f[k].name)}</button>`).join('')}</div>
-  <p class="mkhold"><span>${esc(x.name)} hold${isPeople(x.name) ? '' : 's'}</span>${RES.map(r => `<span class="cost">${icon(r, 18)}${x.res[r]}<span class="sr"> ${RN[r]}</span></span>`).join('')}</p>
+  <div class="mkhouses">${others.map(k => `<button class="chip" data-act="swto" data-j="${k}" aria-pressed="${k === j}">${crest(S.f[k], 22)}${esc(S.f[k].pname || S.f[k].name)}</button>`).join('')}</div>
+  ${person ? '' : `<p class="mkhold"><span>${esc(x.name)} hold${isPeople(x.name) ? '' : 's'}</span>${RES.map(r => `<span class="cost">${icon(r, 18)}${x.res[r]}<span class="sr"> ${RN[r]}</span></span>`).join('')}</p>`}
   <div class="swapform mkswap"><label>Give<span>${num('gn', swapF.gn)}${good('gr', swapF.gr)}</span></label><label>Get<span>${num('wn', swapF.wn)}${good('wr', swapF.wr)}</span></label></div>
   <p class="mkverdict ${v.ok ? 'good' : 'bad'}">${v.ok ? '✓' : '✕'} ${esc(word)}</p>
   <button data-act="pswap" ${can && v.ok ? '' : `disabled title="${esc(can ? word : waitWhy())}"`}>Offer the swap</button>`;
@@ -84,10 +85,10 @@ function renderRivals() {
   const top = k => Math.max(1, ...alive.map(s => s[k])), mine = me >= 0 ? st[me] : null;
   const place = me >= 0 ? rk.findIndex(x => x.i === me) + 1 : 0, lead = rk[0];
   const best = s => { const w = BARS.filter(([k]) => s[k] === top(k) && s[k] > 0 && alive.filter(o => o[k] === s[k]).length === 1); return w.length ? `Strongest in ${w.map(x => x[1].toLowerCase()).join(' and ')}` : ''; };
-  const line = !mine ? '' : place === 1 ? `You lead by ${plural(rk[0].s.total - (rk[1] ? rk[1].s.total : 0), 'point')}. Expect the others to come for you.` : `You are ${ord(place)} of ${rk.length}, ${plural(lead.s.total - mine.score, 'point')} behind ${esc(COACH.the(S.f[lead.i].name))}.`;
+  const line = !mine ? '' : place === 1 ? `You lead by ${plural(rk[0].s.total - (rk[1] ? rk[1].s.total : 0), 'point')}. Expect the others to come for you.` : `You are ${ord(place)} of ${rk.length}, ${plural(lead.s.total - mine.score, 'point')} behind ${esc(S.f[lead.i].pname || COACH.the(S.f[lead.i].name))}.`;
   const card = ({ i, s }, n) => {
     const f = S.f[i], x = st[i], you = i === me, t = me >= 0 && !you ? threatOf(me, i) : null;
-    return `<article class="rv${you ? ' you' : ''}${f.alive ? '' : ' dead'}" style="--own:${f.col}"><header><span class="rvn">${n + 1}</span>${crest(f, 38)}<div><b>${esc(f.name)}${you ? ' <span class="mut">(you)</span>' : ''}</b><span class="mut small">${x && best(x) || esc(P[f.cap].n)}</span></div><span class="rvs"><b>${s.total}</b><em>points</em></span></header>
+    return `<article class="rv${you ? ' you' : ''}${f.alive ? '' : ' dead'}" style="--own:${f.col}"><header><span class="rvn">${n + 1}</span>${crest(f, 38)}<div><b>${esc(f.pname || f.name)}${you ? ' <span class="mut">(you)</span>' : ''}</b><span class="mut small">${x && best(x) || esc(P[f.cap].n)}</span></div><span class="rvs"><b>${s.total}</b><em>points</em></span></header>
     ${x ? `<dl class="rvb">${BARS.map(([k, l, fmt]) => `<dt>${l}</dt><dd title="${esc(f.name)}: ${fmt(x[k])} ${l.toLowerCase()}${mine && !you ? `. You: ${fmt(mine[k])}` : ''}"><span class="rvt"><i style="width:${(100 * x[k] / top(k)).toFixed(1)}%"></i>${mine && !you ? `<u style="left:${(100 * mine[k] / top(k)).toFixed(1)}%"></u>` : ''}</span><b>${fmt(x[k])}</b></dd>`).join('')}</dl>` : ''}
     ${t && f.alive ? `<p class="rvw ${t.k}"><i aria-hidden="true"></i>${t.w}</p><p class="small mut rvf">${fightNotes(i)}</p>` : ''}</article>`;
   };

@@ -13,6 +13,17 @@
 - **Hint** in the full game now uses the same advice as "how to win". Easy games keep their own Hint.
 - "Trade, then settle" buttons and "+1 point" labels now show in the full game too.
 
+## Play with friends on one laptop (25 December 2026)
+
+### Added
+- **Play with friends** on the main menu: two to four people on one laptop, in any of the eight countries. Each person has a name, a house and a council; the table picks simple or full rules, 8, 12 or 20 rounds, and how many computer rivals play (none is fine).
+- **A hand-over screen** between turns covers the board, names the next player and tells them what happened since they last played: land lost, attacks held, goods from the dice, offers waiting and their place in the standings.
+- **A podium** at the end, with everyone's names and what each did best.
+- The shared game has its own save slot (`vassalia.friends.v1`). The full campaign's and Easy game's saves are not touched. Code: `js/friends.js`, `css/friends.css`; test: `tests/friends-playtest.js`. No rule changed (`js/engine.js` is untouched).
+
+### Fixed
+- Starting another game from the menu while the rivals were moving let the old game's loop keep moving pieces in the new one. It now stops.
+
 ## New advisers and historical moments from the history research (13 December 2026)
 
 ### Added

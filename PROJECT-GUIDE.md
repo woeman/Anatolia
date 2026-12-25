@@ -8,6 +8,8 @@ A strategy game played on the real provinces of Turkey and seven other countries
 
 If you would rather have one file to send or keep, open **`dist/Vassalia.html`**. It is the same game with every script, font, image and music piece inlined (about 31 MB), and it plays the soundtrack offline. To rebuild it after editing the source, run `python3 tools/build-standalone.py`.
 
+**Friends on one laptop:** press Play with friends on the main menu. Two to four people each pick a name, a house and a council, then take turns; a hand-over screen covers the board between them. The game has its own save, so it never touches a full campaign or an Easy game.
+
 Online play with friends works as it did in the original. It uses the hosting platform's `window.claude` storage, so it is available only where the page is served by that platform. Everywhere else the Online section says it is unavailable, and every other feature works offline.
 
 Saves use the original's browser storage key (`anatolia81.v1`). An unfinished game started in the original build carries on here, and the other way round.
@@ -31,6 +33,7 @@ Saves use the original's browser storage key (`anatolia81.v1`). An unfinished ga
 | `audio/music/` | The seven soundtrack pieces at 128 kbps, as played by the game |
 | `audio/originals/` | The supplied recordings, byte for byte, with their manifest and README |
 | `DEVELOPMENT-CHECKPOINT.md` | Where the project stands: architecture, assets, what is outstanding and what to do next |
+| `js/friends.js`, `css/friends.css` | Play with friends on one laptop: setup, the hand-over between turns, its save slot and the podium |
 | `js/world3d.js` | The 3D board |
 | `js/ui.js` | The interface, built from the original's UI code. Every action still goes through the original rules |
 | `assets/<kind>/<id>/` | Artwork, one folder per subject (`characters`, `houses`, `campaigns`, `events`, `research`, `resources`). Currently the concept-pack paintings and three concept portraits |
@@ -72,5 +75,6 @@ Drop files into `assets/<kind>/<id>/` and run `node tools/scan-artwork.js`. No c
 
 - `node tests/engine-sim.js js` plays 48 bot-only campaigns (8 maps × 3 rule sets × 2 seeds) with invariant checks, then prints a fingerprint of every result. Run it with `original/Anatolia-81-original.html` in place of `js` to get the original's fingerprint: the two must match.
 - `node tests/browser-tests.js [outDir]` drives the real page in headless Chromium with Playwright. It covers every action, every campaign, both renderers, save and reload, settings and three window sizes. It writes `results.json` and screenshots to `outDir`.
+- `node tests/friends-playtest.js [map] [players] [rounds] [full] [rivals]` plays a whole shared-laptop game through the interface.
 
 See `TEST-REPORT.md` for the latest results and known issues.

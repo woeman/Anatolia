@@ -285,7 +285,7 @@ const UIC = {
 };
 const uic = (k, s = 20) => `<svg class="uic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UIC[k] || ''}</svg>`;
 const cost = c => RES.filter(r => c[r]).map(r => `<span class="cost">${icon(r, 15)}${c[r]}<span class="sr"> ${RN[r]}</span></span>`).join('');
-const who = i => i === S.hi ? ' (you)' : S.f[i].human && S.f[i].uid ? ` (${esc(NAMES[S.f[i].uid] || 'player')})` : '';
+const who = i => S.f[i].pname ? ` (${esc(S.f[i].pname)})` : i === S.hi ? ' (you)' : S.f[i].human && S.f[i].uid ? ` (${esc(NAMES[S.f[i].uid] || 'player')})` : '';
 // a house named for a people takes "the" (the Ottomans); one named for a place or clan doesn't (Wessex, Oda)
 const isPeople = n => /^\S+s( of .+)?$/.test(n);
 const theName = (i, lower) => { const n = S.f[i].name; return isPeople(n) ? (lower ? 'the ' : 'The ') + n : n; };
@@ -329,7 +329,7 @@ let lastRes = null;
 function renderHeader() {
   $('#round').innerHTML = `<span class="long">Round ${S.round} <em>of ${S.maxRounds}</em></span><span class="short">R${S.round}/${S.maxRounds}</span>`;
   const f = S.f[S.turn];
-  $('#turn').innerHTML = `<i style="background:${f.col};color:${f.col}"></i><span>${S.over ? 'Campaign over' : S.turn === S.hi ? 'Your turn' : f.human && f.uid ? `Waiting for ${esc(NAMES[f.uid] || 'a player')}` : esc(f.name) + ' are moving'}</span>`;
+  $('#turn').innerHTML = `<i style="background:${f.col};color:${f.col}"></i><span>${S.over ? 'Campaign over' : S.turn === S.hi ? 'Your turn' : f.pname ? `${esc(f.pname)} is next` : f.human && f.uid ? `Waiting for ${esc(NAMES[f.uid] || 'a player')}` : esc(f.name) + ' are moving'}</span>`;
   setDice(S.roll);
   const eb = $('#endBtn'); eb.disabled = !myTurn(); $('#hintBtn').disabled = !myTurn(); $('#hintBtn').hidden = S.hi < 0 || !!ONLINE;
   eb.innerHTML = `<span>${S.over ? 'Campaign over' : myTurn() ? 'End turn' : S.turn === S.hi ? 'Rolling…' : 'Rivals moving'}</span>${uic('chev', 22)}`;
@@ -338,7 +338,7 @@ function renderHeader() {
   eb.classList.toggle('nudge', easyOn() && myTurn() && S.hi >= 0 && !EASY.watching && HINT.saysEnd(S.hi));
   const me = S.hi >= 0 ? S.f[S.hi] : null;
   $('#crestSlot').innerHTML = me ? crest(me, 30) : crest({ col: '#8b8475', dk: '#3b362e', name: '' }, 30);
-  $('#houseName').textContent = me ? `${me.name} · ${P[me.cap].n}` : 'Watching';
+  $('#houseName').textContent = me ? `${me.pname || me.name} · ${me.pname ? me.name : P[me.cap].n}` : friendsOn() ? 'Everyone watching' : 'Watching';
   renderHud();
 }
 function renderHud() {
@@ -524,7 +524,7 @@ let helpKey = '';
 function renderAll() {
   if (!S) return; const hk = MAPD.id + RULES.map(R).join('') + (TITLE_PREVIEW || S.over ? 0 : 1); if (hk !== helpKey) { helpKey = hk; renderHelp(); }
   renderOnlinePanel(); renderHeader(); renderTreasury(); renderCard(); renderTrade(); renderResearch(); renderDiplo(); renderScholar(); renderQuiz(); renderRivals(); renderLog(); renderTabs(); renderCouncilStrip(); renderCrisis();
-  document.body.classList.toggle('easy', easyOn());
+  document.body.classList.toggle('easy', easyOn()); if (typeof FRIENDS !== 'undefined') FRIENDS.sync();
   feedback(); MINI.draw(); paint();
 }
 // ---------- notices: the dispatch line (toast) and the herald for big moments ----------
@@ -601,6 +601,7 @@ function advise(f) {
   clearTimeout(adviseT); adviseT = setTimeout(() => { el.hidden = true; }, 11000);
 }
 function rollToast(fi, t) {
+  if (friendsOn()) FRIENDS.rolled(fi, t);
   if (S.hi < 0) return;
   const offers = fi === S.hi ? (S.offers || []).filter(o => o.to === S.hi) : [];
   if (offers.length) setTimeout(() => toast(`${S.f[offers[0].from].name} ${offers.length > 1 ? `and ${offers.length - 1} other${offers.length > 2 ? 's' : ''} have` : 'have'} sent you an offer. See Diplomacy.`), 2600);
@@ -618,12 +619,13 @@ function rollToast(fi, t) {
 async function rollDice() { $('#dice').classList.add('rolling'); SFX.play('dice'); if (!reduce) for (let i = 0; i < 6; i++) { setDice([d6v(), d6v()]); await wait(55); } $('#dice').classList.remove('rolling'); }
 const d6v = () => 1 + Math.floor(Math.random() * 6); // display only: the real roll still comes from the game's RNG in beginTurn()
 // in an easy game you play (not Watch), a rival's settling and building goes by quickly; its attacks keep the full pause
-const quickMove = () => easyOn() && !EASY.watching && !/stormed|attacked/.test((S.log[0] || {}).s || '');
+const quickMove = () => (friendsOn() || easyOn() && !EASY.watching) && !/stormed|attacked/.test((S.log[0] || {}).s || '');
 async function runTurn() {
-  const fi = S.turn, f = S.f[fi];
+  const fi = S.turn, f = S.f[fi], game = S; // another game can be started from the menu during a pause: then this one's loop stops
+  if (friendsOn() && !(await FRIENDS.handover(fi))) return; // friends on one laptop: pass it on before the dice
   if (S.hi >= 0 && S.round > 1 && (S.vr || 1) < S.round) { VOICE.chronicle(S.round - 1); S.vr = S.round; }
   busy = true; renderHeader(); if (easyOn() && !f.human) EASY.rivalTurn(fi);
-  await rollDice();
+  await rollDice(); if (S !== game) return;
   const cu = easyOn() ? EASY_RULES.catchUp(fi) : null; // easy games: goods for a house that trails the leader
   const t = beginTurn();
   if (S.over) return finish();
@@ -634,8 +636,8 @@ async function runTurn() {
   const up = f.human && !easyOn() && S.lastTrib && S.lastTrib.tr.up, who = up && personOf(f, 'ch').sh; // read now: a new game may start before the toast
   if (up) setTimeout(() => toast(`${who}’s standing army costs ${up} Food this turn.`), 2600);
   if (f.human) { busy = false; save(); renderAll(); if (easyOn()) EASY.myTurn(); return; }
-  renderAll(); await wait(spd(650));
-  for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; if (easyOn()) EASY.rivalMove(fi, p); renderAll(); await wait(spd(quickMove() ? 220 : 420)); if (easyOn()) await EASY.hold(); }
+  renderAll(); await wait(spd(650)); if (S !== game) return;
+  for (let n = 0; n < 60 && !S.over; n++) { const p = botStep(fi); if (p === null) break; botFlash = p; if (easyOn()) EASY.rivalMove(fi, p); if (friendsOn()) FRIENDS.rivalMove(fi); renderAll(); await wait(spd(quickMove() ? 220 : 420)); if (easyOn()) await EASY.hold(); if (S !== game) return; }
   botFlash = -1;
   if (S.over || !nextTurn()) return finish();
   runTurn();
@@ -644,6 +646,7 @@ function endTurn() { if (!myTurn() && !(quiz && quizEnd)) return; SFX.play('clic
 function endTurnNow() { if (!myTurn()) return; if (ONLINE) return onlineEndTurn(); if (!nextTurn()) return finish(); runTurn(); }
 function act(fnc) { if (!myTurn()) return; fnc(); if (ONLINE) { onlineChanged(); if (S.over) return finish(); return renderAll(); } if (S.over) return finish(); save(); renderAll(); }
 function finish() {
+  if (friendsOn()) return FRIENDS.finish();
   busy = false; if (easyOn()) EASY.ended(); else if (!ONLINE) clearSave(); renderAll();
   const unlock = S.hi >= 0 && !S.laddered ? (S.laddered = 1, stepLadder()) : null;
   const rk = ranking(), o = S.over || { type: 'rounds' }, me = S.hi, epi = me >= 0 && typeof VOICE !== 'undefined' ? VOICE.epithet() : null;
@@ -669,10 +672,10 @@ function finish() {
   $('#over').hidden = false;
   SFX.play(won ? 'victory' : 'defeat'); MUSIC.ended(won);
 }
-function save() { if (ONLINE) return; if (easyOn()) return EASY.save(); try { localStorage.setItem(SAVE, JSON.stringify(S)); localStorage.setItem('anatolia81.map', S.map); } catch (e) { } }
+function save() { if (ONLINE) return; if (easyOn()) return EASY.save(); if (friendsOn()) return FRIENDS.save(); try { localStorage.setItem(SAVE, JSON.stringify(S)); localStorage.setItem('anatolia81.map', S.map); } catch (e) { } }
 function loadSave() { try { const s = localStorage.getItem(SAVE); const o = s ? JSON.parse(s) : null; if (o && !o.map) o.map = 'tur'; if (o && !o.rules) o.rules = { unrest: true, research: true, diplo: true, events: true }; if (o && o.f) { if (o && o.f && !Array.isArray(o.rel) || (o && o.rel && o.rel.length !== o.f.length)) { o.rel = o.f.map(() => o.f.map(() => 0)); o.offers = []; o.cool = {}; o.since = {}; o.oid = 1; }
   o.f.forEach(f => { if (!f.ch) f.ch = 'locke'; f.tech = f.tech || {}; f.pin = f.pin || 0; f.pif = f.pif || 0; f.loans = f.loans || []; }); o.pv.forEach(v => { v.un = v.un || 0; }); if (o.stats && o.stats.rev == null) o.stats.rev = 0; } return o && !o.over && o.f && o.f[o.turn] && o.f[o.turn].human && MAPS[o.map] ? o : null; } catch (e) { return null; } }
-function clearSave() { try { localStorage.removeItem(SAVE); } catch (e) { } }
+function clearSave() { if (friendsOn()) return FRIENDS.clear(); try { localStorage.removeItem(SAVE); } catch (e) { } }
 // the "Erase saved progress" button: forget the saved campaign (and the remembered country), and drop a live one
 function eraseProgress() {
   $('#confirmErase').hidden = true; clearSave();
@@ -720,6 +723,7 @@ function renderTitle() {
       ${inGame ? `<button data-act="tclose">Return to the campaign</button>` : sv ? `<button data-act="resume">Continue: ${esc(MAPS[sv.map].name)}, round ${sv.round}</button>` : ''}
       <button class="${inGame || sv ? 'ghost' : ''}" data-act="newgame">New campaign</button>
       <span class="teasy"><button class="ghost" data-act="easy">Easy game</button><button class="ghost" data-act="watch">${uic('eye', 16)} Watch a game</button></span>
+      <button class="ghost" data-fr="open">${uic('online', 18)} Play with friends</button>
       <button class="ghost" data-act="settings">Settings</button>
       <button class="ghost" data-act="tutor">${tutSeen() ? 'Replay the tutorial' : 'Play the tutorial'}</button>
       <button class="ghost" data-act="thelp">How to play</button>
@@ -1121,6 +1125,7 @@ document.addEventListener('click', e => {
   else if (a === 'tclose') $('#title').hidden = true;
   else if (a === 'tutor') startTutorial();
   else if (a === 'howto') GUIDE.council();
+  else if (a === 'howtowin' && friendsOn()) { sideTab = null; renderTabs(); HINT.show(); } // the tour follows one player; at a shared laptop the Hint gives the same advice
   else if (a === 'howtowin') { if (ONLINE) return toast('This is for games on this computer.'); sideTab = null; renderTabs(); GUIDE.close(); GUIDE.win(); }
   else if (a === 'easy' || a === 'watch') { $('#over').hidden = true; EASY.pick(a === 'watch'); }
   else if (a === 'easymap') EASY.start(b.dataset.id, b.dataset.watch === '1');
