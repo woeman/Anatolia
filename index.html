@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/easy.css">
+<link rel="stylesheet" href="css/clarity.css">
 </head>
 <body>
 <a class="skip" href="#endBtn">Skip to the turn control</a>
@@ -36,7 +37,8 @@
 <nav class="rail" aria-label="Command panels"><div id="stabs" role="tablist" aria-orientation="vertical"></div></nav>
 <aside class="drawer" id="drawer" hidden role="tabpanel">
   <button class="ghost x dclose" data-act="drawerclose" aria-label="Close the panel" title="Close (Esc)"></button>
-  <div class="page" data-page="realm" hidden><section class="panel orn-panel" id="treasury" aria-label="Your house"></section><section class="panel" id="trade"></section></div>
+  <div class="page" data-page="realm" hidden><section class="panel orn-panel" id="treasury" aria-label="Your house"></section></div>
+  <div class="page" data-page="market" hidden><section class="panel" id="trade" aria-label="Market"></section></div>
   <div class="page" data-page="research" hidden><section class="panel" id="research"></section></div>
   <div class="page" data-page="diplo" hidden><section class="panel" id="diplo"></section></div>
   <div class="page" data-page="stand" hidden><section class="panel" id="rivals"></section><section class="panel"><div id="chronHero"><h2>Chronicle</h2></div><ol id="log"></ol></section></div>
@@ -139,10 +141,13 @@
 <script src="js/port-models.js"></script>
 <script src="js/title3d.js"></script>
 <script src="js/vendor/gltf-meshopt.js"></script>
+<script src="js/hint.js"></script>
+<script src="js/winning-councils.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/market.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/guide.js"></script>
 <script src="js/easy-rules.js"></script>
-<script src="js/hint.js"></script>
 <script src="js/easy.js"></script>
 </body>
 </html>

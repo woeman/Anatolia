@@ -24,7 +24,7 @@ const only = process.argv[2] ? process.argv[2].split(",") : null;
     await page.click('[data-act=introgo]'); await page.waitForFunction(() => myTurn(), null, { timeout: 90000 }); await page.waitForTimeout(1200);
     await ev(() => { sideTab = null; renderTabs(); S.sel = -1; renderAll(); }); await page.waitForTimeout(300); await aud('board');
     await ev(() => { S.sel = S.f[S.hi].cap; renderAll(); }); await page.waitForTimeout(500); await aud('inspector');
-    for (const t of ['realm', 'research', 'diplo', 'stand', 'help']) { await ev(t => { sideTab = null; openTab(t); }, t); await page.waitForTimeout(400); await aud('drawer-' + t); }
+    for (const t of ['realm', 'market', 'research', 'diplo', 'stand', 'help']) { await ev(t => { sideTab = null; openTab(t); }, t); await page.waitForTimeout(400); await aud('drawer-' + t); }
     await ev(() => { sideTab = null; renderTabs(); S.sel = -1; renderAll(); });
     await page.click('#setBtn'); await page.waitForTimeout(400); await aud('settings'); await page.keyboard.press('Escape');
     await ev(() => { $('#settings').hidden = true; S.over = { type: 'rounds' }; finish(); }); await page.waitForTimeout(800); await aud('result');

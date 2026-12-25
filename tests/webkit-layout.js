@@ -16,7 +16,7 @@ const SIZES = (process.env.SIZES || '1280x720,1366x768,1440x900,1920x1080').spli
     await W.click('[data-act=introgo]'); await W.wait(() => myTurn()); await W.sleep(1200);
     await W.ev(() => { sideTab = null; renderTabs(); S.sel = -1; renderAll(); }); await W.sleep(300); await aud('board');
     await W.ev(() => { S.sel = S.f[S.hi].cap; renderAll(); }); await W.sleep(500); await aud('inspector');
-    for (const t of ['realm', 'research', 'diplo', 'stand', 'help']) { await W.ev(t => { sideTab = null; openTab(t); }, t); await W.sleep(400); await aud('drawer-' + t); }
+    for (const t of ['realm', 'market', 'research', 'diplo', 'stand', 'help']) { await W.ev(t => { sideTab = null; openTab(t); }, t); await W.sleep(400); await aud('drawer-' + t); }
     await W.ev(() => { sideTab = null; renderTabs(); S.sel = -1; renderAll(); });
     await W.click('#setBtn'); await W.sleep(400); await aud('settings');
     await W.ev(() => { $('#settings').hidden = true; S.over = { type: 'rounds' }; finish(); }); await W.sleep(800); await aud('result');

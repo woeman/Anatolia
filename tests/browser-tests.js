@@ -82,7 +82,7 @@ async function startCampaign(map = 'tur', extra = {}) {
     const o = await ev(() => S.stats.atk); if (!o) throw Error('no battle'); return 'rival army placed next to the capital for the test';
   });
   await test('Bank trade', async () => {
-    await ev(() => { Object.assign(S.f[S.hi].res, { F: 6, M: 0, G: 0 }); openTab('realm'); });
+    await ev(() => { Object.assign(S.f[S.hi].res, { F: 6, M: 0, G: 0 }); openTab('market'); });
     await page.click('#trade [data-act=give][data-r=F]'); await page.click('#trade [data-act=get][data-r=M]');
     const m0 = await ev(() => S.f[S.hi].res.M); await page.click('#trade [data-act=trade]'); const m1 = await ev(() => S.f[S.hi].res.M); if (m1 !== m0 + 1) throw Error(m0 + '→' + m1);
     await page.screenshot({ path: OUT + '/06-house-panel.png' });

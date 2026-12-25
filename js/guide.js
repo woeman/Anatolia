@@ -21,7 +21,7 @@ const GUIDE = (() => {
   // every model file is named once here, so the single-file build embeds each exactly once
   const FILES = { heraclitus: 'assets/guides/heraclitus.glb.gz', avicenna: 'assets/guides/avicenna.glb.gz', confucius: 'assets/guides/confucius.glb.gz', zhuangzi: 'assets/guides/zhuangzi.glb.gz', buddha: 'assets/guides/buddha.glb.gz', hobbes: 'assets/guides/hobbes.glb.gz', berkeley: 'assets/guides/berkeley.glb.gz', locke: 'assets/guides/locke.glb.gz' };
   const SEEN_KEY = 'vassalia.guideSeen';
-  const st = { open: false, i: 0, steps: [], who: null, map: null, three: null, loaded: null, failed: null, tgt: -1, own0: 0, arm0: null, ch: null, cr: null, endR: 0, hb: 0, fired: false, shown: new Set(), dp: -1 };
+  const st = { open: false, i: 0, steps: [], who: null, map: null, three: null, loaded: null, failed: null, tgt: -1, own0: 0, arm0: null, ch: null, cr: null, endR: 0, hb: 0, fired: false, shown: new Set(), dp: -1, mode: 'learn', fid: null, follow: false, win: null };
 
   // ---------- the tutorial: three of your own turns, one small thing at a time ----------
   // Turn 1 settles new land, turn 2 reads the dice and raises an army, turn 3 shows the rest of the screen.
@@ -103,9 +103,79 @@ const GUIDE = (() => {
       { ch: 3, a: 'point', at: '#councilStrip', when: () => { const c = $('#councilStrip'); return !!c && !c.hidden && c.getClientRects().length > 0; }, t: 'These three advisers are your <b>council</b>. Each one bends a rule in your favour.', sub: 'Tap a portrait to read what they do.' },
       { ch: 3, a: 'point', at: '.rail', t: () => `These buttons open more of the game: ${railWords()}.`, sub: 'You can ignore them for your first game.' },
       { ch: 3, a: 'point', at: '#stabs [data-tab="help"]', when: () => !!$('#stabs [data-tab="help"]'), t: '<b>Help</b> has every rule. You can replay this tutorial from there, or from the main menu.' },
-      { ch: 3, a: w.end || 'cheer', t: `You're ready! Settle new land, raise armies to protect it, and keep your score climbing until round ${N}.`, sub: 'Good luck.' },
+      { ch: 3, a: w.end || 'cheer', t: `You're ready! Settle new land, raise armies to protect it, and keep your score climbing until round ${N}.`, sub: 'Want more? I can stay a few turns and show you how to win, move by move.', more: 'Show me how to win' },
     ];
   }
+
+  // ---------- "how to win": the optional second half of the tour ----------
+  // Part 1 runs over the campaign setup screen: it seats the strongest council found for your house and says why.
+  // Part 2 runs on the board: each turn it reads the rivals' strengths and shows the best move, one at a time, with the
+  // reason. The moves and the words come from js/coach.js, the council from js/winning-councils.js (both tested in
+  // thousands of bot games by tools/council-sim.js). Each step's main button plays the move for you.
+  const COACH_TURNS = 4; // how many of your turns before it asks whether to carry on
+  const star = t => esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>');
+  // the lie of the land for a house before the game starts: its nearest key land, and the rivals it will probably face
+  function outlook() {
+    const keep = S, rng = RNG, hi = FACTIONS.find(f => f.id === opt.fid) || FACTIONS[0]; let riv = [];
+    try { newGame({ ...opt, fid: hi.id }); riv = S.f.slice(1).map(f => ({ name: f.name, cap: f.cap })); } catch (e) { } finally { S = keep; RNG = rng; }
+    const cap = PI(hi.cap), d = bfs(cap), key = KEYC.filter(k => k !== cap).sort((a, b) => d[a] - d[b])[0];
+    riv.sort((a, b) => d[a.cap] - d[b.cap]);
+    return { hi, cap, key, kd: key === undefined ? 99 : d[key], near: riv[0], nd: riv[0] ? d[riv[0].cap] : 99, n: riv.length };
+  }
+  const stepsAway = n => n === 1 ? 'right next door' : `${n} steps away`;
+  function councilSteps() {
+    const o = outlook(), C = COACH.council(opt.map, opt.fid), u = esc(MAPD.unit), us = esc(MAPD.units), h = esc(COACH.the(o.hi.name));
+    const seat = (k, sel, word, act) => ({ a: 'point', at: `${sel} [aria-pressed="true"]`, scroll: true, go: () => { act(); renderSetup(); const b = $(`${sel} [aria-pressed="true"]`); if (b) b.scrollIntoView({ block: 'center' }); },
+      t: `${word}: <b>${esc(C[k].name)}</b>. ${esc(C[k].tx)}`, sub: esc(COACH.SEATWHY[C[k].id] || '') });
+    return [
+      { a: 'bow', at: '#houseShow', go: () => { const b = $('#houseShow'); if (b) b.scrollIntoView({ block: 'center' }); }, t: `Here is how to win as <b>${h}</b>. First your council, then your opening moves.`,
+        sub: `${o.key === undefined ? '' : `${esc(P[o.key].n)}, the nearest key ${u}, is ${stepsAway(o.kd)} from ${esc(o.hi.cap)} and worth 4 points. `}${o.near ? `Your likely nearest rival, ${esc(COACH.the(o.near.name))}, start${isPeople(o.near.name) ? '' : 's'} ${stepsAway(o.nd)}${o.nd <= 3 ? ', so expect an early fight' : o.nd >= 6 ? ', so you have room to grow first' : ''}.` : ''}` },
+      seat('treas', '#oT', 'Treasurer', () => { opt.treas = C.treas.k; }),
+      seat('marsh', '#oM', 'Marshal', () => { opt.marsh = C.marsh.id; }),
+      seat('ch', '#oC', 'Chancellor', () => { opt.chan = C.ch.k; }),
+      { a: w_end(), at: '#setup [data-act="begin"]', press: '#setup [data-act="begin"]', nextTxt: 'Begin campaign', go: () => { const b = $('#setup [data-act="begin"]'); if (b) b.scrollIntoView({ block: 'center' }); },
+        t: C.win - C.any >= 4 ? `This council won <b>${C.win}%</b> of ${C.games} test games for ${h}. Councils picked at random won ${C.any}%.` : `This council won <b>${C.win}%</b> of ${C.games} test games for ${h}. Other councils came close, so here your moves matter more.`,
+        sub: 'Those games followed the same moves I am about to show you, against Normal rivals. Begin, and I will explain each one.' },
+    ];
+  }
+  const w_end = () => st.who && st.who.end || 'cheer';
+  // the board part: one step at a time, made fresh from the board as it stands
+  function winStep() {
+    const w = st.win, me = mine(), us = esc(MAPD.units);
+    if (w.round !== S.round) { w.round = S.round; w.turns++; w.read = false; w.moves = 0; w.stop = false; }
+    if (!w.hello) {
+      w.hello = true; const C = COACH.council(S.map, S.f[me].fid), have = C && S.f[me].treas === C.treas.id && S.f[me].marsh === C.marsh.id && S.f[me].ch === C.ch.id;
+      return { a: 'bow', t: `Now let's win this. Each turn I will read your rivals, then show you the best move I can find and why.`,
+        sub: !C ? '' : have ? `Your council suits ${esc(COACH.the(S.f[me].name))} well, so the rest is in the moves.` : `For your next game as ${esc(COACH.the(S.f[me].name))}, the council that tested best is ${esc(C.treas.sh)}, ${esc(C.marsh.name)} and ${esc(C.ch.sh)}.` };
+    }
+    if (w.turns > COACH_TURNS && !w.stay) return { a: w_end(), last: true, more: 'Keep advising me', nextTxt: "I'll take it from here", t: 'You have the pattern: read your rivals, take land before they can, guard what matters, then build.', sub: 'I can keep advising you every turn, or you can press Hint whenever you want my next move.' };
+    if (!w.read) {
+      w.read = true; const rr = COACH.readRivals(me);
+      // the full comparison on the first turn and every third one after, or when the main rival changes
+      if (rr && (w.turns % 3 === 1 || w.rival !== rr.j)) { w.rival = rr.j; return { a: 'talk', at: '#stabs [data-tab="stand"]', t: star(rr.t), sub: esc(rr.plan) + ' Standings shows every house like this.' }; }
+    }
+    const m = w.stop ? { kind: 'end' } : COACH.pick(me), [t, why] = COACH.say(me, m);
+    if (m.kind === 'end') return { a: 'point', at: '#endBtn', press: '#endBtn', nextTxt: 'End turn', end: true, go: () => { st.endR = S.round; closePanels(); }, wait: () => S.round > st.endR && myTurn(), t: 'End your turn.', sub: w.stop ? 'I will look again next turn.' : esc(why), busyT: 'Your rivals are moving. Watch where their colours spread, because it changes what we do next.' };
+    w.moves++;
+    const trade = m.tr && m.tr.length, act = { claim: trade ? 'tclaim' : 'claim', army: trade ? 'trecruit' : 'recruit', market: trade ? 'tmarket' : 'market' }[m.kind];
+    const at = act ? `#card [data-act="${act}"]` : m.kind === 'attack' ? `#card [data-act="attack"][data-from="${m.from}"][data-to="${m.p}"]` : m.kind === 'tech' ? `#research [data-act="tech"][data-id="${m.id}"]` : `#diplo [data-act="${m.kind}"][data-j="${m.j}"]`;
+    return { a: 'point', at, press: at, nextTxt: 'Do it', skipTxt: 'Skip', move: true, t: star(t), sub: esc(why), wait: () => st.win.acted,
+      go: () => {
+        st.win.acted = false;
+        if (m.kind === 'tech') { rtab = TECH.find(x => x.id === m.id).t; if (sideTab !== 'research') openTab('research'); renderResearch(); }
+        else if (m.kind === 'pnap' || m.kind === 'ptrade') { if (sideTab !== 'diplo') openTab('diplo'); }
+        else { closePanels(); if (S.sel !== m.p) pickTerr(m.p); centreOn(m.p); }
+        const b = $(at); if (b) b.scrollIntoView({ block: 'nearest' });
+      } };
+  }
+  function closePanels() { if (sideTab) { sideTab = null; renderTabs(); } }
+  // the player (or the "Do it" button) made a move: the next step is worked out from the new board
+  const MOVES_ = /^(claim|tclaim|recruit|trecruit|market|tmarket|attack|tech|pnap|ptrade)$/;
+  document.addEventListener('click', e => {
+    if (!st.open) return; const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+    if (st.mode === 'win' && MOVES_.test(b.dataset.act)) setTimeout(() => { if (st.win) st.win.acted = true; }, 0);
+    if (st.mode === 'council' && b.dataset.act === 'begin') st.follow = true;
+  }, true);
 
   // ---------- the panel, the spotlight and the arrow ----------
   function el() {
@@ -116,7 +186,7 @@ const GUIDE = (() => {
     g.innerHTML = `<div class="gfig"><div class="gback" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="gport" hidden></div><div class="gload" hidden>…</div></div>
       <div class="gbody"><div class="ghead"><span class="kicker"></span><b class="gname"></b><small class="mut gdates"></small><button class="ghost x" data-g="close" aria-label="Close the tutorial" title="Close (Esc)">${typeof uic === 'function' ? uic('close', 18) : '×'}</button></div>
       <p class="gtext" aria-live="polite"></p><p class="gsub"></p><p class="gdo" hidden>${typeof uic === 'function' ? uic('chev', 14) : '›'} Do it on the board to carry on.</p>
-      <div class="gnav"><span class="gdots" aria-hidden="true"></span><label class="chk small"><input type="checkbox" id="guideOff"> Don't show again</label><button class="ghost" data-g="back">Back</button><button data-g="next">Next</button></div></div>`;
+      <div class="gnav"><span class="gdots" aria-hidden="true"></span><label class="chk small"><input type="checkbox" id="guideOff"> Don't show again</label><button class="ghost" data-g="more" hidden></button><button class="ghost" data-g="back">Back</button><button data-g="next">Next</button></div></div>`;
     document.body.appendChild(g);
     const ring = document.createElement('div'); ring.id = 'guideRing'; ring.className = 'guide-ring'; ring.hidden = true; document.body.appendChild(ring);
     const arrow = document.createElement('div'); arrow.id = 'guideArrow'; arrow.className = 'guide-arrow'; arrow.hidden = true; arrow.setAttribute('aria-hidden', 'true');
@@ -125,7 +195,8 @@ const GUIDE = (() => {
     g.addEventListener('click', e => {
       const b = e.target.closest('[data-g]'); if (!b) return;
       const k = b.dataset.g;
-      if (k === 'next') next();
+      if (k === 'next') press();
+      else if (k === 'more') more();
       else if (k === 'back') { let j = st.i - 1; while (j > 0 && !usable(j)) j--; show(Math.max(0, j)); }
       else if (k === 'close') close();
     });
@@ -139,7 +210,23 @@ const GUIDE = (() => {
   }
   const val = v => typeof v === 'function' ? v() : v;
   const usable = j => { const s = st.steps[j]; if (!s) return false; try { return !s.when || s.when(); } catch (e) { return false; } };
+  // the main button: plays the step's move when it has one ("Do it", "End turn", "Begin campaign"), otherwise moves on
+  function press() {
+    const s = st.steps[st.i], b = s && s.press && $(s.press);
+    if (!s || !s.press) return next();
+    if (st.fired || (st.mode === 'win' && st.win.acted && s.move)) return; // already played: the next step is on its way
+    if (b && !b.disabled) return b.click(); // the wait below notices the move; Begin starts the campaign, which closes this part
+    if (st.mode === 'win') { if (s.end) return; st.win.stop = true; } next();
+  }
+  // the second button: carry on into "how to win", keep the advice coming, or skip the rest of this turn's moves
+  function more() {
+    const s = st.steps[st.i]; if (!s) return;
+    if (s.move) { st.win.stop = true; return next(); }
+    if (st.mode === 'win') { s.last = false; st.win.stay = true; return next(); }
+    startWin();
+  }
   function next() {
+    if (st.mode === 'win') { const s = st.steps[st.i]; if (s && s.last) return close(); st.steps.push(winStep()); return show(st.steps.length - 1); }
     const s = st.steps[st.i]; if (s && s.done && s.wait && s.wait()) s.done();
     let j = st.i + 1; while (j < st.steps.length && !usable(j)) j++;
     j < st.steps.length ? show(j) : close();
@@ -162,7 +249,7 @@ const GUIDE = (() => {
     }
     return box ? { left: box.left, top: box.top, width: box.right - box.left, height: box.bottom - box.top } : null;
   }
-  const blocked = () => !!document.querySelector('.modal:not([hidden]), #title:not([hidden]), #quiz:not([hidden])');
+  const blocked = () => !!document.querySelector((st.open && st.mode === 'council' ? '.modal:not([hidden]):not(#setup)' : '.modal:not([hidden])') + ', #title:not([hidden]), #quiz:not([hidden])');
   function ring_() {
     const ring = $('#guideRing'), arrow = $('#guideArrow'), g = el(), s = st.steps[st.i];
     const away = blocked() || rivalsTurn(s);
@@ -180,26 +267,32 @@ const GUIDE = (() => {
   }
   // on a phone the card goes to whichever half of the screen the target is not in
   function placeCard(r) {
-    const g = el(); if (innerWidth > 860) { g.classList.remove('gtop'); return; }
+    const g = el();
+    // over the setup screen the card stands on whichever side leaves its target clear
+    if (st.mode === 'council') g.classList.toggle('gright', !!r && r.left + r.width / 2 < innerWidth / 2); else g.classList.remove('gright');
+    if (innerWidth > 860) { g.classList.remove('gtop'); return; }
     g.classList.toggle('gtop', !!r && r.top + r.height / 2 > innerHeight * 0.45);
   }
   function show(i) {
     st.i = i; const s = st.steps[i], g = el();
+    if (st.mode === 'win') st.endR = S.round; // this step belongs to this round; a later round means the turn has passed
     if (s.ch && s.ch !== st.ch) { st.ch = s.ch; st.cr = S.round; }
     if (s.go) try { s.go(); } catch (e) { console.warn(e); }
     st.fired = false;
     g.querySelector('.gtext').innerHTML = val(s.t);
     const sub = val(s.sub) || ''; g.querySelector('.gsub').innerHTML = sub; g.querySelector('.gsub').hidden = !sub;
     g.querySelector('.gdo').hidden = !s.wait;
-    g.querySelector('.kicker').textContent = `Tutorial · turn ${s.ch || 1} of 3`;
+    g.querySelector('.kicker').textContent = st.mode === 'learn' ? `Tutorial · turn ${s.ch || 1} of 3` : `How to win · ${st.mode === 'council' ? 'your council' : `round ${S.round} of ${S.maxRounds}`}`;
+    const mb = g.querySelector('[data-g="more"]'), mt = s.more || (s.move ? s.skipTxt : ''); mb.hidden = !mt; mb.textContent = mt;
     // count the steps shown so far; the total depends on what the player can afford, so it is left out
     st.shown.add(i);
-    g.querySelector('.gdots').innerHTML = `<span class="gstep">Step ${[...st.shown].indexOf(i) + 1}</span>`;
+    g.querySelector('.gdots').innerHTML = st.mode === 'win' ? '' : `<span class="gstep">Step ${[...st.shown].indexOf(i) + 1}${st.mode === 'council' ? ` of ${st.steps.length}` : ''}</span>`;
     const first = st.steps.findIndex(x => x.ch === s.ch);
-    const bk = g.querySelector('[data-g="back"]'); bk.disabled = i === 0 || i === first || !!s.wait; bk.hidden = !!s.wait;
+    const bk = g.querySelector('[data-g="back"]'); bk.disabled = i === 0 || (i === first && st.mode === 'learn') || !!s.wait; bk.hidden = !!s.wait || st.mode === 'win';
     const nb = g.querySelector('[data-g="next"]'), last = !st.steps.slice(i + 1).some((_, k) => usable(i + 1 + k));
-    nb.textContent = s.wait ? 'Skip this step' : last ? 'Let\'s play' : 'Next';
-    nb.classList.toggle('ghost', !!s.wait);
+    nb.textContent = s.nextTxt || (s.wait ? 'Skip this step' : last && st.mode === 'learn' ? 'Let\'s play' : 'Next');
+    nb.classList.toggle('ghost', !!s.wait && !s.press);
+    g.querySelector('.gdo').hidden = !s.wait || !!s.press;
     // the card can open a moment after a click, so place the ring now and again after it settles
     ring_(); setTimeout(ring_, 260);
     play(s.a);
@@ -207,39 +300,49 @@ const GUIDE = (() => {
   // the heartbeat: keeps the spotlight on a moving board, notices when the player has done the step,
   // and if they end their turn early, jumps to the next turn's lesson
   // after End turn, until your next turn has fully begun (rivals moving, then your own dice roll)
-  const rivalsTurn = s => !!(s && s.end && S && (!myTurn() || S.round > st.endR));
+  const rivalsTurn = s => !!(s && S && st.mode !== 'council' && (s.end ? !myTurn() || S.round > st.endR : st.mode === 'win' && !myTurn()));
   function tick() {
     if (!st.open || !S) return;
     if (S.over) return close();
     const s = st.steps[st.i]; if (!s) return;
+    if (st.mode === 'council') {
+      if ($('#setup').hidden) return close(); // Begin was pressed (begin() carries on with part 2) or the player went back
+      if (opt.fid !== st.fid || opt.map !== st.map) return startCouncil(); // they picked another house: advise on that one
+      return ring_();
+    }
     ring_();
     const g = el(), t = g.querySelector('.gtext');
-    if (s.busyT && rivalsTurn(s)) { if (!g.classList.contains('gbusy')) { g.classList.add('gbusy'); t.innerHTML = s.busyT; g.querySelector('.gdo').hidden = true; } }
-    else if (g.classList.contains('gbusy')) { g.classList.remove('gbusy'); t.innerHTML = val(s.t); g.querySelector('.gdo').hidden = !s.wait; }
-    if (!s.end && st.cr != null && S.round > st.cr && myTurn()) {
+    if (st.mode === 'win' && !s.end && S.round > st.endR && myTurn() && !blocked()) return next(); // they ended the turn themselves
+    const busyT = s.busyT || (st.mode === 'win' ? 'Your rivals are moving. I will look again on your next turn.' : '');
+    if (busyT && rivalsTurn(s)) { if (!g.classList.contains('gbusy')) { g.classList.add('gbusy'); t.innerHTML = busyT; g.querySelector('.gdo').hidden = true; } }
+    else if (g.classList.contains('gbusy')) { g.classList.remove('gbusy'); t.innerHTML = val(s.t); g.querySelector('.gdo').hidden = !s.wait || !!s.press; }
+    if (st.mode === 'learn' && !s.end && st.cr != null && S.round > st.cr && myTurn()) {
       const j = st.steps.findIndex((x, k) => k > st.i && x.ch > s.ch && usable(k));
       if (j >= 0) return show(j); return close();
     }
     if (s.wait && !st.fired && !blocked()) {
       let ok = false; try { ok = s.wait(); } catch (e) { }
-      if (ok) { st.fired = true; if (s.done) s.done(); play('nod'); SFX && SFX.play && SFX.play('click'); setTimeout(() => { if (st.open && st.steps[st.i] === s) next(); }, 650); }
+      if (ok) { st.fired = true; if (s.done) s.done(); play('nod'); SFX && SFX.play && SFX.play('click'); setTimeout(() => { if (st.open && st.steps[st.i] === s) next(); }, st.mode === 'win' ? 450 : 650); }
     }
   }
 
   // ---------- open and close ----------
   function seen() { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { return {}; } }
   const hasSeen = () => Object.keys(seen()).length > 0;
-  function start() {
+  function start(mode) {
     if (!S || !MAPD || !WHO[MAPD.id] || S.hi < 0) return false;
+    st.mode = mode || 'learn'; st.map = MAPD.id; st.fid = mode === 'council' ? opt.fid : null; st.win = mode === 'win' ? { turns: 0, round: 0 } : null;
     st.who = WHO[MAPD.id]; st.tgt = -1; st.own0 = owned(); st.arm0 = null; st.ch = null; st.cr = S.round; st.endR = S.round;
-    st.steps = steps(); st.shown = new Set(); const g = el();
+    st.steps = mode === 'council' ? councilSteps() : mode === 'win' ? [winStep()] : steps(); st.shown = new Set(); const g = el();
+    document.body.classList.toggle('gsetup', mode === 'council'); // lifts the guide above the setup screen
+    g.querySelector('.gnav .chk').hidden = st.mode !== 'learn';
     // a faint ornament turns slowly behind each tutor: a girih star for Turkey and Iraq, a lotus for China, Japan and Pakistan, a rose for Britain, Ireland and America
     g.dataset.motif = { tur: 'star', irq: 'star', chn: 'lotus', jpn: 'lotus', pak: 'lotus', gbr: 'rose', irl: 'rose', usa: 'rose' }[MAPD.id] || 'star';
     g.querySelector('.gname').textContent = st.who.name + ' ';
     g.querySelector('.gdates').textContent = `${st.who.of} · ${st.who.dates}`;
     g.querySelector('#guideOff').checked = !CFG.guide;
     g.hidden = false; st.open = true; document.body.classList.add('guiding');
-    const sv = seen(); sv[MAPD.id] = 1; try { localStorage.setItem(SEEN_KEY, JSON.stringify(sv)); } catch (e) { }
+    const sv = seen(); if (st.mode === 'learn') sv[MAPD.id] = 1; try { localStorage.setItem(SEEN_KEY, JSON.stringify(sv)); } catch (e) { }
     if (typeof renderHelp === 'function') try { renderHelp(); } catch (e) { }
     figure(MAPD.id);
     show(0);
@@ -249,23 +352,27 @@ const GUIDE = (() => {
   }
   // start as soon as it is your turn and nothing else (an opening historical moment, the intro) is on screen
   // the scholar's questions wait while the tutorial runs, so a new player has one thing to read at a time
-  let pend = false;
-  function begin() {
-    pend = true;
+  let pend = false, pendMode;
+  function begin(mode) {
+    pend = true; pendMode = mode; // the latest request wins if two are waiting
     if (typeof quiz !== 'undefined' && quiz && typeof closeQuiz === 'function') closeQuiz();
-    const go = () => { if (!pend) return; if (typeof busy !== 'undefined' && busy || blocked() || !myTurn()) return setTimeout(go, 500); pend = false; start(); };
+    const go = () => { if (!pend) return; if (typeof busy !== 'undefined' && busy || blocked() || !myTurn()) return setTimeout(go, 500); pend = false; start(pendMode); };
     setTimeout(go, 500);
   }
   // a player's very first campaign opens the tutorial by itself, unless they turned it off
   function auto() {
+    if (st.follow) { st.follow = false; return begin('win'); } // they came from the "how to win" council steps
     if (!(CFG.guide && MAPD && !hasSeen() && !ONLINE)) return;
     begin();
   }
+  // "how to win" on its own: over the setup screen, or on the campaign in play
+  function startCouncil() { if (!COACH.council(opt.map, opt.fid)) return false; if (!MAPD || MAPD.id !== opt.map) preview(); return start('council'); }
+  function startWin() { close(); return start('win'); }
   function close() {
     const g = $('#guide'); if (g) { g.hidden = true; g.classList.remove('gbusy', 'gaway', 'gtop'); }
     const ring = $('#guideRing'); if (ring) ring.hidden = true; const ar = $('#guideArrow'); if (ar) ar.hidden = true;
     clearInterval(st.hb); st.hb = 0; pend = false;
-    st.open = false; document.body.classList.remove('guiding', 'gspot'); if (st.three) st.three.stop();
+    st.open = false; document.body.classList.remove('guiding', 'gspot', 'gsetup'); if (st.three) st.three.stop();
   }
   // ---------- the 3D figure ----------
   function portrait() {
@@ -412,5 +519,5 @@ const GUIDE = (() => {
     };
   }
 
-  return { start, begin, auto, close, active: () => st.open || pend, seen: hasSeen, WHO, FILES, _draw: () => st.three && st.three.draw(), _act: n => play(n), state: () => ({ open: st.open, step: st.i, at: st.open && st.steps[st.i] && st.steps[st.i].at ? (r => r ? 'shown' : 'missing')(targetRect(st.steps[st.i])) : null, wait: !!(st.open && st.steps[st.i] && st.steps[st.i].wait), text: st.open && st.steps[st.i] ? val(st.steps[st.i].t) : '', steps: st.steps.length, guide: st.who && st.who.id, loaded: st.loaded, failed: st.failed, view: st.three ? st.three.info() : null }) };
+  return { start, begin, auto, close, council: startCouncil, win: () => begin('win'), drop: () => { st.follow = false; }, active: () => st.open || pend, seen: hasSeen, WHO, FILES, _draw: () => st.three && st.three.draw(), _act: n => play(n), state: () => ({ mode: st.mode, open: st.open, step: st.i, at: st.open && st.steps[st.i] && st.steps[st.i].at ? (r => r ? 'shown' : 'missing')(targetRect(st.steps[st.i])) : null, wait: !!(st.open && st.steps[st.i] && st.steps[st.i].wait), text: st.open && st.steps[st.i] ? val(st.steps[st.i].t) : '', steps: st.steps.length, guide: st.who && st.who.id, loaded: st.loaded, failed: st.failed, view: st.three ? st.three.info() : null }) };
 })();

@@ -1,0 +1,57 @@
+/* The Market tab, the rivals' strengths in Standings, the timed question, and the "how to win" tour */
+
+/* ---------- Market ---------- */
+.mkstores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.mkstore { display: grid; justify-items: center; gap: 1px; padding: 12px 6px 10px; border-radius: 12px; text-align: center; background: radial-gradient(circle at 50% 0, rgba(var(--kg), .2), transparent 70%), var(--panel2); box-shadow: inset 0 0 0 1px var(--line2) }
+.mkstore b { font: 700 28px/1.1 var(--title); color: var(--gold2) } .mkstore span { font: 600 14px var(--title) }
+.mkstore em { font-style: normal; font-size: 12.5px; line-height: 1.3; color: var(--good) } .mkstore em.mut { color: var(--mut) }
+.mkmoves { display: grid; gap: 6px }
+.mkmove { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 7px 8px 7px 12px; border-radius: 12px; background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line) }
+.mkmove > div { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0 } .mkmove > div b { flex: 1 0 100%; font: 600 15px var(--title); white-space: nowrap }
+.mkmove button { min-height: 38px; max-width: 58%; padding: 5px 12px; font-size: 13.5px; line-height: 1.2 } .mkmove .mut { text-align: right }
+.mkmove.ready { box-shadow: inset 3px 0 0 var(--good), inset 0 0 0 1px var(--line) } .mkok { font-size: 13.5px; color: var(--good); text-align: right }
+.mkrate { margin: 0 0 8px } .mkrate b { font: 700 20px var(--title); color: var(--gold2); margin-right: 6px }
+.mkbank { padding: 12px; border-radius: 14px; background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line2) }
+.mkdeal { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, .25) }
+.mkside { display: flex; align-items: center; gap: 6px } .mkside b { font: 700 26px/1 var(--title); color: var(--parch); font-variant-numeric: tabular-nums } .mkarrow { color: var(--gold); display: grid }
+.mkqty { margin-left: auto; display: flex; gap: 6px } .mkqty button { width: 36px; min-height: 36px; padding: 0 }
+.mkgo { width: 100%; justify-content: center }
+.mkhouses { display: flex; flex-wrap: wrap; gap: 6px } .mkhouses .chip { padding: 4px 12px 4px 6px; gap: 6px }
+.mkhold { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 10px 0 0; font-size: 14.5px }
+.mkswap { grid-template-columns: 1fr 1fr } .mkswap label { grid-template-columns: 1fr } .mkswap select { min-width: 0; flex: 1 }
+.mkverdict { margin: 10px 0 8px; font-size: 14.5px } .mkjump { width: 100%; justify-content: center; margin: 10px 0 }
+.tradego { display: block; width: 100%; margin-top: 8px; font-size: .92rem; white-space: normal; line-height: 1.3 }
+.pts { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(58, 29, 6, .2); font-weight: 700; font-size: .85em; white-space: nowrap }
+.ghost .pts { background: rgba(var(--kg), .22); color: var(--gold2) }
+
+/* ---------- Standings ---------- */
+.rvline { font: 600 17px/1.35 var(--title); color: var(--parch); margin: 0 0 6px }
+.rvkey u, .rvt u { display: inline-block; width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .55); text-decoration: none } .rvkey u { height: 13px; vertical-align: -2px; margin: 0 5px 0 2px }
+.rvs-list { display: grid; gap: 10px; margin: 8px 0 12px }
+.rv { padding: 10px 12px; border-radius: 14px; background: linear-gradient(100deg, color-mix(in srgb, var(--own) 26%, transparent), transparent 46%), var(--panel2); box-shadow: inset 0 0 0 1px var(--line) }
+.rv.you { box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 24px -12px var(--gold) } .rv.dead { opacity: .45 }
+.rv header { display: flex; align-items: center; gap: 9px } .rv header > div { flex: 1; min-width: 0; display: grid; line-height: 1.25 } .rv header > div > b { font: 600 16px/1.2 var(--title) }
+.rvn { font: 700 15px var(--title); color: var(--gold); width: 1ch }
+.rvs { display: grid; justify-items: end; line-height: 1 } .rvs b { font: 700 25px/1 var(--title); color: var(--gold2) } .rvs em { font-style: normal; font-size: 11.5px; color: var(--mut) }
+.rvb { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; margin: 9px 0 0; align-items: center; font-size: 13.5px } .rvb dt { color: var(--mut); white-space: nowrap }
+.rvb dd { margin: 0; display: grid; grid-template-columns: 1fr 3.2ch; gap: 8px; align-items: center } .rvb dd b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700 }
+.rvt { position: relative; height: 9px; background: rgba(0, 0, 0, .32); border-radius: 0 4px 4px 0 } .rvt i { position: absolute; inset: 0 auto 0 0; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--own); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); transition: width .5s } .rvt u { position: absolute; top: -3px; bottom: -3px; margin-left: -1px }
+.rvw { display: flex; align-items: center; gap: 7px; margin: 9px 0 2px; font-size: 14px; font-weight: 600 } .rvw i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--mut) }
+.rvw.high { color: var(--bad) } .rvw.high i { border-radius: 2px; rotate: 45deg; background: var(--hot) } .rvw.mid i { background: #ffb84a; border-radius: 2px } .rvw.calm i, .rvw.pact i { background: var(--good) }
+.rvf { margin: 0 } .rvf b { color: var(--parch2) }
+
+/* ---------- the timed question ---------- */
+.qhead { align-items: center; flex-wrap: nowrap }
+.qclock { flex: none; position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#c79bea calc(var(--left) * 360deg), rgba(255, 255, 255, .1) 0) }
+.qclock::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--c1) } .qclock b { position: relative; font: 700 17px var(--title); font-variant-numeric: tabular-nums }
+.qclock.hurry { background: conic-gradient(var(--hot) calc(var(--left) * 360deg), rgba(255, 255, 255, .1) 0); animation: qhurry .5s ease-in-out infinite alternate } @keyframes qhurry { to { scale: 1.08 } } html.reduce .qclock.hurry { animation: none }
+.qpays { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0 }
+.qpay { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 13px; background: rgba(var(--kg), .14); box-shadow: inset 0 0 0 1px rgba(var(--kg), .35) } .qpay.extra { background: rgba(199, 155, 234, .16); box-shadow: inset 0 0 0 1px rgba(199, 155, 234, .5) }
+.qpay.lost { opacity: .7; background: transparent } .qpay.lost .ic { filter: grayscale(1) } .qwon { color: var(--gold2) }
+
+/* ---------- how to win ---------- */
+.howto { width: calc(100% - 28px); margin: 0 14px 14px; justify-content: center }
+body.gsetup .guide-ring { z-index: 41 } body.gsetup .guide { z-index: 42; left: 14px; bottom: 14px } body.gsetup .guide-arrow { z-index: 43 }
+body.gsetup .guide .gbody { background: var(--c1) } .guide .gnav .chk[hidden] { display: none }
+.htut button + button { margin-left: 8px }
+body.gsetup .guide.gright { left: auto; right: 14px }

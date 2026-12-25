@@ -17,7 +17,7 @@ const HINT = (() => {
     const rate = tradeRate(me);
     return Object.entries(n).map(([k, c]) => `${rate * c} ${RN[k[0]]} for ${c} ${RN[k[1]]}`).join(' and ');
   }
-  const first = (me, tr, what) => tr.length ? `Trade ${tradeWords(me, tr)} with the bank (in House), then ${what}` : what[0].toUpperCase() + what.slice(1);
+  const first = (me, tr, what) => tr.length ? `Trade ${tradeWords(me, tr)} with the bank (in the Market), then ${what}` : what[0].toUpperCase() + what.slice(1);
   const odds = n => n === 6 || n === 8 ? 'one of the most rolled numbers' : n === 5 || n === 9 ? 'an often rolled number' : 'a less common number';
   function pick(me) {
     const f = S.f[me], mine = ownList(me), cap = f.cap;
@@ -75,13 +75,13 @@ const HINT = (() => {
   function show() {
     if (!S || S.hi < 0 || S.over) return;
     if (!myTurn()) return toast('Wait for your turn, then ask for a hint.');
+    const easy = typeof easyOn === 'function' && easyOn();
+    // the full game's advice comes from the coach (js/coach.js), which also weighs research, pacts and unrest; easy games
+    // keep the simple advice above, which their balance was tuned around
+    if (!easy) return COACH.hint();
     const h = pick(S.hi);
     if (h.p >= 0) { if (S.sel !== h.p) pickTerr(h.p); centreOn(h.p); }
-    const easy = typeof easyOn === 'function' && easyOn();
-    // a hint that starts with a trade opens the House panel and scrolls down to the bank (an easy game's province card
-    // already has a "Trade …, then settle" button, so the wordy House panel stays shut and the board stays clear)
-    if (/^Trade /.test(h.t) && !easy) { if (sideTab !== 'realm') { sideTab = 'realm'; renderTabs(); renderAll(); } const b = $('#trade'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-    toast(easy ? EASY.shortHint(h.t) : h.t, easy ? 4500 : 9000); SFX.play('click');
+    toast(EASY.shortHint(h.t), 4500); SFX.play('click');
   }
   // does the hint say to end the turn? (the End turn button glows in easy games only then, so the two always agree)
   const saysEnd = me => !!pick(me).end;
