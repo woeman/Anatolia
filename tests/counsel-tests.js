@@ -23,6 +23,7 @@ if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
       const a = await op(), seat = await ev(() => { $('#counsel [data-cs=why]').click(); $('#counsel [data-cs=why]').click(); $('#counsel [data-cs=go]').click(); COUNSEL.sync(); renderAll(); return MIND.seatOf(COACH.pick(S.hi)); }), c = await op();
       ok(a === '[0,0,0]' && c === a, `${map}: opening "Why?" and "Show me" changes no opinion`);
       await ev(() => endTurn()); await page.waitForFunction(() => S.round > 1); await settle(); const d = await ev(s => MIND.mood(S.hi, s), seat);
+      ok(await ev(s => $('#treasury').textContent.includes('(−1)') && $('#councilStrip').textContent.includes('−1'), seat), `${map}: the House page and the portraits show the same opinion`);
       ok(d === -1, `${map}: ending the turn against the advice costs that counsellor's good opinion (${d})`);
     }
     await ev(() => { CFG.counselWhy = true; COUNSEL.sync(); });

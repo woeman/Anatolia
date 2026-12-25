@@ -52,7 +52,7 @@ const COUNSEL = (() => {
       const yours = turn && S.round === n.round, hit = MIND.done(n);
       // still open: you have done nothing yet, or you did something else first and it is still in the plan
       if (!hit && yours && (MIND.sig(me) === n.sig || plan.some(m => MIND.same(m, n.m)))) { pend = n; return; }
-      const l = MIND.judge(me, n.m, hit); if (l.length) { news = { S, me, round: S.round, l, hit }; save(); renderCouncilStrip(); if (sideTab === 'realm') renderTreasury(); }
+      const l = MIND.judge(me, n.m, hit); if (l.length) { news = { S, me, round: S.round, l, hit }; save(); renderCouncilStrip(); renderTreasury(); }
     }
     if (turn && plan[0]) pend = MIND.note(me, plan[0]);
   }
