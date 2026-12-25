@@ -23,10 +23,10 @@ NATIONS = {
     'tur': ('#7d5a22', '#d6b060', '#f7dc98', '#0a6670', '#1fb5ad', '#2a060d', '#5d1622'),
     'irq': ('#86601f', '#deb45c', '#ffe3a0', '#12409a', '#28b8c4', '#061230', '#17357a'),
     'chn': ('#8a5f14', '#e6b84c', '#ffe48f', '#a81c10', '#ffb31f', '#340805', '#83180e'),
-    'jpn': ('#7c5f26', '#d6b262', '#f8e0a4', '#161110', '#d8341f', '#0b0908', '#33291f'),
-    'usa': ('#7f6228', '#ceac60', '#f3dc9c', '#152f66', '#c8322a', '#070f20', '#1b3769'),
-    'gbr': ('#83642a', '#dcb662', '#fbe2a4', '#4b1a70', '#c2182f', '#13071b', '#3f1a5a'),
-    'irl': ('#7e6228', '#d8b65c', '#f9e39c', '#0c6a3a', '#7fd44e', '#041b0f', '#12502d'),
+    'jpn': ('#54391d', '#b98a4a', '#efcf94', '#161110', '#d8341f', '#0b0908', '#33291f'),
+    'usa': ('#4a5768', '#a9b8c8', '#f4f8fc', '#152f66', '#c8322a', '#070f20', '#1b3769'),
+    'gbr': ('#5c5346', '#b5a992', '#f3ead8', '#4b1a70', '#c2182f', '#13071b', '#3f1a5a'),
+    'irl': ('#4e3417', '#b07b3a', '#f1c680', '#0c6a3a', '#7fd44e', '#041b0f', '#12502d'),
     'pak': ('#86692c', '#debc6a', '#ffe9ae', '#0d6b5b', '#f1ead8', '#051a16', '#145044'),
 }
 L1 = np.array([-.46, -.66, .59], F); L1 /= np.linalg.norm(L1); L2 = np.array([.6, .62, .5], F); L2 /= np.linalg.norm(L2)
@@ -61,6 +61,10 @@ class Piece:
         k = SS // 2; H, W = s.H // k, s.W // k; al = s.a[..., None]; pm = (s.c * al).reshape(H, k, W, k, 3).mean((1, 3)); a = al.reshape(H, k, W, k, 1).mean((1, 3)); c = pm / np.maximum(a, 1e-5)
         arr = (np.concatenate([np.clip(c, 0, 1), a], -1) * 255 + .5).astype(np.uint8); im = Image.fromarray(arr, 'RGBA'); im = im.convert('RGB') if a.min() > .999 else im
         os.makedirs(os.path.dirname(path), exist_ok=True); im.save(path, 'WEBP', quality=q, alpha_quality=92, method=6)
+def material(id, U, V, k):   # the nation's own stuff (tile, brick, lacquer, timber, steel, stone, marble) from tools/ui-worlds.js, in colour
+    f = os.path.join(SRC, f'w-{id}-tex.png')
+    if not os.path.exists(f): return None
+    t = np.asarray(Image.open(f).convert('RGB'), F) / 255; r = gauss(mask(f'w-{id}-rel'), .5 * SS, mode='wrap'); n = t.shape[0]; iu, iv = (U / k * SS).astype(int) % n, (V / k * SS).astype(int) % n; return t[iv, iu], r[iv, iu]
 def box(p, i, j=None):   # a square ring between i and j px in from the edge
     d = np.minimum(np.minimum(p.X, p.W / SS - p.X - 1 / SS), np.minimum(p.Y, p.H / SS - p.Y - 1 / SS)); a = np.clip((d - i) * SS + .5, 0, 1); return (a if j is None else a * np.clip((j - d) * SS + .5, 0, 1)), d
 def rim(d, i, j, h): c, r = (i + j) / 2, (j - i) / 2; return h * np.sqrt(np.maximum(0, 1 - ((d - c) / r) ** 2))
@@ -70,8 +74,10 @@ def nation(id):
     # the large frame
     f = m['frame']; S = f['C'] * 2 + f['P']; T, B = f['T'], f['block']; p = Piece(S, S); band, d = box(p, 0, T); X, Y = np.minimum(p.X, S - p.X), np.minimum(p.Y, S - p.Y); bd = np.maximum(X, Y); blk = np.clip((B - bd) * SS, 0, 1)
     fil = mask(id + '-frame-fil') * np.clip((d - T + 3) * SS, 0, 1); p.gold(fil, dome(fil, 2.2, 2.1), g)
-    p.shadow(band, 0, 1.6, 2.2, .75); ch, _ = box(p, 4, T - 4); p.enamel(ch, en)
-    orn = mask(id + '-frame-band') * np.clip((bd - B) * SS, 0, 1); p.gold(orn, dome(orn, 1.3, 1.2), g)
+    p.shadow(band, 0, 1.6, 2.2, .75); ch, _ = box(p, 4, T - 4); p.enamel(ch, en); per = f['P'] / round(f['P'] / 52)
+    mt = material(id, np.where(Y < X, p.X, p.Y) - f['C'], np.where(Y < X, Y, X), per / 128)
+    if mt: e, a = shade(rim(d, 4, T - 4, 3) + mt[1] * .5); p.over(np.clip(mt[0] * (.35 + 1.05 * e)[..., None] + (np.exp((a - 1) * 24) * .25)[..., None], 0, 1).astype(F), ch)
+    orn = mask(id + '-frame-band') * np.clip((bd - B) * SS, 0, 1) * (id not in ('tur', 'irq', 'pak', 'usa', 'jpn')); p.gold(orn, dome(orn, 1.3, 1.2), g)
     ra, _ = box(p, 0, 5.4); rb, _ = box(p, T - 5.4, T); bead, _ = box(p, 1.2, 1.2)
     p.gold(np.maximum(ra, rb), rim(d, 0, 3.4, 1.7) + rim(d, 3.4, 5.4, .8) + rim(d, T - 5.4, T - 3.6, .7) + rim(d, T - 3.6, T, 1.7), g)
     # jewels in gold rosettes, set along every side
@@ -121,6 +127,9 @@ def furniture(id):   # the architecture around a dialog, and the textile trimmin
     def shaft(p, y0, y1, r=17):
         u = (p.X - 44) / r; al = np.clip((r - np.abs(p.X - 44)) * SS, 0, 1) * np.clip((p.Y - y0) * SS + .5, 0, 1) * np.clip((y1 - p.Y) * SS + .5, 0, 1); z = np.sqrt(np.maximum(0, 1 - u ** 2)); asn = np.arcsin(np.clip(u, -1, 1))
         lit = .3 + .9 * np.clip(-.55 * u + .72 * z, 0, 1) ** 1.6 + .8 * np.exp(-((u + .42) / .13) ** 2); flute = .84 + .16 * np.cos(asn * 14); p.over(np.clip(ce * (lit * flute)[..., None], 0, 1), al)
+        mt = material(id, asn / np.pi * 64 + 32, p.Y, .375)
+        if mt: p.over(np.clip(mt[0] * (lit * (.8 + .3 * mt[1]))[..., None], 0, 1).astype(F), al)
+        if mt and id != 'irl': return
         t = ((p.Y / 48 + asn / np.pi) % 1); rb = np.clip((.17 - np.abs(t - .5)) * 60, 0, 1) * al; hh = 1.6 * np.sqrt(np.maximum(0, 1 - ((t - .5) / .17) ** 2)) + z * r * .55; p.gold(rb, hh, g); be = np.hypot(((p.Y / 48 + asn / np.pi) % 1) * 48 - 0, (((asn / np.pi) * 6) % 1 - .5) * 9); bm = np.clip((2.1 - be) * SS, 0, 1) * al * (z > .25); p.gold(bm, 1.8 * np.sqrt(np.maximum(0, 1 - (be / 2.1) ** 2)), g)
     def slab(p, y0, y1, w, h=2.2):
         d = np.minimum(np.minimum(p.Y - y0, y1 - p.Y), w / 2 - np.abs(p.X - 44)); al = np.clip(d * SS + .5, 0, 1); k = min((y1 - y0) / 2, 5); p.gold(al, h * np.sqrt(np.maximum(0, 1 - (1 - np.clip(d / k, 0, 1)) ** 2)), g)
