@@ -1,0 +1,222 @@
+/* regalia.css: the ornate layer over theme.css. Every surface is dressed in the campaign's own regalia: cast gold frames on
+   enamel, brocade, jewelled corners and struck-metal buttons. The pictures are made by tools/ui-ornament.js and
+   tools/ui-relief.py (assets/ui/<nation>/), two image pixels to one CSS pixel. Loaded last, so it wins ties with theme.css. */
+
+/* ---------- each nation's set ---------- */
+/* en, en2: the enamel of the frames, used for whatever is chosen or active */
+:root { --u-gold: url(../assets/ui/common/btn-gold.webp); --u-ruby: url(../assets/ui/common/btn-ruby.webp); --u-rim: url(../assets/ui/common/btn-rim.webp); --u-end: url(../assets/ui/common/btn-end.webp); --u-parch: url(../assets/ui/common/parchment.webp) }
+html[data-campaign=tur] { --en: #0c7580; --en2: #074049; --u-frame: url(../assets/ui/tur/frame.webp); --u-panel: url(../assets/ui/tur/panel.webp); --u-band: url(../assets/ui/tur/band.webp); --u-bandv: url(../assets/ui/tur/bandv.webp);
+  --u-rl: url(../assets/ui/tur/rule-l.webp); --u-rr: url(../assets/ui/tur/rule-r.webp); --u-medal: url(../assets/ui/tur/medal.webp); --u-ring: url(../assets/ui/tur/ring.webp); --u-cloth: url(../assets/ui/tur/cloth.webp) }
+html[data-campaign=irq] { --en: #1c55bd; --en2: #0c2b6e; --u-frame: url(../assets/ui/irq/frame.webp); --u-panel: url(../assets/ui/irq/panel.webp); --u-band: url(../assets/ui/irq/band.webp); --u-bandv: url(../assets/ui/irq/bandv.webp);
+  --u-rl: url(../assets/ui/irq/rule-l.webp); --u-rr: url(../assets/ui/irq/rule-r.webp); --u-medal: url(../assets/ui/irq/medal.webp); --u-ring: url(../assets/ui/irq/ring.webp); --u-cloth: url(../assets/ui/irq/cloth.webp) }
+html[data-campaign=chn] { --en: #c22a18; --en2: #78130a; --u-frame: url(../assets/ui/chn/frame.webp); --u-panel: url(../assets/ui/chn/panel.webp); --u-band: url(../assets/ui/chn/band.webp); --u-bandv: url(../assets/ui/chn/bandv.webp);
+  --u-rl: url(../assets/ui/chn/rule-l.webp); --u-rr: url(../assets/ui/chn/rule-r.webp); --u-medal: url(../assets/ui/chn/medal.webp); --u-ring: url(../assets/ui/chn/ring.webp); --u-cloth: url(../assets/ui/chn/cloth.webp) }
+html[data-campaign=jpn] { --en: #b83220; --en2: #6d160c; --u-frame: url(../assets/ui/jpn/frame.webp); --u-panel: url(../assets/ui/jpn/panel.webp); --u-band: url(../assets/ui/jpn/band.webp); --u-bandv: url(../assets/ui/jpn/bandv.webp);
+  --u-rl: url(../assets/ui/jpn/rule-l.webp); --u-rr: url(../assets/ui/jpn/rule-r.webp); --u-medal: url(../assets/ui/jpn/medal.webp); --u-ring: url(../assets/ui/jpn/ring.webp); --u-cloth: url(../assets/ui/jpn/cloth.webp) }
+html[data-campaign=usa] { --en: #244a92; --en2: #10264f; --u-frame: url(../assets/ui/usa/frame.webp); --u-panel: url(../assets/ui/usa/panel.webp); --u-band: url(../assets/ui/usa/band.webp); --u-bandv: url(../assets/ui/usa/bandv.webp);
+  --u-rl: url(../assets/ui/usa/rule-l.webp); --u-rr: url(../assets/ui/usa/rule-r.webp); --u-medal: url(../assets/ui/usa/medal.webp); --u-ring: url(../assets/ui/usa/ring.webp); --u-cloth: url(../assets/ui/usa/cloth.webp) }
+html[data-campaign=gbr] { --en: #6a2a99; --en2: #37124f; --u-frame: url(../assets/ui/gbr/frame.webp); --u-panel: url(../assets/ui/gbr/panel.webp); --u-band: url(../assets/ui/gbr/band.webp); --u-bandv: url(../assets/ui/gbr/bandv.webp);
+  --u-rl: url(../assets/ui/gbr/rule-l.webp); --u-rr: url(../assets/ui/gbr/rule-r.webp); --u-medal: url(../assets/ui/gbr/medal.webp); --u-ring: url(../assets/ui/gbr/ring.webp); --u-cloth: url(../assets/ui/gbr/cloth.webp) }
+html[data-campaign=irl] { --en: #118047; --en2: #074526; --u-frame: url(../assets/ui/irl/frame.webp); --u-panel: url(../assets/ui/irl/panel.webp); --u-band: url(../assets/ui/irl/band.webp); --u-bandv: url(../assets/ui/irl/bandv.webp);
+  --u-rl: url(../assets/ui/irl/rule-l.webp); --u-rr: url(../assets/ui/irl/rule-r.webp); --u-medal: url(../assets/ui/irl/medal.webp); --u-ring: url(../assets/ui/irl/ring.webp); --u-cloth: url(../assets/ui/irl/cloth.webp) }
+html[data-campaign=pak] { --en: #12806d; --en2: #074a40; --u-frame: url(../assets/ui/pak/frame.webp); --u-panel: url(../assets/ui/pak/panel.webp); --u-band: url(../assets/ui/pak/band.webp); --u-bandv: url(../assets/ui/pak/bandv.webp);
+  --u-rl: url(../assets/ui/pak/rule-l.webp); --u-rr: url(../assets/ui/pak/rule-r.webp); --u-medal: url(../assets/ui/pak/medal.webp); --u-ring: url(../assets/ui/pak/ring.webp); --u-cloth: url(../assets/ui/pak/cloth.webp) }
+:root:not([data-campaign]), #title { --en: #13695f; --en2: #083a35; --u-frame: url(../assets/ui/port/frame.webp); --u-panel: url(../assets/ui/port/panel.webp); --u-band: url(../assets/ui/port/band.webp); --u-bandv: url(../assets/ui/port/bandv.webp);
+  --u-rl: url(../assets/ui/port/rule-l.webp); --u-rr: url(../assets/ui/port/rule-r.webp); --u-medal: url(../assets/ui/port/medal.webp); --u-ring: url(../assets/ui/port/ring.webp); --u-cloth: url(../assets/ui/port/cloth.webp) }
+
+/* ---------- lettering ---------- */
+/* large titles are gilded; the gradient is clipped to the letters, so the text stays real text */
+.box h2, .ovt h2, .po-title h2, .hb h2, .pagehero h2, .ch h2, .easybox h2 { letter-spacing: .035em }
+.box h2, .pagehero h2, .hb h2 { color: var(--gold2); background: linear-gradient(180deg, #fffbe8 8%, var(--gold2) 42%, var(--gold) 62%, #fff0bf 96%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .85)) drop-shadow(0 0 12px rgba(0, 0, 0, .5)) }
+html[data-campaign] h3.orn, h3.orn { display: grid; grid-template-columns: minmax(20px, 1fr) auto minmax(20px, 1fr); align-items: center; gap: 12px; text-align: center; font-size: 15px; letter-spacing: .16em; color: var(--gold2) }
+html[data-campaign] h3.orn::before, html[data-campaign] h3.orn::after { max-width: none; height: 22px; opacity: 1; -webkit-mask-image: none; mask-image: none }
+html[data-campaign] h3.orn::before { background: var(--u-rl) right center / 152px 22px no-repeat }
+html[data-campaign] h3.orn::after { background: var(--u-rr) left center / 152px 22px no-repeat }
+.box h3.orn { font-size: 19px; margin: 34px 0 16px }
+
+/* ---------- buttons: struck metal ---------- */
+button { border-radius: 3px }
+button:not(.ghost):not(.chip):not(.opt):not(.cm):not(.pl):not(.musicbtn):not(.emap):not(.endturn):not(.fr-seatm):not(.fr-add):not(.copt):not(.atk):not(.danger):not([role=tab]):not(.icon) {
+  background: linear-gradient(180deg, #e8cd8b, #b38f45) padding-box; border: 5px solid transparent; border-image: var(--u-gold) 32 fill / 13px; box-shadow: none; padding: 4px 13px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .55)); font-weight: 700; text-shadow: 0 1px 0 rgba(255, 244, 205, .65) }
+button:not(.ghost):not(.chip):not(.opt):not(.cm):not(.pl):not(.musicbtn):not(.emap):not(.endturn):not(.fr-seatm):not(.fr-add):not(.copt):not(.atk):not(.danger):not([role=tab]):not(.icon):hover:not(:disabled) { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .55)) drop-shadow(0 0 9px rgba(var(--kg), .55)) brightness(1.1) }
+button.atk, button.danger:not(.ghost) { background: #7a1712 padding-box !important; border: 5px solid transparent; border-image: var(--u-ruby) 32 fill / 13px; box-shadow: none !important; padding: 4px 13px; color: #fff1dc !important; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .55)); text-shadow: 0 1px 2px rgba(40, 0, 0, .9) }
+button.atk:hover:not(:disabled) { filter: drop-shadow(0 0 10px rgba(255, 90, 60, .6)) brightness(1.15) }
+button.big { font-size: 20px !important; min-height: 60px; padding: 10px 40px !important }
+/* quiet buttons and choices: dark lacquer inside a gold wire */
+html[data-campaign] button.ghost, html[data-campaign] .chip, html[data-campaign] .copt, button.ghost, .chip, .copt {
+  border: 5px solid transparent; border-image: var(--u-rim) 32 / 12px; box-shadow: none; padding: 3px 12px;
+  background: linear-gradient(180deg, rgba(255, 240, 200, .13), rgba(255, 240, 200, .02) 46%, rgba(0, 0, 0, .28)) padding-box, rgba(var(--k0), .72) padding-box }
+html[data-campaign] button.ghost:hover:not(:disabled), html[data-campaign] .chip:hover:not(:disabled), html[data-campaign] .copt:hover:not(:disabled), button.ghost:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255, 240, 200, .26), rgba(255, 240, 200, .06) 50%, rgba(0, 0, 0, .2)) padding-box, rgba(var(--k1), .85) padding-box; color: #fff6dd; filter: drop-shadow(0 0 8px rgba(var(--kg), .4)) }
+html[data-campaign] .chip[aria-pressed=true], html[data-campaign] button.ghost[aria-pressed=true] { color: #fffbe9; font-weight: 700; text-shadow: 0 1px 2px rgba(0, 0, 0, .8); box-shadow: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 48%) padding-box, linear-gradient(180deg, var(--en), var(--en2)) padding-box; filter: drop-shadow(0 0 7px rgba(var(--kg), .45)) }
+button:disabled:not(.chip):not(.endturn), html[data-campaign] button:disabled:not(.chip):not(.endturn) { border-image: var(--u-rim) 32 / 12px !important; background: rgba(var(--k0), .8) padding-box !important; color: var(--mut) !important; filter: saturate(.35) brightness(.85) !important; text-shadow: none !important; opacity: 1 }
+.chip:disabled { opacity: .5 } .endturn:disabled { filter: saturate(.3) brightness(.62) }
+html[data-campaign] button.icon, button.icon, .x, .dclose { padding: 0 !important }
+button.danger.ghost { border-image: var(--u-rim) 32 / 12px !important; box-shadow: none !important; color: #ffb9a8 }
+select { border-radius: 3px; border: 1px solid var(--gold-d); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .6) }
+input[type=range] { height: 22px }
+
+/* ---------- top bar ---------- */
+html[data-campaign] .topbar { box-shadow: 0 14px 30px -8px rgba(0, 0, 0, .8); background: linear-gradient(180deg, rgba(255, 240, 200, .16), transparent 30%, rgba(0, 0, 0, .5)), var(--u-cloth) center / 90px auto }
+html[data-campaign] .topbar::before { background: none }
+html[data-motif] .topbar::after { bottom: -9px; height: 15px; opacity: 1; background: var(--u-band) center / auto 15px repeat-x; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .6)) }
+.brand h1 { font-size: 21px; font-weight: 700; color: var(--gold2); text-shadow: 0 1px 0 #000, 0 0 14px rgba(var(--kg), .35) }
+.brandemb { width: 46px; height: 46px; opacity: 1; background: var(--u-medal) center / contain no-repeat }
+html[data-campaign] .hud .res { border-radius: 3px; border: 4px solid transparent; border-image: var(--u-rim) 32 / 11px; box-shadow: none; padding: 1px 11px 1px 8px; background: linear-gradient(180deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, .34)) padding-box }
+html[data-campaign] .hud .score { background: linear-gradient(180deg, rgba(255, 255, 255, .2), transparent 50%) padding-box, linear-gradient(180deg, var(--en), var(--en2)) padding-box }
+.hud .score b, .hud .score em { color: #fff6da } .hud b { font-size: 21px; text-shadow: 0 1px 2px #000 } .hud .res .ic { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .7)) }
+.hud .res.gain, .hud .res.loss { animation-name: none } .hud .res.gain { filter: drop-shadow(0 0 9px var(--good)) } .hud .res.loss { filter: drop-shadow(0 0 9px var(--bad)) }
+#round { font-size: 15px; text-shadow: 0 1px 2px #000 }
+#turn { border-radius: 3px; border: 4px solid transparent; border-image: var(--u-rim) 32 / 11px; box-shadow: none; padding: 3px 10px; background: rgba(0, 0, 0, .5) padding-box }
+.musicbtn { border-radius: 3px; border: 5px solid transparent; border-image: var(--u-rim) 32 / 12px; box-shadow: none !important; background: linear-gradient(180deg, rgba(255, 240, 200, .14), rgba(0, 0, 0, .3)) padding-box, rgba(var(--k0), .8) padding-box; padding: 0 8px }
+.musicbtn:hover, .musicbtn:focus-visible { filter: drop-shadow(0 0 8px rgba(var(--kg), .55)) }
+
+/* ---------- side rail ---------- */
+html[data-campaign] .rail { padding-top: 18px; box-shadow: 12px 0 26px -12px #000; background: var(--u-bandv) right 0 top 0 / 10px auto repeat-y, linear-gradient(90deg, rgba(0, 0, 0, .35), transparent 60%, rgba(0, 0, 0, .5)), var(--u-cloth) center / 72px auto }
+#stabs { padding-right: 9px; gap: 7px }
+#stabs button { width: 50px; min-height: 54px; padding: 1px 0; border: 4px solid transparent; border-radius: 3px; color: var(--parch2); font-weight: 600; background: linear-gradient(180deg, rgba(255, 240, 200, .1), rgba(0, 0, 0, .3)) padding-box, rgba(var(--k0), .7) padding-box; border-image: var(--u-rim) 32 / 10px }
+#stabs button .uic { color: var(--gold2); filter: drop-shadow(0 1px 1px #000) }
+#stabs button:hover { color: #fff; background: linear-gradient(180deg, rgba(255, 240, 200, .24), rgba(0, 0, 0, .1)) padding-box, rgba(var(--k1), .9) padding-box }
+#stabs button[aria-selected=true] { color: #fffbe9; box-shadow: none; background: linear-gradient(180deg, rgba(255, 255, 255, .24), transparent 50%) padding-box, linear-gradient(180deg, var(--en), var(--en2)) padding-box; filter: drop-shadow(0 0 8px rgba(var(--kg), .6)) }
+#stabs button[aria-selected=true] .uic { color: #fff6d8 }
+
+/* ---------- the drawer: brocade, edged with an enamel band ---------- */
+html[data-campaign] .drawer, html[data-motif] .drawer { padding: 24px 28px 34px 16px; box-shadow: 22px 0 46px -16px rgba(0, 0, 0, .85); background: var(--u-bandv) right 0 top 0 / 15px auto repeat-y, linear-gradient(90deg, rgba(var(--k0), .72), rgba(var(--k0), .5) 40%, rgba(var(--k0), .72)), var(--u-cloth) 0 0 / 130px auto; background-color: var(--c0) }
+.dclose { background: rgba(var(--k0), .92) padding-box !important }
+.pagehero, .housebanner { margin: 0 0 18px; border-radius: 0; border: 9px solid transparent; border-image: var(--u-panel) 84 / 38px round; overflow: visible; background: var(--c0); height: 134px }
+html[data-campaign] .pagehero { box-shadow: 0 10px 22px -10px #000 }
+.housebanner { height: 190px }
+.pagehero::before, .housebanner::before { content: ''; position: absolute; inset: -9px; z-index: 2; pointer-events: none; border: 9px solid transparent; border-image: var(--u-panel) 84 / 38px round }
+.pagehero h2 { font-size: 26px; margin: 0 16px 8px; flex: 1; text-align: center } .hb { left: 14px; right: 14px; bottom: 10px; z-index: 3 } .hb h2 { font-size: 25px }
+
+/* ---------- small tiles: sunk into the cloth, wired in gold ---------- */
+.councilrow, .mkstore, .mkmove, .mkbank, .rv, .htut, .hmore, .offer, .resume, .unlock, .pools > div, .fr-pick, .events, .advise, .legend {
+  border-radius: 3px; border: 5px solid transparent; border-image: var(--u-rim) 32 / 13px; box-shadow: 0 6px 14px -8px #000 }
+.councilrow, .mkstore, .mkmove, .mkbank, .hmore, .pools > div, .fr-pick { background: linear-gradient(180deg, rgba(255, 240, 200, .09), transparent 40%) padding-box, rgba(var(--k0), .74) padding-box }
+.rv { background: linear-gradient(100deg, color-mix(in srgb, var(--own) 48%, transparent), transparent 62%) padding-box, rgba(var(--k0), .78) padding-box }
+.rv.you { border-width: 8px; border-image: var(--u-panel) 84 / 30px round; box-shadow: 0 0 26px -6px rgba(var(--kg), .6) }
+.htut, .resume, .unlock { background: linear-gradient(180deg, rgba(255, 255, 255, .13), transparent 50%) padding-box, linear-gradient(135deg, var(--en), var(--en2)) padding-box } .htut b, .resume b { color: #fff3c9 }
+.mkstore b { font-size: 34px; text-shadow: 0 2px 3px #000 } .mkmove.ready { box-shadow: 0 0 14px -4px var(--good) } .mkdeal { border-radius: 2px; box-shadow: inset 0 2px 8px rgba(0, 0, 0, .7) }
+.councilrow { grid-template-columns: 74px 1fr; padding: 10px 10px 10px 12px; gap: 16px } .councilrow .medal { width: 66px; height: 66px; margin: 6px 0 0 4px }
+.rvt { height: 11px; border-radius: 0; background: rgba(0, 0, 0, .6); box-shadow: 0 0 0 1px rgba(var(--kg), .5) } .rvt i { border-radius: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .45), transparent 45%, rgba(0, 0, 0, .3)), var(--own); box-shadow: none }
+.dthumb { border-radius: 2px; box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 3px #000, 0 0 0 4px var(--gold-d) }
+.tags span, .fxc, .qpay { border-radius: 2px }
+#help .hsteps li::before { width: 34px; height: 34px; color: #fff6d8; background: linear-gradient(180deg, var(--en), var(--en2)); box-shadow: 0 0 0 2px var(--gold), 0 0 0 3.5px #000, 0 0 0 4.5px var(--gold-d) } #help .hsteps li { padding-left: 50px; min-height: 40px }
+
+/* portraits hang in a beaded, jewelled ring */
+html[data-campaign] .medal, .medal { overflow: visible; box-shadow: 0 0 0 1px #000; position: relative } .medal img { border-radius: 50% }
+.medal::after { content: ''; position: absolute; inset: -17%; background: var(--u-ring) center / contain no-repeat; pointer-events: none }
+
+/* ---------- floating panels ---------- */
+html[data-campaign] .inspector, html[data-motif] .inspector { padding: 14px; border: 10px solid transparent; border-radius: 0; border-image: var(--u-panel) 84 / 42px round; box-shadow: 0 26px 60px -18px #000, 0 0 0 1px rgba(0, 0, 0, .7);
+  background: linear-gradient(180deg, rgba(var(--k0), .35), rgba(var(--k0), .8)) padding-box, var(--u-cloth) 0 0 / 130px auto padding-box, var(--c0) }
+html[data-campaign] .inspector::before, html[data-campaign] .inspector::after { display: none }
+.ch, .ch.painted { margin: -14px -14px 14px; border-radius: 0; border-bottom: 0; padding: 18px 20px 20px; min-height: 124px }
+.ch::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: var(--u-band) center / auto 9px repeat-x } .ch { position: relative }
+.ch h2 { font-size: 27px; color: #fff3cf; text-shadow: 0 2px 0 #000, 0 0 16px rgba(0, 0, 0, .9) }
+.plate { min-width: 54px; height: 54px; border-radius: 3px; font-size: 21px; background: var(--u-parch) center / 128px; box-shadow: inset 0 0 0 2px #3a2408, 0 0 0 3px var(--gold), 0 0 0 4.5px #1a0d02, 0 5px 12px #000 }
+.facts dt { font: 600 12.5px/1.9 var(--title); letter-spacing: .06em; color: var(--gold) } .facts dd { font-size: 16.5px }
+.tok { background: var(--u-parch) center / 128px; box-shadow: inset 0 0 0 1.5px #5a4523, 0 0 0 1.5px var(--gold), 0 2px 5px #000 }
+.acts > button { justify-content: space-between; min-height: 46px }
+html[data-campaign] .council-strip, html[data-campaign] .mapctl, html[data-campaign] .minimap, html[data-campaign] .quiz, .turnctl, .guide .gbody, .watchbar, #race, .toast, .tip {
+  border: 7px solid transparent; border-radius: 0; border-image: var(--u-panel) 84 / 29px round; box-shadow: 0 16px 36px -14px #000; -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: linear-gradient(180deg, rgba(255, 240, 200, .1), rgba(var(--k0), .55) 60%) padding-box, var(--u-cloth) 0 0 / 100px auto padding-box, var(--c0) }
+.toast, .tip { border-width: 5px; border-image-width: 21px; padding: 8px 18px } .toast { font-size: 16px; color: #fff3d4 }
+html[data-motif] .mapctl::before { display: none }
+.mapctl button.icon { border: 0; border-image: none; border-radius: 2px } html[data-campaign] .mapctl button.icon[aria-pressed=true] { background: linear-gradient(180deg, var(--en), var(--en2)); box-shadow: 0 0 0 1px var(--gold); color: #fff6d8 }
+.council-strip { gap: 14px; padding: 9px 14px } .cm { padding: 0; border-radius: 50% } .cm .medal { width: 50px; height: 50px }
+.cm:hover { filter: drop-shadow(0 0 9px rgba(var(--kg), .9)) } .minimap { padding: 1px } #miniView { left: 1px; top: 1px } .minimap canvas { border-radius: 0 }
+.quiz { padding: 12px 16px } .guide .gbody { padding: 10px 16px 10px 40px } .guide .gbody::before { display: none } .guide .gname { font-size: 22px; color: var(--gold2) }
+html[data-campaign] .events, html[data-motif] .events, .advise { border-width: 7px; border-image: var(--u-panel) 84 / 29px round; bottom: 108px; background: linear-gradient(180deg, rgba(var(--k0), .55), rgba(var(--k0), .8)) padding-box, var(--u-cloth) 0 0 / 100px auto padding-box, var(--c0); -webkit-backdrop-filter: none; backdrop-filter: none } .advise { bottom: 112px  }
+/* the chancellor's word takes the chronicle's place while it is up, so the two never overlap */
+.advise:not([hidden]) ~ .events { visibility: hidden }
+.evh { border: 0 !important; border-image: none !important; filter: none !important; font-size: 12px }
+/* the turn control: a ruby cartouche between jewelled gold ends */
+.turnctl { padding: 5px 6px 5px 14px }
+.endturn, .endturn:disabled { min-height: 62px; min-width: 214px; justify-content: center; padding: 0 20px 2px; border: 8px solid transparent; border-image: var(--u-end) 71 88 fill / 32px 39.6px; border-radius: 0; background: none; box-shadow: none; font-size: 18px; color: #fff6e2; text-shadow: 0 2px 3px rgba(30, 0, 0, .95) }
+.endturn:not(:disabled) { animation: regal-ready 2.6s ease-in-out infinite } .endturn.nudge:not(:disabled) { animation: regal-ready 1.2s ease-in-out infinite }
+@keyframes regal-ready { 0%, 100% { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6)) } 50% { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6)) drop-shadow(0 0 14px rgba(255, 190, 90, .85)) brightness(1.12) } }
+html.reduce .endturn { animation: none !important; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6)) }
+.die { width: 40px; height: 40px; border-radius: 7px; background: linear-gradient(160deg, rgba(255, 255, 255, .7), transparent 50%), var(--u-parch) center / 128px; box-shadow: inset 0 -3px 0 rgba(90, 55, 15, .5), inset 0 0 0 1px rgba(90, 55, 15, .5), 0 4px 8px rgba(0, 0, 0, .7) } #diceTotal { font-size: 27px; text-shadow: 0 2px 2px #000 }
+/* a herald unrolls a sheet of parchment */
+.hd { border: 9px solid transparent; border-image: var(--u-panel) 84 / 36px round; border-radius: 0; padding: 12px 34px; background: radial-gradient(120% 130% at 50% 40%, transparent 55%, rgba(110, 66, 18, .5)) padding-box, var(--u-parch) center / 256px padding-box; box-shadow: 0 24px 50px -14px #000 } .hd b { font-size: 23px }
+
+/* ---------- dialogs: brocade in a grand frame, with the nation's medallion at the head ---------- */
+.modal { padding: 62px 30px 44px; background: radial-gradient(90% 70% at 50% 30%, rgba(var(--k0), .55), rgba(0, 0, 0, .9)); -webkit-backdrop-filter: none; backdrop-filter: none }
+#setup, #easyPick, #friendsSetup { background: radial-gradient(75% 90% at 50% 40%, rgba(var(--k0), .1), rgba(0, 0, 0, .8)), var(--u-cloth) center top / 170px auto, var(--c0) }
+html[data-campaign] .box, html[data-motif] .box { border: 0; border-radius: 0; box-shadow: 0 50px 120px -30px #000, 0 0 0 1px #000; padding: 40px clamp(34px, 3.6vw, 52px);
+  background: linear-gradient(180deg, rgba(var(--k0), .5), rgba(var(--k0), .74)), var(--u-cloth) center top / 150px auto, var(--c0) }
+html[data-campaign] .box::before, html[data-motif] .box::before { inset: -20px; opacity: 1; z-index: 4; background: none; border: 1px solid transparent; border-radius: 0; border-image: var(--u-frame) 224 / 112px round; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .7)) }
+html[data-campaign] .box::after { inset: -50px auto auto 50%; width: 96px; height: 96px; translate: -50% 0; z-index: 5; border-radius: 50%; background: var(--u-medal) center / contain no-repeat; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .8)) }
+html[data-campaign] .box.confirm::before { border-image-width: 74px; inset: -14px } .confirm { text-align: center } .confirm .btns { justify-content: center; margin-top: 18px }
+.shead .x, .easybox > .x { position: absolute; right: 26px; top: 26px; z-index: 6 }
+/* painted heads run right up into the frame */
+.hero, .overhero, .po-stage, .fr-hero { border-radius: 0 } .hero { margin: -40px calc(-1 * clamp(34px, 3.6vw, 52px)) 0; height: clamp(240px, 27vw, 360px) } .hero::after { background: linear-gradient(180deg, rgba(0, 0, 0, .1), transparent 30%, rgba(var(--k0), .96) 97%) }
+.overhero, .po-stage { margin: -40px calc(-1 * clamp(34px, 3.6vw, 52px)) 20px } .overhero { height: 340px } .overhero::after { background: linear-gradient(180deg, transparent 30%, rgba(var(--k0), .95) 97%) } .ovt { left: 40px; bottom: 18px } .ovt h2 { font-size: clamp(34px, 4vw, 52px) }
+.herohead { text-align: center; margin-top: -118px } .herohead h2 { font-size: clamp(34px, 4vw, 54px) } .herohead p { font-size: 17px } .herohead .kicker { font-size: 14px; text-shadow: 0 1px 4px #000 } .back { top: auto; bottom: 0; right: 8px }
+.hero > *, .overhero > img, .overhero > .svgart, .fr-hero > * { -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent) }
+
+/* choice cards: a painting in a gold mount over a name plate */
+.opts { gap: 16px } #oMap, #oF { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)) } .houserow { gap: 24px; grid-template-columns: minmax(0, 1fr) 372px }
+html[data-campaign] .opt { padding: 10px 12px 12px; justify-items: center; text-align: center; border: 6px solid transparent; border-radius: 0; border-image: var(--u-rim) 32 / 15px; box-shadow: 0 12px 22px -12px #000; transition: transform .18s, filter .18s;
+  background: linear-gradient(180deg, rgba(255, 240, 200, .1), transparent 55%) padding-box, rgba(var(--k0), .84) padding-box }
+html[data-campaign] .opt:hover { transform: translateY(-4px); background: linear-gradient(180deg, rgba(255, 240, 200, .16), transparent 60%) padding-box, rgba(var(--k1), .95) padding-box; filter: drop-shadow(0 0 12px rgba(var(--kg), .45)) }
+html[data-campaign] .opt[aria-pressed=true] { border-width: 9px; padding: 7px 9px 9px; border-image: var(--u-panel) 84 / 36px round; box-shadow: 0 0 34px -4px rgba(var(--kg), .75), 0 14px 26px -10px #000; background: linear-gradient(180deg, rgba(255, 255, 255, .16), transparent 60%) padding-box, linear-gradient(180deg, var(--en), var(--en2)) padding-box; color: #fff6dd }
+.opt[aria-pressed=true] .mut { color: #fbeecb }
+.opt .art, .mapopt .art { margin: -10px -12px 8px; border-radius: 0; height: 122px; opacity: .92; filter: none; border-bottom: 2px solid var(--gold); box-shadow: 0 2px 0 #000, 0 3px 0 var(--gold-d) } .opt[aria-pressed=true] .art { margin: -7px -9px 8px }
+.council-opts .opt .art.portrait { height: 184px; opacity: 1 } .opt .art img { transition: transform .5s } .opt:hover .art img { transform: scale(1.06) } .houseopt .art { height: 112px }
+.houseopt .arms { margin: -46px 0 -2px; position: relative; z-index: 1; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .85)); line-height: 0 }
+.opt b { font-size: 17px; justify-content: center; color: var(--gold2); text-shadow: 0 1px 2px #000 } .opt .more { border: 6px solid transparent; border-image: var(--u-panel) 84 / 26px round; border-radius: 0; box-shadow: 0 18px 40px -8px #000; background: var(--c0) padding-box; text-align: left } .opt .more b { text-shadow: none }
+.mapopt .firstmap { justify-self: center; border-radius: 2px }
+.houseshow { border: 10px solid transparent; border-radius: 0; border-image: var(--u-panel) 84 / 42px round; overflow: visible; position: relative; box-shadow: 0 20px 40px -18px #000; background: rgba(var(--k0), .8) padding-box } .houseshow::after { content: ''; position: absolute; inset: -10px; pointer-events: none; border: 10px solid transparent; border-image: var(--u-panel) 84 / 42px round }
+.gallery figcaption { background: linear-gradient(180deg, rgba(255, 240, 200, .3), transparent), var(--u-parch) center / 256px; border-radius: 0; box-shadow: 0 0 0 1px #3a2408, 0 0 0 4px var(--gold), 0 0 0 5px #1a0d02, 0 8px 16px -4px #000; margin-top: 6px }
+.seg { gap: 10px } #oG .seg, #oR .seg { justify-content: center } #oR .ladder { margin-inline: auto; text-align: center } .go { justify-content: center; margin-top: 34px; padding-bottom: 12px }
+.emap, html[data-campaign] .emap { border: 7px solid transparent; border-radius: 0; border-image: var(--u-panel) 84 / 30px round; background: rgba(var(--k0), .86) padding-box; box-shadow: 0 14px 28px -12px #000; padding: 0 0 8px } .emap:hover, .emap:focus-visible { box-shadow: 0 0 30px -2px rgba(var(--kg), .8) } .emap b { font-size: 19px; color: var(--gold2) } .emaps { gap: 20px }
+
+/* the introduction and the historical moments: a painting on the left, bound like a book */
+.introbox, html[data-motif] .introbox { padding: 0 !important; overflow: visible; max-width: 1060px } .crisisbox { max-width: 1100px }
+.introart { min-height: 480px; border-right: 13px solid transparent; border-image: var(--u-bandv) 0 52 0 0 / 0 13px 0 0 repeat; background: var(--c0) } .introart::after { background: linear-gradient(90deg, transparent 80%, rgba(0, 0, 0, .55)) }
+.introbody { padding: 46px 44px 34px 32px } .introbody h2 { font-size: 32px } .introcouncil { gap: 16px } .introcouncil .medal { margin: 0 8px } .introbody .introtip, .epithet { border-radius: 0; background: rgba(0, 0, 0, .34); box-shadow: inset 3px 0 0 var(--gold) }
+.copt { padding: 8px 14px } .copt:first-child { box-shadow: none } .copt b { font-size: 17.5px }
+.introbody.crisisbody { padding-top: 58px }
+.setbox { max-width: 800px }
+th { font-size: 12px; border-bottom: 2px solid var(--gold-d) }
+
+/* ---------- main menu ---------- */
+#title .tcontent { box-sizing: border-box; width: 520px; max-width: none; margin-block: 44px; padding: 56px 58px 40px; border-radius: 0; text-align: center; background: linear-gradient(180deg, rgba(var(--k0), .5), rgba(var(--k0), .78)), var(--u-cloth) center top / 150px auto; box-shadow: 0 40px 90px -20px #000 }
+#title .tcontent::before { inset: -20px; opacity: 1; background: none; border: 1px solid transparent; border-image: var(--u-frame) 224 / 112px round; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .6)) }
+#title .tcontent::after { content: ''; position: absolute; left: 50%; top: -54px; width: 104px; height: 104px; translate: -50% 0; background: var(--u-medal) center / contain no-repeat; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .8)) }
+#title .ttl { position: relative; height: 0; margin: 4px -26px 6px; padding: 0 0 25.4%; font-size: 0; background: url(../assets/ui/common/wordmark.webp) center / contain no-repeat }
+/* firelight plays over the gold letters (a picture mask would be refused when the page is opened from disk) */
+#title .ttl { animation: regal-glow 5s ease-in-out infinite } @keyframes regal-glow { 50% { filter: brightness(1.22) drop-shadow(0 0 16px rgba(255, 205, 110, .45)) } } html.reduce #title .ttl { animation: none }
+#title .kicker { font-size: 13px; color: var(--gold2) } #title .tblurb { font-size: 17px; margin: 6px 0 }
+#title .tbtns { max-width: none; gap: 9px; margin: 18px 0 12px } #title .tbtns button { justify-content: center; font-size: 17px; min-height: 48px; color: var(--parch) } #title .tbtns button:not(.ghost) { min-height: 58px; font-size: 21px; color: #2b1a07 }
+#title .tfoot { justify-content: center; margin-inline: auto; font-size: 13px } #title .erasebtn { margin-inline: auto }
+@media (max-height: 820px) { #title .tcontent { padding: 44px 54px 26px; margin-block: 40px } #title .tblurb { font-size: 15.5px; line-height: 1.4 } #title .tbtns { gap: 6px; margin: 12px 0 8px } #title .tbtns button { min-height: 43px; font-size: 16px } #title .tbtns button:not(.ghost) { min-height: 52px; font-size: 19px } }
+
+/* ---------- play with friends ---------- */
+.fr-seat { border: 9px solid transparent; border-radius: 0; border-image: var(--u-panel) 84 / 38px round; box-shadow: 0 18px 40px -20px #000; background: linear-gradient(180deg, color-mix(in srgb, var(--h) 45%, transparent), transparent 75%) padding-box, rgba(var(--k0), .82) padding-box } .fr-art, .fr-maps button { border-radius: 0 }
+.fr-maps button { border: 6px solid transparent !important; padding: 0 !important; border-image: var(--u-rim) 32 / 13px !important } .fr-maps button[aria-pressed=true] { border-image: var(--u-panel) 84 / 24px round !important; box-shadow: 0 0 24px -2px rgba(var(--kg), .8) }
+.fr-box .go { margin-inline: 0; margin-bottom: 0; border-radius: 0 } .fr-name input { border-radius: 2px } .fr-hero { height: 240px } .fr-hero::after { background: linear-gradient(180deg, rgba(var(--k0), .25), rgba(var(--k0), .4) 60%, transparent) }
+.ho-half::before { width: 14px; background: var(--u-bandv) center / 14px auto }
+
+/* laptop widths with less room */
+@media (max-width: 1360px) { .brandemb { display: none } html[data-campaign] .hud .res { padding: 1px 8px 1px 5px } .council-strip { gap: 11px; padding: 7px 11px } .cm .medal { width: 42px; height: 42px } .endturn, .endturn:disabled { min-width: 184px; font-size: 16px } .introbox { max-width: 960px } }
+@media (max-height: 820px) { .modal { padding-top: 56px } .crisisbox, .introbox, .confirm { margin-top: 6px } .introart, .crisisbox .introart { min-height: 420px } .introbody { padding: 44px 44px 26px 28px } .introbody.crisisbody { padding-top: 56px } .introcouncil { gap: 15px; margin: 12px 0 16px } .introcouncil .medal { width: 46px; height: 46px } #friendsSetup { padding-top: 54px; padding-bottom: 26px } #title .kicker { margin-top: 12px } }
+/* fit and finish */
+.acts > button { justify-self: stretch; width: 100% }
+button:not(.ghost):not(.chip):not(.opt):not(.icon):not(:disabled) > .cost, button:not(.ghost):not(.chip):not(.opt):not(.icon):not(:disabled) > .cost + .cost { padding: 2px 8px; border-radius: 2px; background: rgba(38, 13, 4, .86); color: #ffe9b5; text-shadow: none; box-shadow: inset 0 0 0 1px rgba(255, 226, 150, .35) }
+.ch .x { align-self: flex-start } #stabs button { font-size: 9.8px; letter-spacing: 0 } .councilrow .bio { color: var(--mut) }
+.dclose { float: none; display: flex; position: sticky; top: -8px; margin: -8px -6px -30px auto; z-index: 5 }
+@media (max-width: 1360px) { html[data-campaign] .drawer, html[data-motif] .drawer { padding-right: 24px; padding-left: 13px } }
+.htut button + button { margin: 8px 0 0 } .emap { padding-bottom: 16px !important }
+.fr-box { max-width: 1260px } .fr-head { text-align: center }
+.overbox { padding-bottom: 64px !important } .overbox .btns, .overbox .go { justify-content: center }
+/* the passing notice centres on the board, not on the open drawer */
+body.drawer-open .toast { left: calc(50% + (var(--rail) + var(--drawer)) / 2); max-width: 470px } body.drawer-open .advise { bottom: 178px }
+/* seven tiles have to fit beside the name and the switches */
+.hud .res { flex: none } @media (max-width: 1500px) { .topbar { gap: 10px } .brandemb, .topbar .mlab { display: none } } @media (max-width: 1400px) { .hud { gap: 3px } html[data-campaign] .hud .res { padding: 1px 5px 1px 3px; column-gap: 5px } .hud em { display: none } .hud .sep { margin: 0 1px } .topbar { padding: 0 10px } }
+.inspector .acts .btns > button { flex: 1 1 100% } .minimap { bottom: 112px }
+@media (max-width: 1500px) { .mapctl select { width: 132px } .cm .medal { width: 44px; height: 44px } .council-strip { gap: 11px; padding: 8px 11px } .endturn, .endturn:disabled { min-width: 186px; font-size: 16.5px; padding: 0 12px 2px } .turnctl { padding-left: 8px; gap: 8px } .hintbtn { padding: 3px 7px !important } .die { width: 36px; height: 36px } .mapctl button.icon { width: 34px } }
+.guide { width: min(610px, calc(100vw - var(--rail) - var(--insp) - 60px)) } .guide .gnav { flex-wrap: nowrap; gap: 6px } .guide .gnav button { padding: 1px 9px !important } .guide .gnav .chk { font-size: 13px; margin-left: 0; white-space: nowrap } body.guiding .advise { visibility: hidden }

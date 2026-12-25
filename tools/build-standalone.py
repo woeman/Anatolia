@@ -45,7 +45,7 @@ def data_url(rel):
 
 def inline_css(rel):
     css = read(rel); base = os.path.dirname(rel)
-    return re.sub(r'url\((["\']?)([^)"\']+\.woff2)\1\)', lambda m: 'url(%s)' % data_url(os.path.join(base, m.group(2))), css)
+    return re.sub(r'url\((["\']?)([^)"\']+\.(?:woff2|webp))\1\)', lambda m: 'url(%s)' % data_url(os.path.join(base, m.group(2))), css)
 
 def inline_assets(js):
     # the single file uses each image's main src only: a srcset would embed the same painting a second time

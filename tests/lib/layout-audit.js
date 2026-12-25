@@ -20,7 +20,7 @@ window.__audit = function (label) {
   // open modal boxes: must fit or scroll
   for (const m of document.querySelectorAll('.modal:not([hidden]), .screen:not([hidden])')) { const box = m.querySelector('.box') || m; const r = box.getBoundingClientRect(); const s = getComputedStyle(box);
     if (r.top < -1 || r.bottom > H + 1 || r.left < -1 || r.right > W + 1) { const ps = getComputedStyle(m); if (!(/(auto|scroll)/.test(ps.overflowY) && m.scrollHeight > m.clientHeight)) out.push(`${m.id} box off-screen and parent not scrollable [${Math.round(r.top)}..${Math.round(r.bottom)}]`); }
-    if (box.scrollHeight > box.clientHeight + 2 && !/(auto|scroll)/.test(s.overflowY)) out.push(`${m.id} box content clipped (${box.scrollHeight}>${box.clientHeight})`);
+    if (box.scrollHeight > box.clientHeight + (getComputedStyle(box, '::before').borderImageSource !== 'none' ? 24 : 2) /* the gilded frame stands 20 px proud of the box */ && !/(auto|scroll)/.test(s.overflowY)) out.push(`${m.id} box content clipped (${box.scrollHeight}>${box.clientHeight})`);
   }
   // clipped text in buttons / labels
   for (const e of document.querySelectorAll('button, .opt b, .hud .res, h1, h2, h3, .status span')) { if (!vis(e)) continue; const s = getComputedStyle(e); if (s.overflow === 'visible' && s.textOverflow !== 'ellipsis') continue;

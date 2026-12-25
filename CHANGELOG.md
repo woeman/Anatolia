@@ -632,3 +632,10 @@ Built from `Anatolia 81 (4).html`, which is kept byte for byte in `original/`.
 - **Tests:**
   - `tests/engine-sim.js` is the engine regression harness;
   - `tests/browser-tests.js` is the Playwright suite.
+
+## Ornate interface (December 2026)
+
+- `css/regalia.css`, loaded last, dresses every screen in the campaign's own regalia: cast gold frames on enamel, brocade, jewelled corners, struck-metal buttons, beaded portrait rings and an emblem medallion at the head of each dialog. There is one set for each of the eight countries and a ninth, sea-green one for the main menu.
+- The pictures in `assets/ui/` are generated: `node tools/ui-ornament.js <maskDir>` draws the ornament as masks (reusing `js/motifs.js`), then `python3 tools/ui-relief.py <maskDir>` lights them as relief. Change a design or a colour there and run both again.
+- Campaign setup shows the painted map covers and the painted house scenes with their arms, in place of the small drawn emblems.
+- `tools/build-standalone.py` now inlines pictures used by the stylesheets.
