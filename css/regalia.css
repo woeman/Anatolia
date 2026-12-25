@@ -250,8 +250,8 @@ body.drawer-open .toast { left: calc(50% + (var(--rail) + var(--drawer)) / 2); m
 .modal:not(.handover)::after, #title::after { content: ''; position: fixed; left: 102px; right: 102px; top: 0; height: 226px; z-index: 0; pointer-events: none;
   background: var(--u-swag) 0 0 / 300px 92px round no-repeat, var(--u-lamp) 8px 14px / 76px 210px no-repeat, var(--u-lamp) right 8px top 14px / 76px 210px no-repeat; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .6)) }
 /* the canopy crowns the frame, with the medallion set into it */
-html[data-campaign] .box::after, #title .tcontent::after { inset: calc(-138px * var(--cs) - 2px) auto auto 50%; top: calc(-138px * var(--cs) - 2px); width: calc(460px * var(--cs)); height: calc(170px * var(--cs)); border-radius: 0;
-  background: var(--u-medal) center calc(138px * var(--cs) - 48px) / 96px 96px no-repeat, var(--u-canopy) center top / 100% 100% no-repeat; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .75)) }
+html[data-campaign] .box::after, #title .tcontent::after { inset: calc(-138px * var(--cs) - 2px) auto auto 50%; top: calc(-138px * var(--cs) - 2px); width: calc(460px * var(--cs)); height: calc(138px * var(--cs) + 52px); border-radius: 0;
+  background: var(--u-medal) center calc(138px * var(--cs) - 48px) / 96px 96px no-repeat, var(--u-canopy) center top / 100% calc(170px * var(--cs)) no-repeat; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .75)) }
 html[data-campaign] .box::after { pointer-events: none }
 html[data-campaign] .box.confirm::after { --cs: .7 }
 .crisisbox, .introbox, .confirm { margin-top: 0 !important }
