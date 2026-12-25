@@ -408,14 +408,14 @@ function councilOf(fi) { const f = S.f[fi]; return [['treas', personOf(f, 'treas
 function renderCouncilStrip() {
   const el = $('#councilStrip'); if (!S || S.hi < 0) { el.hidden = true; return; }
   el.hidden = false;
-  el.innerHTML = councilOf(S.hi).map(([seat, x]) => `<button class="cm" data-act="opencouncil" title="${SEATN[seat]}: ${esc(x.name)} · ${esc(x.ab)}">${medal(x, seat)}<span><em>${SEATN[seat]}</em>${esc(x.sh || x.name)}</span></button>`).join('');
+  el.innerHTML = councilOf(S.hi).map(([seat, x]) => `<button class="cm" data-act="opencouncil" title="${SEATN[seat]}: ${esc(x.name)} · ${esc(x.ab)}${COUNSEL.tip(S.hi, seat)}">${medal(x, seat)}${COUNSEL.badge(S.hi, seat)}<span><em>${SEATN[seat]}</em>${esc(x.sh || x.name)}</span></button>`).join('');
   fitDock();
 }
 function renderTreasury() {
   if (S.hi < 0) { $('#treasury').innerHTML = '<h2>Watching</h2><p class="mut">You are not playing a house in this game.</p>'; return; }
   const me = S.hi, f = S.f[me], sc = scoreOf(me), T = personOf(f, 'treas'), M = MARSH.find(m => m.id === f.marsh) || MARSH[0], C = personOf(f, 'ch');
   const scene = houseScene(f.fid, MAPD.id), fb = fallbackArt(`<span class="svgart">${houseArt(f, MAPD.id)}</span>`, 'house', f.name);
-  const row = (seat, x, txt) => { const a = portraitOf(x.name); return `<div class="councilrow">${medal(x, seat, 56)}<div><span class="seat">${SEATN[seat]}</span><b>${esc(x.name)}</b><span class="ab">${esc(x.ab)}</span><span class="mut small">${txt}</span>${x.bio ? `<span class="bio">${esc(x.bio)}</span>` : ''}</div></div>`; };
+  const row = (seat, x, txt) => { const a = portraitOf(x.name); return `<div class="councilrow">${medal(x, seat, 56)}<div><span class="seat">${SEATN[seat]}</span><b>${esc(x.name)}</b><span class="ab">${esc(x.ab)}</span><span class="mut small">${txt}</span>${COUNSEL.opinion(me, seat, x)}${x.bio ? `<span class="bio">${esc(x.bio)}</span>` : ''}</div></div>`; };
   $('#treasury').innerHTML = `<div class="housebanner">${scene ? artImg(scene, { cls: 'scene', fallback: fb }) : fb}<div class="hb">${crest(f, 56)}<div><h2>${esc(f.name)}</h2><span class="mut">${esc(f.blurb || '')}</span></div></div></div>
   <p class="score">${icon('SC', 18)} Score <b>${sc.total}</b> <span class="mut">${sc.prov} ${sc.prov === 1 ? MAPD.unit : MAPD.units}${sc.mk ? ` · ${sc.mk} markets` : ''}${sc.key ? ` · ${sc.key} key ${sc.key > 1 ? MAPD.units : MAPD.unit}` : ''}${sc.cap ? ` · ${sc.cap} capital${sc.cap > 1 ? 's' : ''}` : ''}${sc.regions.length ? ` · ${sc.regions.map(r => REG[r]).join(', ')}` : ''}${sc.tech ? ` · ${sc.tech} researched` : ''}${sc.trees ? ` · ${sc.trees} tree${sc.trees > 1 ? 's' : ''} complete` : ''}</span></p>
   ${f.insured ? '<p class="small mut">Insured this turn.</p>' : ''}

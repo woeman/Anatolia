@@ -1,5 +1,13 @@
 # Changelog
 
+## Your council explains itself, and has opinions (25 December 2026)
+
+### Added
+- **"Why?"** under the best move in the strategy panel (`js/council-mind.js`): the counsellor in charge explains it in a line of their own and then gives the sums. The treasurer speaks for land and markets, the marshal for armies, the chancellor for research and pacts. A counsellor who would rather do something else says so before you choose.
+- **Opinions**, from -10 to 10. Following advice pleases whoever gave it, and going another way costs their good opinion. Each counsellor also dislikes one kind of move. An opinion rises and falls by at most 1 each a turn. It shows on the portraits and in the House page, and changes how they speak to you. Opening "Why?" never counts.
+- Opinions are saved with the game. They change no rule. Easy, Watch and online games do not have them.
+
+
 ## A sculpted, painted world (25 December 2026)
 
 ### Added

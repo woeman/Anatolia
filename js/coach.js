@@ -332,5 +332,5 @@ const COACH = (() => {
     const C = globalCouncil(mid), one = (l, id) => l.find(x => x.id === id && !x.late);
     return { treas: one(C.treas, w[0]), marsh: C.marsh.find(x => x.id === w[1]), ch: one(C.ch, w[2]), win: w[3], any: w[4], games: WIN_GAMES };
   }
-  return { moment, turnPlan, brief, stage, STAGES, watch, council, the, SEATWHY, say, readRivals, hint, noteAsk, pick, play, stats, income, menace, armiesOf, openLand, landValue };
+  return { moment, turnPlan, brief, stage, STAGES, watch, council, the, SEATWHY, say, readRivals, hint, noteAsk, askedNow, pick, play, stats, income, menace, armiesOf, openLand, landValue };
 })();
