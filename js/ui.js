@@ -138,7 +138,7 @@ function renderHelp() {
     <li>Settle as much empty land as you can early on, while it's free.</li>
     <li>Pick land showing 6 or 8 when you have the choice.</li>
     <li>Keep at least 2 armies in your capital.</li>
-    <li>Build markets on your best-paying land.</li></ul>`)}
+    <li>Build markets on your best-paying land.</li></ul>${COUNSEL.help()}`)}
   ${sec('Extra rules', `<p class="mut small">You can switch each of these off when you start a new campaign.</p>
     ${more('Market', `<p>Short of a good? The Market tab trades with the bank: 3 of one good for 1 of another, or 2 for 1 with a trade pact. It also shows which trade would pay for your next move${R('diplo') ? ', and lets you swap goods with other houses' : ''}.</p>`)}
     ${scholarOn ? more('The question at the end of your turn', `<p>You have ${QUIZ_SECS} seconds. A right answer in time pays 1 Gold${R('research') ? ' and 1 Influence' : ''}, and 1 more of your scarcest good if you did not look the place up.</p>`) : ''}
@@ -465,7 +465,7 @@ function renderCard() {
     else if (!src.length) acts.push(`<p class="mut">None of your ${MAPD.units} border it.</p>`);
     else acts.push(`<h3>Attack it from</h3>` + ODDS_NOTE + src.map(q => { const k = ready(q), [ab, db] = bonuses(me, p), pr = winProb(k, v.a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${k} ready</span></span><button class="atk" data-act="attack" data-from="${q}" data-to="${p}" ${dis(can && k, !can ? waitWhy() : 'No army is ready there: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${v.a} · ${oddsTag(pr)}` : 'No one ready'}</button></div>`; }).join('') + `<p class="mut small">Defenders win ties. One army always stays home.</p>`);
   }
-  el.innerHTML = h + `<div class="acts">${acts.join('')}</div>`;
+  el.innerHTML = h + `<div class="acts">${acts.join('')}</div>`; COUNSEL.mark();
 }
 function renderDiplo() {
   const el = $('#diplo'); if (!el) return;
@@ -526,7 +526,7 @@ function renderAll() {
   if (!S) return; const hk = MAPD.id + RULES.map(R).join('') + (TITLE_PREVIEW || S.over || S.hi < 0 ? 0 : 1); if (hk !== helpKey) { helpKey = hk; renderHelp(); }
   renderOnlinePanel(); renderHeader(); renderTreasury(); renderCard(); renderTrade(); renderResearch(); renderDiplo(); renderScholar(); renderQuiz(); renderRivals(); renderLog(); renderTabs(); renderCouncilStrip(); renderCrisis();
   document.body.classList.toggle('easy', easyOn()); if (typeof FRIENDS !== 'undefined') FRIENDS.sync();
-  feedback(); MINI.draw(); paint();
+  feedback(); MINI.draw(); paint(); COUNSEL.sync();
 }
 // ---------- notices: the dispatch line (toast) and the herald for big moments ----------
 function toast(t, ms) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 4200); }
@@ -862,7 +862,7 @@ function renderSetup() {
   opt.treas = (findP(CO.treas.filter(x => !x.late), opt.treas) || CO.treas[0]).k; opt.chan = (findP(CO.ch.filter(x => !x.late), opt.chan) || CO.ch[0]).k;
   $('#oT').innerHTML = grouped(CO.treas, 'pt', opt.treas, 'treas');
   $('#oM').innerHTML = CO.marsh.map(m => `<button class="opt" data-act="pm" data-id="${m.id}" aria-pressed="${opt.marsh === m.id}">${art('marsh', m)}<b>${esc(m.name)}</b><span class="mut small">${m.ab}</span><span class="more"><b>${m.tx}</b><br>${esc(m.bio)}</span></button>`).join('');
-  $('#oC').innerHTML = grouped(CO.ch, 'pc', opt.chan, 'ch');
+  $('#oC').innerHTML = grouped(CO.ch, 'pc', opt.chan, 'ch'); COUNSEL.setup();
   $('#oR').innerHTML = `<div class="seg"><button class="chip" data-act="rscholar" aria-pressed="${scholarOn}">Scholar mode: questions as you play</button>${[['unrest', 'Unrest and revolts'], ['research', 'Research trees'], ['diplo', 'Diplomacy'], ['events', 'Events on a 7'], ['cunning', 'Cunning rivals'], ['crises', 'Historical moments']].map(([k, l]) => `<button class="chip" data-act="rtog" data-k="${k}" aria-pressed="${opt.rules[k]}">${l}</button>`).join('')}</div>${level < LADDER.length ? `<p class="mut small ladder">New to Vassalia? Your first games keep to the core rules: settle land, build, and fight. Each campaign you finish switches on one more rule. Next up: <b>${esc(LADDER[level][1])}</b>, where ${esc(LADDER[level][2])}. You can switch any rule on or off here yourself.</p>` : ''}`;
   $('#oG').innerHTML = `<div class="seg"><span class="lbl">Length</span>${[[12, 'Short · 12 rounds'], [20, 'Standard · 20 rounds']].map(([n, l]) => `<button class="chip" data-act="len" data-n="${n}" aria-pressed="${opt.rounds === n}">${l}</button>`).join('')}</div>
   <div class="seg"><span class="lbl">Rival bots</span>${Object.entries(DIFF).filter(([k]) => k !== 'gentle').map(([k, d]) => `<button class="chip" data-act="dif" data-id="${k}" aria-pressed="${opt.diff === k}">${d.name}</button>`).join('')}</div>`;
@@ -966,7 +966,7 @@ function renderSettings() {
   <label class="srow"><span>Quality</span>${seg('quality', [['auto', `Auto (${autoQuality()})`], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High']], CFG.quality)}</label>
   <p class="small mut">Low turns off shadows, ships and smoke, paints the ground at lower resolution and plants fewer trees. High is for desktops with a dedicated graphics card.</p>
   <label class="srow"><span>Names</span>${seg('labels', [['auto', 'Capitals, then more as you zoom'], ['all', 'Every name'], ['few', 'Capitals only']], showNames ? 'all' : CFG.labels)}</label>
-  <label class="srow"><span>Overlays</span><span class="seg"><button class="chip" data-act="cfgb" data-k="minimap" aria-pressed="${CFG.minimap}">Minimap</button><button class="chip" data-act="cfgb" data-k="chronicle" aria-pressed="${CFG.chronicle}">Recent events</button></span></label>
+  <label class="srow"><span>Overlays</span><span class="seg"><button class="chip" data-act="cfgb" data-k="minimap" aria-pressed="${CFG.minimap}">Minimap</button><button class="chip" data-act="cfgb" data-k="chronicle" aria-pressed="${CFG.chronicle}">Recent events</button><button class="chip" data-act="cfgb" data-k="counsel" aria-pressed="${CFG.counsel}">Strategy advice</button></span></label>
   <h3 class="orn">Motion and sound</h3>
   <label class="srow"><span>Motion</span>${seg('motion', [['system', `Follow system (${sysReduce ? 'reduced' : 'full'})`], ['reduce', 'Reduced'], ['full', 'Full']], CFG.motion)}</label>
   <label class="srow"><span>Sound</span><span class="seg"><button class="chip" data-act="cfgb" data-k="sound" aria-pressed="${CFG.sound}">${uic('sound', 16)} Sound effects</button><button class="chip" data-act="cfgb" data-k="ambience" aria-pressed="${CFG.ambience}" ${CFG.sound ? '' : 'disabled'}>Wind and surf</button></span></label>
@@ -992,6 +992,7 @@ function setCfg(k, v) {
   if (k === 'music' || k === 'musicVolume') { MUSIC.setVolume(); syncMusic(); }
   if (k === 'minimap') MINI.reset();
   if (k === 'chronicle' && S) renderLog();
+  if (k === 'counsel') COUNSEL.sync();
   renderSettings();
 }
 
@@ -1217,7 +1218,7 @@ $('#zIn').addEventListener('click', () => { if (V3.on) return V3.zoomBy(0.78); z
 $('#zOut').addEventListener('click', () => { if (V3.on) return V3.zoomBy(1.28); zoom = ZL[Math.max(0, ZL.indexOf(zoom) - 1)]; resize(); });
 $('#rotL').addEventListener('click', () => V3.turn(-Math.PI / 8)); $('#rotR').addEventListener('click', () => V3.turn(Math.PI / 8)); $('#rHome').addEventListener('click', () => V3.reset());
 $('#mini').addEventListener('click', e => MINI.click(e)); $('#miniView').addEventListener('click', e => MINI.click(e));
-function set3d(on) { V3.enable(on); CFG.board = V3.on ? '3d' : '2d'; $('#t3d').setAttribute('aria-pressed', V3.on); $('#t3d').title = V3.on ? 'Switch to the flat atlas' : 'Switch to the living world'; try { localStorage.setItem('anatolia81.view', V3.on ? '3d' : 'flat'); } catch (e) { } if (!V3.on) { zoom = zoom || 1; resize(); } LBL.refresh(); paint(); fitDock(); }
+function set3d(on) { V3.enable(on); CFG.board = V3.on ? '3d' : '2d'; COUNSEL.sync(); $('#t3d').setAttribute('aria-pressed', V3.on); $('#t3d').title = V3.on ? 'Switch to the flat atlas' : 'Switch to the living world'; try { localStorage.setItem('anatolia81.view', V3.on ? '3d' : 'flat'); } catch (e) { } if (!V3.on) { zoom = zoom || 1; resize(); } LBL.refresh(); paint(); fitDock(); }
 $('#t3d').hidden = !V3.ok; $('#t3d').addEventListener('click', () => set3d(!V3.on));
 const ro = new ResizeObserver(() => resize()); ro.observe($('#mapwrap'));
 setInterval(() => { if (S && !V3.on && (S.sel >= 0 || botFlash >= 0 || quizP >= 0 || (flash && Date.now() < flash.until + 400))) paint(); }, 190);

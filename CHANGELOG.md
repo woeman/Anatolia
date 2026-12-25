@@ -1,5 +1,19 @@
 # Changelog
 
+## Strategy advice through the whole game (25 December 2026)
+
+### Added
+- **Strategy panel** (`js/counsel.js`, `css/counsel.css`): the stage of the game and what matters in it, the best move now and why, what comes after it, and what to watch in your rivals. "Show me" picks the place and lights the button to press. It folds to a small tab, starts folded on the flat map, and can be turned off in Settings, Overlays.
+- **Historical moments** mark the choice that is worth most.
+- **House choice** marks counsellors that tested best for that house, where they made a clear difference.
+- **Help** has a new part, "Strategy, stage by stage".
+- `tests/counsel-tests.js` plays whole games in a browser using only what the panel says.
+
+### Changed
+- **The advice is stronger** (`js/coach.js`), so Hint and "how to win" are too. It now moves armies to weak borders, accepts pacts worth having, spends spare goods on border armies, and guards the borders in the last round.
+- `js/winning-councils.js` was tested again with the new advice.
+- Easy games keep their own Hint, and online games do not show the panel. No rule of the game changed.
+
 ## Spectacular map: living sea, wind and the houses' arms (25 December 2026)
 
 ### Added

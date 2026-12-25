@@ -1,0 +1,31 @@
+/* The strategy panel (js/counsel.js), the glow on the button it recommends, and its tags on other screens */
+.counsel { position: fixed; left: calc(var(--rail) + 14px); top: calc(var(--top) + 14px); z-index: 6; width: 330px; max-height: calc(100vh - var(--top) - 110px); overflow: auto; display: grid; gap: 9px; padding: 11px 14px 13px;
+  border-radius: var(--r); background: var(--panel); box-shadow: inset 0 0 0 1px var(--gold-d), var(--shadow); font-size: 14.5px; line-height: 1.38; scrollbar-width: thin }
+.counsel[hidden], body.guiding .counsel, body.easy .counsel { display: none }
+.counsel p, .counsel h3 { margin: 0 }
+.cs-top { display: flex; align-items: center; gap: 8px } .cs-top .x { flex: none; width: 28px; min-height: 28px; padding: 0 }
+.cs-stages { flex: 1; display: grid; grid-template-columns: repeat(4, auto); gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 11.5px; line-height: 1.2; color: var(--mut) }
+.cs-stages li { padding-top: 6px; border-top: 3px solid rgba(var(--kg), .22); white-space: nowrap } .cs-stages .past { border-color: rgba(var(--kg), .55) } .cs-stages .on { border-color: var(--gold2); color: var(--gold2); font-weight: 700 }
+.cs-aim h3 { font: 600 18px/1.2 var(--title); color: var(--parch) } .cs-aim p { margin-top: 3px; color: var(--parch2) }
+.cs-move { display: grid; gap: 3px; padding: 9px 12px 11px; border-radius: 12px; background: rgba(var(--kg), .13); box-shadow: inset 0 0 0 1px rgba(var(--kg), .42) }
+.cs-l { font-size: 12px; font-weight: 700; color: var(--gold) } .cs-t { font-size: 17px; line-height: 1.3; color: var(--parch) } .cs-t b { color: var(--gold2) } .cs-w { color: var(--parch2) }
+.cs-move button { justify-self: start; min-height: 34px; margin-top: 6px; padding: 4px 16px }
+.cs-n { color: var(--parch2) } .cs-n .cs-l { margin-right: 7px } .cs-n b { color: var(--parch) } .cs-eye .cs-l { color: var(--bad) }
+.counsel.folded { width: auto; max-width: 330px; padding: 0; background: none; box-shadow: none; overflow: visible }
+.cs-pill { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; text-align: left; font-size: 14px; line-height: 1.25 } .cs-pill .uic { flex: none } .cs-pill span { display: grid } .cs-pill em { font-style: normal; font-size: 11.5px; opacity: .8 }
+/* beside an open drawer there is room only for the move itself */
+body.drawer-open .counsel { left: calc(var(--rail) + var(--drawer) + 14px) } body.drawer-open .cs-aim, body.drawer-open .cs-n, .counsel.tight .cs-aim p { display: none }
+@media (max-width: 1240px) { body.drawer-open.inspecting .counsel { display: none } }
+@media (max-width: 860px) { .counsel { display: none } }
+/* a question on the left takes this corner while it is up */
+body:has(#quiz.left:not([hidden])) .counsel { display: none }
+
+.cs-best { outline: 2px solid var(--gold2) !important; outline-offset: 3px; animation: csglow 1.1s ease-in-out infinite alternate }
+@keyframes csglow { to { outline-offset: 5px; outline-color: #fff3cf } } html.reduce .cs-best { animation: none }
+.cs-tag { margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: rgba(var(--kg), .2); color: var(--gold2) !important; font-weight: 600; font-size: 13.5px }
+.cs-seat { position: absolute; left: 10px; top: 10px; padding: 2px 9px; border-radius: 999px; background: var(--gold2); color: #2b1d08; font-weight: 700; font-size: 12px; line-height: 1.35; z-index: 1 }
+/* in a campaign's own dress: the same frame and cloth as the other board panels, hung below the fringe of the top bar */
+html[data-campaign] .counsel { top: calc(var(--top) + 50px); max-height: calc(100vh - var(--top) - 196px) }
+html[data-campaign] .counsel:not(.folded) { padding: 7px 10px 9px; border: 8px solid transparent; border-radius: 0; border-image: var(--u-panel) 84 / 32px round; box-shadow: 0 20px 40px -18px #000;
+  background: linear-gradient(180deg, rgba(var(--k0), .55), rgba(var(--k0), .8)) padding-box, var(--u-cloth) 0 0 / 100px auto padding-box, var(--c0) }
+.counsel.tighter .cs-n:last-child:not(.cs-eye), .counsel.tighter .cs-n:has(+ .cs-eye) { display: none }

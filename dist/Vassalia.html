@@ -955,6 +955,40 @@ body.gsetup .guide.gright { left: auto; right: 14px }
 
 </style>
 <style>
+/* The strategy panel (js/counsel.js), the glow on the button it recommends, and its tags on other screens */
+.counsel { position: fixed; left: calc(var(--rail) + 14px); top: calc(var(--top) + 14px); z-index: 6; width: 330px; max-height: calc(100vh - var(--top) - 110px); overflow: auto; display: grid; gap: 9px; padding: 11px 14px 13px;
+  border-radius: var(--r); background: var(--panel); box-shadow: inset 0 0 0 1px var(--gold-d), var(--shadow); font-size: 14.5px; line-height: 1.38; scrollbar-width: thin }
+.counsel[hidden], body.guiding .counsel, body.easy .counsel { display: none }
+.counsel p, .counsel h3 { margin: 0 }
+.cs-top { display: flex; align-items: center; gap: 8px } .cs-top .x { flex: none; width: 28px; min-height: 28px; padding: 0 }
+.cs-stages { flex: 1; display: grid; grid-template-columns: repeat(4, auto); gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 11.5px; line-height: 1.2; color: var(--mut) }
+.cs-stages li { padding-top: 6px; border-top: 3px solid rgba(var(--kg), .22); white-space: nowrap } .cs-stages .past { border-color: rgba(var(--kg), .55) } .cs-stages .on { border-color: var(--gold2); color: var(--gold2); font-weight: 700 }
+.cs-aim h3 { font: 600 18px/1.2 var(--title); color: var(--parch) } .cs-aim p { margin-top: 3px; color: var(--parch2) }
+.cs-move { display: grid; gap: 3px; padding: 9px 12px 11px; border-radius: 12px; background: rgba(var(--kg), .13); box-shadow: inset 0 0 0 1px rgba(var(--kg), .42) }
+.cs-l { font-size: 12px; font-weight: 700; color: var(--gold) } .cs-t { font-size: 17px; line-height: 1.3; color: var(--parch) } .cs-t b { color: var(--gold2) } .cs-w { color: var(--parch2) }
+.cs-move button { justify-self: start; min-height: 34px; margin-top: 6px; padding: 4px 16px }
+.cs-n { color: var(--parch2) } .cs-n .cs-l { margin-right: 7px } .cs-n b { color: var(--parch) } .cs-eye .cs-l { color: var(--bad) }
+.counsel.folded { width: auto; max-width: 330px; padding: 0; background: none; box-shadow: none; overflow: visible }
+.cs-pill { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; text-align: left; font-size: 14px; line-height: 1.25 } .cs-pill .uic { flex: none } .cs-pill span { display: grid } .cs-pill em { font-style: normal; font-size: 11.5px; opacity: .8 }
+/* beside an open drawer there is room only for the move itself */
+body.drawer-open .counsel { left: calc(var(--rail) + var(--drawer) + 14px) } body.drawer-open .cs-aim, body.drawer-open .cs-n, .counsel.tight .cs-aim p { display: none }
+@media (max-width: 1240px) { body.drawer-open.inspecting .counsel { display: none } }
+@media (max-width: 860px) { .counsel { display: none } }
+/* a question on the left takes this corner while it is up */
+body:has(#quiz.left:not([hidden])) .counsel { display: none }
+
+.cs-best { outline: 2px solid var(--gold2) !important; outline-offset: 3px; animation: csglow 1.1s ease-in-out infinite alternate }
+@keyframes csglow { to { outline-offset: 5px; outline-color: #fff3cf } } html.reduce .cs-best { animation: none }
+.cs-tag { margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: rgba(var(--kg), .2); color: var(--gold2) !important; font-weight: 600; font-size: 13.5px }
+.cs-seat { position: absolute; left: 10px; top: 10px; padding: 2px 9px; border-radius: 999px; background: var(--gold2); color: #2b1d08; font-weight: 700; font-size: 12px; line-height: 1.35; z-index: 1 }
+/* in a campaign's own dress: the same frame and cloth as the other board panels, hung below the fringe of the top bar */
+html[data-campaign] .counsel { top: calc(var(--top) + 50px); max-height: calc(100vh - var(--top) - 196px) }
+html[data-campaign] .counsel:not(.folded) { padding: 7px 10px 9px; border: 8px solid transparent; border-radius: 0; border-image: var(--u-panel) 84 / 32px round; box-shadow: 0 20px 40px -18px #000;
+  background: linear-gradient(180deg, rgba(var(--k0), .55), rgba(var(--k0), .8)) padding-box, var(--u-cloth) 0 0 / 100px auto padding-box, var(--c0) }
+.counsel.tighter .cs-n:last-child:not(.cs-eye), .counsel.tighter .cs-n:has(+ .cs-eye) { display: none }
+
+</style>
+<style>
 /* Play with friends (js/friends.js): the setup, the hand-over between turns and the podium */
 
 /* ---------- setup ---------- */
@@ -2668,6 +2702,7 @@ const CFG_DEFAULT = {
   music: true, musicVolume: 0.35, // the recorded soundtrack, with its own volume
   labels: 'auto',       // auto | all | few
   minimap: true, chronicle: true,
+  counsel: true, counselOpen: true, counselFlat: false, // the strategy panel (js/counsel.js): shown at all, and unfolded on the 3D board and on the flat atlas (where it would cover provinces)
   intro: true,          // show the campaign introduction card
   guide: true,          // open the 3D guided tour on the first campaign in each country (js/guide.js)
 };
@@ -14689,70 +14724,70 @@ const HINT = (() => {
 // from 400 fresh test games each: every rule on, Normal rivals, half of 12 rounds and half of 20.
 const WIN_GAMES = 400;
 const WIN_COUNCILS = {
-  tur0: ['malthus', 'belisarius', 'virtue', 99, 92],
-  tur1: ['ricardo', 'belisarius', 'virtue', 77, 64],
-  tur2: ['ricardo', 'belisarius', 'locke', 96, 84],
-  tur3: ['keynes', 'plunder', 'locke', 94, 89],
-  tur4: ['smith', 'belisarius', 'virtue', 95, 87],
-  tur5: ['malthus', 'belisarius', 'locke', 83, 73],
-  tur6: ['tax', 'alex', 'locke', 93, 87],
-  tur7: ['malthus', 'mehmed', 'concord', 91, 84],
-  irq0: ['catchup', 'castle', 'machiavelli', 44, 38],
-  irq1: ['keynes', 'belisarius', 'virtue', 59, 39],
-  irq2: ['granary', 'alex', 'concord', 47, 38],
-  irq3: ['catchup', 'belisarius', 'machiavelli', 52, 48],
-  irq4: ['smith', 'castle', 'concord', 52, 47],
-  irq5: ['granary', 'castle', 'machiavelli', 43, 39],
-  irq6: ['malthus', 'alp', 'virtue', 45, 38],
-  irq7: ['interest', 'castle', 'virtue', 57, 44],
-  chn0: ['malthus', 'alex', 'concord', 43, 36],
-  chn1: ['keynes', 'belisarius', 'concord', 49, 45],
-  chn2: ['malthus', 'belisarius', 'locke', 56, 35],
-  chn3: ['ricardo', 'alex', 'hobbes', 34, 39],
-  chn4: ['keynes', 'belisarius', 'virtue', 64, 56],
-  chn5: ['malthus', 'belisarius', 'concord', 50, 32],
-  chn6: ['ricardo', 'belisarius', 'khaldun', 47, 42],
-  chn7: ['ricardo', 'alex', 'confucius', 51, 47],
-  usa0: ['smith', 'plunder', 'machiavelli', 61, 56],
-  usa1: ['malthus', 'belisarius', 'virtue', 69, 37],
-  usa2: ['malthus', 'belisarius', 'concord', 63, 48],
-  usa3: ['malthus', 'belisarius', 'machiavelli', 84, 63],
-  usa4: ['malthus', 'belisarius', 'concord', 78, 48],
-  usa5: ['ricardo', 'belisarius', 'machiavelli', 82, 76],
-  usa6: ['ricardo', 'alex', 'machiavelli', 70, 58],
-  usa7: ['malthus', 'belisarius', 'virtue', 68, 41],
-  jpn0: ['malthus', 'belisarius', 'locke', 95, 82],
-  jpn1: ['malthus', 'belisarius', 'khaldun', 93, 74],
-  jpn2: ['malthus', 'castle', 'machiavelli', 87, 68],
-  jpn3: ['malthus', 'belisarius', 'virtue', 81, 62],
-  jpn4: ['malthus', 'belisarius', 'machiavelli', 23, 17],
-  jpn5: ['malthus', 'alp', 'locke', 69, 46],
-  jpn6: ['malthus', 'alex', 'machiavelli', 91, 77],
-  jpn7: ['malthus', 'belisarius', 'machiavelli', 73, 58],
-  irl0: ['keynes', 'pincer', 'locke', 56, 50],
-  irl1: ['malthus', 'alex', 'virtue', 38, 31],
-  irl2: ['keynes', 'belisarius', 'concord', 44, 43],
-  irl3: ['malthus', 'alex', 'virtue', 40, 27],
-  irl4: ['catchup', 'belisarius', 'locke', 37, 28],
-  irl5: ['malthus', 'belisarius', 'locke', 57, 46],
-  irl6: ['smith', 'belisarius', 'locke', 56, 55],
-  irl7: ['ricardo', 'pincer', 'locke', 54, 46],
-  gbr0: ['malthus', 'momentum', 'confucius', 92, 88],
-  gbr1: ['malthus', 'belisarius', 'virtue', 94, 70],
-  gbr2: ['malthus', 'belisarius', 'machiavelli', 93, 75],
-  gbr3: ['malthus', 'plunder', 'locke', 99, 97],
-  gbr4: ['malthus', 'belisarius', 'virtue', 94, 69],
-  gbr5: ['malthus', 'pincer', 'virtue', 82, 56],
-  gbr6: ['malthus', 'belisarius', 'virtue', 82, 39],
-  gbr7: ['smith', 'castle', 'virtue', 99, 98],
-  pak0: ['ricardo', 'belisarius', 'locke', 71, 54],
-  pak1: ['malthus', 'belisarius', 'locke', 54, 34],
-  pak2: ['ricardo', 'alex', 'virtue', 39, 31],
-  pak3: ['keynes', 'belisarius', 'virtue', 53, 40],
-  pak4: ['keynes', 'belisarius', 'locke', 66, 59],
-  pak5: ['smith', 'belisarius', 'locke', 66, 58],
-  pak6: ['malthus', 'belisarius', 'locke', 57, 42],
-  pak7: ['malthus', 'belisarius', 'virtue', 40, 29],
+  tur0: ['tax', 'alp', 'confucius', 99, 96],
+  tur1: ['malthus', 'alp', 'virtue', 91, 85],
+  tur2: ['ricardo', 'plunder', 'locke', 94, 85],
+  tur3: ['granary', 'belisarius', 'locke', 95, 91],
+  tur4: ['malthus', 'alp', 'confucius', 95, 90],
+  tur5: ['tax', 'belisarius', 'confucius', 87, 82],
+  tur6: ['catchup', 'alex', 'confucius', 91, 88],
+  tur7: ['catchup', 'belisarius', 'locke', 98, 89],
+  irq0: ['catchup', 'pincer', 'locke', 77, 71],
+  irq1: ['tax', 'belisarius', 'machiavelli', 77, 79],
+  irq2: ['ricardo', 'alex', 'machiavelli', 78, 68],
+  irq3: ['interest', 'castle', 'confucius', 83, 73],
+  irq4: ['interest', 'castle', 'locke', 72, 65],
+  irq5: ['keynes', 'alex', 'locke', 80, 70],
+  irq6: ['ricardo', 'pincer', 'concord', 78, 69],
+  irq7: ['smith', 'mehmed', 'machiavelli', 71, 61],
+  chn0: ['ricardo', 'alex', 'locke', 69, 68],
+  chn1: ['ricardo', 'plunder', 'locke', 76, 70],
+  chn2: ['ricardo', 'plunder', 'locke', 72, 55],
+  chn3: ['ricardo', 'belisarius', 'virtue', 70, 63],
+  chn4: ['ricardo', 'plunder', 'codifier', 80, 70],
+  chn5: ['catchup', 'belisarius', 'locke', 71, 58],
+  chn6: ['ricardo', 'mehmed', 'locke', 75, 66],
+  chn7: ['ricardo', 'plunder', 'locke', 83, 67],
+  usa0: ['keynes', 'belisarius', 'locke', 84, 78],
+  usa1: ['malthus', 'alp', 'locke', 82, 65],
+  usa2: ['ricardo', 'pincer', 'locke', 82, 73],
+  usa3: ['ricardo', 'alex', 'khaldun', 85, 85],
+  usa4: ['keynes', 'alp', 'locke', 87, 82],
+  usa5: ['ricardo', 'pincer', 'locke', 95, 91],
+  usa6: ['interest', 'castle', 'khaldun', 76, 81],
+  usa7: ['malthus', 'pincer', 'machiavelli', 81, 67],
+  jpn0: ['malthus', 'mehmed', 'locke', 97, 90],
+  jpn1: ['malthus', 'belisarius', 'khaldun', 96, 86],
+  jpn2: ['malthus', 'belisarius', 'machiavelli', 90, 80],
+  jpn3: ['ricardo', 'alex', 'concord', 88, 76],
+  jpn4: ['ricardo', 'plunder', 'concord', 55, 55],
+  jpn5: ['malthus', 'alp', 'machiavelli', 83, 72],
+  jpn6: ['malthus', 'alp', 'khaldun', 92, 85],
+  jpn7: ['granary', 'alp', 'locke', 78, 78],
+  irl0: ['granary', 'pincer', 'concord', 75, 72],
+  irl1: ['smith', 'alex', 'concord', 68, 56],
+  irl2: ['ricardo', 'alp', 'confucius', 77, 66],
+  irl3: ['smith', 'pincer', 'concord', 77, 63],
+  irl4: ['malthus', 'alp', 'locke', 55, 55],
+  irl5: ['smith', 'pincer', 'concord', 80, 72],
+  irl6: ['smith', 'belisarius', 'codifier', 77, 70],
+  irl7: ['ricardo', 'belisarius', 'machiavelli', 74, 70],
+  gbr0: ['malthus', 'belisarius', 'locke', 98, 93],
+  gbr1: ['malthus', 'alex', 'virtue', 94, 78],
+  gbr2: ['smith', 'alex', 'machiavelli', 88, 85],
+  gbr3: ['interest', 'momentum', 'concord', 99, 98],
+  gbr4: ['malthus', 'belisarius', 'machiavelli', 97, 77],
+  gbr5: ['ricardo', 'alex', 'machiavelli', 74, 67],
+  gbr6: ['malthus', 'plunder', 'virtue', 84, 54],
+  gbr7: ['malthus', 'castle', 'virtue', 98, 98],
+  pak0: ['ricardo', 'belisarius', 'concord', 81, 70],
+  pak1: ['ricardo', 'mehmed', 'confucius', 72, 68],
+  pak2: ['tax', 'pincer', 'concord', 72, 68],
+  pak3: ['interest', 'belisarius', 'locke', 75, 64],
+  pak4: ['ricardo', 'belisarius', 'locke', 82, 69],
+  pak5: ['ricardo', 'belisarius', 'codifier', 87, 69],
+  pak6: ['keynes', 'plunder', 'codifier', 66, 68],
+  pak7: ['granary', 'pincer', 'confucius', 67, 69],
 };
 
 </script>
@@ -14815,6 +14850,13 @@ const COACH = (() => {
     if (j === undefined) return null;
     return { kind: relOf(me, j) === 1 || !borders(me, j) ? 'ptrade' : 'pnap', j, p: S.f[j].cap };
   }
+  // a neighbour much weaker than you is worth more as a target than as a friend
+  const prey = (me, j) => { if (!borders(me, j) || S.round < 3) return false; const [m, t] = borderArms(me, j); return t - m <= -1; };
+  // a pact somebody has offered you: take it, unless it would save a neighbour you are about to beat
+  function answer(me) {
+    const o = R('diplo') && (S.offers || []).find(o => o.to === me && o.kind !== 'swap' && S.f[o.from].alive && relOf(me, o.from) < (o.kind === 'trade' ? 2 : 1) && !prey(me, o.from));
+    return o ? { kind: 'accept', id: o.id, j: o.from, o: o.kind, p: S.f[o.from].cap } : null;
+  }
   const openLand = me => { const c = []; for (let p = 0; p < NP; p++) if (S.pv[p].o === -1 && adjOwned(me, p)) c.push(p); return c; };
   // what a piece of empty land is worth: points now, goods every round, a region nearly finished, goods you lack
   function landValue(me, p) {
@@ -14833,7 +14875,7 @@ const COACH = (() => {
       for (const q of hostileAdj(me, a)) {
         if (!last && a === cap && hostileAdj(me, a).some(z => z !== q)) continue;
         const [ab, db] = bonuses(me, q), pr = winProb(k, S.pv[q].a, ab, db);
-        // in the last round land counts at once and nothing can strike back, so thinner odds are worth taking
+        // in the last round land counts at once and armies kept home score nothing, so thinner odds are worth taking
         if (pr < (last ? 0.35 : 0.58)) continue;
         const v = pr * (3 + pips(S.pv[q].num) * 0.6 + (isKey(q) ? 5 : 0) + (isCap(q) ? 6 : 0) + (S.pv[q].o === leader() ? 2 : 0) + S.pv[q].mk) - (1 - pr) * k * 0.5;
         if (!best || v > best.v) best = { kind: 'attack', from: a, p: q, pr, k, d: S.pv[q].a, v };
@@ -14841,15 +14883,36 @@ const COACH = (() => {
     }
     return best && best.v > 0 ? best : null;
   }
+  // armies cost goods to raise but nothing to march, so spare ones go where they are needed before new ones are bought
+  // (a march uses an army up for the turn, so fights are looked at first)
+  const spare = p => Math.max(0, Math.min(ready(p), S.pv[p].a - (unsettled(p) ? 2 : 1)));
+  function reinforce(me, p) {
+    const from = P[p].adj.filter(q => S.pv[q].o === me && spare(q) > 0 && (hostileAdj(me, q).length ? threatAt(me, q) + 1 : -9) <= (q === S.f[me].cap ? -1 : 0)).sort((a, b) => threatAt(me, a) - threatAt(me, b))[0];
+    return from === undefined ? null : { kind: 'march', from, p, k: 1, why: 'danger' };
+  }
+  function toFront(me) {
+    const mine = ownList(me), d = new Array(NP).fill(99), q = [];
+    for (const p of mine) if (hostileAdj(me, p).length) { d[p] = 0; q.push(p); }
+    while (q.length) { const x = q.shift(); for (const y of P[x].adj) if (S.pv[y].o === me && d[y] > d[x] + 1) { d[y] = d[x] + 1; q.push(y); } }
+    const from = mine.filter(p => d[p] > 0 && d[p] < 99 && spare(p) > 0 && spare(p) === ready(p)).sort((a, b) => ready(b) - ready(a))[0]; if (from === undefined) return null;
+    const p = P[from].adj.filter(y => S.pv[y].o === me && d[y] === d[from] - 1).sort((a, b) => threatAt(me, b) - threatAt(me, a))[0];
+    return { kind: 'march', from, p, k: ready(from), why: d[p] ? 'way' : 'front' };
+  }
   const buy = (kind, me, p, cost, x) => { const tr = plan(me, cost); return tr ? { kind, p, tr, ...x } : null; };
   // the best move now, or { kind: 'end' }. `asked` holds the rivals already offered a pact this turn.
   function pick(me, asked = askedNow()) {
     const f = S.f[me], cap = f.cap, mine = ownList(me), last = S.round >= S.maxRounds;
+    const lastStand = () => {
+      const w = p => threatAt(me, p) + (isKey(p) || isCap(p) ? 2 : 0), t = mine.filter(p => hostileAdj(me, p).length && threatAt(me, p) >= -1).sort((a, b) => w(b) - w(a))[0];
+      return t === undefined ? null : reinforce(me, t) || buy('army', me, t, recruitCost(me), { why: 'last', t: threatAt(me, t) });
+    };
     let m = research(me); if (m) return m;
+    if ((m = answer(me))) return m;
     if (!last && (m = pact(me, asked))) return m;
     // 1. hold what matters: a capital or key land the armies next door can take
     if (!last) {
       const danger = mine.filter(p => (p === cap || isKey(p)) && threatAt(me, p) >= 1).sort((a, b) => (b === cap) - (a === cap) || threatAt(me, b) - threatAt(me, a))[0];
+      if (danger !== undefined && (m = reinforce(me, danger))) return m;
       if (danger !== undefined && (m = buy('army', me, danger, recruitCost(me), { why: 'danger', t: threatAt(me, danger) }))) return m;
     }
     // 2. a good fight comes before spending: it costs nothing
@@ -14859,7 +14922,8 @@ const COACH = (() => {
     if (land !== undefined && (m = buy('claim', me, land, claimCost(me)))) return m;
     // 4. any border a neighbour could walk through: land you lose costs twice, once to you and once in the enemy's score
     if (!last && S.round >= 3) {
-      const thin = mine.filter(p => hostileAdj(me, p).length && threatAt(me, p) >= 2).sort((a, b) => threatAt(me, b) - threatAt(me, a))[0];
+      const thin = mine.filter(p => hostileAdj(me, p).length && threatAt(me, p) >= 1).sort((a, b) => threatAt(me, b) - threatAt(me, a))[0];
+      if (thin !== undefined && (m = reinforce(me, thin))) return m;
       if (thin !== undefined && (m = buy('army', me, thin, recruitCost(me), { why: 'danger', t: threatAt(me, thin) }))) return m;
     }
     // 5. new land with one army can revolt or be snatched: steady it
@@ -14875,7 +14939,23 @@ const COACH = (() => {
       const edge = mine.filter(p => hostileAdj(me, p).length).sort((a, b) => (threatAt(me, b) + S.pv[b].a * 0.5) - (threatAt(me, a) + S.pv[a].a * 0.5))[0];
       if (edge !== undefined && (m = buy('army', me, edge, recruitCost(me), { why: 'edge', t: threatAt(me, edge) }))) return m;
     }
+    // 8. you move first, so every rival still has a turn after your last one: what is left goes on the borders
+    if (last && (m = lastStand())) return m;
+    // 9. nothing left to buy: a big store wins nothing and tempts raiders, so turn it into armies, on quiet borders too
+    if (!last && total(me) > 10) {
+      const w = p => Math.max(...enemyAdj(me, p).map(q => S.pv[q].a)) - S.pv[p].a + (isKey(p) || isCap(p) ? 2 : 0), t = mine.filter(p => enemyAdj(me, p).length).sort((a, b) => w(b) - w(a))[0];
+      if (t !== undefined && (m = buy('army', me, t, recruitCost(me), { why: 'spare' }))) return m;
+    }
+    // 10. armies behind the lines do nothing: march them up
+    if ((m = toFront(me))) return m;
     return { kind: 'end', p: -1, save: land };
+  }
+  // a historical moment: which answer is worth most to this house, worked out as the rivals do but with an even temper
+  function moment(me) {
+    const q = S.crisis, c = q && q.fi === me && crisisById(q.id); if (!c) return null;
+    const f = S.f[me], a = f.aggr; let l;
+    f.aggr = 0.5; try { l = c.o.map((o, k) => ({ k, v: crisisCanPay(me, o.fx) ? crisisWorth(me, o.fx, q.p) : -1e9 })); } finally { f.aggr = a; }
+    l.sort((x, y) => y.v - x.v || x.k - y.k); return (l = l.filter(x => x.v > -1e9)).length ? { k: l[0].k, c, p: q.p } : null;
   }
   // plays a move for real (the test games use it; on screen the player presses the buttons)
   function play(me, m, asked = new Set()) {
@@ -14884,8 +14964,24 @@ const COACH = (() => {
     if (m.kind === 'attack') return !!doAttack(me, m.from, m.p);
     if (m.kind === 'claim') return tryAfford(me, claimCost(me)) && doClaim(me, m.p);
     if (m.kind === 'army') return tryAfford(me, recruitCost(me)) && doRecruit(me, m.p);
+    if (m.kind === 'accept') return answerOffer(me, m.id, true).ok;
+    if (m.kind === 'march') return doMove(me, m.from, m.p, m.k);
     if (m.kind === 'market') return tryAfford(me, marketCost(me)) && doMarket(me, m.p);
     return false;
+  }
+  // the whole turn, worked out ahead on a copy of the board: the moves after this one, up to the first fight (the dice decide the rest)
+  function turnPlan(me, max = 9) {
+    const keep = S, asked = new Set(askedNow()), out = [];
+    try {
+      S = JSON.parse(JSON.stringify(keep));
+      for (let n = 0; n < max; n++) {
+        const m = pick(me, asked); out.push({ ...m, t: brief(m) });
+        if (m.kind === 'end' || m.kind === 'attack') break;
+        if (m.kind === 'pnap' || m.kind === 'ptrade') asked.add(m.j); // the answer is theirs to give, so plan as if they refuse
+        else if (!play(me, m, asked)) break;
+      }
+    } finally { S = keep; }
+    return out;
   }
   // which rivals the player has already offered a pact this turn, so the advice moves on after a refusal
   let askKey = '', askSet = new Set();
@@ -14918,9 +15014,16 @@ const COACH = (() => {
   function say(me, m) {
     const nm = p => `*${P[p].n}*`, tr = m.tr && m.tr.length ? `trade ${HINT.tradeWords(me, m.tr)} at the bank, then ` : '';
     if (m.kind === 'claim') return [cap1(`${tr}settle ${nm(m.p)}.`), whyLand(me, m.p)];
+    if (m.kind === 'march') {
+      const r = rivalAt(me, m.p), many = m.k === 2 ? 'both ready armies' : m.k > 1 ? `all ${m.k} ready armies` : 'an army';
+      return [`March ${many} from ${nm(m.from)} to ${nm(m.p)}.`, m.why === 'way' ? 'No rival can reach them where they are. This brings them a step nearer the border, and marching is free.'
+        : `${r ? `${cap1(r.name)} have ${armiesW(r.a)} next door to your ${S.pv[m.p].a}. ` : ''}Marching is free, so it comes before paying for a new army.`];
+    }
     if (m.kind === 'army') {
       const r = rivalAt(me, m.p), a = S.pv[m.p].a;
-      const why = m.why === 'revolt' ? 'You took it lately. With only one army there it can revolt on a 7; two armies keep it quiet.'
+      const why = m.why === 'last' ? `Rivals still move after your last turn. ${r ? `${cap1(r.name)} have ${armiesW(r.a)} next door to your ${a}, and l` : 'L'}and lost now cannot be won back.`
+        : m.why === 'spare' ? `You hold ${total(me)} goods with nothing better to buy, and goods in store score nothing. ${r ? `${cap1(r.name)} have ${armiesW(r.a)} next door to your ${a}${relOf(me, S.pv[enemyAdj(me, m.p).sort((x, y) => S.pv[y].a - S.pv[x].a)[0]].o) ? ', and pacts end' : ''}.` : ''}`
+        : m.why === 'revolt' ? 'You took it lately. With only one army there it can revolt on a 7; two armies keep it quiet.'
         : m.why === 'edge' ? `No free land is left to settle, so armies decide it now. ${r ? `${cap1(r.name)} have ${armiesW(r.a)} next door to your ${a}.` : ''}`
         : `${r ? `${cap1(r.name)} have ${armiesW(r.a)} next door and you have ${a} there` : 'It is thinly held'}. ${m.p === S.f[me].cap ? 'It is your capital, so losing it hurts most.' : isKey(m.p) ? 'It is key land, worth 4 points.' : 'Land lost is points for them.'}`;
       return [cap1(`${tr}raise an army in ${nm(m.p)}.`), why];
@@ -14932,6 +15035,7 @@ const COACH = (() => {
       return [`Attack ${nm(m.p)} from ${nm(m.from)}.`, `${armiesW(m.k)} against ${m.d} wins ${Math.round(m.pr * 100)}% of the time. It is ${g[0]}${lead ? `, taken from ${nameOf(o)}, who lead` : ''}.`];
     }
     if (m.kind === 'tech') { const t = TECH.find(x => x.id === m.id); return [`Research *${t.n}*.`, `${t.tx} ${TECHWHY[m.id] || 'It is also worth a point.'}`]; }
+    if (m.kind === 'accept') return [`Accept the ${m.o === 'trade' ? 'trade' : 'non-aggression'} pact *${nameOf(m.j)}* offered.`, `It stops them attacking you for ${pactLen(me, m.j)} rounds${m.o === 'trade' ? ', pays you Gold every turn and makes the bank 2 for 1' : ', so you can spend elsewhere'}.`];
     if (m.kind === 'pnap' || m.kind === 'ptrade') {
       const [a, b] = borderArms(me, m.j), near = borders(me, m.j), who = nameOf(m.j);
       const face = near ? `They have ${armiesW(b)} on your border to your ${a}. ` : '';
@@ -14951,12 +15055,41 @@ const COACH = (() => {
       : gap >= 0 ? 'You lead and the free land is gone, so we hold our borders and add markets.' : 'The free land is gone, so we catch up with markets, research and the fights we are likely to win.';
     return { t, plan, j: top.i };
   }
+  // a move in a few words, for a list
+  function brief(m) {
+    const n = m.p >= 0 ? P[m.p].n : '';
+    return m.kind === 'claim' ? `Settle ${n}` : m.kind === 'army' ? `Raise an army in ${n}` : m.kind === 'market' ? `Build a market in ${n}` : m.kind === 'attack' ? `Attack ${n}` : m.kind === 'march' ? `March ${m.k > 1 ? m.k + ' armies' : 'an army'} to ${n}`
+      : m.kind === 'tech' ? `Research ${TECH.find(t => t.id === m.id).n}` : m.kind === 'pnap' || m.kind === 'ptrade' ? `Offer ${nameOf(m.j)} a pact` : m.kind === 'accept' ? `Accept the pact with ${nameOf(m.j)}` : 'End your turn';
+  }
+  // the four stages of a game, read from the board and the clock: what to aim for in each, and why
+  const STAGES = ['Opening', 'Land race', 'Borders', 'Last rounds'];
+  function stage(me) {
+    const left = S.maxRounds - S.round, free = S.pv.filter(v => v.o === -1).length, near = openLand(me).length, us = MAPD.units, u = MAPD.unit;
+    const first = S.f.some((f, j) => j !== me && f.human) ? 0 : DIFF[S.diff].start; // computer rivals never attack before this round
+    if (left === 0) return { k: 3, t: 'Spend everything', d: 'Goods left over score nothing. Take land and build markets, then put your last armies on your borders, because every rival still moves after you.' };
+    if (left <= 2) return { k: 3, t: 'Cash in', d: `${n1(left + 1, 'round')} left, counting this one. Buy what scores now: land, markets and research. Keep your borders strong enough to last.` };
+    if (!near) return { k: 2, t: 'Hold and build', d: `${free ? `No free ${u} is left next to you` : 'The free land is gone'}, so points come from markets, research and fights you are likely to win. Lose nothing on the way.` };
+    if (S.round <= Math.min(4, Math.max(2, first - 1))) return { k: 0, t: 'Grow fast', d: `Settle something every turn you can. ${first > S.round + 1 ? `Your rivals don't attack before round ${first}, so land comes before armies.` : 'Every new piece of land pays you for the rest of the game.'}` };
+    return { k: 1, t: 'Take land before they do', d: `${n1(free, `free ${u}`, `free ${us}`)} left, ${near} next to you. Settle first where a rival could reach. Markets and spare armies can wait.` };
+  }
+  // what could go wrong before your next turn, the most pressing first
+  function watch(me) {
+    const w = [], f = S.f[me], mine = ownList(me), n = p => `*${P[p].n}*`, are = j => isPeople(S.f[j].name) ? 'are' : 'is';
+    S.f.forEach((g, j) => { if (j !== me && g.alive && g.plot && g.plot.t === me && relOf(me, j)) w.push(`*${cap1(nameOf(j))}* ${are(j)} massing troops and may break your pact. Guard that border now.`); });
+    S.f.forEach((g, j) => { const k = j !== me && g.alive && relOf(me, j) && borders(me, j) ? pactLen(me, j) - (S.round - ((S.since || {})[coolKey(me, j)] || 0)) : 9; if (k <= 1) w.push(`Your pact with *${nameOf(j)}* ends next round. Be ready for them on that border.`); });
+    const weak = mine.filter(p => hostileAdj(me, p).length && threatAt(me, p) >= 1).sort((a, b) => threatAt(me, b) + (isCap(b) || isKey(b) ? 2 : 0) - threatAt(me, a) - (isCap(a) || isKey(a) ? 2 : 0))[0];
+    if (weak !== undefined) { const r = S.pv[hostileAdj(me, weak).sort((a, b) => S.pv[b].a - S.pv[a].a)[0]]; w.push(`${n(weak)} is your weakest border: ${armiesW(r.a)} of ${nameOf(r.o)} next door to your ${S.pv[weak].a}.`); }
+    const shaky = R('unrest') && f.ch !== 'confucius' && !hasT(me, 'con') ? mine.filter(p => unsettled(p) && S.pv[p].a <= 1) : [];
+    if (shaky.length) w.push(`${n(shaky[0])} may revolt on a 7 with only one army there. Two keep it quiet.`);
+    if (R('cunning') && S.diff !== 'relaxed' && S.round >= 5 && leader() === me && S.f.filter(g => g.alive).length >= 3) { const r = ranking().filter(x => S.f[x.i].alive), a = r[0].s.total, b = r[1].s.total; if (a >= b * 1.25 && a - b >= 5) w.push('You are far enough ahead that the other houses side against you. Expect fewer pacts and more attacks.'); }
+    return w;
+  }
   function hint() {
     const me = S.hi, m = pick(me), [t, why] = say(me, m), clean = s => s.replace(/\*/g, '');
     const p = m.kind === 'end' ? (m.save === undefined ? -1 : m.save) : m.p;
     if (p >= 0) { if (S.sel !== p) pickTerr(p); centreOn(p); }
     if (m.kind === 'tech') { rtab = TECH.find(x => x.id === m.id).t; if (sideTab !== 'research') openTab('research'); renderResearch(); }
-    if (m.kind === 'pnap' || m.kind === 'ptrade') { if (sideTab !== 'diplo') openTab('diplo'); }
+    if (m.kind === 'pnap' || m.kind === 'ptrade' || m.kind === 'accept') { if (sideTab !== 'diplo') openTab('diplo'); }
     toast(clean(`${t} ${why}`), 9000); SFX.play('click');
   }
 
@@ -14993,7 +15126,7 @@ const COACH = (() => {
     const C = globalCouncil(mid), one = (l, id) => l.find(x => x.id === id && !x.late);
     return { treas: one(C.treas, w[0]), marsh: C.marsh.find(x => x.id === w[1]), ch: one(C.ch, w[2]), win: w[3], any: w[4], games: WIN_GAMES };
   }
-  return { council, the, SEATWHY, say, readRivals, hint, noteAsk, pick, play, stats, income, menace, armiesOf, openLand, landValue };
+  return { moment, turnPlan, brief, stage, STAGES, watch, council, the, SEATWHY, say, readRivals, hint, noteAsk, pick, play, stats, income, menace, armiesOf, openLand, landValue };
 })();
 
 </script>
@@ -15098,6 +15231,109 @@ function renderRivals() {
   <details class="hmore"><summary>Compare in a table</summary><div><table class="stack"><thead><tr><th>House</th><th class="n">${MAPD.units[0].toUpperCase() + MAPD.units.slice(1, 4)}.</th><th class="n">Armies</th><th class="n">Goods</th><th class="n">Score</th></tr></thead><tbody>${rk.map(({ i, s }) => { const f = S.f[i]; return `<tr class="${f.alive ? '' : 'dead'}"><td>${fn(i)}<br><span class="mut small">${esc(personOf(f, 'treas').sh)}, ${esc((MARSH.find(m => m.id === f.marsh) || MARSH[0]).name)}, ${esc(personOf(f, 'ch').sh)}</span></td><td class="n">${s.prov}</td><td class="n">${COACH.armiesOf(i)}</td><td class="n">${total(i)}</td><td class="n"><b>${s.total}</b></td></tr>`; }).join('')}</tbody></table></div></details>`;
   const ch = $('#chronHero'), chk = MAPD.id; if (ch.dataset.k !== chk) { ch.dataset.k = chk; ch.innerHTML = pageHero('Chronicle', '30% 62%', 'chronicle'); }
 }
+
+</script>
+<script>
+// ---------- the strategy panel: what to aim for, the best move now, the rest of the turn, and what to watch ----------
+// Always on screen in a full game, and rewritten after every move. The advice itself is js/coach.js, the same moves that
+// tools/council-sim.js plays in its test games; this file only shows it. It reads the board and never changes the game.
+// Easy games keep their own Hint and race strip; the "how to win" tour gives the same advice, so the panel waits while it is up.
+const COUNSEL = (() => {
+  const star = t => esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>'), cap1 = s => s[0].toUpperCase() + s.slice(1);
+  const on = () => !!(S && S.hi >= 0 && !S.over && !TITLE_PREVIEW && !ONLINE && CFG.counsel && !easyOn() && S.f[S.hi].alive);
+  const fold = () => V3.on ? 'counselOpen' : 'counselFlat'; // the flat atlas cannot slide out from under the panel, so there it starts folded
+  let now = null, last = ''; // the move on show
+  // the button on screen that plays a move (also used by the tour, js/guide.js)
+  function target(m) {
+    const trade = m.tr && m.tr.length, act = { claim: trade ? 'tclaim' : 'claim', army: trade ? 'trecruit' : 'recruit', market: trade ? 'tmarket' : 'market' }[m.kind];
+    return act ? `#card [data-act="${act}"][data-p="${m.p}"]` : m.kind === 'attack' ? `#card [data-act="attack"][data-from="${m.from}"][data-to="${m.p}"]`
+      : m.kind === 'march' ? `#card [data-act="move"][data-from="${m.from}"][data-to="${m.p}"][data-k="${m.k > 1 ? 99 : 1}"]`
+      : m.kind === 'tech' ? `#research [data-act="tech"][data-id="${m.id}"]` : m.kind === 'accept' ? `#diplo [data-act="oyes"][data-id="${m.id}"]`
+      : m.kind === 'end' ? '#endBtn' : `#diplo [data-act="${m.kind}"][data-j="${m.j}"]`;
+  }
+  // bring that button into view: the province's card, or the right page of the drawer
+  function open(m) {
+    if (m.kind === 'tech') { rtab = TECH.find(x => x.id === m.id).t; if (sideTab !== 'research') openTab('research'); renderResearch(); }
+    else if (m.kind === 'pnap' || m.kind === 'ptrade' || m.kind === 'accept') { if (sideTab !== 'diplo') openTab('diplo'); }
+    else if (m.p >= 0) { if (sideTab) { sideTab = null; renderTabs(); } if (S.sel !== m.p) pickTerr(m.p); centreOn(m.p); }
+    const b = $(target(m)); if (b) b.scrollIntoView({ block: 'nearest' });
+  }
+  function mark() {
+    $$('.cs-best').forEach(b => b.classList.remove('cs-best'));
+    if (now && now.kind !== 'end' && !$('#counsel').hidden) { const b = $(target(now)); if (b && !b.disabled) b.classList.add('cs-best'); }
+  }
+  function panel() {
+    let el = $('#counsel'); if (el) return el;
+    el = document.createElement('section'); el.id = 'counsel'; el.className = 'counsel'; el.hidden = true; el.setAttribute('aria-label', 'Strategy advice');
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-cs]'); if (!b) return;
+      if (b.dataset.cs === 'fold') { CFG[fold()] = !CFG[fold()]; cfgSave(); SFX.play('click'); sync(); const f = $('#counsel [data-cs=fold]'); if (f) f.focus(); }
+      else if (now && myTurn()) { if (now.kind === 'end') endTurn(); else { open(now); mark(); } }
+    });
+    document.body.appendChild(el); return el;
+  }
+  // "Settle A, settle B and raise 2 armies in C": the moves after the first, with repeats gathered up
+  function thenLine(steps) {
+    const l = []; for (const m of steps) { const o = l.find(x => x.t === m.t); if (o) o.n++; else l.push({ t: m.t, n: 1 }); }
+    const w = l.filter(x => x.t !== 'End your turn').map(x => { const t = x.n > 1 ? x.t.replace(/^(Raise|March) an army/, `$1 ${x.n} armies`) : x.t; return t[0].toLowerCase() + t.slice(1); });
+    if (!w.length) return ''; const shown = w.slice(0, 3), more = w.length > 3;
+    return cap1(shown.join(', ')) + (more ? ', and more.' : steps[steps.length - 1].kind === 'attack' ? '. The dice decide what follows.' : ', then end your turn.');
+  }
+  function sync() {
+    const el = panel(); moment();
+    if (!on()) { el.hidden = true; now = null; last = ''; mark(); return; }
+    const me = S.hi, turn = myTurn(), g = COACH.stage(me), wt = COACH.watch(me), plan = turn ? COACH.turnPlan(me) : [];
+    now = turn ? plan[0] : null;
+    const [t, why] = now ? COACH.say(me, now) : ['', ''], then = turn ? thenLine(plan.slice(1)) : '';
+    // the rival reading stands in when nothing presses, while there is still land to race for
+    const rr = !wt.length && g.k < 2 && COACH.readRivals(me), eye = wt[0] || (rr ? rr.plan : '');
+    const waitT = S.crisis && S.crisis.fi === me ? 'Answer the moment in history first.' : 'Your rivals are moving.';
+    const html = !CFG[fold()] ? `<button class="cs-pill" data-cs="fold" aria-expanded="false" title="Open the strategy panel">${uic('scholar', 18)}<span><em>${COACH.STAGES[g.k]}</em>${turn ? star(t).replace(/<\/?b>/g, '') : esc(g.t)}</span></button>`
+      : `<div class="cs-top"><ol class="cs-stages" aria-label="Stage of the game">${COACH.STAGES.map((n, i) => `<li${i === g.k ? ' class="on" aria-current="step"' : i < g.k ? ' class="past"' : ''}>${n}</li>`).join('')}</ol><button class="ghost icon x" data-cs="fold" aria-expanded="true" aria-label="Fold the strategy panel away" title="Fold away">${uic('close', 16)}</button></div>
+      <div class="cs-aim"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></div>
+      <div class="cs-move" aria-live="polite">${turn ? `<span class="cs-l">Best move now</span><p class="cs-t">${star(t)}</p><p class="cs-w">${esc(why)}</p><button data-cs="go">${now.kind === 'end' ? 'End turn' : 'Show me'}</button>` : `<p class="cs-w">${waitT}</p>`}</div>
+      ${then ? `<p class="cs-n"><span class="cs-l">Then</span>${esc(then)}</p>` : ''}
+      ${eye ? `<p class="cs-n${wt.length ? ' cs-eye' : ''}"><span class="cs-l">${wt.length ? 'Watch' : 'Rivals'}</span>${star(eye)}</p>` : ''}`;
+    if (html !== last || el.hidden) { const f = el.contains(document.activeElement) && document.activeElement.dataset.cs; el.innerHTML = last = html; if (f) { const b = el.querySelector(`[data-cs="${f}"]`); if (b) b.focus(); } }
+    el.classList.toggle('folded', !CFG[fold()]); el.hidden = false; fit(el); mark();
+  }
+  // never over the chronicle below it: first the wording of the aim gives way, then the less urgent line at the foot, then the panel scrolls
+  function fit(el) {
+    el.classList.remove('tight', 'tighter'); el.style.maxHeight = ''; if (!CFG[fold()]) return;
+    const ev = $('#events'), e = ev && !ev.hidden ? ev.getBoundingClientRect() : null, r = el.getBoundingClientRect();
+    if (e && e.height && e.left < r.right) el.style.maxHeight = Math.max(170, e.top - r.top - 36) + 'px' /* clear of the crest on top of the chronicle */;
+    if (el.scrollHeight > el.clientHeight + 1) el.classList.add('tight');
+    if (el.scrollHeight > el.clientHeight + 1) el.classList.add('tighter');
+  }
+  addEventListener('resize', () => { const el = $('#counsel'); if (el && !el.hidden) fit(el); });
+  // a moment in history: which answer is worth most in goods, land and calm (test games show these rarely decide a game)
+  function whyAnswer(o, all) {
+    const fx = o.fx, harm = x => x.un || x.wreck || x.a < 0, low = RES.reduce((a, r) => S.f[S.hi].res[r] < S.f[S.hi].res[a] ? r : a, 'F');
+    return fx.mk ? 'a market is a point and pays all game' : !harm(fx) && !(fx.odds && harm(fx.odds[2])) && all.some(x => x !== o && (harm(x.fx) || (x.fx.odds && harm(x.fx.odds[2])))) ? 'your land stays calm and your armies whole'
+      : fx.a > 0 ? 'armies are worth more than they cost here' : fx[low] > 0 ? `you are shortest of ${RN[low]}` : fx.rp ? 'research pays you back for the rest of the game' : 'it gives the most for what it costs';
+  }
+  function moment() {
+    const el = $('#crisis'); if (!on() || !el || el.hidden || !crisisPending(S.hi) || el.querySelector('.cs-tag')) return;
+    const m = COACH.moment(S.hi), b = m && el.querySelector(`.copt[data-k="${m.k}"]`); if (!b) return;
+    b.insertAdjacentHTML('beforeend', `<span class="cs-tag">Best value: ${esc(whyAnswer(m.c.o[m.k], m.c.o))}</span>`);
+  }
+  // the setup screen: mark the council that tested best for this house, where one stood out
+  function setup() {
+    const C = CFG.counsel && COACH.council(opt.map, opt.fid); if (!C || C.win - C.any < 4) return;
+    for (const [sel, x, k] of [['#oT', C.treas, 'k'], ['#oM', C.marsh, 'id'], ['#oC', C.ch, 'k']]) {
+      const b = x && $(`${sel} [data-id="${x[k]}"]`); if (b) b.insertAdjacentHTML('afterbegin', `<span class="cs-seat" title="${esc(COACH.SEATWHY[x.id] || '')}">Tested best for this house</span>`);
+    }
+  }
+  // the whole strategy on one page, for Help
+  const early = () => { const n = S && DIFF[S.diff].start; return n > 2 && n < S.maxRounds && !S.friends ? `, and computer rivals do not attack before round ${n}` : ''; };
+  const help = () => `<details class="hmore" open><summary>Strategy, stage by stage</summary><div>
+    <p><b>Opening.</b> Settle something every turn. Early land pays you for the whole game${early()}.</p>
+    <p><b>Land race.</b> Take land a rival could reach before quiet land behind you. Key ${esc(MAPD.units)} come first: 4 points each and double pay.</p>
+    <p><b>Borders.</b> When the free land is gone, march spare armies to the border before paying for new ones, then build markets. Attack when you are likely to win.</p>
+    <p><b>Last rounds.</b> Stores score nothing, so spend them. Every rival still moves after your last turn, so finish with armies on your borders.</p>
+    <p><b>All game.</b> Accept pacts, except from a neighbour you are about to beat.${R('events') ? ' Hold 10 goods or fewer, because raiders halve anything bigger.' : ''}</p></div></details>`;
+  return { sync, mark, setup, target, open, help };
+})();
 
 </script>
 <script>
@@ -15241,7 +15477,7 @@ function renderHelp() {
     <li>Settle as much empty land as you can early on, while it's free.</li>
     <li>Pick land showing 6 or 8 when you have the choice.</li>
     <li>Keep at least 2 armies in your capital.</li>
-    <li>Build markets on your best-paying land.</li></ul>`)}
+    <li>Build markets on your best-paying land.</li></ul>${COUNSEL.help()}`)}
   ${sec('Extra rules', `<p class="mut small">You can switch each of these off when you start a new campaign.</p>
     ${more('Market', `<p>Short of a good? The Market tab trades with the bank: 3 of one good for 1 of another, or 2 for 1 with a trade pact. It also shows which trade would pay for your next move${R('diplo') ? ', and lets you swap goods with other houses' : ''}.</p>`)}
     ${scholarOn ? more('The question at the end of your turn', `<p>You have ${QUIZ_SECS} seconds. A right answer in time pays 1 Gold${R('research') ? ' and 1 Influence' : ''}, and 1 more of your scarcest good if you did not look the place up.</p>`) : ''}
@@ -15568,7 +15804,7 @@ function renderCard() {
     else if (!src.length) acts.push(`<p class="mut">None of your ${MAPD.units} border it.</p>`);
     else acts.push(`<h3>Attack it from</h3>` + ODDS_NOTE + src.map(q => { const k = ready(q), [ab, db] = bonuses(me, p), pr = winProb(k, v.a, ab, db); return `<div class="row"><span>${pl(q)} <span class="mut">${k} ready</span></span><button class="atk" data-act="attack" data-from="${q}" data-to="${p}" ${dis(can && k, !can ? waitWhy() : 'No army is ready there: one always stays home, and armies that marched this turn rest.')}>${k ? `${k} vs ${v.a} · ${oddsTag(pr)}` : 'No one ready'}</button></div>`; }).join('') + `<p class="mut small">Defenders win ties. One army always stays home.</p>`);
   }
-  el.innerHTML = h + `<div class="acts">${acts.join('')}</div>`;
+  el.innerHTML = h + `<div class="acts">${acts.join('')}</div>`; COUNSEL.mark();
 }
 function renderDiplo() {
   const el = $('#diplo'); if (!el) return;
@@ -15629,7 +15865,7 @@ function renderAll() {
   if (!S) return; const hk = MAPD.id + RULES.map(R).join('') + (TITLE_PREVIEW || S.over || S.hi < 0 ? 0 : 1); if (hk !== helpKey) { helpKey = hk; renderHelp(); }
   renderOnlinePanel(); renderHeader(); renderTreasury(); renderCard(); renderTrade(); renderResearch(); renderDiplo(); renderScholar(); renderQuiz(); renderRivals(); renderLog(); renderTabs(); renderCouncilStrip(); renderCrisis();
   document.body.classList.toggle('easy', easyOn()); if (typeof FRIENDS !== 'undefined') FRIENDS.sync();
-  feedback(); MINI.draw(); paint();
+  feedback(); MINI.draw(); paint(); COUNSEL.sync();
 }
 // ---------- notices: the dispatch line (toast) and the herald for big moments ----------
 function toast(t, ms) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 4200); }
@@ -15965,7 +16201,7 @@ function renderSetup() {
   opt.treas = (findP(CO.treas.filter(x => !x.late), opt.treas) || CO.treas[0]).k; opt.chan = (findP(CO.ch.filter(x => !x.late), opt.chan) || CO.ch[0]).k;
   $('#oT').innerHTML = grouped(CO.treas, 'pt', opt.treas, 'treas');
   $('#oM').innerHTML = CO.marsh.map(m => `<button class="opt" data-act="pm" data-id="${m.id}" aria-pressed="${opt.marsh === m.id}">${art('marsh', m)}<b>${esc(m.name)}</b><span class="mut small">${m.ab}</span><span class="more"><b>${m.tx}</b><br>${esc(m.bio)}</span></button>`).join('');
-  $('#oC').innerHTML = grouped(CO.ch, 'pc', opt.chan, 'ch');
+  $('#oC').innerHTML = grouped(CO.ch, 'pc', opt.chan, 'ch'); COUNSEL.setup();
   $('#oR').innerHTML = `<div class="seg"><button class="chip" data-act="rscholar" aria-pressed="${scholarOn}">Scholar mode: questions as you play</button>${[['unrest', 'Unrest and revolts'], ['research', 'Research trees'], ['diplo', 'Diplomacy'], ['events', 'Events on a 7'], ['cunning', 'Cunning rivals'], ['crises', 'Historical moments']].map(([k, l]) => `<button class="chip" data-act="rtog" data-k="${k}" aria-pressed="${opt.rules[k]}">${l}</button>`).join('')}</div>${level < LADDER.length ? `<p class="mut small ladder">New to Vassalia? Your first games keep to the core rules: settle land, build, and fight. Each campaign you finish switches on one more rule. Next up: <b>${esc(LADDER[level][1])}</b>, where ${esc(LADDER[level][2])}. You can switch any rule on or off here yourself.</p>` : ''}`;
   $('#oG').innerHTML = `<div class="seg"><span class="lbl">Length</span>${[[12, 'Short · 12 rounds'], [20, 'Standard · 20 rounds']].map(([n, l]) => `<button class="chip" data-act="len" data-n="${n}" aria-pressed="${opt.rounds === n}">${l}</button>`).join('')}</div>
   <div class="seg"><span class="lbl">Rival bots</span>${Object.entries(DIFF).filter(([k]) => k !== 'gentle').map(([k, d]) => `<button class="chip" data-act="dif" data-id="${k}" aria-pressed="${opt.diff === k}">${d.name}</button>`).join('')}</div>`;
@@ -16069,7 +16305,7 @@ function renderSettings() {
   <label class="srow"><span>Quality</span>${seg('quality', [['auto', `Auto (${autoQuality()})`], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High']], CFG.quality)}</label>
   <p class="small mut">Low turns off shadows, ships and smoke, paints the ground at lower resolution and plants fewer trees. High is for desktops with a dedicated graphics card.</p>
   <label class="srow"><span>Names</span>${seg('labels', [['auto', 'Capitals, then more as you zoom'], ['all', 'Every name'], ['few', 'Capitals only']], showNames ? 'all' : CFG.labels)}</label>
-  <label class="srow"><span>Overlays</span><span class="seg"><button class="chip" data-act="cfgb" data-k="minimap" aria-pressed="${CFG.minimap}">Minimap</button><button class="chip" data-act="cfgb" data-k="chronicle" aria-pressed="${CFG.chronicle}">Recent events</button></span></label>
+  <label class="srow"><span>Overlays</span><span class="seg"><button class="chip" data-act="cfgb" data-k="minimap" aria-pressed="${CFG.minimap}">Minimap</button><button class="chip" data-act="cfgb" data-k="chronicle" aria-pressed="${CFG.chronicle}">Recent events</button><button class="chip" data-act="cfgb" data-k="counsel" aria-pressed="${CFG.counsel}">Strategy advice</button></span></label>
   <h3 class="orn">Motion and sound</h3>
   <label class="srow"><span>Motion</span>${seg('motion', [['system', `Follow system (${sysReduce ? 'reduced' : 'full'})`], ['reduce', 'Reduced'], ['full', 'Full']], CFG.motion)}</label>
   <label class="srow"><span>Sound</span><span class="seg"><button class="chip" data-act="cfgb" data-k="sound" aria-pressed="${CFG.sound}">${uic('sound', 16)} Sound effects</button><button class="chip" data-act="cfgb" data-k="ambience" aria-pressed="${CFG.ambience}" ${CFG.sound ? '' : 'disabled'}>Wind and surf</button></span></label>
@@ -16095,6 +16331,7 @@ function setCfg(k, v) {
   if (k === 'music' || k === 'musicVolume') { MUSIC.setVolume(); syncMusic(); }
   if (k === 'minimap') MINI.reset();
   if (k === 'chronicle' && S) renderLog();
+  if (k === 'counsel') COUNSEL.sync();
   renderSettings();
 }
 
@@ -16320,7 +16557,7 @@ $('#zIn').addEventListener('click', () => { if (V3.on) return V3.zoomBy(0.78); z
 $('#zOut').addEventListener('click', () => { if (V3.on) return V3.zoomBy(1.28); zoom = ZL[Math.max(0, ZL.indexOf(zoom) - 1)]; resize(); });
 $('#rotL').addEventListener('click', () => V3.turn(-Math.PI / 8)); $('#rotR').addEventListener('click', () => V3.turn(Math.PI / 8)); $('#rHome').addEventListener('click', () => V3.reset());
 $('#mini').addEventListener('click', e => MINI.click(e)); $('#miniView').addEventListener('click', e => MINI.click(e));
-function set3d(on) { V3.enable(on); CFG.board = V3.on ? '3d' : '2d'; $('#t3d').setAttribute('aria-pressed', V3.on); $('#t3d').title = V3.on ? 'Switch to the flat atlas' : 'Switch to the living world'; try { localStorage.setItem('anatolia81.view', V3.on ? '3d' : 'flat'); } catch (e) { } if (!V3.on) { zoom = zoom || 1; resize(); } LBL.refresh(); paint(); fitDock(); }
+function set3d(on) { V3.enable(on); CFG.board = V3.on ? '3d' : '2d'; COUNSEL.sync(); $('#t3d').setAttribute('aria-pressed', V3.on); $('#t3d').title = V3.on ? 'Switch to the flat atlas' : 'Switch to the living world'; try { localStorage.setItem('anatolia81.view', V3.on ? '3d' : 'flat'); } catch (e) { } if (!V3.on) { zoom = zoom || 1; resize(); } LBL.refresh(); paint(); fitDock(); }
 $('#t3d').hidden = !V3.ok; $('#t3d').addEventListener('click', () => set3d(!V3.on));
 const ro = new ResizeObserver(() => resize()); ro.observe($('#mapwrap'));
 setInterval(() => { if (S && !V3.on && (S.sel >= 0 || botFlash >= 0 || quizP >= 0 || (flash && Date.now() < flash.until + 400))) paint(); }, 190);
@@ -16499,20 +16736,16 @@ const GUIDE = (() => {
     const m = w.stop ? { kind: 'end' } : COACH.pick(me), [t, why] = COACH.say(me, m);
     if (m.kind === 'end') return { a: 'point', at: '#endBtn', press: '#endBtn', nextTxt: 'End turn', end: true, go: () => { st.endR = S.round; closePanels(); }, wait: () => S.round > st.endR && myTurn(), t: 'End your turn.', sub: w.stop ? 'I will look again next turn.' : esc(why), busyT: 'Your rivals are moving. Watch where their colours spread, because it changes what we do next.' };
     w.moves++;
-    const trade = m.tr && m.tr.length, act = { claim: trade ? 'tclaim' : 'claim', army: trade ? 'trecruit' : 'recruit', market: trade ? 'tmarket' : 'market' }[m.kind];
-    const at = act ? `#card [data-act="${act}"]` : m.kind === 'attack' ? `#card [data-act="attack"][data-from="${m.from}"][data-to="${m.p}"]` : m.kind === 'tech' ? `#research [data-act="tech"][data-id="${m.id}"]` : `#diplo [data-act="${m.kind}"][data-j="${m.j}"]`;
+    const at = COUNSEL.target(m);
     return { a: 'point', at, press: at, nextTxt: 'Do it', skipTxt: 'Skip', move: true, t: star(t), sub: esc(why), wait: () => st.win.acted,
       go: () => {
         st.win.acted = false;
-        if (m.kind === 'tech') { rtab = TECH.find(x => x.id === m.id).t; if (sideTab !== 'research') openTab('research'); renderResearch(); }
-        else if (m.kind === 'pnap' || m.kind === 'ptrade') { if (sideTab !== 'diplo') openTab('diplo'); }
-        else { closePanels(); if (S.sel !== m.p) pickTerr(m.p); centreOn(m.p); }
-        const b = $(at); if (b) b.scrollIntoView({ block: 'nearest' });
+        COUNSEL.open(m);
       } };
   }
   function closePanels() { if (sideTab) { sideTab = null; renderTabs(); } }
   // the player (or the "Do it" button) made a move: the next step is worked out from the new board
-  const MOVES_ = /^(claim|tclaim|recruit|trecruit|market|tmarket|attack|tech|pnap|ptrade)$/;
+  const MOVES_ = /^(claim|tclaim|recruit|trecruit|market|tmarket|attack|tech|pnap|ptrade|move|oyes)$/;
   document.addEventListener('click', e => {
     if (!st.open) return; const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     if (st.mode === 'win' && MOVES_.test(b.dataset.act)) setTimeout(() => { if (st.win) st.win.acted = true; }, 0);

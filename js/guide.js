@@ -157,20 +157,16 @@ const GUIDE = (() => {
     const m = w.stop ? { kind: 'end' } : COACH.pick(me), [t, why] = COACH.say(me, m);
     if (m.kind === 'end') return { a: 'point', at: '#endBtn', press: '#endBtn', nextTxt: 'End turn', end: true, go: () => { st.endR = S.round; closePanels(); }, wait: () => S.round > st.endR && myTurn(), t: 'End your turn.', sub: w.stop ? 'I will look again next turn.' : esc(why), busyT: 'Your rivals are moving. Watch where their colours spread, because it changes what we do next.' };
     w.moves++;
-    const trade = m.tr && m.tr.length, act = { claim: trade ? 'tclaim' : 'claim', army: trade ? 'trecruit' : 'recruit', market: trade ? 'tmarket' : 'market' }[m.kind];
-    const at = act ? `#card [data-act="${act}"]` : m.kind === 'attack' ? `#card [data-act="attack"][data-from="${m.from}"][data-to="${m.p}"]` : m.kind === 'tech' ? `#research [data-act="tech"][data-id="${m.id}"]` : `#diplo [data-act="${m.kind}"][data-j="${m.j}"]`;
+    const at = COUNSEL.target(m);
     return { a: 'point', at, press: at, nextTxt: 'Do it', skipTxt: 'Skip', move: true, t: star(t), sub: esc(why), wait: () => st.win.acted,
       go: () => {
         st.win.acted = false;
-        if (m.kind === 'tech') { rtab = TECH.find(x => x.id === m.id).t; if (sideTab !== 'research') openTab('research'); renderResearch(); }
-        else if (m.kind === 'pnap' || m.kind === 'ptrade') { if (sideTab !== 'diplo') openTab('diplo'); }
-        else { closePanels(); if (S.sel !== m.p) pickTerr(m.p); centreOn(m.p); }
-        const b = $(at); if (b) b.scrollIntoView({ block: 'nearest' });
+        COUNSEL.open(m);
       } };
   }
   function closePanels() { if (sideTab) { sideTab = null; renderTabs(); } }
   // the player (or the "Do it" button) made a move: the next step is worked out from the new board
-  const MOVES_ = /^(claim|tclaim|recruit|trecruit|market|tmarket|attack|tech|pnap|ptrade)$/;
+  const MOVES_ = /^(claim|tclaim|recruit|trecruit|market|tmarket|attack|tech|pnap|ptrade|move|oyes)$/;
   document.addEventListener('click', e => {
     if (!st.open) return; const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     if (st.mode === 'win' && MOVES_.test(b.dataset.act)) setTimeout(() => { if (st.win) st.win.acted = true; }, 0);

@@ -32,7 +32,7 @@ function load() {
       newGame({ map, fid, treas: c[0], marsh: c[1], chan: c[2], rounds, diff: 'normal' }); const me = 0;
       for (let g = 0; g < 600 && !S.over; g++) {
         const fi = S.turn; beginTurn(); if (S.over) break;
-        if (fi === me) { if (S.crisis && S.crisis.fi === me && typeof crisisBot === 'function') crisisBot(me); POL[pol](me); } else while (botStep(fi) !== null) { }
+        if (fi === me) { if (S.crisis && S.crisis.fi === me && typeof crisisBot === 'function') { const m = pol === 'coach' && COACH.moment(me); if (!m || !crisisChoose(me, m.k)) crisisBot(me); } POL[pol](me); } else while (botStep(fi) !== null) { }
         if (S.over || !nextTurn()) break;
       }
       const rk = ranking(); return [rk[0].i === me ? 1 : 0, S.f.length, scoreOf(me).total];

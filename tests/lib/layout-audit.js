@@ -6,7 +6,7 @@ window.__audit = function (label) {
   if (de.scrollWidth > W + 1) out.push(`page h-scroll ${de.scrollWidth}>${W}`);
   if (de.scrollHeight > H + 1) out.push(`page v-scroll ${de.scrollHeight}>${H}`);
   // fixed chrome must be fully on screen
-  const chrome = ['.topbar', '.rail', '#drawer', '#card', '#councilStrip', '#events', '#minimap', '.mapctl', '.turnctl', '#endBtn', '#herald', '#toast'];
+  const chrome = ['.topbar', '.rail', '#drawer', '#card', '#councilStrip', '#events', '#counsel', '#minimap', '.mapctl', '.turnctl', '#endBtn', '#herald', '#toast'];
   const rects = {};
   for (const s of chrome) { const e = document.querySelector(s); if (!vis(e)) continue; const r = e.getBoundingClientRect(); rects[s] = r;
     if (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1) out.push(`${s} off-screen [${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}]`); }
