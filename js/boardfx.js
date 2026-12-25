@@ -112,7 +112,7 @@ const BOARDFX = window.THREE && (() => {
     const m = new T.ShaderMaterial({
       extensions: { derivatives: true, shaderTextureLOD: true },
       uniforms: { uDist: { value: dist }, uSize: { value: new T.Vector2(W, H) }, uDeep: { value: lin(deep) }, uShallow: { value: lin(shal) }, uCoast: { value: lin(coast) }, uFoam: { value: lin('#fbf6ea') }, uSand: { value: lin('#d8c595') },
-        uFog: { value: fog.clone() }, uFogNear: { value: 200 }, uFogFar: { value: 600 }, uSun: { value: new T.Vector3(-0.5, 0.75, -0.45).normalize() }, uMotion: { value: still ? 0.15 : 1 } },
+        uFog: { value: fog.clone() }, uFogNear: { value: 200 }, uFogFar: { value: 600 }, uSun: { value: new T.Vector3(-0.52, 0.66, -0.54).normalize() }, uMotion: { value: still ? 0.15 : 1 } },
       vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
       fragmentShader: GUST + SKY + `uniform sampler2D uDist; uniform vec2 uSize; uniform float uFogNear, uFogFar, uMotion; uniform vec3 uDeep, uShallow, uCoast, uFoam, uSand, uFog, uSun; varying vec3 vW;
         vec2 dPx, dPy;
@@ -133,6 +133,7 @@ const BOARDFX = window.THREE && (() => {
           float hw = Wv.x;
           // three sizes of wind ripple sliding over one another, rougher under a gust
           vec4 n2 = N4(p * 0.058 + vec2(-t * 0.014, t * 0.017)); vec2 r2 = n2.rg * 2.0 - 1.004, r3 = N4(p * 0.19 + vec2(t * 0.05, -t * 0.034)).rg * 2.0 - 1.004, r4 = N4(p * 0.47 + vec2(t * 0.10, t * 0.075)).rg * 2.0 - 1.004;
+          float calm = 1.0 - smoothstep(0.03, 0.13, fp); r3 *= 0.25 + 0.75 * calm; r4 *= calm;   // from high up the small ripples melt together instead of sparkling like sand
           vec2 rip = r2 * 0.34 + r3 * 0.19 + r4 * 0.11, slope = (Wv.yz * 1.1 + rip * (0.62 + 0.75 * g)) * (0.4 + 0.6 * smoothstep(0.0, 8.0, dw));
 
           // ---- the colour of the water: turquoise over the shelf, deep blue beyond
@@ -178,8 +179,8 @@ const BOARDFX = window.THREE && (() => {
           float cl = cloudAt(p), fr = 1.0 - max(dot(N, V), 0.0); fr *= fr; fr *= fr;
           col = mix(col, uFog * 1.15, fr * 0.42);
           float sp = max(dot(N, Hs), 0.0), sf = max(dot(normalize(vec3(-slope.x - (r3.x + r4.x) * 0.33, 1.0, -slope.y - (r3.y + r4.y) * 0.33)), Hs), 0.0);
-          col += vec3(1.0, 0.80, 0.52) * (pow(sp, 36.0) * 0.075 + pow(sp, 260.0) * 0.20 + min(1.0, pow(sf, 700.0) * 1.3) * (0.16 + 0.60 * (1.0 - smoothstep(0.03, 0.14, fp)))) * (1.0 - cl) * (0.35 + 0.65 * smoothstep(1.0, 7.0, dw));
-          col = mix(mix(col, wet, sand), uFoam, clamp(foam, 0.0, 1.0));
+          col += vec3(1.0, 0.80, 0.52) * (pow(sp, 36.0) * mix(0.022, 0.085, calm) + pow(sp, 260.0) * 0.20 * calm + min(1.0, pow(sf, 700.0) * 1.3) * (0.90 * (1.0 - smoothstep(0.02, 0.09, fp)))) * (1.0 - cl) * (0.35 + 0.65 * smoothstep(1.0, 7.0, dw));
+          col = mix(mix(col, wet, sand), uFoam * 0.84, clamp(foam, 0.0, 1.0));
           col *= mix(vec3(1.0), vec3(0.60, 0.67, 0.80), cl);
           gl_FragColor = vec4(mix(col, uFog, smoothstep(uFogNear, uFogFar, away)), 1.0);
           #include <tonemapping_fragment>
