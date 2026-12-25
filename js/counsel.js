@@ -61,12 +61,13 @@ const COUNSEL = (() => {
     if (html !== last || el.hidden) { const f = el.contains(document.activeElement) && document.activeElement.dataset.cs; el.innerHTML = last = html; if (f) { const b = el.querySelector(`[data-cs="${f}"]`); if (b) b.focus(); } }
     el.classList.toggle('folded', !CFG[fold()]); el.hidden = false; fit(el); mark();
   }
-  // never over the chronicle below it: first the wording of the aim gives way, then the panel scrolls
+  // never over the chronicle below it: first the wording of the aim gives way, then the less urgent line at the foot, then the panel scrolls
   function fit(el) {
-    el.classList.remove('tight'); el.style.maxHeight = ''; if (!CFG[fold()]) return;
+    el.classList.remove('tight', 'tighter'); el.style.maxHeight = ''; if (!CFG[fold()]) return;
     const ev = $('#events'), e = ev && !ev.hidden ? ev.getBoundingClientRect() : null, r = el.getBoundingClientRect();
-    if (e && e.height && e.left < r.right) el.style.maxHeight = Math.max(170, e.top - r.top - 10) + 'px';
+    if (e && e.height && e.left < r.right) el.style.maxHeight = Math.max(170, e.top - r.top - 36) + 'px' /* clear of the crest on top of the chronicle */;
     if (el.scrollHeight > el.clientHeight + 1) el.classList.add('tight');
+    if (el.scrollHeight > el.clientHeight + 1) el.classList.add('tighter');
   }
   addEventListener('resize', () => { const el = $('#counsel'); if (el && !el.hidden) fit(el); });
   // a moment in history: which answer is worth most in goods, land and calm (test games show these rarely decide a game)

@@ -24,3 +24,8 @@ body:has(#quiz.left:not([hidden])) .counsel { display: none }
 @keyframes csglow { to { outline-offset: 5px; outline-color: #fff3cf } } html.reduce .cs-best { animation: none }
 .cs-tag { margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: rgba(var(--kg), .2); color: var(--gold2) !important; font-weight: 600; font-size: 13.5px }
 .cs-seat { position: absolute; left: 10px; top: 10px; padding: 2px 9px; border-radius: 999px; background: var(--gold2); color: #2b1d08; font-weight: 700; font-size: 12px; line-height: 1.35; z-index: 1 }
+/* in a campaign's own dress: the same frame and cloth as the other board panels, hung below the fringe of the top bar */
+html[data-campaign] .counsel { top: calc(var(--top) + 50px); max-height: calc(100vh - var(--top) - 196px) }
+html[data-campaign] .counsel:not(.folded) { padding: 7px 10px 9px; border: 8px solid transparent; border-radius: 0; border-image: var(--u-panel) 84 / 32px round; box-shadow: 0 20px 40px -18px #000;
+  background: linear-gradient(180deg, rgba(var(--k0), .55), rgba(var(--k0), .8)) padding-box, var(--u-cloth) 0 0 / 100px auto padding-box, var(--c0) }
+.counsel.tighter .cs-n:last-child:not(.cs-eye), .counsel.tighter .cs-n:has(+ .cs-eye) { display: none }
