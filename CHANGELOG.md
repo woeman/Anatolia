@@ -1,5 +1,20 @@
 # Changelog
 
+## Spectacular map: living sea, wind and the houses' arms (25 December 2026)
+
+### Added
+- **`js/boardfx.js`**: the weather and pageantry of the 3D board. Looks only; no rule reads it.
+- **Each capital flies its house's painted arms** on a gilded medallion ringed in the exact colour of that house's borders and army shields, over a matching seal laid round the walls. The player's own has a crown of gold rays. The arms fade when the pointer is near or a province with moves is selected, and never catch clicks, so they cannot hide a neighbour. Opened straight from disk, where a browser will not let a page copy a picture into a texture, the drawn arms stand in.
+- **Every region held flies a swallow-tailed house flag** with the house's emblem (one draw call for all of them), and army shields hang on ribbons in the house colours.
+- **Gusts of wind** cross the part of the map in view every 7 to 15 seconds: ribbons of air, leaves, petals or sand to suit the country, grass laid over in streaks, trees leaning, flags cracking and the water darkening beneath. Drifting cloud shadows and skeins of birds fill the calm.
+- **Waves on every shore**: crests rise on the shelf, break along part of the coast, trail foam, and wash up and down a strip of sand. The sea has new swell, ripples, shallows and a sun path.
+- **Sparks in the house's colours** when a region changes hands.
+
+### Changed
+- The shore distance is now a true distance on a half-cell grid, so surf follows the coast in curves instead of diamonds.
+- Haze starts further off on tall maps, so the United Kingdom's sea is no longer grey.
+- Reduced motion turns off gusts, birds, sparks and swaying; Low quality leaves out the air ribbons and birds. Draw calls are within about 1% of before (Turkey 716, United Kingdom 1,101).
+
 ## New advisers and historical moments from the history research (13 December 2026)
 
 ### Added

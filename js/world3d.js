@@ -22,7 +22,8 @@ const V3 = (() => {
   let terrainTex = null, foreignMesh = null, fkeep = null, focusAnim = null, camSig = '', needLabels = true, hoverRaf = 0, lastMove = null;
   const C = h => new T.Color(h), lin = h => new T.Color(h).convertSRGBToLinear();
   const tex = {}, geo = {};
-  const U_TIME = { value: 0 }, U_WAVE = { value: 1 };
+  const FX = BOARDFX; // the sea, the weather, the flags and the capitals' arms (js/boardfx.js)
+  let flags = null, flagOf = {}, flagDirty = true, gusts = null, flock = null;
 
   // ---------- small seeded noise (shared by the ground painter and the scenery placer) ----------
   function h2(x, y, s) { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; }
@@ -129,10 +130,18 @@ const V3 = (() => {
     g.closePath();
   }
   // the army count on a small gilded shield in the house's colours, shaped like the country's own arms (see js/heraldry.js)
+  const BADGE_W = 124, BADGE_H = 126;
   const BADGE_SHAPE = { tur: 'kalkan', irq: 'round', chn: 'plaque', jpn: 'round', pak: 'arch' };
   function badgeTex(n, col, dk) {
     const mid = typeof MAPD !== 'undefined' ? MAPD.id : 'tur', kind = BADGE_SHAPE[mid] || 'heater', k = 'b' + n + col + kind;
-    return tex[k] || (tex[k] = canvasTex(96, 112, g => {
+    return tex[k] || (tex[k] = canvasTex(BADGE_W, BADGE_H, g => {
+      // two swallow-tailed ribbons in the house colours, the same pair that hangs below the arms on its capital
+      g.translate((BADGE_W - 96) / 2, 0); g.lineJoin = 'round';
+      for (const q of [-1, 1]) {
+        g.beginPath(); g.moveTo(48 + q * 10, 88); g.lineTo(48 + q * 58, 92); g.lineTo(48 + q * 50, 106); g.lineTo(48 + q * 57, 122); g.lineTo(48 + q * 6, 116); g.closePath();
+        g.lineWidth = 6; g.strokeStyle = '#1b1208'; g.stroke(); const l = g.createLinearGradient(48, 0, 48 + q * 56, 0); l.addColorStop(0, dk); l.addColorStop(0.55, col); l.addColorStop(1, col); g.fillStyle = l; g.fill();
+        g.save(); g.clip(); g.lineWidth = 3.4; g.strokeStyle = '#f3d27a'; g.beginPath(); g.moveTo(48 + q * 6, 93); g.lineTo(48 + q * 58, 97); g.moveTo(48 + q * 6, 111); g.lineTo(48 + q * 58, 117); g.stroke(); g.restore();
+      }
       const X = 10, Y = 16, W = 76, Hh = 92;
       const metal = (y0, y1) => { const m = g.createLinearGradient(X, y0, X + W * 0.4, y1); [[0, '#fff4c6'], [0.16, '#f3d27a'], [0.38, '#c08f31'], [0.52, '#8d5f18'], [0.66, '#e7c364'], [0.84, '#fbe8a6'], [1, '#9c6c1f']].forEach(([o, c]) => m.addColorStop(o, c)); return m; };
       // the crown: three points set with jewels, on a gold band
@@ -222,6 +231,7 @@ const V3 = (() => {
     const sail = new T.PlaneGeometry(1, 1, 3, 3).toNonIndexed(); sail.computeVertexNormals(); const sp = sail.attributes.position.array, sw = new Float32Array(sp.length / 3); for (let i = 0; i < sw.length; i++) sw[i] = 0.5 - sp[i * 3 + 1] * 0.5; sail.setAttribute('uvw', new T.BufferAttribute(sw, 1)); geo.sail = sail;
     geo.disc = new T.CylinderGeometry(1, 1.04, 0.2, 40);
     geo.ring = new T.RingGeometry(0.82, 1, 48).rotateX(-Math.PI / 2);
+    geo.seal = new T.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
     geo.flame = new T.ConeGeometry(0.34, 0.95, 9).translate(0, 0.47, 0);
     geo.flame2 = new T.ConeGeometry(0.19, 0.55, 9).translate(0, 0.3, 0);
   }
@@ -229,13 +239,10 @@ const V3 = (() => {
   function materials() {
     if (MAT.deco) return;
     MAT.deco = new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.88, metalness: 0 });
-    // settlements, flags and ships: cloth parts carry a "wave" weight and ripple in the wind
+    // settlements, flags and ships: cloth parts carry a "wave" weight and ripple in the wind; plants carry a negative one and sway
     MAT.dyn = new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.78, metalness: 0.02, side: T.DoubleSide });
-    MAT.dyn.onBeforeCompile = sh => {
-      sh.uniforms.uTime = U_TIME; sh.uniforms.uWave = U_WAVE;
-      sh.vertexShader = 'attribute float wave;\nuniform float uTime;\nuniform float uWave;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-        if (wave > 0.0) { float ph = uTime * 3.4 - wave * 6.0 + position.x * 1.7 + position.z * 1.1; transformed.z += sin(ph) * 0.16 * wave * uWave; transformed.y += cos(ph * 0.7) * 0.04 * wave * uWave; }`);
-    };
+    FX.noiseTex(h2, renderer.capabilities.getMaxAnisotropy());
+    FX.weather(MAT.deco, true, 'deco'); FX.weather(MAT.dyn, true, 'dyn');
     MAT.disc = new T.MeshStandardMaterial({ color: lin('#b99a5e'), roughness: 0.55, metalness: 0.35 });
     MAT.fl1 = new T.MeshBasicMaterial({ color: lin('#ff7a2e') }); MAT.fl2 = new T.MeshBasicMaterial({ color: lin('#ffd35c') });
   }
@@ -279,8 +286,7 @@ const V3 = (() => {
             vec3 tX = normalize((viewMatrix * vec4(1.0, 0.0, 0.0, 0.0)).xyz), tZ = normalize((viewMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz);
             normal = normalize(normal - (tX * gx + tZ * gz) * 6.0 * dk); }`);
     };
-    mat.customProgramCacheKey = () => 'ground-detail';
-    return mat;
+    return FX.weather(mat, false, 'ground');
   }
   const tokMat = {};
   const discMats = n => tokMat[n] || (tokMat[n] = [MAT.disc, new T.MeshStandardMaterial({ map: tokenTex(n), roughness: 0.6 }), MAT.disc]);
@@ -326,7 +332,6 @@ const V3 = (() => {
     renderer.setPixelRatio(DR.ratio());
     const sh = !!Q.shadow; renderer.shadowMap.enabled = sh; sun.castShadow = sh;
     if (sh) { sun.shadow.mapSize.set(Q.shadow, Q.shadow); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
-    U_WAVE.value = reduce ? 0 : 1;
   }
   // dynamic resolution, for "Auto" quality only: when the board keeps missing its frame budget (laptop integrated
   // graphics on a high-density screen), the pixel ratio steps down a quarter at a time, never below 1. It is set
@@ -356,67 +361,8 @@ const V3 = (() => {
 
   // ---------- water: Aegean blues, shallows over the shelf, soft foam on every shore ----------
   function water() {
-    const D = 22, dist = new Float32Array(W * H).fill(D), q = [];
-    for (let k = 0; k < W * H; k++) if (G[k] > 0 || (G[k] < 0 && (!fkeep || fkeep[k]))) { dist[k] = 0; q.push(k); }
-    for (let h = 0; h < q.length; h++) { const k = q[h], x = k % W, y = (k / W) | 0, d = dist[k] + 1; if (d >= D) continue; for (const n of [x > 0 ? k - 1 : -1, x < W - 1 ? k + 1 : -1, y > 0 ? k - W : -1, y < H - 1 ? k + W : -1]) if (n >= 0 && dist[n] > d && (G[n] === 0 || (G[n] < 0 && fkeep && !fkeep[n]))) { dist[n] = d; q.push(n); } }
-    const data = new Uint8Array(W * H * 4); for (let k = 0; k < W * H; k++) { const v = Math.round(255 * Math.min(1, dist[k] / D)); data[k * 4] = data[k * 4 + 1] = data[k * 4 + 2] = v; data[k * 4 + 3] = 255; }
-    const dt = new T.DataTexture(data, W, H, T.RGBAFormat); dt.magFilter = dt.minFilter = T.LinearFilter; dt.needsUpdate = true;
-    const [deep, shal, coast] = TH.sea;
-    waterMat = new T.ShaderMaterial({
-      extensions: { derivatives: true },
-      uniforms: { uDist: { value: dt }, uSize: { value: new T.Vector2(W, H) }, uTime: { value: 0 }, uDeep: { value: lin(deep) }, uShallow: { value: lin(shal) }, uCoast: { value: lin(coast) }, uFoam: { value: lin('#f6ead0') },
-        uFog: { value: scene.fog.color.clone() }, uFogNear: { value: 200 }, uFogFar: { value: 600 }, uSun: { value: new T.Vector3(-0.5, 0.75, -0.45).normalize() }, uMotion: { value: reduce ? 0.15 : 1 } },
-      vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-      fragmentShader: `uniform sampler2D uDist; uniform vec2 uSize; uniform float uTime, uFogNear, uFogFar, uMotion; uniform vec3 uDeep, uShallow, uCoast, uFoam, uFog, uSun; varying vec3 vW;
-        float h(vec2 p){ p = mod(p, 289.0); return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-        float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
-        // one travelling wave: height and its slope; it fades out once it is finer than a few pixels, so the far sea never sparkles with noise
-        vec3 wv(vec2 p, vec2 dir, float fr, float amp, float sp, float t, float fp){ float L = 6.2832 / fr; amp *= 1.0 - smoothstep(L * 0.08, L * 0.32, fp); float ph = dot(dir, p) * fr + t * sp; return vec3(amp * sin(ph), amp * fr * cos(ph) * dir); }
-        void main(){
-          float t = uTime * uMotion; vec2 uv = vW.xz / uSize;
-          // past the edge of the map grid the shelf keeps going, so the shallows fade out instead of stopping on a straight line
-          vec2 out2 = max(vec2(0.0), max(-uv, uv - 1.0)) * uSize;
-          float d = min(1.0, texture2D(uDist, clamp(uv, 0.5 / uSize, 1.0 - 0.5 / uSize)).r + length(out2) / 22.0 * (0.8 + 0.4 * n(vW.xz * 0.08)));
-          vec2 p = vW.xz; float fp = length(fwidth(p));
-          // a swell from the west, a cross sea, and fine wind chop on top
-          vec3 Wv = wv(p, vec2(0.94, 0.34), 0.36, 0.11, 0.85, t, fp) + wv(p, vec2(-0.37, 0.93), 0.53, 0.075, 1.05, t, fp) + wv(p, vec2(0.75, -0.66), 0.91, 0.045, 1.55, t, fp)
-                  + wv(p, vec2(-0.95, -0.31), 1.63, 0.024, 2.2, t, fp) + wv(p, vec2(0.21, 0.98), 2.71, 0.013, 3.0, t, fp) + wv(p, vec2(0.6, 0.8), 4.3, 0.007, 4.1, t, fp);
-          float hw = Wv.x, m = n(p * 0.035 + t * 0.01) * 0.5 + n(p * 0.11 - t * 0.02) * 0.5;
-          // wind ripples: two finer crossing wavelets, faded out before they get finer than the pixels
-          vec3 Rp = wv(p + vec2(sin(p.y * 0.21 + t * 0.3), cos(p.x * 0.17 - t * 0.25)) * 1.4, vec2(0.83, 0.56), 6.1, 0.0045, 5.2, t, fp) + wv(p, vec2(-0.5, 0.87), 8.3, 0.003, 6.3, t, fp);
-          vec2 slope = (Wv.yz + Rp.yz) * 1.25;
-          // calmer water in the shallows, livelier out at sea
-          slope *= 0.45 + 0.55 * smoothstep(0.0, 0.35, d);
-          vec3 N = normalize(vec3(-slope.x, 1.0, -slope.y)), V = normalize(cameraPosition - vW), Hs = normalize(V + uSun);
-          vec3 col = mix(uCoast, uShallow, smoothstep(0.0, 0.14, d));
-          col = mix(col, uDeep, smoothstep(0.1, 0.55, d));
-          col *= 0.95 + hw * 0.55 + 0.08 * (m - 0.5);
-          // sunlight through the shallows: a soft shifting web of caustics
-          float ca = sin(p.x * 1.3 + sin(p.y * 1.1 + t * 0.9) * 1.4 + t * 0.6), cb = sin(p.y * 1.45 + sin(p.x * 0.95 - t * 0.7) * 1.3 - t * 0.5);
-          float cs = pow(1.0 - abs(ca * cb), 5.0) * (1.0 - smoothstep(0.01, 0.17, d)) * (1.0 - smoothstep(0.3, 0.9, fp));
-          col += mix(uShallow, vec3(1.0), 0.5) * cs * 0.16;
-          // the sky in the water at grazing angles
-          float fr = pow(1.0 - max(dot(N, V), 0.0), 4.0);
-          col = mix(col, uFog * 1.08, fr * 0.32);
-          // whitecaps on the crests out at sea
-          float wc = smoothstep(0.21, 0.27, hw + (n(p * 1.3 + t * 0.08) - 0.5) * 0.08) * smoothstep(0.4, 0.75, d) * (1.0 - smoothstep(0.05, 0.16, fp));
-          col = mix(col, uFoam, wc * 0.18);
-          // foam rolling in to every shore, and a bright line where the water meets the sand
-          float band = 0.5 + 0.5 * sin(d * 80.0 + t * 1.2 + hw * 12.0);
-          col = mix(col, uFoam, smoothstep(0.82, 1.0, band) * (1.0 - smoothstep(0.012, 0.085, d)) * 0.5);
-          col = mix(col, uFoam, (1.0 - smoothstep(0.0, 0.022, d)) * 0.55);
-          // the sun on the water: a broad sheen, a hot glint, and glitter that twinkles on the ripples
-          float sp = max(dot(N, Hs), 0.0);
-          col += vec3(1.0, 0.9, 0.72) * (pow(sp, 90.0) * 0.1 + pow(sp, 600.0) * 0.75);
-          vec2 gq = p * 1.25 + vec2(t * 0.05, 0.0), gc = floor(gq); float gh = h(gc), tw = max(0.0, sin(t * 2.6 + gh * 63.0));
-          float gl = step(0.9, gh) * pow(tw, 10.0) * (1.0 - smoothstep(0.12, 0.3, length(fract(gq) - 0.5 + (vec2(h(gc + 7.0), h(gc + 3.0)) - 0.5) * 0.4)))
-                   * (0.3 + 1.8 * pow(sp, 14.0)) * (1.0 - smoothstep(0.18, 0.55, fp)) * smoothstep(0.08, 0.3, d);
-          col += vec3(1.0, 0.95, 0.85) * gl * 0.55;
-          gl_FragColor = vec4(mix(col, uFog, smoothstep(uFogNear, uFogFar, length(cameraPosition - vW))), 1.0);
-          #include <tonemapping_fragment>
-          #include <encodings_fragment>
-        }`,
-    });
+    const dist = FX.shoreDistance((x, y) => { const k = y * W + x; return G[k] > 0 || (G[k] < 0 && (!fkeep || !!fkeep[k])); }, W, H);
+    waterMat = FX.seaMaterial({ dist, W, H, sea: TH.sea, fog: scene.fog.color, still: reduce });
     const span = Math.max(W, H) * 9, m = new T.Mesh(new T.PlaneGeometry(span, span), waterMat);
     m.rotation.x = -Math.PI / 2; m.position.set(W / 2, 0, H / 2); m.userData.p = -1; return m;
   }
@@ -642,6 +588,10 @@ const V3 = (() => {
   // ---------- scenery: mountains, hills, woods, orchards, rocks and flocks, merged per territory ----------
   const TREE = Object.fromEntries(Object.entries({ conifer: '#3d5c2f', broad: '#5c7d36', cypress: '#36522a', olive: '#7f8b57', palm: '#6c8f3a', scrub: '#7c7f5a', reed: '#9a9a62', poplar: '#738f44', cactus: '#5d7a4a', saxaul: '#8a9468', tamarisk: '#c98fa4' }).map(([k, v]) => [k, MUTE(v, 0.55)])), TRUNK = '#6b4f33', SAKURA = '#e3b9c4', TAMA2 = '#9aa070', AUTUMN = ['#b8742f', '#a84a2a', '#c99a3a'].map(h => MUTE(h, 0.5)), FRESH = MUTE('#7d9a3e', 0.5), AUTUMN_IN = new Set(['usa', 'jpn', 'chn', 'gbr', 'irl', 'tur']);
   function addTree(gb, kind, x, y, z, s, seed) {
+    const n0 = gb.w.length; plant(gb, kind, x, y, z, s, seed);
+    for (let i = n0; i < gb.w.length; i++) gb.w[i] = -Math.max(0, gb.p[i * 3 + 1] - y - 0.08 * s); // how far each part leans in the wind
+  }
+  function plant(gb, kind, x, y, z, s, seed) {
     const R = h2(x * 31, z * 17, seed), tint = R < 0.33 ? '#000' : null;
     const c = kind === 'broad' && MAPD.id === 'jpn' && R > 0.84 ? SAKURA : kind === 'broad' && R < 0.14 && AUTUMN_IN.has(MAPD.id) ? AUTUMN[Math.floor(R * 21) % 3] : kind === 'broad' && R > 0.9 ? FRESH : TREE[kind]; // a cherry in blossom among Japan's broadleaves
     if (kind === 'conifer') { gb.add(geo.cyl6, x, y, z, 0.05 * s, 0.2 * s, 0.05 * s, TRUNK); gb.add(geo.cone, x, y + 0.14 * s, z, 0.3 * s, 0.5 * s, 0.3 * s, c, R * 6, 0, 0, 0, 0.1, seed); gb.add(geo.cone, x, y + 0.4 * s, z, 0.22 * s, 0.42 * s, 0.22 * s, c, R * 3, 0, 0, 0, 0.1, seed + 1); }
@@ -1291,16 +1241,16 @@ const V3 = (() => {
     else if (id === 'usa') person(gb, mx - 0.1 * s, y, mz + 0.2 * s, s * 0.92, R, true);
     else person(gb, mx + 0.15 * s, y, mz + 0.27 * s, s * 0.92, R, true);
   }
-  function flag(gb, x, y, z, s, col, dk, big) {
-    const h = (big ? 1.05 : 0.78) * s, fw = (big ? 0.5 : 0.38) * s, fh = (big ? 0.32 : 0.24) * s;
+  let cloths = []; // where the tile being dressed wants its flags; one instanced mesh draws them all (see layFlags)
+  function flag(gb, x, y, z, s, big) {
+    const h = (big ? 1.2 : 0.92) * s, fw = (big ? 0.74 : 0.52) * s, fh = (big ? 0.48 : 0.34) * s;
     gb.add(geo.cyl6, x, y, z, 0.014 * s, h, 0.014 * s, '#4a3a2a'); gb.add(geo.ico, x, y + h, z, 0.03 * s, 0.03 * s, 0.03 * s, '#d4b15a');
-    gb.add(geo.flag, x, y + h - fh * 0.62, z, fw, fh, 1, col, 0, 1);
-    gb.add(geo.flag, x, y + h - fh * 1.08, z + 0.002, fw, fh * 0.16, 1, dk, 0, 1);
+    cloths.push([x, y + h - fh * 0.62, z, fw, fh]);
   }
   function dressTile(i, t) {
     const v = S.pv[i], I = info[i], B = BUILD[TH.build] || BUILD.terracotta, top = t.top;
     const ax = I.ax, az = I.ay, s = Math.max(1.25, ms * 0.5) * (0.82 + I.tz * 0.18), seed = I.seed;
-    t.mk.clear();
+    t.mk.clear(); cloths = []; t.arms = null;
     const gb = new GB();
     if (v.o < 0) {
       const d = new T.Mesh(geo.disc, discMats(v.num)); d.castShadow = d.receiveShadow = true; const r = 0.72 * Math.min(1.3, ms / 2.4); // the same size in every province
@@ -1322,10 +1272,11 @@ const V3 = (() => {
         for (let k = 0; k < seg; k += 2) { const a = k / seg * Math.PI * 2, x = ax + Math.cos(a) * Rw, z = az - 0.15 * s + Math.sin(a) * Rw; gb.add(geo.cyl, x, top, z, 0.12 * s, 0.42 * s, 0.12 * s, B.tower); towerTop(gb, B, x, top + 0.42 * s, z, 0.12 * s, s); }
         gb.add(geo.box, ax - 0.1 * s, top, az - 0.35 * s, 0.36 * s, 0.62 * s, 0.36 * s, B.tower); towerTop(gb, B, ax - 0.1 * s, top + 0.62 * s, az - 0.35 * s, 0.2 * s, s);
         for (let k = 0; k < nH; k++) { const a = k / nH * Math.PI * 2 + R(), rr = (0.35 + R() * 0.3) * s; const x = ax + Math.cos(a) * rr, z = az - 0.1 * s + Math.sin(a) * rr; if (Math.hypot(x - (ax - 0.1 * s), z - (az - 0.35 * s)) < 0.32 * s) continue; house(gb, B, x, top, z, s * 0.7, R() * 0.6 - 0.3 + (k % 2) * Math.PI / 2, seed + k, false); }
-        flag(gb, ax - 0.1 * s, top + 0.62 * s, az - 0.35 * s, s, f.col, f.dk, true);
+        flag(gb, ax - 0.1 * s, top + 0.62 * s, az - 0.35 * s, s, true);
+        for (const k of [1, -1]) flag(gb, ax + k * Rw * 0.98, top + 0.42 * s, az - 0.15 * s, s * 0.62, false);
       } else {
         for (let k = 0; k < nH; k++) { const a = -Math.PI / 2 + (k - (nH - 1) / 2) * 0.95 + (R() - 0.5) * 0.3, rr = (0.42 + R() * 0.18) * s; house(gb, B, ax + Math.cos(a) * rr, top, az + Math.sin(a) * rr - 0.05 * s, s, a + Math.PI / 2 + (R() - 0.5) * 0.4, seed + k, k === 0 && I.fx.has('urban')); }
-        flag(gb, ax - 0.55 * s, top, az + 0.25 * s, s, f.col, f.dk, false);
+        flag(gb, ax - 0.55 * s, top, az + 0.25 * s, s, false);
       }
       if (key) landmark(gb, TH.landmark, B, ax + (cap ? 1.55 : 0.85) * s, top, az - (cap ? 0.55 : 0.5) * s, s * (cap ? 1.05 : 0.95));
       if (v.mk) market(gb, ax + (cap ? 1.45 : 0.85) * s, top, az + (cap ? 0.65 : 0.35) * s, s, f, R);
@@ -1334,12 +1285,31 @@ const V3 = (() => {
       for (let k = 0; k < n; k++) { const row = k < 3 ? 0 : 1, col = row ? k - 3 : k, cnt = row ? n - 3 : Math.min(3, n); soldier(gb, fx0 + (col - (cnt - 1) / 2) * 0.2 * s, top, fz0 + row * 0.2 * s, s, f.col, f.dk, seed + k); }
       // the army's camp goes up behind its men: one tent per army raised, in the country's own style
       if (v.a > 0 && Q.deco >= 0.3) camp(gb, fx0, top, fz0 + (n > 3 ? 0.62 : 0.45) * s, s, Math.min(v.a, 6), f, R);
-      const b = sprite(badgeTex(v.a, f.col, f.dk), TOK_H * 112 / 96 * 1.08); b.position.set(ax + 0.62 * s, top + 0.9 * s, az + 0.7 * s); b.renderOrder = 7; t.mk.add(b); t.badge = b;
+      const b = sprite(badgeTex(v.a, f.col, f.dk), TOK_H * BADGE_H / 96 * 1.08); b.position.set(ax + 0.62 * s, top + 0.9 * s, az + 0.7 * s); b.renderOrder = 7; t.mk.add(b); t.badge = b;
       if (v.un > 0 && !showKnow) { const g = new T.Group(); g.add(new T.Mesh(geo.flame, MAT.fl1), new T.Mesh(geo.flame2, MAT.fl2)); g.position.set(ax + 0.42 * s, top, az - 0.05 * s); g.scale.setScalar(s * 0.42); g.userData.flame = R() * 6; t.mk.add(g); }
+      if (cap && !showKnow) { // the house's arms stand over its capital, on a seal of its colour laid round the walls
+        const e = sprite(armsTex(f), 1); e.center.set(0.5, 0.01); e.position.set(ax - 0.1 * s, top + 1.35 * s, az - 0.35 * s); e.renderOrder = 6; e.userData.mine = f.human; t.mk.add(e); t.arms = e; sizeArms(t, zoomFactor());
+        const seal = new T.Mesh(geo.seal, sealMat(f)); seal.scale.set(1.5 * s, 1, 1.5 * s); seal.position.set(ax, top + 0.03, az + 0.02 * s); seal.renderOrder = 3; t.mk.add(seal);
+      }
       if (showNums) { const tk = sprite(tokenTex(v.num), TOK_H * 0.86); tk.position.set(ax - 0.75 * s, top + 0.55 * s, az + 0.7 * s); t.mk.add(tk); }
     }
+    t.cloths = cloths; t.house = v.o >= 0 ? S.f[v.o].fid : ''; flagDirty = true;
     if (t.dyn.geometry) t.dyn.geometry.dispose();
     t.dyn.geometry = gb.empty ? new T.BufferGeometry() : gb.build();
+  }
+
+  const armsTex = f => { const k = 'arms' + MAPD.id + f.fid + (f.human ? '+' : ''); return tex[k] || (tex[k] = FX.capitalTex(f, MAPD.id, f.human)); };
+  const sealMat = f => { const k = 'seal' + MAPD.id + f.fid; if (!MAT[k]) { tex[k] = FX.sealTex(f); MAT[k] = new T.MeshStandardMaterial({ map: tex[k], transparent: true, roughness: 0.6, metalness: 0.1, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }); } return MAT[k]; };
+  // the arms grow as you come closer: small enough from afar not to hide the neighbours, grand up close
+  function sizeArms(t, z) { const h = Math.max(0.05, Math.min(0.115, 0.04 + 0.0135 * z)) * (t.arms.userData.mine ? 1.12 : 1); t.arms.scale.set(h * 0.8, h, 1); }
+  // place every flag on the board: only when a tile is dressed or moves
+  function layFlags() {
+    if (!flags) return; let n = 0; const cell = flags.userData.cell; flagDirty = false;
+    for (const t of tiles) {
+      if (!t.cloths || flagOf[t.house] === undefined) continue; const y = t.mesh.position.y;
+      for (const c of t.cloths) { if (n >= flags.instanceMatrix.count) break; _q.setFromAxisAngle(_iy, -0.2); _p.set(c[0], c[1] + y, c[2]); _s.set(c[3], c[4], c[3]); flags.setMatrixAt(n, _m.compose(_p, _q, _s)); cell.array[n++] = flagOf[t.house]; }
+    }
+    flags.count = n; flags.instanceMatrix.needsUpdate = true; cell.needsUpdate = true;
   }
 
   // ---------- what the game builds on the board: army camps and markets, in each country's style ----------
@@ -1460,10 +1430,13 @@ const V3 = (() => {
       line.computeLineDistances(); linkG.add(line);
     }
     makeShips();
+    flagOf = {}; MAPD.houses.forEach((h, i) => { flagOf[h.id] = i; });
+    flags = FX.flagMesh(MAPD.houses, MAPD.id, NP + 40); root.add(flags); flagDirty = true;
+    gusts = Q.ships && !reduce ? FX.gustMeshes(MAPD.id) : null; FX.wind.group = gusts; FX.wind.on = false; if (gusts) root.add(gusts);
+    flock = Q.ships ? FX.birds(W, H, Math.max(0.34, ms * 0.155), MAPD.id) : null; if (flock) { flock.visible = !reduce; root.add(flock); }
     const S2 = Math.max(W, H);
     sun.position.set(W / 2 - S2 * 0.45, S2 * 0.8, H / 2 - S2 * 0.5); sun.target.position.set(W / 2, 0, H / 2);
     Object.assign(sun.shadow.camera, { left: -S2 * 0.72, right: S2 * 0.72, top: S2 * 0.72, bottom: -S2 * 0.72, near: 1, far: S2 * 2.4 }); sun.shadow.camera.updateProjectionMatrix();
-    scene.fog.near = S2 * 1.15; scene.fog.far = S2 * 3.4; waterMat.uniforms.uFogNear.value = scene.fog.near; waterMat.uniforms.uFogFar.value = scene.fog.far;
     controls.maxDistance = S2 * 2; controls.minDistance = S2 * 0.08;
     st.built = MAPD.id; st.builtQ = Q; home = null; shadowDirty = true; DR.reset(); renderer.setPixelRatio(DR.ratio()); resize(); reset();
     st.buildMs = Math.round(performance.now() - t0);
@@ -1477,6 +1450,8 @@ const V3 = (() => {
     const dist = Math.max(w / 2 / Math.tan(hf / 2), (h * Math.cos(phi * 0.6)) / 2 / Math.tan(vf / 2)) * 1.02;
     controls.target.set(cx, 0, cz); camera.position.set(cx, dist * Math.cos(phi), cz + dist * Math.sin(phi)); camera.lookAt(cx, 0, cz); controls.update();
     home = dist; focusAnim = null;
+    // on a tall map the whole country is seen from further away, so the haze starts further off too
+    const S2 = Math.max(W, H); scene.fog.near = Math.max(S2 * 1.15, dist * 1.15); scene.fog.far = Math.max(S2 * 3.4, dist * 3.2); waterMat.uniforms.uFogNear.value = scene.fog.near; waterMat.uniforms.uFogFar.value = scene.fog.far;
   }
   function applyViewFlags() {
     shadowDirty = true;
@@ -1485,6 +1460,8 @@ const V3 = (() => {
     for (const t of tiles) { if (t.deco) t.deco.visible = !pol; }
     for (const m of instMeshes) m.visible = !pol;
     for (const s of ships) s.m.visible = !pol;
+    if (flock) flock.visible = !pol && !reduce;
+    if (flags) flags.visible = !showKnow;
   }
 
   // ---------- read the game state into targets ----------
@@ -1494,7 +1471,8 @@ const V3 = (() => {
     if (!st.on || !S) return;
     shadowDirty = true;
     if (st.built !== MAPD.id || st.builtQ !== Q) build();
-    const hmap = hatchMap(), fl = flash && Date.now() < flash.until ? flash.t : -1, pol = st.view === 'political' || showKnow;
+    const hmap = hatchMap(); choosing = hmap.some(h => h > 0);
+    const fl = flash && Date.now() < flash.until ? flash.t : -1, pol = st.view === 'political' || showKnow;
     for (let i = 0; i < NP; i++) {
       const t = tiles[i], v = S.pv[i];
       let c;
@@ -1541,14 +1519,17 @@ const V3 = (() => {
     const r = Math.max(1.2, Math.sqrt(info[i].n) * 0.32) * scale; m.position.set(info[i].ax, tiles[i].top + 0.08, info[i].ay); m.scale.setScalar(r * 0.3); m.renderOrder = 8;
     m.userData = { t0: performance.now(), r, dur: (reduce ? 0.6 : dur) * 1000 }; tiles[i].mesh.add(m); fx.push({ s: m, kind: 'ring', tile: tiles[i] });
   }
-  function burst(i, col, scale) { ring(i, col, scale, 1.3); if (!reduce && Q.smoke) puff(i, col === '#d9d2c2' ? '#6e665c' : '#e8e1d2', 5); }
+  function burst(i, col, scale) {
+    ring(i, col, scale, 1.3);
+    if (!reduce && Q.smoke && tiles[i] && col !== '#d9d2c2') { const p = FX.sparks(info[i].ax, tiles[i].top + 0.5, info[i].ay, Math.max(1.6, ms * 1.05), col); p.userData.t0 = performance.now(); root.add(p); fx.push({ s: p, kind: 'sparks' }); }
+    if (!reduce && Q.smoke) puff(i, col === '#d9d2c2' ? '#6e665c' : '#e8e1d2', 5); }
   function puff(i, col, n) {
     const t = tiles[i]; if (!t) return;
     for (let k = 0; k < n; k++) { const s = new T.Sprite(new T.SpriteMaterial({ map: softTex(), color: lin(col), transparent: true, opacity: 0, depthWrite: false })); const sc = Math.max(0.9, ms * 0.5); s.scale.set(sc, sc, 1); s.position.set(info[i].ax + (Math.random() - 0.5) * sc, t.top + 0.4, info[i].ay + (Math.random() - 0.5) * sc); s.userData = { t0: performance.now() + k * 90, sc, vx: (Math.random() - 0.5) * 0.4, vz: (Math.random() - 0.5) * 0.4 }; root.add(s); fx.push({ s, kind: 'puff' }); }
   }
 
   // ---------- animation ----------
-  let lastDraw = 0, smokeT = 0;
+  let lastDraw = 0, smokeT = 0, dry = false, armsZ = -1, choosing = false;
   function frame(now) {
     // behind an opaque menu (the main menu has its own living landscape) the board barely needs drawing
     // the main menu covers the whole screen, so behind it the board is not drawn at all (it used to draw once a
@@ -1559,7 +1540,7 @@ const V3 = (() => {
     if (lastDraw && !modal) DR.sample(now - lastDraw, now, Math.max(Q.gap, 1000 / 60));
     lastDraw = now;
     let moving = false;
-    const dt = Math.min(0.05, (now - (frameT || now)) / 1000); frameT = now;
+    const dt = Math.max(0, Math.min(0.05, (now - (frameT || now)) / 1000)); frameT = now;
     const pulse = 0.6 + 0.4 * Math.sin(now / 260);
     for (const t of tiles) {
       t.topM.color.lerp(t.tc, 0.18);
@@ -1578,6 +1559,7 @@ const V3 = (() => {
     for (let j = fx.length - 1; j >= 0; j--) {
       const F = fx[j], s = F.s;
       if (F.kind === 'rise') { const a = (now - s.userData.t0) / 1400; if (a < 0) continue; s.visible = true; s.position.y += dt * 2.6; s.material.opacity = a < 0.15 ? a / 0.15 : Math.max(0, 1 - (a - 0.15) / 0.85); if (a >= 1) { root.remove(s); s.material.dispose(); fx.splice(j, 1); } }
+      else if (F.kind === 'sparks') { const a = (now - s.userData.t0) / 1700; s.material.uniforms.uA.value = Math.max(0, a); s.material.uniforms.uPx.value = el.height / (2 * Math.tan(camera.fov * Math.PI / 360)); if (a >= 1) { root.remove(s); s.geometry.dispose(); s.material.dispose(); fx.splice(j, 1); } }
       else if (F.kind === 'ring') { const a = (now - s.userData.t0) / s.userData.dur; s.scale.setScalar(s.userData.r * (0.3 + 0.9 * Math.min(1, a))); s.material.opacity = Math.max(0, 0.9 * (1 - a)); if (a >= 1) { s.parent && s.parent.remove(s); s.material.dispose(); fx.splice(j, 1); } }
       else if (F.kind === 'puff') { const a = (now - s.userData.t0) / 2200; if (a < 0) continue; s.position.y += dt * 0.9; s.position.x += dt * s.userData.vx; s.position.z += dt * s.userData.vz; const sc = s.userData.sc * (1 + a * 1.4); s.scale.set(sc, sc, 1); s.material.opacity = Math.max(0, (a < 0.2 ? a / 0.2 : 1 - (a - 0.2) / 0.8) * 0.55); if (a >= 1) { root.remove(s); s.material.dispose(); fx.splice(j, 1); } }
     }
@@ -1585,10 +1567,20 @@ const V3 = (() => {
     if (Q.smoke && !reduce && S && now - smokeT > 900) { smokeT = now; for (let i = 0; i < NP; i++) { const v = S.pv[i]; if (v.o >= 0 && (v.un > 0 || (isCap(i) && Math.random() < 0.35))) puff(i, v.un > 0 ? '#5d5750' : '#ddd6c8', 1); } }
     for (const sh of ships) { if (!reduce) sh.a += sh.w * dt; const x = sh.cx + Math.cos(sh.a) * sh.r, z = sh.cz + Math.sin(sh.a) * sh.r; sh.m.position.set(x, 0.06 + Math.sin(now / 700 + sh.cx) * 0.04, z); sh.m.rotation.y = -sh.a + (sh.w > 0 ? -Math.PI / 2 : Math.PI / 2); }
     if (focusAnim) { const a = Math.min(1, (now - focusAnim.t0) / focusAnim.dur), e = a * a * (3 - 2 * a); const t = controls.target; const nx = focusAnim.from[0] + (focusAnim.to[0] - focusAnim.from[0]) * e, nz = focusAnim.from[1] + (focusAnim.to[1] - focusAnim.from[1]) * e; camera.position.x += nx - t.x; camera.position.z += nz - t.z; t.x = nx; t.z = nz; if (a >= 1) focusAnim = null; }
-    U_TIME.value = now / 1000; waterMat.uniforms.uTime.value = now / 1000;
     controls.update();
+    const pol = st.view === 'political' || showKnow, zf = zoomFactor();
+    FX.tick(now, { view: { x: controls.target.x, z: controls.target.z, reach: camera.position.distanceTo(controls.target) * 0.42 }, calm: reduce, soft: pol });
+    if (moving || flagDirty) layFlags();
+    // the arms fade back when the pointer comes near or there are moves to choose between, so they never hide a province
+    for (const t of tiles) if (t.arms) {
+      if (zf !== armsZ) sizeArms(t, zf);
+      let want = choosing ? 0.3 : 1;
+      if (hovered >= 0 && lastMove) { t.arms.getWorldPosition(_pv).project(camera); const h = t.arms.scale.y * el.clientHeight / (2 * Math.tan(camera.fov * Math.PI / 360)), r = el.getBoundingClientRect(); if (Math.hypot(lastMove.clientX - r.left - (_pv.x + 1) / 2 * el.clientWidth, lastMove.clientY - r.top - (1 - _pv.y) / 2 * el.clientHeight + h * 0.56) < h * 0.5) want = 0.18; }
+      t.arms.material.opacity += (want - t.arms.material.opacity) * 0.2;
+    }
+    armsZ = zf;
     if (moving || shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
-    renderer.render(scene, camera);
+    if (!dry) renderer.render(scene, camera);
     const sig = camera.matrixWorld.elements.map(x => x.toFixed(3)).join(',') + camera.aspect;
     if (sig !== camSig || needLabels) { camSig = sig; needLabels = false; if (window.LBL) LBL.place(project, zoomFactor()); if (window.MINI) MINI.view(); }
     if (home) { const z = (Math.round(zoomFactor() * 10) / 10) + '×'; if (z !== st.zl) { st.zl = z; const zl = $('#zLbl'); if (zl) zl.textContent = z; } }
@@ -1639,13 +1631,15 @@ const V3 = (() => {
     focusAnim = { from, to: [tx, tz], t0: performance.now(), dur: 520 };
   }
   window.__pick = (x, y) => (st.on && el ? pick({ clientX: x, clientY: y }) : -2);
+  // tests step the clock by hand with this: one frame at a given time (ms), drawn or not
+  st.step = (ms, noDraw) => { lastDraw = 0; dry = !!noDraw; try { frame(ms); } finally { dry = false; } };
   window.__v3 = () => ({ scene, tiles, info, ships: ships.length, buildMs: st.buildMs, calls: renderer && renderer.info.render.calls, tris: renderer && renderer.info.render.triangles, q: Q, renderer, camera, controls });
   st.retext = () => { for (const k of Object.keys(tex)) if (/^(tok|b|r)/.test(k)) { tex[k].dispose(); delete tex[k]; } for (const k of Object.keys(tokMat)) { tokMat[k][1].dispose(); delete tokMat[k]; } for (const t of tiles) t.key = ''; if (st.on) sync(); };
   st.setView = v => { st.view = v; if (st.on) sync(); };
   st.setQuality = () => { Q = QUAL[qualityNow()] || QUAL.medium; if (renderer) applyQuality(); if (st.on && S) { build(); sync(); } };
   st.rebuild = () => { st.built = null; if (st.on && S) { build(); sync(); } };
   if (MD && !MD.ready) MD.onReady = () => { if (st.built && !st.sculpted) st.rebuild(); };
-  st.motion = () => { U_WAVE.value = reduce ? 0 : 1; if (waterMat) waterMat.uniforms.uMotion.value = reduce ? 0.15 : 1; };
+  st.motion = () => { if (waterMat) waterMat.uniforms.uMotion.value = reduce ? 0.15 : 1; };
   Object.assign(st, { sync, resize, enable, zoomBy, turn, pan, focus, project, footprint, zoomFactor, burst: (i, c) => burst(i, c, 1.3), ring, reset: () => { if (renderer) reset(); } });
   return st;
 })();

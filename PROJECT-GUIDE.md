@@ -31,6 +31,7 @@ Saves use the original's browser storage key (`anatolia81.v1`). An unfinished ga
 | `audio/music/` | The seven soundtrack pieces at 128 kbps, as played by the game |
 | `audio/originals/` | The supplied recordings, byte for byte, with their manifest and README |
 | `DEVELOPMENT-CHECKPOINT.md` | Where the project stands: architecture, assets, what is outstanding and what to do next |
+| `js/boardfx.js` | The board's sea, wind, flags and capital arms |
 | `js/world3d.js` | The 3D board |
 | `js/ui.js` | The interface, built from the original's UI code. Every action still goes through the original rules |
 | `assets/<kind>/<id>/` | Artwork, one folder per subject (`characters`, `houses`, `campaigns`, `events`, `research`, `resources`). Currently the concept-pack paintings and three concept portraits |

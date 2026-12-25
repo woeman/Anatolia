@@ -30,6 +30,7 @@ The game is plain HTML, CSS and JavaScript, with no build step and no server. Th
 | `js/artwork-spec.js`, `js/artwork-registry.js` (generated), `js/artwork.js` | Artwork slots, the registry of files present, and the resolver |
 | `js/audio.js` | Synthesised sound effects (Web Audio) and the optional wind and surf |
 | `js/music.js` | The recorded soundtrack: cue logic, rotation, crossfades and per-track loudness |
+| `js/boardfx.js` | The board's sea, wind, flags and capital arms |
 | `js/world3d.js` | The 3D board |
 | `js/ui.js` | The interface. Every action goes through the original engine functions |
 
