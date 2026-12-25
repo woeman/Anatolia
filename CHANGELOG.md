@@ -1,5 +1,18 @@
 # Changelog
 
+## Easier to follow: Market, rivals' strengths, a timed question and "how to win" (25 December 2026)
+
+### Added
+- **Market tab** (`js/market.js`): your stores, one-press trades that pay for your next move, the bank, loans, and swaps with other houses that show whether they would accept. Trading left the House panel and swaps left Diplomacy.
+- **Strengths in Standings**: a card per house with land, armies, goods a round and research as bars, a mark for where you stand, and how many armies face you.
+- **How to win** (`js/guide.js`, `js/coach.js`): an optional part of the 3D tour for all 64 houses. It seats a council on the setup screen and says why, then shows one move at a time on the board with the reason. "Do it" plays the move.
+- `tools/council-sim.js` finds each house's council from test games and writes `js/winning-councils.js`. `tests/clarity-tests.js` checks all of the above in a browser.
+
+### Changed
+- **The scholar's question is timed** (20 seconds). In time: 1 Gold, and 1 Influence with research on. Without looking the place up: 1 more of your scarcest good. The place asked about hides its name until you answer.
+- **Hint** in the full game now uses the same advice as "how to win". Easy games keep their own Hint.
+- "Trade, then settle" buttons and "+1 point" labels now show in the full game too.
+
 ## A tenser, faster Easy game (25 December 2026)
 
 ### Added

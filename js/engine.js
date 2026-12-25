@@ -168,14 +168,19 @@ function doSwapTrade(a, b, give, get) {
   const fmt = o => RES.filter(r => o[r]).map(r => `${o[r]} ${RN[r]}`).join(' and ');
   log(a, `§f${a}§ traded ${fmt(give)} to §f${b}§ for ${fmt(get)}.`);
 }
-function offerSwap(fi, to, give, get) {
+// would they take this swap? The Market tab asks as you build an offer; offerSwap asks when you send it
+function judgeSwap(fi, to, give, get) {
   if (!R('diplo')) return { ok: false, why: 'diplomacy is switched off in this game' };
   if (fi === to || !S.f[to] || !S.f[to].alive || !swapOK(fi, to, give, get)) return { ok: false, why: 'one side cannot cover it' };
   if (distrusted(fi) && !S.f[to].human) return { ok: false, why: 'nobody trusts you since you broke a pact' };
-  if (S.f[to].human) { S.offers.push({ id: S.oid++, from: fi, to, kind: 'swap', give, get, r: S.round }); return { ok: true, pending: true }; }
+  if (S.f[to].human) return { ok: true, human: true };
   const val = (o, w) => RES.reduce((x, r) => x + (o[r] || 0) * RV(to, r), 0);
   const gain = val(give), loss = val(get), bonus = (relOf(fi, to) === 2 ? 0.9 : 1.15) - (S.f[fi].ch === 'concord' ? 0.15 : 0);
-  if (gain < loss * bonus) return { ok: false, why: 'they want a better deal' };
+  return gain < loss * bonus ? { ok: false, why: 'they want a better deal' } : { ok: true };
+}
+function offerSwap(fi, to, give, get) {
+  const j = judgeSwap(fi, to, give, get); if (!j.ok) return j;
+  if (j.human) { S.offers.push({ id: S.oid++, from: fi, to, kind: 'swap', give, get, r: S.round }); return { ok: true, pending: true }; }
   doSwapTrade(fi, to, give, get); return { ok: true };
 }
 function answerOffer(fi, id, yes) {
@@ -1089,18 +1094,39 @@ function showQuiz(practice) {
   if (!S || !NP) return;
   clearTimeout(quizTimer);
   const q = makeQuestion(!practice); if (!q) return;
-  quiz = { ...q, practice, done: false }; quizP = q.hl ? q.p : -1;
+  quiz = { ...q, practice, done: false, t0: Date.now(), late: false, looked: false }; quizP = q.hl ? q.p : -1;
   if (quizP >= 0 && zoom > 1) centreOn(quizP);
-  renderQuiz(); paint();
+  renderQuiz(); quizNames(); paint();
+  clearInterval(quizTick); if (!practice) quizTick = setInterval(quizClock, 200);
+}
+// the end-of-turn question is timed: a right answer pays only inside QUIZ_SECS, and pays more if you did not look the
+// place up while the question was open (the Find box, or the flashing land's own card). Practice has no clock and no pay.
+const QUIZ_SECS = 20;
+let quizTick = 0;
+const quizLeft = () => quiz ? Math.max(0, QUIZ_SECS - (Date.now() - quiz.t0) / 1000) : 0;
+const quizOpen = () => !!(quiz && !quiz.done);
+// names on the board would give the answer away, so the place asked about hides its name until you answer
+const quizHides = p => quizOpen() && quiz.p === p;
+function quizNames() { if (typeof LBL !== 'undefined') LBL.refresh(); }
+function quizLooked() { if (quizOpen() && !quiz.practice && !quiz.looked) { quiz.looked = true; renderQuiz(); } }
+const quizLow = () => { const r = S.f[S.hi].res; return RES.reduce((a, x) => r[x] < r[a] ? x : a, 'F'); };
+function quizClock() {
+  if (!quizOpen() || quiz.practice) { clearInterval(quizTick); return; }
+  const left = quizLeft(), el = $('#quiz .qclock');
+  if (!left) { clearInterval(quizTick); quiz.late = true; renderQuiz(); return; }
+  if (el) { el.style.setProperty('--left', (left / QUIZ_SECS).toFixed(3)); el.classList.toggle('hurry', left <= 5); el.querySelector('b').textContent = Math.ceil(left); }
 }
 function renderQuiz() {
   const el = $('#quiz'); if (!el) return;
   if (!quiz) { el.hidden = true; el.innerHTML = ''; return; }
-  const reward = !quiz.practice && myTurn();
+  const reward = !quiz.practice && myTurn(), left = quizLeft();
+  const pay = quiz.late ? '<span class="qpay lost">Time is up. No bonus, but you can still learn it.</span>'
+    : `<span class="qpay">${icon('G', 16)} +1${R('research') ? ` ${icon('IF', 16)} +1` : ''} in time</span><span class="qpay extra${quiz.looked ? ' lost' : ''}">${reward ? icon(quizLow(), 16) : ''} +1 ${quiz.looked ? 'lost: you looked it up' : 'without looking it up'}</span>`;
   el.hidden = false; el.classList.toggle('left', quizP >= 0 && P[quizP].lx > W / 2);
-  el.innerHTML = `<div class="qhead"><b>${quiz.practice ? 'Practice' : quizEnd ? 'One question before your turn ends' : 'Scholar’s question'}</b><span class="mut small">${quiz.done ? '' : reward ? `Right answer: +1 Gold${R('research') ? ', +1 Influence' : ''}` : 'No reward'}</span></div>
+  el.innerHTML = `<div class="qhead"><b>${quiz.practice ? 'Practice' : quizEnd ? 'One question before your turn ends' : 'Scholar’s question'}</b>${quiz.done || quiz.practice || quiz.late ? '' : `<span class="qclock${left <= 5 ? ' hurry' : ''}" role="timer" aria-label="Seconds left" style="--left:${(left / QUIZ_SECS).toFixed(3)}"><b>${Math.ceil(left)}</b></span>`}</div>
+  ${quiz.done || !reward ? '' : `<div class="qpays">${pay}</div>`}
   <p class="qq">${esc(quiz.q)}</p>
-  ${quiz.done ? `<p class="qres ${quiz.right ? 'good' : 'bad'}">${quiz.right ? 'Right!' : 'Not quite.'} ${esc(quiz.why)}</p>
+  ${quiz.done ? `<p class="qres ${quiz.right ? 'good' : 'bad'}">${quiz.right ? 'Right!' : 'Not quite.'} ${esc(quiz.why)}${quiz.won ? ` <b class="qwon">${quiz.won}</b>` : quiz.right && quiz.late ? ' <span class="mut">Too late for the bonus.</span>' : ''}</p>
     <div class="btns">${quizEnd ? '<button data-act="qclose">End turn</button>' : `<button data-act="qmore">${quiz.practice ? 'Another' : 'Practise more'}</button><button class="ghost" data-act="qclose">Close</button>`}</div>`
     : `<div class="qopts">${quiz.opts.map((o, i) => `<button class="ghost" data-act="qans" data-i="${i}">${esc(o.t)}</button>`).join('')}</div>
     <div class="btns"><button class="ghost" data-act="qclose">${quizEnd ? 'Skip and end turn' : 'Skip'}</button></div>`}`;
@@ -1110,13 +1136,20 @@ function answerQuiz(i) {
   const right = !!(quiz.opts[i] && quiz.opts[i].ok), rec = schRec(quiz.p);
   rec[0] = right ? Math.min(5, Math.max(1, rec[0]) + 1) : 1; rec[right ? 1 : 2]++;
   schSave();
-  quiz.done = true; quiz.right = right; quizP = quiz.p;
-  if (right && !quiz.practice && myTurn()) act(() => { S.f[S.hi].res.G += 1; if (R('research')) S.f[S.hi].pif = (S.f[S.hi].pif || 0) + 1; log(S.hi, `§f${S.hi}§ answered the scholar’s question.`); });
+  if (!quizLeft() && !quiz.practice) quiz.late = true;
+  clearInterval(quizTick);
+  quiz.done = true; quiz.right = right; quizP = quiz.p; quizNames();
+  if (right && !quiz.practice && !quiz.late && myTurn()) act(() => {
+    const f = S.f[S.hi], got = ['+1 Gold'], low = quizLow();
+    f.res.G += 1; if (R('research')) { f.pif = (f.pif || 0) + 1; got.push('+1 Influence'); }
+    if (!quiz.looked) { f.res[low] += 1; if (low === 'G') got[0] = '+2 Gold'; else got.splice(1, 0, `+1 ${RN[low]}`); }
+    quiz.won = got.join(', '); log(S.hi, `§f${S.hi}§ answered the scholar’s question${quiz.looked ? '' : ' without looking it up'}.`);
+  });
   renderQuiz(); renderScholar(); paint();
   if (!quiz.practice) quizTimer = setTimeout(() => { if (quiz && quiz.done && !quiz.practice) closeQuiz(true); }, 4500);
 }
 // closeQuiz(true) also finishes the End turn the question was holding; any other close just puts the question away
-function closeQuiz(run) { clearTimeout(quizTimer); const go = run ? quizEnd : null; quizEnd = null; quiz = null; quizP = -1; renderQuiz(); paint(); if (go) go(); }
+function closeQuiz(run) { clearTimeout(quizTimer); clearInterval(quizTick); const was = quiz; const go = run ? quizEnd : null; quizEnd = null; quiz = null; quizP = -1; renderQuiz(); if (was) quizNames(); paint(); if (go) go(); }
 const tutorOn = () => typeof GUIDE !== 'undefined' && GUIDE.active();
 // the scholar's question comes when you press End turn, once a turn, so it never interrupts your moves.
 // It returns true when it has put a question up: the turn then ends when you answer or skip it.

@@ -53,7 +53,7 @@ const AUD = fs.readFileSync(path.join(__dirname, 'lib/layout-audit.js'), 'utf8')
       }
       await wait(600); await ev(() => { S.sel = -1; renderAll(); }); await wait(800); await shot('03-board'); await aud('board');
       await ev(() => { pickTerr(S.f[S.hi].cap); }); await wait(800); await shot('04-capital'); await aud('capital');
-      for (const t of ['realm', 'research', 'diplo', 'stand', 'help']) { await ev(t => { sideTab = null; openTab(t); }, t); await wait(700); await shot('05-drawer-' + t); await aud('drawer-' + t); }
+      for (const t of ['realm', 'market', 'research', 'diplo', 'stand', 'help']) { await ev(t => { sideTab = null; openTab(t); }, t); await wait(700); await shot('05-drawer-' + t); await aud('drawer-' + t); }
       await ev(() => { sideTab = null; renderTabs(); renderAll(); }); await wait(300);
       // every historical moment for this campaign, then its result card
       const ids = await ev(() => crisisDeck().map(c => c.id));
