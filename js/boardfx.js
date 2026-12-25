@@ -25,8 +25,7 @@ const BOARDFX = window.THREE && (() => {
   `;
   const SKY = `uniform float uCloud, uFlow; uniform sampler2D uNoise;
     float cloudAt(vec2 p){
-      float t = uTime * uFlow, a = texture2D(uNoise, p * 0.0046 + vec2(t * 0.0030, t * 0.0012)).b, b = texture2D(uNoise, p * 0.0137 + vec2(t * 0.0046, -t * 0.0010) + 0.4).b;
-      return smoothstep(0.50, 0.74, a * 0.68 + b * 0.32) * uCloud;
+      return smoothstep(0.50, 0.70, texture2D(uNoise, p * 0.0062 + uTime * uFlow * vec2(0.0036, 0.0013)).b) * uCloud;
     }
     vec3 cloudTint(vec2 p){ return mix(vec3(1.0), vec3(0.60, 0.67, 0.80), cloudAt(p)); }
   `;
@@ -111,17 +110,18 @@ const BOARDFX = window.THREE && (() => {
   function seaMaterial({ dist, W, H, sea, fog, still }) {
     const [deep, shal, coast] = sea;
     const m = new T.ShaderMaterial({
-      extensions: { derivatives: true },
+      extensions: { derivatives: true, shaderTextureLOD: true },
       uniforms: { uDist: { value: dist }, uSize: { value: new T.Vector2(W, H) }, uDeep: { value: lin(deep) }, uShallow: { value: lin(shal) }, uCoast: { value: lin(coast) }, uFoam: { value: lin('#fbf6ea') }, uSand: { value: lin('#d8c595') },
         uFog: { value: fog.clone() }, uFogNear: { value: 200 }, uFogFar: { value: 600 }, uSun: { value: new T.Vector3(-0.5, 0.75, -0.45).normalize() }, uMotion: { value: still ? 0.15 : 1 } },
       vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
       fragmentShader: GUST + SKY + `uniform sampler2D uDist; uniform vec2 uSize; uniform float uFogNear, uFogFar, uMotion; uniform vec3 uDeep, uShallow, uCoast, uFoam, uSand, uFog, uSun; varying vec3 vW;
+        vec2 dPx, dPy;
         vec4 N4(vec2 p){ return texture2D(uNoise, p); }
-        vec2 sl(vec2 p){ return texture2D(uNoise, p).rg * 2.0 - 1.004; }
-        vec3 wv(vec2 p, vec2 dir, float fr, float amp, float sp, float t, float fp){ float L = 6.2832 / fr; amp *= 1.0 - smoothstep(L * 0.08, L * 0.32, fp); float ph = dot(dir, p) * fr + t * sp; return vec3(amp * sin(ph), amp * fr * cos(ph) * dir); }
+        vec4 NG(vec2 p, float k){ return texture2DGradEXT(uNoise, p, dPx * k, dPy * k); }   // the same, safe inside a branch
+        vec3 wv(vec2 p, vec2 dir, float fr, float amp, float sp, float t){ float ph = dot(dir, p) * fr + t * sp; return vec3(amp * sin(ph), amp * fr * cos(ph) * dir); }
         void main(){
-          float t = uTime * uMotion; vec2 p = vW.xz, uv = p / uSize; float fp = length(fwidth(p));
-          float g = gustAt(p);
+          float t = uTime * uMotion; vec2 p = vW.xz, uv = p / uSize; dPx = dFdx(p); dPy = dFdy(p); float fp = length(abs(dPx) + abs(dPy));
+          float g = gustAt(p), far = 1.0 - smoothstep(0.45, 1.2, fp);
           // distance to the shore, in board units; past the edge of the map the shelf just keeps sinking
           vec2 out2 = max(vec2(0.0), max(-uv, uv - 1.0)) * uSize;
           float dw = texture2D(uDist, clamp(uv, 0.25 / uSize, 1.0 - 0.25 / uSize)).r + length(out2) * 0.9;
@@ -129,60 +129,59 @@ const BOARDFX = window.THREE && (() => {
           float d = clamp(dw / 22.0 * (0.72 + 0.6 * m), 0.0, 1.0);
           // the swell bends as it goes, so its crests never line up into a grid
           vec2 q = p + (big.rg - 0.5) * 9.0;
-          vec3 Wv = wv(q, vec2(0.94, 0.34), 0.36, 0.11, 0.85, t, fp) + wv(q, vec2(-0.37, 0.93), 0.57, 0.06, 1.05, t, fp) + wv(q, vec2(0.75, -0.66), 0.97, 0.035, 1.55, t, fp);
+          vec3 Wv = (wv(q, vec2(0.94, 0.34), 0.36, 0.11, 0.85, t) + wv(q, vec2(-0.37, 0.93), 0.57, 0.06, 1.05, t)) * (1.0 - smoothstep(1.0, 4.0, fp));
           float hw = Wv.x;
           // three sizes of wind ripple sliding over one another, rougher under a gust
-          vec2 r1 = sl(p * 0.036 + vec2(t * 0.013, t * 0.006)), r2 = sl(p * 0.083 + vec2(-t * 0.017, t * 0.021)), r3 = sl(p * 0.21 + vec2(t * 0.05, -t * 0.034)), r4 = sl(p * 0.47 + vec2(t * 0.10, t * 0.075));
-          vec2 rip = r1 * 0.20 + r2 * 0.20 + r3 * 0.17 + r4 * 0.11;
-          vec2 slope = (Wv.yz * 1.1 + rip * (0.62 + 0.75 * g)) * (0.4 + 0.6 * smoothstep(0.0, 8.0, dw));
+          vec4 n2 = N4(p * 0.058 + vec2(-t * 0.014, t * 0.017)); vec2 r2 = n2.rg * 2.0 - 1.004, r3 = N4(p * 0.19 + vec2(t * 0.05, -t * 0.034)).rg * 2.0 - 1.004, r4 = N4(p * 0.47 + vec2(t * 0.10, t * 0.075)).rg * 2.0 - 1.004;
+          vec2 rip = r2 * 0.34 + r3 * 0.19 + r4 * 0.11, slope = (Wv.yz * 1.1 + rip * (0.62 + 0.75 * g)) * (0.4 + 0.6 * smoothstep(0.0, 8.0, dw));
 
-          // ---- the colour of the water: sand under the shallows, turquoise over the shelf, deep blue beyond
-          vec3 col = mix(uCoast * 1.12, uShallow, smoothstep(0.6, 3.4, dw));
-          col = mix(col, uDeep, smoothstep(0.12, 0.62, d));
+          // ---- the colour of the water: turquoise over the shelf, deep blue beyond
+          vec3 col = mix(uShallow, uDeep, smoothstep(0.12, 0.62, d));
           col *= 0.93 + hw * 0.6 + 0.16 * (m - 0.5) + (r2.x + r3.y) * 0.07;
-          float shoal = 1.0 - smoothstep(0.35, 2.1, dw + (r2.x + r1.y) * 0.5);
-          col = mix(col, uSand * vec3(0.80, 0.93, 0.86), shoal * 0.72);
-          // sunlight through the shallows: a drifting web of caustics
-          float ca = N4(p * 0.155 + r2 * 0.035 + vec2(t * 0.012, 0.0)).a * N4(p * 0.223 - r1 * 0.05 - vec2(0.0, t * 0.015)).a; ca *= ca * 1.5;
-          col += mix(uCoast, vec3(1.0), 0.5) * ca * (1.0 - smoothstep(1.2, 5.5, dw)) * (1.0 - smoothstep(0.12, 0.4, fp)) * 0.22;
+          float foam = 0.0, sand = 0.0; vec3 wet = uSand;
+          if (dw < 9.8) {
+            vec4 na = NG(p * 0.021 + 0.6, 0.021), nl = NG(p * 0.20 + r2 * 0.03 + t * 0.006, 0.20); float shoreN = na.b, froth = clamp(nl.a * 0.9 + (r4.x + r3.y) * 0.45, 0.0, 1.0);
+            col = mix(uCoast * 1.12, col, smoothstep(0.6, 3.4, dw));
+            // sand showing through, and sunlight in the shallows: a drifting web of caustics
+            col = mix(col, uSand * vec3(0.80, 0.93, 0.86), (1.0 - smoothstep(0.35, 2.1, dw + r2.x * 0.7)) * 0.72);
+            float ca = nl.a * NG(p * 0.263 - r2 * 0.05 - vec2(0.0, t * 0.015), 0.263).a; ca *= ca * 1.5;
+            col += mix(uCoast, vec3(1.0), 0.5) * ca * (1.0 - smoothstep(1.2, 5.5, dw)) * (1.0 - smoothstep(0.12, 0.4, fp)) * 0.22;
 
-          // ---- waves rolling in: each crest rises on the shelf, leans, breaks and trails foam behind it
-          float shoreN = N4(p * 0.021 + 0.6).b, L = 2.7;
-          float ph = dw / L + t * 0.21 + shoreN * 2.6 + r1.x * 0.10, id = floor(ph), f = fract(ph);
-          float run = N4(p * 0.0185 + id * vec2(0.37, 0.61)).b;                       // each wave breaks along its own stretch of the coast
-          float seg = smoothstep(0.36, 0.58, run + 0.12 * g);
-          float rise = (1.0 - smoothstep(4.5, 9.5, dw)) * smoothstep(0.35, 1.1, dw), brk = (1.0 - smoothstep(2.6, 5.2, dw + (run - 0.5) * 3.0)) * smoothstep(0.35, 1.0, dw);
-          float far = 1.0 - smoothstep(0.45, 1.2, fp), aa = clamp(fp / L * 1.2, 0.0, 0.2);
-          float lace = N4(p * 0.20 + r2 * 0.03 + vec2(t * 0.006)).a, lace2 = N4(p * 0.47 - r1 * 0.03).a, froth = clamp(lace * 0.75 + lace2 * 0.55, 0.0, 1.0);
-          float face = smoothstep(0.72, 0.97, f) * (1.0 - smoothstep(0.985, 1.0, f)), crest = smoothstep(0.0, 0.03 + aa, f) * (1.0 - smoothstep(0.07 + aa, 0.20 + aa, f));
-          float back = 1.0 - smoothstep(0.12, 0.62, f);
-          col *= 1.0 - face * rise * seg * 0.30 * far;                               // the shaded face in front
-          col += uCoast * crest * rise * seg * 0.38 * far;                           // light through the lip
-          float foam = (crest * (0.62 + 0.38 * froth) + back * smoothstep(0.48, 1.0, froth) * 0.48) * brk * seg * far;
-          // the wash: water runs up the sand, stops, and slides back, leaving it wet
-          float beat = t * 0.85 + shoreN * 14.0, reach = 0.36 + 0.24 * sin(beat) + (N4(p * 0.09).b - 0.5) * 0.34, edge = 0.05 + fp * 0.7;
-          float sand = 1.0 - smoothstep(reach - edge, reach + edge * 0.4, dw);
-          foam = max(foam, (1.0 - smoothstep(0.03, 0.16 + fp, abs(dw - reach - 0.05))) * 0.95);
-          foam = max(foam, smoothstep(0.45, 1.0, froth * (0.55 + 0.9 * run)) * (1.0 - smoothstep(0.1, 1.15, dw - reach)) * step(reach, dw) * 0.7);
-          foam = max(foam, (1.0 - smoothstep(0.1, 1.2 + fp * 2.0, dw)) * (1.0 - far) * 0.75);   // from far away, a clean white hem
-          vec3 wet = uSand * (0.66 + 0.24 * smoothstep(-0.1, 0.5, reach - dw) + (r4.x + r3.y) * 0.05);
-          // whitecaps out at sea, more of them where the wind is
-          float wc = smoothstep(0.17, 0.26, hw + (N4(p * 0.13 + t * 0.006).b - 0.5) * 0.22 + 0.09 * g) * smoothstep(6.0, 13.0, dw) * smoothstep(0.44, 0.62, N4(vec2(dot(p, vec2(0.94, 0.34)) * 0.34, dot(p, vec2(-0.34, 0.94)) * 0.10) + r2 * 0.03).b) * (0.45 + 0.55 * froth) * (1.0 - smoothstep(0.06, 0.2, fp));
-          foam = max(foam, wc * 0.42);
+            // ---- waves rolling in: each crest rises on the shelf, leans, breaks and trails foam behind it
+            float L = 2.7, ph = dw / L + t * 0.21 + shoreN * 2.6 + r2.y * 0.08, id = floor(ph), f = fract(ph);
+            float run = NG(p * 0.0185 + id * vec2(0.37, 0.61), 0.0185).b;            // each wave breaks along its own stretch of the coast
+            float seg = smoothstep(0.36, 0.58, run + 0.12 * g) * far;
+            float shelf = smoothstep(0.35, 1.1, dw), rise = (1.0 - smoothstep(4.5, 9.5, dw)) * shelf, brk = (1.0 - smoothstep(2.6, 5.2, dw + (run - 0.5) * 3.0)) * shelf;
+            float aa = clamp(fp / L * 1.2, 0.0, 0.2);
+            float face = smoothstep(0.72, 0.97, f) * (1.0 - smoothstep(0.985, 1.0, f)), crest = smoothstep(0.0, 0.03 + aa, f) * (1.0 - smoothstep(0.07 + aa, 0.20 + aa, f));
+            col *= 1.0 - face * rise * seg * 0.30;                                   // the shaded face in front
+            col += uCoast * crest * rise * seg * 0.38;                               // light through the lip
+            foam = (crest * (0.62 + 0.38 * froth) + (1.0 - smoothstep(0.12, 0.62, f)) * smoothstep(0.45, 1.0, froth) * 0.5) * brk * seg;
+            // the wash: water runs up the sand, stops, and slides back, leaving it wet
+            float reach = 0.36 + 0.24 * sin(t * 0.85 + shoreN * 14.0) + (n2.b - 0.5) * 0.34, edge = 0.05 + fp * 0.7;
+            sand = 1.0 - smoothstep(reach - edge, reach + edge * 0.4, dw);
+            foam = max(foam, (1.0 - smoothstep(0.03, 0.16 + fp, abs(dw - reach - 0.05))) * 0.95);
+            foam = max(foam, smoothstep(0.45, 1.0, froth * (0.55 + 0.9 * run)) * (1.0 - smoothstep(0.1, 1.15, dw - reach)) * step(reach, dw) * 0.7);
+            foam = max(foam, (1.0 - smoothstep(0.1, 1.2 + fp * 2.0, dw)) * (1.0 - far) * 0.75);   // from far away, a clean white hem
+            foam *= 0.90 + 0.10 * froth;
+            wet = uSand * (0.66 + 0.24 * smoothstep(-0.1, 0.5, reach - dw) + (r4.x + r3.y) * 0.05);
+          } else if (fp < 0.2) {
+            // whitecaps out at sea, more of them where the wind is: short streaks along the crests
+            float wc = smoothstep(0.13, 0.20, hw + (n2.b - 0.5) * 0.16 + 0.03 * g) * smoothstep(9.8, 13.0, dw) * (1.0 - smoothstep(0.06, 0.2, fp));
+            if (wc > 0.01) foam = wc * 0.34 * smoothstep(0.48, 0.66, NG(vec2(dot(p, vec2(0.94, 0.34)) * 0.34, dot(p, vec2(-0.34, 0.94)) * 0.10) + r2 * 0.03, 0.34).b);
+          }
 
           // ---- light: sky at a glancing angle, a broad sheen, and glitter where the ripples face the sun
           col *= 1.0 - 0.17 * g;                                                     // a cat's-paw darkens the water it crosses
-          vec3 N = normalize(vec3(-slope.x, 1.0, -slope.y)), V = normalize(cameraPosition - vW), Hs = normalize(V + uSun);
-          float fr = pow(1.0 - max(dot(N, V), 0.0), 4.0);
+          vec3 toEye = cameraPosition - vW; float away = length(toEye);
+          vec3 N = normalize(vec3(-slope.x, 1.0, -slope.y)), V = toEye / away, Hs = normalize(V + uSun);
+          float cl = cloudAt(p), fr = 1.0 - max(dot(N, V), 0.0); fr *= fr; fr *= fr;
           col = mix(col, uFog * 1.15, fr * 0.42);
-          float shade = 1.0 - cloudAt(p), sp = max(dot(N, Hs), 0.0);
-          vec3 Nf = normalize(vec3(-slope.x - (r3.x + r4.x) * 0.33, 1.0, -slope.y - (r3.y + r4.y) * 0.33)); float sf = max(dot(Nf, Hs), 0.0);
-          vec3 lightC = vec3(1.0, 0.80, 0.52);
-          col += lightC * (pow(sp, 36.0) * 0.075 + pow(sp, 260.0) * 0.20 + min(1.0, pow(sf, 700.0) * 1.3) * (0.16 + 0.60 * (1.0 - smoothstep(0.03, 0.14, fp)))) * shade * (0.35 + 0.65 * smoothstep(1.0, 7.0, dw));
-          col = mix(col, wet, sand);
-          col = mix(col, uFoam * (0.90 + 0.10 * froth), clamp(foam, 0.0, 1.0));
-          col *= cloudTint(p);
-          gl_FragColor = vec4(mix(col, uFog, smoothstep(uFogNear, uFogFar, length(cameraPosition - vW))), 1.0);
+          float sp = max(dot(N, Hs), 0.0), sf = max(dot(normalize(vec3(-slope.x - (r3.x + r4.x) * 0.33, 1.0, -slope.y - (r3.y + r4.y) * 0.33)), Hs), 0.0);
+          col += vec3(1.0, 0.80, 0.52) * (pow(sp, 36.0) * 0.075 + pow(sp, 260.0) * 0.20 + min(1.0, pow(sf, 700.0) * 1.3) * (0.16 + 0.60 * (1.0 - smoothstep(0.03, 0.14, fp)))) * (1.0 - cl) * (0.35 + 0.65 * smoothstep(1.0, 7.0, dw));
+          col = mix(mix(col, wet, sand), uFoam, clamp(foam, 0.0, 1.0));
+          col *= mix(vec3(1.0), vec3(0.60, 0.67, 0.80), cl);
+          gl_FragColor = vec4(mix(col, uFog, smoothstep(uFogNear, uFogFar, away)), 1.0);
           #include <tonemapping_fragment>
           #include <encodings_fragment>
         }`,
