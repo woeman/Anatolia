@@ -25,12 +25,28 @@ const HINT = (() => {
     // 1. a capital or key land that rival armies next door outnumber (in an easy game's raid rounds, any land: see js/easy-rules.js)
     const raids = typeof EASY_RULES !== 'undefined' && EASY_RULES.raidSoon();
     // (and in raid rounds your capital is kept a step ahead, since a rival raises an army just before it raids)
-    const danger = mine.filter(p => (raids || isCap(p) || isKey(p)) && hostileAdj(me, p).length && threatAt(me, p) >= (raids && p === cap ? 0 : 1))
-      .sort((a, b) => (b === cap) - (a === cap) || threatAt(me, b) - threatAt(me, a));
-    for (const p of danger) {
+    const crown = S.crown ? S.crown.p : -1; // the crown of an easy game's last rounds, worth points at the end
+    const danger = mine.filter(p => (raids || isCap(p) || isKey(p)) && hostileAdj(me, p).length && threatAt(me, p) >= (raids && (p === cap || p === crown) ? 0 : 1))
+      .sort((a, b) => (b === cap) - (a === cap) || (b === crown) - (a === crown) || threatAt(me, b) - threatAt(me, a));
+    const guard = list => { for (const p of list) {
       const tr = plan(me, recruitCost(me));
-      if (tr) return { p, t: first(me, tr, `raise an army in ${P[p].n}. Rival armies next door outnumber yours there, and ${p === cap ? 'it is your capital' : isKey(p) ? 'it is key land' : 'rivals raid in the last rounds'}.`) };
+      if (tr) return { p, t: first(me, tr, `raise an army in ${P[p].n}. Rival armies next door outnumber yours there, and ${p === cap ? 'it is your capital' : p === crown ? 'it holds the crown' : isKey(p) ? 'it is key land' : 'rivals raid in the last rounds'}.`) };
+    } return null; };
+    const urgent = guard(danger.filter(p => p === cap || p === crown)); if (urgent) return urgent;
+    // 1b. a rival's crown next door: storm it when the odds are good, or raise the armies that would make them good
+    if (crown >= 0 && S.pv[crown].o !== me && S.pv[crown].o >= 0) {
+      const from = P[crown].adj.filter(q => S.pv[q].o === me && relOf(me, S.pv[crown].o) === 0).sort((x, y) => ready(y) - ready(x))[0];
+      if (from !== undefined) {
+        const [ab, db] = bonuses(me, crown), pr = n => winProb(ready(from) + n, S.pv[crown].a, ab, db), c = recruitCost(me);
+        if (ready(from) && pr(0) >= 0.65) return { p: crown, t: `Attack ${P[crown].n} from ${P[from].n}. It holds the crown, worth ${S.crown.v} points, and you win that fight ${Math.round(pr(0) * 100)}% of the time.` };
+        const max = Math.floor(RES.reduce((a, r) => a + S.f[me].res[r], 0) / RES.reduce((a, r) => a + (c[r] || 0), 0)), left = S.maxRounds - S.round;
+        let n = 1; while (n < 9 && pr(n) < 0.65) n++;
+        // worth starting if this turn's goods (and, before the last round, next turn's) can finish it
+        const tr = n <= max + (left ? 2 : 0) ? plan(me, c) : null;
+        if (tr) return { p: from, t: first(me, tr, `raise an army in ${P[from].n}. ${P[crown].n} next door holds the crown, worth ${S.crown.v} points.`) };
+      }
     }
+    const other = guard(danger); if (other) return other;
     // 2. good empty land next to yours: a common dice number, key land, and goods you do not make yet
     const open = []; for (let p = 0; p < NP; p++) if (S.pv[p].o === -1 && adjOwned(me, p)) open.push(p);
     const score = p => pips(S.pv[p].num) * 2 + (isKey(p) ? 3 : 0) + (held.has(P[p].res) ? 0 : 2) - Math.min(2, hostileAdj(me, p).length);

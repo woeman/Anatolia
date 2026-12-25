@@ -1,5 +1,16 @@
 # Changelog
 
+## A tenser, faster Easy game (25 December 2026)
+
+### Added
+- **A crown for the last three rounds.** As the raid rounds begin, a crown worth 3 or 4 points is raised on the land of the house chasing the leader: yours if you are behind, else your closest rival's. Whoever holds that land at the end keeps the points. The Hint, the province card, the rivals and the result screen all know about it (`EASY_RULES.crownTurn`).
+- **The race strip.** When your turn comes round, one line says what the rivals did and where that leaves you, while each house's arms slide to its new score (`js/easy-fx.js`).
+- Scenes for the crown and for the last round, a pillar of light over the crown's land, and crossed swords over an attack on you or on the crown. All of them are still cards with reduced motion, and none blocks a click.
+
+### Changed
+- **Rival turns take about a third of the time** when you play an Easy game: no dice shake, and quick settling and building. Attacks on your land or on the crown keep a real pause. Watch mode keeps its pace.
+- Head starts were tuned again so the player is less often in front by half-time. `node tests/easy-balance.js` now also prints who led at half-time and how often the lead changed in the last three rounds; `NOCROWN=1` leaves the crown out.
+
 ## Play with friends on one laptop (25 December 2026)
 
 ### Added

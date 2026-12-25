@@ -39,12 +39,12 @@ const EASY = (() => {
     setMap(map);
     newGame({ map, fid: MAPS[map].houses[0].id, treas: CO.treas[0].k, marsh: CO.marsh[0].id, chan: CO.ch[0].k, rounds: EASY_RULES.rounds(map), diff: 'gentle', rules: Object.fromEntries(RULES.map(k => [k, false])) });
     S.easy = 1; EASY_RULES.setup(); S.eid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); S.laddered = 1; S.sel = -1; TITLE_PREVIEW = false;
-    const me = S.f[S.hi], hs = EASY_RULES.head(map); for (const r of RES) me.res[r] = Math.max(0, me.res[r] + hs); // a head start fitted to the map
+    EASY_RULES.headStart(); const me = S.f[S.hi]; // a head start fitted to the map
     $('#setup').hidden = true; $('#over').hidden = true; $('#title').hidden = true;
     sideTab = null; renderTabs();
     resize(); renderAll(); frame(me.cap);
-    W.on = !!watch; W.paused = false; S.watched = watch ? 1 : 0; pace(); bar('Watching', -1, 'eye');
-    if (!watch) setTimeout(() => herald(theName(S.hi), `Most points after ${S.maxRounds} rounds wins. Rivals raid in the last ${EASY_RULES.K.raids}.`, me.col), 900);
+    EASY_FX.clear(); W.on = !!watch; W.paused = false; S.watched = watch ? 1 : 0; pace(); bar('Watching', -1, 'eye');
+    if (!watch) setTimeout(() => herald(theName(S.hi), `Most points after ${S.maxRounds} rounds wins. In the last ${EASY_RULES.K.raids}, rivals raid and a crown is up for grabs.`, me.col), 900);
     runTurn();
   }
   function resume() {
@@ -52,7 +52,7 @@ const EASY = (() => {
     $('#easyPick').hidden = true; GUIDE.close(); closeQuiz(); scholarOn = false;
     setMap(sv.map); S = sv; EASY_RULES.setup(); TITLE_PREVIEW = false; logSeen = null; busy = false; W.on = false; W.paused = false; pace(); bar('');
     $('#setup').hidden = true; $('#title').hidden = true;
-    resize(); renderAll(); frame(S.f[S.hi].cap);
+    resize(); renderAll(); frame(S.f[S.hi].cap); EASY_FX.clear(); EASY_FX.watch();
   }
   // frame the board on your capital, closer in than the whole country (again once the new map's 3D world has settled)
   function frame(cap) {
@@ -61,7 +61,7 @@ const EASY = (() => {
   }
   function save() { if (W.on) return; try { localStorage.setItem(SLOT, JSON.stringify(S)); } catch (e) { } }
   // only the game that is in the slot may clear it (a save from before ids existed has none, and matches a game without one)
-  function ended() { W.on = false; W.paused = false; pace(); bar(''); try { const o = JSON.parse(localStorage.getItem(SLOT) || 'null'); if (o && o.eid === S.eid) localStorage.removeItem(SLOT); } catch (e) { } }
+  function ended() { EASY_FX.clear(); W.on = false; W.paused = false; pace(); bar(''); try { const o = JSON.parse(localStorage.getItem(SLOT) || 'null'); if (o && o.eid === S.eid) localStorage.removeItem(SLOT); } catch (e) { } }
 
   // ---------- the caption bar ----------
   // one line: an icon (or the house's coat of arms), a few words, and the controls: pause, speed, Take over
@@ -147,7 +147,7 @@ const EASY = (() => {
   async function play() {
     const id = ++W.run, me = S.hi;
     busy = true; renderHeader(); S.sel = -1;
-    bar('Your turn', me); await wait(step()); await hold();
+    bar(S.crown && S.crown.r === S.round ? `Crown in ${P[S.crown.p].n}` : S.round === S.maxRounds ? 'Last round' : 'Your turn', me); await EASY_FX.done(); await wait(step()); await hold();
     for (let n = 0; n < 40; n++) {
       if (!W.on || id !== W.run || S.over) break;
       if (!(await hintMove(id, me))) break;
@@ -160,29 +160,27 @@ const EASY = (() => {
     busy = false;
     endTurnNow();
   }
-  // news at the start of your turn in an easy game: catch-up goods, the raid warning, and (twice a game) a bank-trade tip
-  // raids on you that failed since your last turn, from the game's log (land you lose already gets its own banner
-  // as it falls, but a raid you held off only made a sound, so your guards never got the credit)
-  function heldOff(me) {
-    const held = [];
-    for (const l of S.log.slice(1)) { // [0] is this turn's roll
-      if (l.fi === me) break; // your own last move or roll: everything newer is the rivals'
-      const m = /attacked §p(\d+)§ from §p\d+§ but §f(\d+)§ held/.exec(l.s);
-      if (m && +m[2] === me && !held.includes(P[+m[1]].n)) held.unshift(P[+m[1]].n);
-    }
-    return held;
-  }
+  // news at the start of your turn in an easy game: the crown or last-round scene and what the rivals did (js/easy-fx.js),
+  // catch-up goods, the raid warning, and (twice a game) a bank-trade tip
   function turnNews(cu) {
     const me = S.hi, f = S.f[me];
     if (S.round > 1) (S.leads = S.leads || [])[S.round - 2] = leader(); // who led after each round, for the story at the end
-    const held = heldOff(me);
-    if (held.length) setTimeout(() => herald('Raid held off', `Your guards held ${held.join(' and ')}`, f.col), 700);
+    const crown = EASY_RULES.crownTurn(); // raised once a game, as the raid rounds begin
+    EASY_FX.turn(crown);
     if (cu) { const got = RES.filter(r => cu[r]).map(r => `+${cu[r]} ${RN[r]}`).join(', '); setTimeout(() => toast(`Behind the leader: ${got} to help you catch up`), 2600); }
-    if (S.round === DIFF.gentle.start - 1 && !S.raidWarn) { S.raidWarn = 1; setTimeout(() => herald('Rivals are arming', `They may raid your land in the last ${S.maxRounds - S.round} rounds. Guard your borders.`, '#b8473a', 'bad'), 1200); }
+    if (S.round === DIFF.gentle.start - 1 && !S.raidWarn) { S.raidWarn = 1; setTimeout(() => herald('Rivals are arming', `Next round they may raid your land, and a crown worth points is raised. Guard your borders.`, '#b8473a', 'bad'), 1200); }
     else if (!W.on && (S.tradeTips || 0) < 2 && /^Trade /.test(HINT.pick(me).t)) { S.tradeTips = (S.tradeTips || 0) + 1; setTimeout(() => toast('Tip: short of a good? Press Hint, and the card offers a bank trade that pays for the move.', 6000), 4200); }
   }
   function myTurn() { if (W.on && !S.over) play(); }
-  function rivalTurn(fi) { if (W.on) bar(S.f[fi].name, fi); }
+  function rivalTurn(fi) { if (W.on) bar(S.f[fi].name, fi); else if (!EASY_FX.snap) { EASY_FX.hideRace(); EASY_FX.remember(); } }
+  // how long a rival's move stays on screen when you are playing: a blink for settling and building, a moment for a battle
+  // elsewhere, and a real pause, with the camera and crossed swords, for an attack on your land or on the crown
+  function rivalPause(p) {
+    const l = (S.log[0] || {}).s || '', m = /(stormed|attacked) §p(\d+)§/.exec(l); if (!m) return 90;
+    const mine = new RegExp(`(from|but) §f${S.hi}§`).test(l), crown = S.crown && S.crown.p === +m[2];
+    if (!mine && !crown) return 260;
+    centreOn(p); setTimeout(() => EASY_FX.clash(p, m[1] === 'stormed'), V3.on && !reduce ? 420 : 0); return 1500;
+  }
   function rivalMove(fi, p) { if (!W.on || p === null || !P[p]) return; const [t, k] = words(S.f[fi].bp, p, S.log.slice(0, 3), false); bar(t, fi, k); }
   function takeOver() {
     W.on = false; W.paused = false; W.run++; botFlash = -1; pace(); bar(''); if (S) S.took = 1;
@@ -192,7 +190,7 @@ const EASY = (() => {
     if (S && !S.over && S.turn === S.hi) herald('Your move', '', S.f[S.hi].col);
   }
   function watchNow() { if (!S || !S.easy || S.over) return; W.on = true; W.paused = false; S.watched = 1; S.sel = -1; pace(); bar('Watching', -1, 'eye'); if (S.turn === S.hi && !busy) play(); }
-  function quiet() { W.on = false; W.paused = false; W.run++; pace(); bar(''); }
+  function quiet() { EASY_FX.clear(); W.on = false; W.paused = false; W.run++; pace(); bar(''); }
   function togglePause() { if (!W.on) return; W.paused = !W.paused; controls(); document.body.classList.toggle('wpaused', W.paused); }
   function toggleSpeed() { speed = speed === 2 ? 1 : 2; try { localStorage.setItem('vassalia.watchSpeed', String(speed)); } catch (e) { } pace(); controls(); }
   // keys while watching: Space pauses, T takes over; End turn and Hint keys do nothing
@@ -219,11 +217,12 @@ const EASY = (() => {
     // L[i] is the leader after round i + 1, and the last entry the final result
     let k = L.length - 1; while (k > 0 && L[k - 1] === fin) k--; // from L[k] on, the winner led for good
     const when = k === L.length - 1 ? 'in the last round' : `in round ${k + 1}`;
-    if (fin === me) return k === 0 ? `You led from the first turn and won ${by}.` : `You overtook ${nm(L[k - 1])} ${when} and won ${by}.`;
+    const cr = S.crown && S.pv[S.crown.p].o === fin && m < S.crown.v ? ' The crown decided it.' : ''; // without it, the winner would not have won
+    if (fin === me) return (k === 0 ? `You led from the first turn and won ${by}.` : `You overtook ${nm(L[k - 1])} ${when} and won ${by}.`) + cr;
     const mine = rk.find(x => x.i === me), gap = rk[0].s.total - (mine ? mine.s.total : 0);
     const j = L.lastIndexOf(me);
-    if (j >= 0) return `${nm(L[j + 1])} overtook you in round ${j + 2}${L[j + 1] === fin ? '' : `, and ${nm(fin)} won`}. You finished ${pts(gap)} behind.`;
-    return `${nm(fin)} led ${k === 0 ? 'from the first round' : `from round ${k + 1}`}. You finished ${pts(gap)} behind.`;
+    if (j >= 0) return `${nm(L[j + 1])} overtook you in round ${j + 2}${L[j + 1] === fin ? '' : `, and ${nm(fin)} won`}. You finished ${pts(gap)} behind.${cr}`;
+    return `${nm(fin)} led ${k === 0 ? 'from the first round' : `from round ${k + 1}`}. You finished ${pts(gap)} behind.${cr}`;
   }
   // a short hint: the first words of the full Hint, without the reasons
   function shortHint(t) {
@@ -240,6 +239,6 @@ const EASY = (() => {
     const map = MAPS[m] ? m : FIRST_MAP;
     setTimeout(() => start(map, w), 300);
   }
-  return { pick, start, resume, save, ended, myTurn, turnNews, rivalTurn, rivalMove, takeOver, watchNow, togglePause, toggleSpeed, hold, overButtons, story, shortHint, quiet, boot, get watching() { return W.on; } };
+  return { pick, start, resume, save, ended, myTurn, turnNews, rivalTurn, rivalPause, rivalMove, takeOver, watchNow, togglePause, toggleSpeed, hold, overButtons, story, shortHint, quiet, boot, get watching() { return W.on; } };
 })();
 EASY.boot();
