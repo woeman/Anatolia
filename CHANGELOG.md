@@ -4,7 +4,7 @@
 
 ### Added
 - **`js/look3d.js`**: the light, lens and nature of the 3D board. A sky lights every model; soft contact shade, a gentle glow, a filmic grade and a touch of miniature blur up close give the map depth. It also holds sculpted trees (eight kinds), rocky, snowy and dry mountains, and drifting clouds round the edge of the sea.
-- **23 of Will's liked Meshy models** (all CC0 community models), placed where they fit: citadels, keeps, a gatehouse, a market hall, a chapel, windmills, a red barn, tractors, a spice stall, a jade dragon and ten kinds of house.
+- **19 of Will's liked Meshy models** (all CC0 community models), placed where they fit: citadels, keeps, a gatehouse, a market hall, a chapel, windmills, a red barn, tractors, a spice stall, a jade dragon and seven kinds of house.
 - **Capitals are real strongholds** with a ring of the country's own houses, and houses in the countryside are models instead of boxes.
 - `tools/meshy-bake-textured.py` turns a Meshy file of 60 to 170 MB into a painted model of about 40 to 130 KB.
 
