@@ -5,6 +5,7 @@
 //   node tests/easy-balance.js irq,chn hint,plan 100
 // Styles: hint (a new player who does what the Hint button says; Watch mode plays this way too), plan (settle the best
 // land, trade with the bank, then build markets, never fight), random (random legal moves), idle (always End turn).
+// NOCROWN=1 leaves out the crown of the last rounds, for comparison.
 // OLD=1 plays the first Easy rules (12 rounds, +2 head start, rivals that never attack, no catch-up) for comparison.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -47,10 +48,10 @@ const driver = `
     RNG = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
     const CO = council(map);
     newGame({ map, fid: MAPS[map].houses[0].id, treas: CO.treas[0].k, marsh: CO.marsh[0].id, chan: CO.ch[0].k, rounds: opt.old ? 12 : opt.rounds || EASY_RULES.rounds(map), diff: 'gentle', rules: Object.fromEntries(RULES.map(k => [k, false])) });
-    S.easy = 1; EASY_RULES.setup(); if (opt.old) Object.assign(DIFF.gentle, { thr: 0.9, start: 13 }); const me = S.hi, hs = opt.head ?? EASY_RULES.head(map); for (const r of RES) S.f[me].res[r] += hs;
+    S.easy = 1; EASY_RULES.setup(); if (opt.old) Object.assign(DIFF.gentle, { thr: 0.9, start: 13 }); const me = S.hi; EASY_RULES.headStart(opt.old ? 2 : opt.head);
     const traj = [], acts = []; let rivalAtk = 0;
     for (let g = 0; g < 400 && !S.over; g++) {
-      const fi = S.turn; if (!opt.old) EASY_RULES.catchUp(fi);
+      const fi = S.turn; if (!opt.old) EASY_RULES.catchUp(fi); if (!opt.old && !opt.nocrown && fi === me) EASY_RULES.crownTurn();
       beginTurn(); if (S.over) break; if (!opt.old) EASY_RULES.turnBegun(fi);
       if (fi === me) { acts.push(POL[pol](me)); traj.push(S.f.map((f, i) => scoreOf(i).total)); }
       else { const a0 = S.stats.atk; while (botStep(fi) !== null) { } rivalAtk += S.stats.atk - a0; }
@@ -58,7 +59,7 @@ const driver = `
     }
     traj.push(S.f.map((f, i) => scoreOf(i).total));
     const rk = ranking();
-    return { place: rk.findIndex(x => x.i === me) + 1, win: rk[0].i, traj, acts, rivalAtk, wiped: !S.f[me].alive, scores: traj[traj.length - 1] };
+    return { place: rk.findIndex(x => x.i === me) + 1, win: rk[0].i, traj, acts, rivalAtk, crown: S.crown && { ...S.crown, end: S.pv[S.crown.p].o, adj: P[S.crown.p].adj.some(q => S.pv[q].o === me || S.pv[S.crown.p].o === me) }, wiped: !S.f[me].alive, scores: traj[traj.length - 1] };
   }`;
 const run = new Function(stubs + code + driver)();
 module.exports = run;
@@ -66,17 +67,19 @@ module.exports = run;
 if (require.main === module) {
   const maps = (process.argv[2] || 'irq,irl,chn,pak,jpn,usa,tur,gbr').split(','), pols = (process.argv[3] || 'hint,plan,random,idle').split(','), N = +process.argv[4] || 40;
   const lead = s => s.indexOf(Math.max(...s));
-  console.log('map  style   wins   settled at  lead changed after half-time  close finish (≤2 pts)  blowout (≥8)  idle turns  rival raids  wiped');
+  console.log('map  style   wins   settled at  lead changed after half-time  close finish (≤2 pts)  blowout (≥8)  you led at half-time  lead changed in last 3 rounds  idle turns  rival raids  wiped');
   for (const m of maps) for (const pol of pols) {
-    let win = 0, dec = 0, flip = 0, idle = 0, turns = 0, raids = 0, wiped = 0, close = 0, blow = 0;
+    let win = 0, dec = 0, flip = 0, half = 0, late = 0, idle = 0, turns = 0, raids = 0, wiped = 0, close = 0, blow = 0;
     for (let i = 0; i < N; i++) {
-      const r = run(m, 1000 + i * 7919, pol, { old: process.env.OLD === '1' });
+      const r = run(m, 1000 + i * 7919, pol, { old: process.env.OLD === '1', nocrown: process.env.NOCROWN === '1' });
       const fin = [...r.scores].sort((a, b) => b - a), mg = fin[0] - fin[1]; if (mg <= 2) close++; if (mg >= 8) blow++;
       if (r.place === 1) win++; if (r.wiped) wiped++; raids += r.rivalAtk;
       const T = r.traj; let d = T.length - 1; while (d > 0 && lead(T[d - 1]) === r.win) d--; dec += d / (T.length - 1);
       if (lead(T[Math.floor((T.length - 1) / 2)]) !== r.win) flip++;
+      if (lead(T[Math.floor((T.length - 1) / 2)]) === 0) half++;
+      for (let k = Math.max(1, T.length - 3); k < T.length; k++) if (lead(T[k]) !== lead(T[k - 1])) { late++; break; }
       for (const n of r.acts) { turns++; if (!n) idle++; }
     }
-    console.log(`${m.padEnd(4)} ${pol.padEnd(7)} ${String(win).padStart(3)}/${N}   ${(100 * dec / N).toFixed(0).padStart(4)}%       ${(100 * flip / N).toFixed(0).padStart(4)}% of games               ${(100 * close / N).toFixed(0).padStart(4)}%              ${(100 * blow / N).toFixed(0).padStart(4)}%     ${(100 * idle / turns).toFixed(0).padStart(4)}%     ${(raids / N).toFixed(1).padStart(5)}      ${wiped}`);
+    console.log(`${m.padEnd(4)} ${pol.padEnd(7)} ${String(win).padStart(3)}/${N}   ${(100 * dec / N).toFixed(0).padStart(4)}%       ${(100 * flip / N).toFixed(0).padStart(4)}% of games               ${(100 * close / N).toFixed(0).padStart(4)}%              ${(100 * blow / N).toFixed(0).padStart(4)}%          ${(100 * half / N).toFixed(0).padStart(4)}%                 ${(100 * late / N).toFixed(0).padStart(4)}%                     ${(100 * idle / turns).toFixed(0).padStart(4)}%     ${(raids / N).toFixed(1).padStart(5)}      ${wiped}`);
   }
 }

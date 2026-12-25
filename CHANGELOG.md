@@ -15,6 +15,28 @@
 - Haze starts further off on tall maps, so the United Kingdom's sea is no longer grey.
 - Reduced motion turns off gusts, birds, sparks and swaying; Low quality leaves out the air ribbons and birds. Draw calls are within about 1% of before (Turkey 716, United Kingdom 1,101).
 
+## A tenser, faster Easy game (25 December 2026)
+
+### Added
+- **A crown for the last three rounds.** As the raid rounds begin, a crown worth 3 or 4 points is raised on the land of the house chasing the leader: yours if you are behind, else your closest rival's. Whoever holds that land at the end keeps the points. The Hint, the province card, the rivals and the result screen all know about it (`EASY_RULES.crownTurn`).
+- **The race strip.** When your turn comes round, one line says what the rivals did and where that leaves you, while each house's arms slide to its new score (`js/easy-fx.js`).
+- Scenes for the crown and for the last round, a pillar of light over the crown's land, and crossed swords over an attack on you or on the crown. All of them are still cards with reduced motion, and none blocks a click.
+
+### Changed
+- **Rival turns take about a third of the time** when you play an Easy game: no dice shake, and quick settling and building. Attacks on your land or on the crown keep a real pause. Watch mode keeps its pace.
+- Head starts were tuned again so the player is less often in front by half-time. `node tests/easy-balance.js` now also prints who led at half-time and how often the lead changed in the last three rounds; `NOCROWN=1` leaves the crown out.
+
+## Play with friends on one laptop (25 December 2026)
+
+### Added
+- **Play with friends** on the main menu: two to four people on one laptop, in any of the eight countries. Each person has a name, a house and a council; the table picks simple or full rules, 8, 12 or 20 rounds, and how many computer rivals play (none is fine).
+- **A hand-over screen** between turns covers the board, names the next player and tells them what happened since they last played: land lost, attacks held, goods from the dice, offers waiting and their place in the standings.
+- **A podium** at the end, with everyone's names and what each did best.
+- The shared game has its own save slot (`vassalia.friends.v1`). The full campaign's and Easy game's saves are not touched. Code: `js/friends.js`, `css/friends.css`; test: `tests/friends-playtest.js`. No rule changed (`js/engine.js` is untouched).
+
+### Fixed
+- Starting another game from the menu while the rivals were moving let the old game's loop keep moving pieces in the new one. It now stops.
+
 ## New advisers and historical moments from the history research (13 December 2026)
 
 ### Added
