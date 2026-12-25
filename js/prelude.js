@@ -15,7 +15,7 @@ const CFG_DEFAULT = {
   music: true, musicVolume: 0.35, // the recorded soundtrack, with its own volume
   labels: 'auto',       // auto | all | few
   minimap: true, chronicle: true,
-  counsel: true, counselOpen: true, counselFlat: false, // the strategy panel (js/counsel.js): shown at all, and unfolded on the 3D board and on the flat atlas (where it would cover provinces)
+  counsel: true, counselOpen: true, counselFlat: false, counselWhy: false, // the strategy panel (js/counsel.js): shown at all, and unfolded on the 3D board and on the flat atlas (where it would cover provinces)
   intro: true,          // show the campaign introduction card
   guide: true,          // open the 3D guided tour on the first campaign in each country (js/guide.js)
 };

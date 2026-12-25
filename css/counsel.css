@@ -29,3 +29,19 @@ html[data-campaign] .counsel { top: calc(var(--top) + 50px); max-height: calc(10
 html[data-campaign] .counsel:not(.folded) { padding: 7px 10px 9px; border: 8px solid transparent; border-radius: 0; border-image: var(--u-panel) 84 / 32px round; box-shadow: 0 20px 40px -18px #000;
   background: linear-gradient(180deg, rgba(var(--k0), .55), rgba(var(--k0), .8)) padding-box, var(--u-cloth) 0 0 / 100px auto padding-box, var(--c0) }
 .counsel.tighter .cs-n:last-child:not(.cs-eye), .counsel.tighter .cs-n:has(+ .cs-eye) { display: none }
+/* "Why?": the counsellor who explains the move, who disagrees, and what they think of you */
+.cs-btns { display: flex; align-items: center; gap: 8px; margin-top: 2px } .cs-btns button { flex: none }
+.cs-move button.cs-ask { display: flex; align-items: center; gap: 7px; min-height: 36px; margin: 0; padding: 2px 8px 2px 2px; text-align: left; font-size: 14px; font-weight: 500; color: var(--parch2) }
+.cs-ask .medal { flex: none; width: 30px; height: 30px } .cs-ask span:not(.medal) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.cs-car { width: 8px; height: 8px; margin: -4px 6px 0 0; border: solid var(--gold); border-width: 0 2px 2px 0; rotate: 45deg } .cs-ask[aria-expanded=true] .cs-car { rotate: 225deg; margin-top: 4px }
+.cs-why { display: grid; gap: 6px; padding: 7px 2px 0; border-top: 1px solid rgba(var(--kg), .3); color: var(--parch2) } .cs-say { font-style: italic; color: var(--parch) } .cs-why b { color: var(--parch) }
+.cs-ag { display: flex; gap: 6px } .cs-op { font-size: 13px }
+.cs-d { font-style: normal; font-size: 10px; line-height: 1.9; margin-right: 5px } .cs-ag .cs-d { margin: 0 } .cs-d.up { color: var(--good, #8fd694) } .cs-d.down { color: var(--bad) }
+.cs-news { display: grid; font-size: 13.5px; color: var(--parch2) }
+.cm { position: relative } .cm-op { position: absolute; right: -5px; bottom: -4px; z-index: 2; min-width: 21px; padding: 0 4px; border-radius: 999px; font: 700 11.5px/17px var(--body, sans-serif); text-align: center; color: #fff; background: #1f6b3a; box-shadow: 0 0 0 1px var(--gold-d) } .cm-op.down { background: #9c2a22 }
+.cs-row { display: block; margin-top: 3px } .council .cs-row b { display: inline; font: 700 1em var(--body) !important; color: var(--gold2) }
+/* while a counsellor is talking, the rest of the turn steps back to make room */
+.counsel.asking .cs-aim, .counsel.asking .cs-n:not(.cs-eye) { display: none }
+@media (max-height: 859px) { body:has(.counsel.asking:not([hidden])) :is(.events, .advise) { display: none } }
+.counsel.asking.tighter .cs-n { display: none }
+html[data-campaign] .counsel.asking { max-height: calc(100vh - var(--top) - 174px) }
