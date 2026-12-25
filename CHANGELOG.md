@@ -14,6 +14,20 @@
 - Territory borders glow in the house's colour; the open sea is calmer.
 - Low quality leaves out the lens, the clouds and the sky lighting. The painted ground is kept when a board is rebuilt. On Automatic, a laptop that is still slow at the smallest picture size drops the lens by itself.
 
+## Strategy advice through the whole game (25 December 2026)
+
+### Added
+- **Strategy panel** (`js/counsel.js`, `css/counsel.css`): the stage of the game and what matters in it, the best move now and why, what comes after it, and what to watch in your rivals. "Show me" picks the place and lights the button to press. It folds to a small tab, starts folded on the flat map, and can be turned off in Settings, Overlays.
+- **Historical moments** mark the choice that is worth most.
+- **House choice** marks counsellors that tested best for that house, where they made a clear difference.
+- **Help** has a new part, "Strategy, stage by stage".
+- `tests/counsel-tests.js` plays whole games in a browser using only what the panel says.
+
+### Changed
+- **The advice is stronger** (`js/coach.js`), so Hint and "how to win" are too. It now moves armies to weak borders, accepts pacts worth having, spends spare goods on border armies, and guards the borders in the last round.
+- `js/winning-councils.js` was tested again with the new advice.
+- Easy games keep their own Hint, and online games do not show the panel. No rule of the game changed.
+
 ## Spectacular map: living sea, wind and the houses' arms (25 December 2026)
 
 ### Added
@@ -646,3 +660,14 @@ Built from `Anatolia 81 (4).html`, which is kept byte for byte in `original/`.
 - **Tests:**
   - `tests/engine-sim.js` is the engine regression harness;
   - `tests/browser-tests.js` is the Playwright suite.
+
+## Ornate interface (December 2026)
+
+- `css/regalia.css`, loaded last, dresses every screen in the campaign's own regalia: cast gold frames on enamel, brocade, jewelled corners, struck-metal buttons, beaded portrait rings and an emblem medallion at the head of each dialog. There is one set for each of the eight countries and a ninth, sea-green one for the main menu.
+- Every dialog and the main menu open in a hall: gilded pillars, silk swags and lanterns, with a carved canopy over the frame that differs by country (tulips, a palace roof, a crown, a rising sun, a dome). In the game, crests stand on the panels, bullion fringe hangs from the top bar and headings sit on enamel plaques.
+- `js/flourish.js` adds gold dust, lantern light and glints of the jewels. It is decoration only and is off with reduced motion.
+- The map view is a different building in each country: Iznik tiles for Turkey, glazed brick for Iraq, red lacquer for China, dark timber and cherry blossom for Japan, Art Deco steel for the United States, Gothic stone and stained glass for the United Kingdom, carved granite and bronze for Ireland, inlaid marble for Pakistan. `css/worlds.css` places the lintel, the carved corners, the parapet, the tabs, the End turn button and a miniature landmark; `tools/ui-worlds.js`, `tools/ui-worlds.py` and `tools/ui-statues.js` make the pictures. Run `ui-worlds.js` before `ui-relief.py`, which uses the same materials for frames and pillars.
+- Large titles are set in a display face for each country (OFL fonts). Small labels, map labels and figures stay in Cinzel.
+- The pictures in `assets/ui/` are generated: `node tools/ui-ornament.js <maskDir>` draws the ornament as masks (reusing `js/motifs.js`), then `python3 tools/ui-relief.py <maskDir>` lights them as relief. Change a design or a colour there and run both again.
+- Campaign setup shows the painted map covers and the painted house scenes with their arms, in place of the small drawn emblems.
+- `tools/build-standalone.py` now inlines pictures used by the stylesheets.

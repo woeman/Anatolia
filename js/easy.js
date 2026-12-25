@@ -24,7 +24,7 @@ const EASY = (() => {
       <p class="mut">${watch ? 'Pick a country. Take over whenever you like.' : 'Pick a country.'}</p>
       ${sv ? `<button class="eresume" data-act="easyresume">Continue: ${esc(MAPS[sv.map].name)}, round ${sv.round}</button>` : ''}
       <div class="emaps">${maps.map(m => `<button class="emap" data-act="easymap" data-id="${m.id}" data-watch="${watch ? 1 : 0}">
-        <span class="eimg">${COVERS[m.id] ? `<img src="${COVERS[m.id]}" alt="" loading="lazy" decoding="async">` : `<span class="svgart">${mapArt(m.id)}</span>`}</span>
+        <span class="eimg">${COVERS[m.id] ? `<img src="${COVERS[m.id]}" alt="" decoding="async">` : `<span class="svgart">${mapArt(m.id)}</span>`}</span>
         <b>${esc(m.name)}</b><span class="ehouse">${crest(m.houses[0], 20, m.id)}${esc(m.houses[0].name)}</span><span class="mut small">${m.p.length} ${esc(m.units)}${m.id === FIRST_MAP ? ' · best first map' : ''}</span></button>`).join('')}</div>`;
     $('#title').hidden = true; $('#setup').hidden = true; $('#over').hidden = true;
     $('#easyPick').hidden = false;

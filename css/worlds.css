@@ -1,0 +1,61 @@
+/* worlds.css: the map view as eight different places. Each country's bar, rail, arch, parapet, tabs and End turn button are
+   built from its own material (tools/ui-worlds.js, tools/ui-worlds.py -> assets/ui/<nation>/w-*.webp), and its titles are set in its
+   own display face. Loaded after regalia.css. Nothing here applies to the main menu. */
+html[data-campaign=tur] { --disp: "Berkshire Swash", "Cinzel", "Times New Roman", serif; --ts: 1.04; --w-top: url(../assets/ui/tur/w-top.webp); --w-ledge: url(../assets/ui/tur/w-ledge.webp); --w-wall: url(../assets/ui/tur/w-wall.webp); --w-spl: url(../assets/ui/tur/w-spl.webp); --w-spr: url(../assets/ui/tur/w-spr.webp); --w-tab: url(../assets/ui/tur/w-tab.webp); --w-tabon: url(../assets/ui/tur/w-tab-on.webp); --w-end: url(../assets/ui/tur/w-end.webp); --w-tile: url(../assets/ui/tur/w-tile.webp); --w-statue: url(../assets/ui/tur/w-statue.webp); --u-gold: url(../assets/ui/tur/w-btn.webp); --u-rim: url(../assets/ui/tur/w-rim.webp) }
+html[data-campaign=irq] { --disp: "Caesar Dressing", "Cinzel", "Times New Roman", serif; --ts: 0.96; --w-top: url(../assets/ui/irq/w-top.webp); --w-ledge: url(../assets/ui/irq/w-ledge.webp); --w-wall: url(../assets/ui/irq/w-wall.webp); --w-spl: url(../assets/ui/irq/w-spl.webp); --w-spr: url(../assets/ui/irq/w-spr.webp); --w-tab: url(../assets/ui/irq/w-tab.webp); --w-tabon: url(../assets/ui/irq/w-tab-on.webp); --w-end: url(../assets/ui/irq/w-end.webp); --w-tile: url(../assets/ui/irq/w-tile.webp); --w-statue: url(../assets/ui/irq/w-statue.webp); --u-gold: url(../assets/ui/irq/w-btn.webp); --u-rim: url(../assets/ui/irq/w-rim.webp) }
+html[data-campaign=chn] { --disp: "ZCOOL XiaoWei", "Cinzel", "Times New Roman", serif; --ts: 1.08; --w-top: url(../assets/ui/chn/w-top.webp); --w-ledge: url(../assets/ui/chn/w-ledge.webp); --w-wall: url(../assets/ui/chn/w-wall.webp); --w-spl: url(../assets/ui/chn/w-spl.webp); --w-spr: url(../assets/ui/chn/w-spr.webp); --w-tab: url(../assets/ui/chn/w-tab.webp); --w-tabon: url(../assets/ui/chn/w-tab-on.webp); --w-end: url(../assets/ui/chn/w-end.webp); --w-tile: url(../assets/ui/chn/w-tile.webp); --w-statue: url(../assets/ui/chn/w-statue.webp); --u-gold: url(../assets/ui/chn/w-btn.webp); --u-rim: url(../assets/ui/chn/w-rim.webp) }
+html[data-campaign=jpn] { --disp: "Forum", "Cinzel", "Times New Roman", serif; --ts: 1.1; --w-top: url(../assets/ui/jpn/w-top.webp); --w-ledge: url(../assets/ui/jpn/w-ledge.webp); --w-wall: url(../assets/ui/jpn/w-wall.webp); --w-spl: url(../assets/ui/jpn/w-spl.webp); --w-spr: url(../assets/ui/jpn/w-spr.webp); --w-tab: url(../assets/ui/jpn/w-tab.webp); --w-tabon: url(../assets/ui/jpn/w-tab-on.webp); --w-end: url(../assets/ui/jpn/w-end.webp); --w-tile: url(../assets/ui/jpn/w-tile.webp); --w-statue: url(../assets/ui/jpn/w-statue.webp); --u-gold: url(../assets/ui/jpn/w-btn.webp); --u-rim: url(../assets/ui/jpn/w-rim.webp) }
+html[data-campaign=usa] { --disp: "Limelight", "Cinzel", "Times New Roman", serif; --ts: 0.9; --w-top: url(../assets/ui/usa/w-top.webp); --w-ledge: url(../assets/ui/usa/w-ledge.webp); --w-wall: url(../assets/ui/usa/w-wall.webp); --w-spl: url(../assets/ui/usa/w-spl.webp); --w-spr: url(../assets/ui/usa/w-spr.webp); --w-tab: url(../assets/ui/usa/w-tab.webp); --w-tabon: url(../assets/ui/usa/w-tab-on.webp); --w-end: url(../assets/ui/usa/w-end.webp); --w-tile: url(../assets/ui/usa/w-tile.webp); --w-statue: url(../assets/ui/usa/w-statue.webp); --u-gold: url(../assets/ui/usa/w-btn.webp); --u-rim: url(../assets/ui/usa/w-rim.webp) }
+html[data-campaign=gbr] { --disp: "Almendra", "Cinzel", "Times New Roman", serif; --ts: 1.12; --w-top: url(../assets/ui/gbr/w-top.webp); --w-ledge: url(../assets/ui/gbr/w-ledge.webp); --w-wall: url(../assets/ui/gbr/w-wall.webp); --w-spl: url(../assets/ui/gbr/w-spl.webp); --w-spr: url(../assets/ui/gbr/w-spr.webp); --w-tab: url(../assets/ui/gbr/w-tab.webp); --w-tabon: url(../assets/ui/gbr/w-tab-on.webp); --w-end: url(../assets/ui/gbr/w-end.webp); --w-tile: url(../assets/ui/gbr/w-tile.webp); --w-statue: url(../assets/ui/gbr/w-statue.webp); --u-gold: url(../assets/ui/gbr/w-btn.webp); --u-rim: url(../assets/ui/gbr/w-rim.webp) }
+html[data-campaign=irl] { --disp: "Metamorphous", "Cinzel", "Times New Roman", serif; --ts: 0.9; --w-top: url(../assets/ui/irl/w-top.webp); --w-ledge: url(../assets/ui/irl/w-ledge.webp); --w-wall: url(../assets/ui/irl/w-wall.webp); --w-spl: url(../assets/ui/irl/w-spl.webp); --w-spr: url(../assets/ui/irl/w-spr.webp); --w-tab: url(../assets/ui/irl/w-tab.webp); --w-tabon: url(../assets/ui/irl/w-tab-on.webp); --w-end: url(../assets/ui/irl/w-end.webp); --w-tile: url(../assets/ui/irl/w-tile.webp); --w-statue: url(../assets/ui/irl/w-statue.webp); --u-gold: url(../assets/ui/irl/w-btn.webp); --u-rim: url(../assets/ui/irl/w-rim.webp) }
+html[data-campaign=pak] { --disp: "El Messiri", "Cinzel", "Times New Roman", serif; --ts: 1; --w-top: url(../assets/ui/pak/w-top.webp); --w-ledge: url(../assets/ui/pak/w-ledge.webp); --w-wall: url(../assets/ui/pak/w-wall.webp); --w-spl: url(../assets/ui/pak/w-spl.webp); --w-spr: url(../assets/ui/pak/w-spr.webp); --w-tab: url(../assets/ui/pak/w-tab.webp); --w-tabon: url(../assets/ui/pak/w-tab-on.webp); --w-end: url(../assets/ui/pak/w-end.webp); --w-tile: url(../assets/ui/pak/w-tile.webp); --w-statue: url(../assets/ui/pak/w-statue.webp); --u-gold: url(../assets/ui/pak/w-btn.webp); --u-rim: url(../assets/ui/pak/w-rim.webp) }
+
+/* ---------- the scenery round the board (index.html .scenery): decoration, under every panel ---------- */
+.scenery { display: none } html[data-campaign] .scenery { display: block }
+.scenery i { position: fixed; pointer-events: none; z-index: 5; background-repeat: no-repeat; background-size: 100% 100% }
+.scenery .spl, .scenery .spr { --k: 1; top: var(--top); width: calc(320px * var(--k)); height: calc(230px * var(--k)) }
+.scenery .spl { left: var(--rail); background-image: var(--w-spl); transition: left .2s } .scenery .spr { right: 0; background-image: var(--w-spr) }
+body.drawer-open .scenery .spl { left: calc(var(--rail) + var(--drawer)) }
+.scenery .ledge { left: 0; right: 0; bottom: 0; height: 132px; background: var(--w-ledge) center 0 / 160px 132px repeat-x; pointer-events: auto; clip-path: inset(44px 0 0 0); } .scenery .crest { left: 0; right: 0; bottom: 88px; height: 44px; background: var(--w-ledge) center 0 / 160px 132px repeat-x }
+@media (max-width: 1500px), (max-height: 820px) { .scenery .spl, .scenery .spr { --k: .78 } } @media (max-width: 1300px), (max-height: 700px) { .scenery .spl, .scenery .spr { --k: .62 } }
+html.reduce .scenery .spl { transition: none }
+
+/* ---------- the lintel ---------- */
+html[data-campaign] .topbar { background: none; box-shadow: none; border: 0 }
+html[data-campaign] .topbar::before { content: ''; position: absolute; inset: 0 0 -46px; z-index: -1; opacity: 1; pointer-events: none; background: var(--w-top) center 0 / 160px 110px repeat-x; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)) }
+html[data-campaign] .topbar::after { display: none }
+html[data-campaign] .brand h1 { font-size: calc(23px * var(--ts)) }
+html[data-campaign] .hud .res { border: 4px solid transparent; border-image: var(--w-tile) 40 fill / 18px; background: none; padding-block: 3px }
+html[data-campaign] .hud .score { background: radial-gradient(closest-side, var(--en), transparent) }
+
+/* ---------- the wall of doors ---------- */
+html[data-campaign] .rail { padding-top: 46px; background: var(--w-wall) 0 0 / 64px 128px repeat-y; box-shadow: 10px 0 22px -8px rgba(0, 0, 0, .8) }
+html[data-campaign] #stabs { gap: 4px; padding-right: 7px }
+html[data-campaign] #stabs button, html[data-campaign] #stabs button:hover, html[data-campaign] #stabs button[aria-selected=true] { width: 54px; min-height: 58px; padding: 10px 0 4px; border: 0; border-image: none; border-radius: 0; background: var(--w-tab) center / 54px 58px no-repeat }
+html[data-campaign] #stabs button:hover { filter: brightness(1.35) } html[data-campaign] #stabs button[aria-selected=true] { background-image: var(--w-tabon); filter: drop-shadow(0 0 9px rgba(var(--kg), .7)) }
+
+/* ---------- the parapet and what stands on it ---------- */
+html[data-campaign] .council-strip::before, html[data-campaign] .turnctl::before, html[data-motif] .mapctl::before, body.inspecting::before { display: none }
+html[data-campaign] .council-strip, html[data-campaign] .mapctl, html[data-campaign] .turnctl { bottom: 8px; box-shadow: 0 3px 10px rgba(0, 0, 0, .8), 0 0 0 1px rgba(0, 0, 0, .6) }
+html[data-campaign] .endturn, html[data-campaign] .endturn:disabled { border: 0; border-image: none; background: var(--w-end) center / 100% 100% no-repeat; min-width: 226px; min-height: 66px; padding: 0 36px 1px; font-size: calc(19px * var(--ts)); letter-spacing: .04em }
+html[data-campaign] .minimap { bottom: 146px } html[data-campaign] .events, html[data-campaign] .advise { bottom: 138px } html[data-campaign] body.drawer-open .advise { bottom: 206px }
+html[data-campaign] .toast { bottom: 136px } html[data-campaign] .guide { bottom: 130px } html[data-campaign] .legendpop { bottom: 138px }
+html[data-campaign] body.dock-lift .minimap, html[data-campaign] body.dock-lift .events, html[data-campaign] body.dock-lift .legendpop { bottom: max(146px, var(--dockb, 96px)) }
+html[data-campaign] .inspector { top: calc(var(--top) + 50px) !important; max-height: calc(100vh - var(--top) - 196px) } html[data-campaign] body.dock-lift .inspector { max-height: calc(100vh - var(--top) - var(--dockb, 96px) - 62px) }
+html[data-campaign] .drawer { padding-top: 54px }
+/* a landmark in miniature stands on the turn control, beside the minimap */
+@media (min-width: 1300px) and (min-height: 740px) { body:not(.dock-lift):not(.watching) .turnctl::after { content: ''; position: absolute; left: 10px; bottom: calc(100% - 3px); width: 150px; height: 138px; pointer-events: none; background: var(--w-statue) center bottom / contain no-repeat; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .7)) } }
+@media (max-height: 860px) { body.inspecting .turnctl::after { display: none } }
+
+/* ---------- lettering: the display faces differ in width, so --ts evens them out. Small labels stay in Cinzel ---------- */
+html[data-campaign] :is(.brand h1, .box h2, .pagehero h2, .hb h2, .ch h2, .endturn, button.big, h3.orn, .opt b, .emap b, .hd b, .gname, .councilrow b, .houseshow h3, .rollbanner) { font-family: var(--disp) }
+html[data-campaign] :is(.box h2, .pagehero h2, .hb h2, .ch h2) { letter-spacing: .015em; font-size: calc(var(--fs, 30px) * var(--ts)) }
+html[data-campaign] :is(.pagehero h2, .ch h2) { --fs: 28px } html[data-campaign] .hb h2 { --fs: 24px } html[data-campaign] :is(.herohead h2, .ovt h2) { --fs: clamp(36px, 4vw, 56px) } html[data-campaign] .introbody h2 { --fs: 34px }
+html[data-campaign] h3.orn { letter-spacing: .06em; font-size: calc(16px * var(--ts)); text-transform: none; font-variant: normal } html[data-campaign] .drawer h3.orn { letter-spacing: .04em !important; font-size: calc(15px * var(--ts)) !important } html[data-campaign] .box h3.orn { font-size: calc(20px * var(--ts)) !important }
+/* the dice numeral drops in below the lintel */
+html[data-campaign] .rollbanner { margin-top: 44px }
+html[data-campaign] .dclose { top: 0; margin: 0 -6px -36px auto }
+
+/* ---------- dialogs: the same building seen from inside. The lintel's cornice runs over the pillars in place of the swags ---------- */
+html[data-campaign] .modal:not(.handover)::after { left: 0; right: 0; background: var(--w-top) center -57px / 160px 110px repeat-x, var(--u-lamp) 110px 14px / 76px 210px no-repeat, var(--u-lamp) right 110px top 14px / 76px 210px no-repeat; clip-path: inset(0 0 -20px 0) }
+html[data-campaign] .modal:not(.handover)::before { background-position: 14px 12px, right 14px top 12px, left 14px bottom 0, right 14px bottom 0, 14px 12px, right 14px top 12px, 0 0 }
