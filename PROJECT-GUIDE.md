@@ -36,6 +36,8 @@ Saves use the original's browser storage key (`anatolia81.v1`). An unfinished ga
 | `js/boardfx.js` | The board's sea, wind, flags and capital arms |
 | `js/friends.js`, `css/friends.css` | Play with friends on one laptop: setup, the hand-over between turns, its save slot and the podium |
 | `js/world3d.js` | The 3D board |
+| `js/watch-tv.js`, `css/watch-tv.css` | The long Watch mode, `index.html?watch=1`: a show that plays itself, with its own camera, light and captions. The addresses and styles are listed at the top of the file. It keeps the page's storage in memory, so it never touches saves or settings |
+| `js/watch-play.js`, `js/watch-seeds.js` | The four ways its houses play, and the games worth showing (made by `node tests/watch-sim.js search`) |
 | `js/ui.js` | The interface, built from the original's UI code. Every action still goes through the original rules |
 | `assets/<kind>/<id>/` | Artwork, one folder per subject (`characters`, `houses`, `campaigns`, `events`, `research`, `resources`). Currently the concept-pack paintings and three concept portraits |
 | `ARTWORK-SPEC.md` | The artist delivery guide: ids, folders, sizes, meta.json, variants |
@@ -77,5 +79,6 @@ Drop files into `assets/<kind>/<id>/` and run `node tools/scan-artwork.js`. No c
 - `node tests/engine-sim.js js` plays 48 bot-only campaigns (8 maps × 3 rule sets × 2 seeds) with invariant checks, then prints a fingerprint of every result. Run it with `original/Anatolia-81-original.html` in place of `js` to get the original's fingerprint: the two must match.
 - `node tests/browser-tests.js [outDir]` drives the real page in headless Chromium with Playwright. It covers every action, every campaign, both renderers, save and reload, settings and three window sizes. It writes `results.json` and screenshots to `outDir`.
 - `node tests/friends-playtest.js [map] [players] [rounds] [full] [rivals]` plays a whole shared-laptop game through the interface.
+- `node tests/watch-sim.js check` replays every game the long Watch mode can show, and `node tests/watch-tv-test.js` runs its styles to the end in a browser.
 
 See `TEST-REPORT.md` for the latest results and known issues.

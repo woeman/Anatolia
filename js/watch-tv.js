@@ -372,7 +372,7 @@ const WATCHTV = (() => {
   async function harbour(first) {
     if (!TITLE3D.available()) return; const host = document.createElement('div'); host.className = 'wt-sea'; el.insertBefore(host, el.firstChild);
     $('#title').className = 'screen see-through'; $('#title').hidden = false; // the port only runs while the menu counts as open (it stays invisible)
-    TITLE3D.at = 14; const eyes = k => { const q = ease(k); TITLE3D.at = 14 + k * 46; TITLE3D.cam = { p: [lerp(-62, -20, q), lerp(9, 30, q), lerp(96, 46, q)], l: [lerp(-8, 34, q), lerp(20, 17, q), -230] }; }; eyes(0);
+    TITLE3D.at = 14; const eyes = k => { const q = ease(k); TITLE3D.at = 14 + k * 46; TITLE3D.cam = { p: [lerp(-48, -22, q), lerp(9, 28, q), lerp(92, 48, q)], l: [lerp(34, 52, q), lerp(20, 16, q), -230] }; }; eyes(0);
     try {
       if (!TITLE3D.mount(host)) return; await sleep(500); tween(25000, eyes, 'sea'); OPEN.innerHTML = '<h1>Vassalia</h1>'; OPEN.style.opacity = 0;
       await black(false, 1800); if (first) ready(); say('chapter', { title: 'The harbour' }); await sleep(2200); show(OPEN, true, 1600); await sleep(6500); show(OPEN, false, 1500); await sleep(9500); await black(true, 1600);
