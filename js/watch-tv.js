@@ -105,6 +105,8 @@ const WATCHTV = (() => {
   // damped spring, so it can be sent somewhere new at any moment and never jerks.
   const film = { wash: 0.13, glaze: 0, mini: 0.4, tone: null, light: 1, eye(camera, target) { if (E.v.d === undefined) return; camera.position.set(E.px, E.py, E.pz); target.set(E.v.x, E.v.y, E.v.z); camera.lookAt(E.v.x, E.v.y, E.v.z); } };
   const KEYS = ['x', 'z', 'y', 'd', 'p', 'w'], E = { v: {}, s: {}, g: {}, t: {}, drift: 0, push: 0, sway: 0, px: 0, py: 60, pz: 60, lift: 0, ls: 0 };
+  // how high the built and planted things stand, cell by cell (redwoods, towers, walls): read once per country from the scenery
+  let HG = null; const tall = (x, z) => { x |= 0; z |= 0; return HG && x >= 0 && z >= 0 && x < W && z < H && HG.length === W * H ? HG[z * W + x] : 0; };
   let washed = 0.13, washT = 0;
   let U = 1.5, HB = null, peaks = [], WASH = 0.13;
   function jump(g) { for (const k of KEYS) { E.v[k] = E.g[k] = g[k] ?? E.g[k] ?? 0; E.s[k] = 0; } E.drift = g.drift || 0; E.push = g.push || 0; E.lift = 0; fly(0); }
@@ -118,6 +120,7 @@ const WATCHTV = (() => {
     E.px = x + Math.sin(W2) * r; E.pz = z + Math.cos(W2) * r; let Y = y + Math.cos(P2) * d;
     // stay well clear of the mountains: the ground's height under the camera, and a little way ahead of it
     let need = 3.2 * U + 1; for (const m of peaks) { const q = Math.hypot(m.x - E.px, m.y - E.pz); if (q < m.r + 2.4 * U) need = Math.max(need, m.h + 2 * U); }
+    for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const h = tall(E.px + i * 1.3 * U, E.pz + j * 1.3 * U); if (h > 2.6) need = Math.max(need, h + 0.9 * U); }
     const want = Math.max(0, need - Y); E.lift += (want - E.lift) * Math.min(1, dt * 1.6); E.py = Y + Math.max(E.lift, need * 0.62 - Y);
     film.wash += (WASH - film.wash) * Math.min(1, dt * 0.9); film.glaze = Math.max(0, film.wash - 0.16) * 0.42;
     if (Math.abs(film.wash - washed) > 0.03 && clock - washT > 200 && V3.on && S && !cover) { washed = film.wash; washT = clock; lay(); }
@@ -131,7 +134,7 @@ const WATCHTV = (() => {
   // the patch of land some territories cover
   function patch(ps) { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const p of ps) { const I = info(p); a = Math.min(a, I.ax); b = Math.max(b, I.ax); c = Math.min(c, I.ay); d = Math.max(d, I.ay); } return { x: (a + b) / 2, z: (c + d) / 2, rx: (b - a) / 2, rz: (d - c) / 2 }; }
   // how much stands between the camera and what it looks at, from one bearing
-  function hidden(x, z, d, p, w) { let s = 0; const y0 = 2; for (let i = 1; i < 14; i++) { const q = d * i / 14, X = x + Math.sin(w) * Math.sin(p) * q, Z = z + Math.cos(w) * Math.sin(p) * q, Y = y0 + Math.cos(p) * q; for (const m of peaks) if (m.h > Y && Math.hypot(m.x - X, m.y - Z) < m.r * (1 - Y / m.h * 0.6)) s++; } return s; }
+  function hidden(x, z, d, p, w) { let s = 0; const y0 = 2; for (let i = 1; i < 14; i++) { const q = d * i / 14, X = x + Math.sin(w) * Math.sin(p) * q, Z = z + Math.cos(w) * Math.sin(p) * q, Y = y0 + Math.cos(p) * q; for (const m of peaks) if (m.h > Y && Math.hypot(m.x - X, m.y - Z) < m.r * (1 - Y / m.h * 0.6)) s++; if (i > 1 && tall(X, Z) > Y) s += 0.7; } return s; }
   // the clearest bearing near the one we want. The towns are laid out to be seen from the south, so it never strays far round
   function bearing(x, z, d, p, want) { let b = want, bs = 1e9; for (const o of [0, 0.2, -0.2, 0.4, -0.4, 0.6, -0.6]) { const w = want + o; if (Math.abs(w) > 1.05) continue; const s = hidden(x, z, d, p, w) + Math.abs(o) * 1.6; if (s < bs) { bs = s; b = w; } } return b; }
   let side = 1;
@@ -141,7 +144,7 @@ const WATCHTV = (() => {
     if (Math.abs(W2) > 0.6) side = -Math.sign(W2); go({ x: a.x, z: a.z, y, d: D, p, w: W2, drift: drift * side, push }, secs);
   }
   // the whole country, its near shore included: the near side needs more room than the far one
-  const wholeD = p => Math.max((HB.rx + 6) / (tanV * aspect()) + HB.rz * Math.sin(p) * 0.35, (HB.rz + 6) * (Math.cos(p) / tanV + Math.sin(p) * 0.5) * 0.94);
+  const wholeD = p => Math.max((HB.rx + 6) / (tanV * aspect()) + HB.rz * Math.sin(p) * 0.35, (HB.rz + 6) * (Math.cos(p) / tanV + Math.sin(p) * 0.72));
   function whole(secs = 6, o = {}) { const p = o.p ?? 0.72; go({ x: HB.x, z: HB.z + HB.rz * 0.14, y: 0, d: wholeD(p) * (o.k || 1), p, w: o.w ?? clamp(E.v.w * 0.4, -0.3, 0.3), drift: o.drift ?? 0.008 * side, push: o.push || 0 }, secs); }
 
   // ---------- light: the hour a game is played at ----------
@@ -224,6 +227,7 @@ const WATCHTV = (() => {
   function measure() {
     const I = window.__v3().info, land = I.reduce((s, x) => s + x.n, 0) / I.length, ms = clamp(Math.sqrt(land) * 0.27, 1.1, 3); U = Math.max(1.25, ms * 0.5);
     HB = patch(P.map((_, i) => i)); if (MAPD.id === 'usa') { const main = P.map((_, i) => i).filter(i => !/Alaska|Hawaii/.test(P[i].n)); HB = patch(main); }
+    HG = new Float32Array(W * H); for (const t of window.__v3().tiles) if (t.deco) { const a = t.deco.geometry.attributes.position.array; for (let k = 0; k < a.length; k += 9) { const x = a[k] | 0, z = a[k + 2] | 0; if (x >= 0 && z >= 0 && x < W && z < H && HG[z * W + x] < a[k + 1]) HG[z * W + x] = a[k + 1]; } }
     peaks = []; for (const x of I) { for (const m of x.mts) peaks.push({ x: m.x, y: m.y, r: m.r, h: 1.5 + m.h * 1.75 }); for (const m of x.hills) peaks.push({ x: m.x, y: m.y, r: m.r, h: 1.6 + m.h * 1.4 }); }
     S.f.forEach(f => { const J = I[f.cap]; peaks.push({ x: J.ax, y: J.ay, r: 1.2 * U, h: 2 + 2 * U }); });
   }
@@ -336,10 +340,10 @@ const WATCHTV = (() => {
   }
   async function finale(c, R, me) {
     const dom = S.over && S.over.type === 'domination', w = dom ? S.over.fi : ranking()[0].i, f = S.f[w];
-    point(-1); lay(); uncap(); race(true); WASH = 0.8; if (hour !== 'dusk') setHour('gold', 9000); whole(6.5, { p: 0.74, w: 0.12 * side, drift: 0.012 * side }); await sleep(3600);
+    point(-1); lay(); uncap(); race(true); WASH = 0.8; setHour('noon', 2500); whole(6.5, { p: 0.74, w: 0.12 * side, drift: 0.012 * side }); await sleep(3600);
     ownList(w).forEach((p, i) => sleep(i * 55).then(() => V3.ring(p, f.col, 1.1, 1.3)));
     cap(`${verb(w, 'rules', 'rule')} ${MAPD.id === 'tur' ? 'Anatolia' : MAPD.id === 'gbr' ? 'Britain' : MAPD.id === 'usa' ? 'America' : MAPD.name}`, w, 7500); await sleep(4200);
-    race(false); WASH = 0.18; shot([f.cap], { d: 15.5, p: 1.13, w: -0.3 * side, secs: 8, drift: 0.035 }); await sleep(9400);
+    race(false); WASH = 0.18; setHour('gold', 6000); shot([f.cap], { d: 15.5, p: 1.13, w: -0.3 * side, secs: 8, drift: 0.035 }); await sleep(9400);
   }
 
   // ---------- a chapter that is a flight ----------
@@ -379,7 +383,7 @@ const WATCHTV = (() => {
   async function agesChapter(c, first, n) {
     await board(c, 0, any(['quill', 'sword', 'coin'])); await raise(); setHour('noon'); film.wash = WASH = 0.42; side = n % 2 ? 1 : -1;
     jump({ x: HB.x, z: HB.z + HB.rz * 0.14, y: 0, d: wholeD(0.8) * 1.12, p: 0.62, w: -0.32 * side }); whole(26, { p: 0.86, k: 0.86, w: 0.3 * side, drift: 0 }); OPEN.innerHTML = `<h1>${esc(MAPD.name)}</h1>`; OPEN.style.opacity = 0; ART.forEach(d => { d.style.opacity = 0; }); cover = false; await sleep(200);
-    black(false, 1200).then(() => { if (first) ready(); say('chapter', { title: MAPD.name }); }); await sleep(1300); show(OPEN, true, 700); await sleep(1900); show(OPEN, false, 700); await sleep(500); race(true); setHour('gold', 24000);
+    black(false, 1200).then(() => { if (first) ready(); say('chapter', { title: MAPD.name }); }); await sleep(1300); show(OPEN, true, 700); await sleep(1900); show(OPEN, false, 700); await sleep(500); race(true);
     const per = 27000 / S.maxRounds / S.f.length;
     for (let g = 0; g < 900 && !S.over; g++) { const t0 = clock, l0 = S.log[0]; WATCHPLAY.open(); auto(); const l = S.log.slice(0, S.log.indexOf(l0) < 0 ? 12 : S.log.indexOf(l0)).map(x => /The capital of §f(\d+)§/.exec(x.s)).find(Boolean); if (l) { cap(`The capital of ${theName(+l[1], 1)} falls`, +l[1], 1700); V3.ring(S.f[+l[1]].cap, S.f[+l[1]].col, 3, 1.5); } lay(); race(true); await sleep(Math.max(90, per - (clock - t0))); if (S.over || !nextTurn()) break; }
     const w = S.over && S.over.type === 'domination' ? S.over.fi : ranking()[0].i; WASH = 0.55; whole(5, { p: 0.7, w: 0.1 * side }); await sleep(700); ownList(w).forEach((p, i) => sleep(i * 45).then(() => V3.ring(p, S.f[w].col, 1.1, 1.2))); cap(verb(w, 'prevails', 'prevail'), w, 4200); await sleep(4800); race(false);
