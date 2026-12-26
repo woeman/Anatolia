@@ -1,0 +1,393 @@
+/* preview.css — Vassalia Iraq (lapis, antique gold & warm parchment) styling for maps/iraq-3d/index.html */
+:root {
+  --ink: #f5ecd8;
+  --mut: #c7bca0;
+  --gold: #d9b562;
+  --gold-hi: #f3d88e;
+  --panel: rgba(15, 34, 52, 0.86);
+  --panel-solid: #10253a;
+  --border: rgba(217, 181, 98, 0.42);
+  --green: #2fe0a8;
+  --red: #ff5640;
+  --font-disp: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans: "Alegreya Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #13283c;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.iraq3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.iraq3d-canvas:active { cursor: grabbing; }
+
+#labels {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+/* Painterly cartographic city & province labels */
+.iq-city-lbl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px 2px 6px;
+  border-radius: 999px;
+  background: rgba(20, 16, 11, 0.62);
+  border: 1px solid rgba(235, 206, 138, 0.42);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  color: #fbf3de;
+  white-space: nowrap;
+  transition: opacity 180ms ease, background 150ms ease, border-color 150ms ease;
+  will-change: transform, opacity;
+}
+.iq-city-lbl .iq-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f2cf78;
+  box-shadow: 0 0 0 1.5px rgba(34, 22, 9, 0.8);
+  flex: none;
+}
+.iq-city-lbl.tier-key {
+  padding: 3px 9px 3px 7px;
+  background: rgba(16, 30, 44, 0.80);
+  border-color: rgba(238, 200, 108, 0.78);
+}
+.iq-city-lbl.tier-key .iq-dot {
+  width: 7px;
+  height: 7px;
+  background: #ffd76a;
+}
+.iq-city-lbl.tier-key .iq-cname {
+  font-family: var(--font-disp);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff6dc;
+}
+.iq-city-lbl .iq-cname {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+.iq-city-lbl .iq-pname {
+  font-size: 10.5px;
+  color: #d6c59d;
+  padding-left: 4px;
+  border-left: 1px solid rgba(235, 206, 138, 0.28);
+}
+.iq-city-lbl.is-hov {
+  background: rgba(26, 48, 68, 0.90);
+  border-color: #f7df99;
+}
+.iq-city-lbl.is-sel {
+  background: rgba(114, 78, 16, 0.92);
+  border-color: #ffe285;
+  box-shadow: 0 0 14px rgba(255, 198, 52, 0.45);
+}
+
+/* Subtle physical geography cartographic lettering */
+.iq-geo-lbl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-disp);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.20em;
+  font-size: 11px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(20, 15, 9, 0.62), 0 0 10px rgba(20, 15, 9, 0.35);
+  transition: opacity 220ms ease;
+}
+.iq-geo-river, .iq-geo-sea { color: #d8f1f7; font-size: 10.5px; letter-spacing: 0.24em; }
+.iq-geo-marsh { color: #dcebc4; }
+.iq-geo-mountain { color: #f4ebd8; }
+.iq-geo-desert { color: #faeccf; }
+
+/* Top bar */
+.topbar {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.brand-card {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.crest-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f5d882, #b88428 65%, #5b3b0e);
+  border: 2px solid #f7e4a4;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-disp);
+  font-weight: 700;
+  font-size: 15px;
+  color: #1a1207;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  flex: none;
+}
+.brand-card h1 {
+  margin: 0;
+  font-family: var(--font-disp);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fcf2d8;
+}
+.brand-card p {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  color: var(--mut);
+}
+
+.region-bar {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+button.chip {
+  appearance: none;
+  border: 1px solid rgba(217, 181, 98, 0.30);
+  background: rgba(255, 245, 220, 0.06);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+button.chip:hover {
+  background: rgba(217, 181, 98, 0.20);
+  border-color: rgba(243, 216, 142, 0.65);
+}
+button.chip[aria-pressed="true"], button.chip.active {
+  background: linear-gradient(180deg, rgba(217, 181, 98, 0.34), rgba(162, 118, 36, 0.34));
+  border-color: var(--gold-hi);
+  color: #fff8e6;
+}
+
+/* Bottom control toolbar */
+.controls-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.controls-bar .sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(217, 181, 98, 0.28);
+  margin: 0 2px;
+}
+
+/* Province inspector panel */
+.inspector {
+  position: fixed;
+  right: 16px;
+  bottom: 74px;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  z-index: 10;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.inspector[hidden] { display: none; }
+.inspector .kicker {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-weight: 700;
+}
+.inspector h2 {
+  margin: 3px 0 2px;
+  font-family: var(--font-disp);
+  font-size: 18px;
+  color: #fff6df;
+}
+.inspector .native {
+  font-size: 13.5px;
+  color: var(--mut);
+  margin-bottom: 8px;
+}
+.inspector .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.pill {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 245, 220, 0.08);
+  border: 1px solid rgba(217, 181, 98, 0.28);
+  color: #efe3c8;
+}
+.pill.key { border-color: var(--gold-hi); color: #ffe79e; }
+.inspector .note {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #e4d9be;
+}
+.inspector .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.btn-gold {
+  appearance: none;
+  border: 1px solid #f5da8c;
+  background: linear-gradient(180deg, #cfa247, #9c6e1b);
+  color: #fff9ea;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.btn-gold:hover { filter: brightness(1.08); }
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--mut);
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+.close-btn:hover { color: #fff; }
+
+/* Guided mode Avicenna banner */
+.guide-card {
+  position: fixed;
+  left: 16px;
+  bottom: 74px;
+  width: 330px;
+  max-width: calc(100vw - 32px);
+  z-index: 10;
+  background: var(--panel);
+  border: 1px solid rgba(243, 216, 142, 0.58);
+  border-radius: 12px;
+  padding: 13px 15px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.guide-card[hidden] { display: none; }
+.guide-card .gkick {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-hi);
+  font-weight: 700;
+}
+.guide-card h3 {
+  margin: 2px 0 6px;
+  font-family: var(--font-disp);
+  font-size: 15px;
+  color: #fff6df;
+}
+.guide-card p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.42;
+  color: #ebe0c7;
+}
+.guide-card .g-green { color: var(--green); font-weight: 700; }
+.guide-card .g-gold { color: var(--gold-hi); font-weight: 700; }
+.guide-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+body.clean-ui .topbar,
+body.clean-ui .controls-bar,
+body.clean-ui .inspector,
+body.clean-ui .guide-card {
+  display: none !important;
+}
+
+@media (max-width: 820px) {
+  .topbar { flex-direction: column; align-items: stretch; }
+  .region-bar { overflow-x: auto; flex-wrap: nowrap; }
+  .controls-bar { width: calc(100vw - 24px); overflow-x: auto; }
+}
