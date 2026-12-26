@@ -30,7 +30,7 @@ const WATCHTV = (() => {
   function programme() {
     if (style === 'grand') {
       const order = mix(['sword', 'quill', 'coin']), hows = [order[0], 'crown', order[1], 'sword', order[2], order[0] === 'sword' ? 'quill' : 'sword'];
-      return hows.map(h => game(deck(), h, h === 'crown' ? 215 : 275));
+      return [{ type: 'sea' }].concat(hows.map(h => game(deck(), h, h === 'crown' ? 215 : 275)));
     }
     if (style === 'postcards') return mix(ALL).map(map => ({ type: 'cards', map, seed: Math.floor(rnd() * 1e6) }));
     if (style === 'ages') return mix(ALL).map(map => ({ type: 'ages', map, seed: Math.floor(rnd() * 1e6) }));
@@ -67,9 +67,9 @@ const WATCHTV = (() => {
 
   // ---------- the screen ----------
   const el = document.createElement('div'); el.id = 'wtv'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = '<div class="wt-art"><div></div><div></div></div><div class="wt-vig"></div><div class="wt-race"><i class="wt-time"><b></b></i></div><div class="wt-cap"></div><div class="wt-open"></div><div class="wt-black"></div>';
+  el.innerHTML = '<div class="wt-art"><div></div><div></div></div><div class="wt-vig"></div><div class="wt-top"></div><div class="wt-race"><i class="wt-time"><b></b></i></div><div class="wt-cap"></div><div class="wt-open"></div><div class="wt-black"></div>';
   document.body.appendChild(el); document.body.classList.add('wtv'); if (TV) document.body.classList.add('wtv-in');
-  const $e = c => el.querySelector(c), ART = [...el.querySelectorAll('.wt-art>div')], CAP = $e('.wt-cap'), OPEN = $e('.wt-open'), BLACK = $e('.wt-black'), RACE = $e('.wt-race');
+  const $e = c => el.querySelector(c), ART = [...el.querySelectorAll('.wt-art>div')], CAP = $e('.wt-cap'), OPEN = $e('.wt-open'), BLACK = $e('.wt-black'), RACE = $e('.wt-race'), TOP = $e('.wt-top');
   let cover = true, artN = 0, kb = [null, null];
   const show = (e, on, ms = 500, id = e) => { const a = +(e.style.opacity || 0), b = on ? 1 : 0; return tween(ms, k => { e.style.opacity = lerp(a, b, ease(k)); }, id); };
   const black = (on, ms) => show(BLACK, on, ms);
@@ -96,15 +96,16 @@ const WATCHTV = (() => {
     if (on && !chips.length) { S.f.forEach((f, i) => { const d = document.createElement('span'); d.className = 'wt-chip' + (i === S.hi ? ' us' : ''); d.style.setProperty('--c', f.col); d.innerHTML = `${crest(f, 30)}<b></b>`; RACE.appendChild(d); chips.push(d); }); }
     if (on) { const rk = ranking(), n = S.f.length; rk.forEach((r, k) => { const d = chips[r.i]; d.style.transform = `translateX(${(k - (n - 1) / 2) * 100}%)`; d.classList.toggle('out', !S.f[r.i].alive); d.classList.toggle('first', k === 0); const b = d.lastChild; if (b.textContent !== String(r.s.total)) b.textContent = r.s.total; });
       $e('.wt-time b').style.transform = `scaleX(${clamp((S.round - 1 + S.turn / n) / S.maxRounds, 0, 1).toFixed(3)})`; }
-    if (on !== raceOn) { raceOn = on; show(RACE, on, 700); }
+    if (on !== raceOn) { raceOn = on; show(RACE, on, 700); show(TOP, on, 700); }
   }
-  function norace() { raceOn = false; chips.forEach(c => c.remove()); chips = []; RACE.style.opacity = 0; }
+  function norace() { raceOn = false; chips.forEach(c => c.remove()); chips = []; RACE.style.opacity = TOP.style.opacity = 0; }
 
   // ---------- the camera ----------
   // It holds a target on the ground, a distance, a tilt and a bearing, and every one of them is pulled towards its goal by a
   // damped spring, so it can be sent somewhere new at any moment and never jerks.
-  const film = { wash: 0.13, mini: 0.4, tone: null, light: 1, eye(camera, target) { if (E.v.d === undefined) return; camera.position.set(E.px, E.py, E.pz); target.set(E.v.x, E.v.y, E.v.z); camera.lookAt(E.v.x, E.v.y, E.v.z); } };
+  const film = { wash: 0.13, glaze: 0, mini: 0.4, tone: null, light: 1, eye(camera, target) { if (E.v.d === undefined) return; camera.position.set(E.px, E.py, E.pz); target.set(E.v.x, E.v.y, E.v.z); camera.lookAt(E.v.x, E.v.y, E.v.z); } };
   const KEYS = ['x', 'z', 'y', 'd', 'p', 'w'], E = { v: {}, s: {}, g: {}, t: {}, drift: 0, push: 0, sway: 0, px: 0, py: 60, pz: 60, lift: 0, ls: 0 };
+  let washed = 0.13, washT = 0;
   let U = 1.5, HB = null, peaks = [], WASH = 0.13;
   function jump(g) { for (const k of KEYS) { E.v[k] = E.g[k] = g[k] ?? E.g[k] ?? 0; E.s[k] = 0; } E.drift = g.drift || 0; E.push = g.push || 0; E.lift = 0; fly(0); }
   // send the camera to a new shot, arriving in about `secs`
@@ -118,7 +119,9 @@ const WATCHTV = (() => {
     // stay well clear of the mountains: the ground's height under the camera, and a little way ahead of it
     let need = 3.2 * U + 1; for (const m of peaks) { const q = Math.hypot(m.x - E.px, m.y - E.pz); if (q < m.r + 2.4 * U) need = Math.max(need, m.h + 2 * U); }
     const want = Math.max(0, need - Y); E.lift += (want - E.lift) * Math.min(1, dt * 1.6); E.py = Y + Math.max(E.lift, need * 0.62 - Y);
-    film.wash += (WASH - film.wash) * Math.min(1, dt * 0.9);
+    film.wash += (WASH - film.wash) * Math.min(1, dt * 0.9); film.glaze = Math.max(0, film.wash - 0.16) * 0.42;
+    if (Math.abs(film.wash - washed) > 0.03 && clock - washT > 200 && V3.on && S && !cover) { washed = film.wash; washT = clock; lay(); }
+    const f = d > 44 * U; if (f !== far) { far = f; document.body.classList.toggle('wt-far', f); if (V3.on && S) clear(); }
     film.mini = clamp(1.05 - d / (34 * U), 0, 1) * 0.62;
   }
   const info = p => window.__v3().info[p], aspect = () => innerWidth / Math.max(1, innerHeight);
@@ -137,8 +140,9 @@ const WATCHTV = (() => {
     const a = patch(ps), D = Math.max(d * U * near(), fit(a.rx + pad * U, a.rz + pad * U, p)), W2 = bearing(a.x, a.z, D, p, w ?? clamp(E.v.w + side * 0.16, -0.75, 0.75));
     if (Math.abs(W2) > 0.6) side = -Math.sign(W2); go({ x: a.x, z: a.z, y, d: D, p, w: W2, drift: drift * side, push }, secs);
   }
-  const wholeD = p => fit(HB.rx + 5, HB.rz + 5, p) * 0.93;
-  function whole(secs = 6, o = {}) { const p = o.p ?? 0.72; go({ x: HB.x, z: HB.z + HB.rz * 0.05, y: 0, d: wholeD(p) * (o.k || 1), p, w: o.w ?? clamp(E.v.w * 0.4, -0.3, 0.3), drift: o.drift ?? 0.008 * side, push: o.push || 0 }, secs); }
+  // the whole country, its near shore included: the near side needs more room than the far one
+  const wholeD = p => Math.max((HB.rx + 6) / (tanV * aspect()) + HB.rz * Math.sin(p) * 0.35, (HB.rz + 6) * (Math.cos(p) / tanV + Math.sin(p) * 0.5) * 0.94);
+  function whole(secs = 6, o = {}) { const p = o.p ?? 0.72; go({ x: HB.x, z: HB.z + HB.rz * 0.14, y: 0, d: wholeD(p) * (o.k || 1), p, w: o.w ?? clamp(E.v.w * 0.4, -0.3, 0.3), drift: o.drift ?? 0.008 * side, push: o.push || 0 }, secs); }
 
   // ---------- light: the hour a game is played at ----------
   const HOURS = {
@@ -156,9 +160,11 @@ const WATCHTV = (() => {
   }
 
   // ---------- the board ----------
-  function lay() { // redraw the board after a move, without the counters nobody on a couch needs
-    if (!V3.on) return; V3.sync(); const v = window.__v3(); if (!v.tiles.length) return;
-    v.tiles.forEach((t, i) => { const free = S.pv[i].o < 0; for (const o of t.mk.children) if (o.isSprite) { if (o === t.arms) continue; o.visible = !free && (S.pv[i].a > 1 || i === spot || i === from); } else if (free && o.geometry && o.geometry.type === 'CylinderGeometry') o.visible = false; });
+  function lay() { if (V3.on) { V3.sync(); clear(); } } // redraw the board after a move
+  let far = false; // from high up only the capitals' arms and names show; close in, only the armies in play
+  function clear() { // hide the counters nobody on a couch needs
+    const v = window.__v3(); if (!v.tiles.length || v.tiles.length !== S.pv.length) return;
+    v.tiles.forEach((t, i) => { const free = S.pv[i].o < 0; for (const o of t.mk.children) if (o.isSprite) { if (o === t.arms) continue; o.visible = !far && !free && (S.pv[i].a > 2 || i === spot || i === from); } else if (free && o.geometry && o.geometry.type === 'CylinderGeometry') o.visible = false; });
   }
   let spot = -1, from = -1;
   function point(p, f = -1) { spot = p; from = f; botFlash = p; S.sel = f; hoverP = p; }
@@ -218,7 +224,7 @@ const WATCHTV = (() => {
   function measure() {
     const I = window.__v3().info, land = I.reduce((s, x) => s + x.n, 0) / I.length, ms = clamp(Math.sqrt(land) * 0.27, 1.1, 3); U = Math.max(1.25, ms * 0.5);
     HB = patch(P.map((_, i) => i)); if (MAPD.id === 'usa') { const main = P.map((_, i) => i).filter(i => !/Alaska|Hawaii/.test(P[i].n)); HB = patch(main); }
-    peaks = []; for (const x of I) { for (const m of x.mts) peaks.push({ x: m.x, y: m.y, r: m.r, h: 1.6 + m.h * 1.35 }); for (const m of x.hills) peaks.push({ x: m.x, y: m.y, r: m.r, h: 1.6 + m.h * 1.4 }); }
+    peaks = []; for (const x of I) { for (const m of x.mts) peaks.push({ x: m.x, y: m.y, r: m.r, h: 1.5 + m.h * 1.75 }); for (const m of x.hills) peaks.push({ x: m.x, y: m.y, r: m.r, h: 1.6 + m.h * 1.4 }); }
     S.f.forEach(f => { const J = I[f.cap]; peaks.push({ x: J.ax, y: J.ay, r: 1.2 * U, h: 2 + 2 * U }); });
   }
   async function gameChapter(c, first) {
@@ -276,7 +282,7 @@ const WATCHTV = (() => {
     const ps = [...new Set(t.moves.filter(m => m.p >= 0 && !m.star && m.kind !== 'tech').map(m => m.p))].slice(0, 7), l = ps.length ? ps : [S.f[me].cap];
     // land far apart is shown a part at a time: keep to what lies near the first move
     const a = info(l[0]), close = l.filter(p => Math.hypot(info(p).ax - a.ax, info(p).ay - a.ay) < 15 * U);
-    shot(close, { d: 21, p: 0.98 + (S.round % 3) * 0.05, secs: 3.1, drift: 0.022, push: 0.012, pad: 6 });
+    shot(close, { d: 18.5, p: 1.04 + (S.round % 3) * 0.045, secs: 3.1, drift: 0.022, push: 0.012, pad: 6 });
   }
   function offscreen(p) { const q = V3.project(p); return !q || q[0] < innerWidth * 0.12 || q[0] > innerWidth * 0.88 || q[1] < innerHeight * 0.16 || q[1] > innerHeight * 0.84; }
   async function ourMove(m, me, sw, n) {
@@ -299,7 +305,7 @@ const WATCHTV = (() => {
   // before a battle that matters: name it and bring the camera down beside it
   let warned = null;
   async function warn(m, fi) {
-    const a = info(m.from), b = info(m.p), side2 = Math.atan2(b.ax - a.ax, b.ay - a.ay), w = clamp(Math.sin(side2 + Math.PI / 2) * 0.62, -0.7, 0.7);
+    const a = info(m.from), b = info(m.p), side2 = Math.atan2(b.ax - a.ax, b.ay - a.ay), w = (side *= -1) * clamp(0.18 + Math.abs(Math.sin(side2 + Math.PI / 2)) * 0.46, 0, 0.7);
     point(m.p, m.from); lay(); shot([m.from, m.p], { d: m.big >= 6 ? 13.5 : 15.5, p: 1.14, w, secs: 2.1, drift: 0.03, push: 0.03, pad: 3.4, y: 2 });
     cap(`${verb(fi, 'marches', 'march')} on ${P[m.p].n}`, fi, 2600); warned = m; await sleep(m.big >= 6 ? 2100 : 1500);
   }
@@ -330,7 +336,7 @@ const WATCHTV = (() => {
   }
   async function finale(c, R, me) {
     const dom = S.over && S.over.type === 'domination', w = dom ? S.over.fi : ranking()[0].i, f = S.f[w];
-    point(-1); lay(); uncap(); race(true); WASH = 0.5; if (hour !== 'dusk') setHour('gold', 9000); whole(6.5, { p: 0.74, w: 0.12 * side, drift: 0.012 * side }); await sleep(3600);
+    point(-1); lay(); uncap(); race(true); WASH = 0.8; if (hour !== 'dusk') setHour('gold', 9000); whole(6.5, { p: 0.74, w: 0.12 * side, drift: 0.012 * side }); await sleep(3600);
     ownList(w).forEach((p, i) => sleep(i * 55).then(() => V3.ring(p, f.col, 1.1, 1.3)));
     cap(`${verb(w, 'rules', 'rule')} ${MAPD.id === 'tur' ? 'Anatolia' : MAPD.id === 'gbr' ? 'Britain' : MAPD.id === 'usa' ? 'America' : MAPD.name}`, w, 7500); await sleep(4200);
     race(false); WASH = 0.18; shot([f.cap], { d: 15.5, p: 1.13, w: -0.3 * side, secs: 8, drift: 0.035 }); await sleep(9400);
@@ -358,10 +364,21 @@ const WATCHTV = (() => {
     WASH = 0.2; whole(8, { p: 0.95, k: 0.8, w: 0.1 * side, drift: 0.02 * side }); await sleep(5600); live = false; await sleep(300);
   }
 
+  // ---------- the harbour: the long show opens on the main menu's living port, from golden hour into dusk ----------
+  async function harbour(first) {
+    if (!TITLE3D.available()) return; const host = document.createElement('div'); host.className = 'wt-sea'; el.insertBefore(host, el.firstChild);
+    $('#title').className = 'screen see-through'; $('#title').hidden = false; // the port only runs while the menu counts as open (it stays invisible)
+    TITLE3D.at = 14; const eyes = k => { const q = ease(k); TITLE3D.at = 14 + k * 46; TITLE3D.cam = { p: [lerp(-62, -20, q), lerp(9, 30, q), lerp(96, 46, q)], l: [lerp(-8, 34, q), lerp(20, 17, q), -230] }; }; eyes(0);
+    try {
+      if (!TITLE3D.mount(host)) return; await sleep(500); tween(25000, eyes, 'sea'); OPEN.innerHTML = '<h1>Vassalia</h1>'; OPEN.style.opacity = 0;
+      await black(false, 1800); if (first) ready(); say('chapter', { title: 'The harbour' }); await sleep(2200); show(OPEN, true, 1600); await sleep(6500); show(OPEN, false, 1500); await sleep(9500); await black(true, 1600);
+    } finally { TITLE3D.stop(); $('#title').hidden = true; const cv3 = host.querySelector('canvas'); host.remove(); if (cv3) { TITLE3D.failed = true; const gl = cv3.getContext('webgl2') || cv3.getContext('webgl'), x = gl && gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } }
+  }
+
   // ---------- a chapter that is a whole history in fast-forward ----------
   async function agesChapter(c, first, n) {
     await board(c, 0, any(['quill', 'sword', 'coin'])); await raise(); setHour('noon'); film.wash = WASH = 0.42; side = n % 2 ? 1 : -1;
-    jump({ x: HB.x, z: HB.z + HB.rz * 0.05, y: 0, d: wholeD(0.8) * 1.12, p: 0.62, w: -0.32 * side }); whole(26, { p: 0.86, k: 0.86, w: 0.3 * side, drift: 0 }); OPEN.innerHTML = `<h1>${esc(MAPD.name)}</h1>`; OPEN.style.opacity = 0; ART.forEach(d => { d.style.opacity = 0; }); cover = false; await sleep(200);
+    jump({ x: HB.x, z: HB.z + HB.rz * 0.14, y: 0, d: wholeD(0.8) * 1.12, p: 0.62, w: -0.32 * side }); whole(26, { p: 0.86, k: 0.86, w: 0.3 * side, drift: 0 }); OPEN.innerHTML = `<h1>${esc(MAPD.name)}</h1>`; OPEN.style.opacity = 0; ART.forEach(d => { d.style.opacity = 0; }); cover = false; await sleep(200);
     black(false, 1200).then(() => { if (first) ready(); say('chapter', { title: MAPD.name }); }); await sleep(1300); show(OPEN, true, 700); await sleep(1900); show(OPEN, false, 700); await sleep(500); race(true); setHour('gold', 24000);
     const per = 27000 / S.maxRounds / S.f.length;
     for (let g = 0; g < 900 && !S.over; g++) { const t0 = clock, l0 = S.log[0]; WATCHPLAY.open(); auto(); const l = S.log.slice(0, S.log.indexOf(l0) < 0 ? 12 : S.log.indexOf(l0)).map(x => /The capital of §f(\d+)§/.exec(x.s)).find(Boolean); if (l) { cap(`The capital of ${theName(+l[1], 1)} falls`, +l[1], 1700); V3.ring(S.f[+l[1]].cap, S.f[+l[1]].col, 3, 1.5); } lay(); race(true); await sleep(Math.max(90, per - (clock - t0))); if (S.over || !nextTurn()) break; }
@@ -371,8 +388,8 @@ const WATCHTV = (() => {
   // ---------- the show ----------
   let told = false, seconds = 0;
   function ready() { if (told) return; told = true; say('ready', { game: 'vassalia', style, seconds }); }
-  // the running time, worked out by reading every game on the programme first
-  function runtime(list) { let ms = 0; for (const c of list) { if (c.type === 'game') { const R = WATCHPLAY.rehearse(c); R.map = c.map; ms += schedule(R, c.secs).ms + 4000; } else ms += c.type === 'cards' ? 45000 : 41000; } return Math.round(ms / 1000); }
+  // the running time, worked out by reading every game on the programme first (with a little over for camera moves that wait)
+  function runtime(list) { let ms = 0; for (const c of list) { if (c.type === 'game') { const R = WATCHPLAY.rehearse(c); R.map = c.map; ms += schedule(R, c.secs).ms * 1.035 + 2500; } else ms += c.type === 'sea' ? (TITLE3D.available() ? 24000 : 0) : c.type === 'cards' ? 46500 : 41000; } return Math.round(ms / 1000); }
   async function run() {
     CFG.sound = CFG.music = CFG.ambience = false; CFG.labels = 'few'; CFG.view = 'immersive'; CFG.minimap = false; V3.setView('immersive'); BLACK.style.opacity = 1;
     $('#setup').hidden = true; $('#title').hidden = true;
@@ -381,8 +398,8 @@ const WATCHTV = (() => {
     let list = programme(); seconds = runtime(list); let good = 0;
     for (let i = 0; i < list.length; i++) {
       const c = list[i];
-      try { await (c.type === 'game' ? gameChapter(c, !told) : c.type === 'cards' ? cardsChapter(c, !told, i, list.length) : agesChapter(c, !told, i)); good++; }
-      catch (e) { console.error(e); log('error', String(e && e.message)); if (c.again || !V3.on) { if (!V3.on || !good) return fail(e); continue; } await black(true, 500); const d = c.type === 'game' ? game(c.map, c.how, c.secs) : { ...c, seed: c.seed + 1 }; d.again = 1; list.splice(i + 1, 0, d); continue; }
+      try { await (c.type === 'game' ? gameChapter(c, !told) : c.type === 'sea' ? harbour(!told) : c.type === 'cards' ? cardsChapter(c, !told, i, list.length) : agesChapter(c, !told, i)); good++; }
+      catch (e) { console.error(e); log('error', String(e && e.message)); if (c.again || !V3.on) { if (!V3.on || !good) return fail(e); continue; } await black(true, 500); if (c.type === 'sea') continue; const d = c.type === 'game' ? game(c.map, c.how, c.secs) : { ...c, seed: c.seed + 1 }; d.again = 1; list.splice(i + 1, 0, d); continue; }
       if (i < list.length - 1) { await black(true, 1500); uncap(); await sleep(250); }
     }
     // the last picture stays
@@ -397,7 +414,7 @@ const WATCHTV = (() => {
   const leave = () => { if (!TV && !dead) { dead = true; location.replace(location.pathname); } };
   for (const ev of ['keydown', 'pointerdown', 'wheel', 'touchstart', 'click', 'contextmenu']) addEventListener(ev, e => { if (ev === 'keydown' && /^(Shift|Control|Alt|Meta|F\d+)$/.test(e.key)) return; e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); if (ev !== 'contextmenu') leave(); }, { capture: true, passive: false });
   if (!TV) setInterval(() => { const g = navigator.getGamepads ? [...navigator.getGamepads()] : []; if (g.some(x => x && (x.buttons.some(b => b.pressed) || x.axes.slice(0, 4).some(a => Math.abs(a) > 0.6)))) leave(); }, 250);
-  document.addEventListener('webglcontextlost', () => fail(new Error('the graphics card dropped the board')), true);
+  document.addEventListener('webglcontextlost', e => e.target.id === 'map3' && fail(new Error('the graphics card dropped the board')), true);
 
   requestAnimationFrame(loop); setTimeout(() => run().catch(fail), 60);
   // for tests: hold() stops the page's own frames, and beat(ms, dry) then makes one at a chosen time, drawn or not

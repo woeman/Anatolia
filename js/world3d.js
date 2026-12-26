@@ -1530,11 +1530,11 @@ const V3 = (() => {
       else if (pol) c = v.o >= 0 ? C(S.f[v.o].col).multiplyScalar(0.38) : PARCH.clone().multiplyScalar(0.38);
       else c = v.o >= 0 ? ONE.clone().lerp(C(S.f[v.o].col), st.film ? st.film.wash : 0.13) : ONE.clone().multiplyScalar(0.97);
       if (v.un > 0 && !showKnow) c.multiplyScalar(0.8);
-      t.tc.copy(c);
+      t.tc.copy(c); t.hc = st.film && v.o >= 0 ? lin(S.f[v.o].col) : null;
       // political view: flat house colours with no painted ground, so ownership reads at a glance
       const wantMap = pol ? null : terrainTex; if (t.topM.map !== wantMap) { t.topM.map = wantMap; t.topM.needsUpdate = true; t.topM.color.copy(c); }
       const hm = hmap[i];
-      t.glow = i === quizP ? [AMETHYST, 0.5, 1] : i === S.sel ? [GOLD, 0.16, 1] : i === botFlash ? [WHITE, 0.32, 0] : fl > 0 && v.num === fl && v.o >= 0 && !unsettled(i) ? [GOLD, 0.34, 1] : hm >= 0 ? [HATC[hm], hm === 0 ? 0.1 : 0.2, 1] : i === hovered ? [WHITE, 0.08, 0] : null;
+      t.glow = i === quizP ? [AMETHYST, 0.5, 1] : i === S.sel ? [GOLD, 0.16, 1] : i === botFlash ? st.film ? [t.hc || WHITE, t.hc ? 0.2 : 0.08, 0] : [WHITE, 0.32, 0] : fl > 0 && v.num === fl && v.o >= 0 && !unsettled(i) ? [GOLD, 0.34, 1] : hm >= 0 ? [HATC[hm], hm === 0 ? 0.1 : 0.2, 1] : i === hovered ? [WHITE, 0.08, 0] : null;
       t.lift = i === S.sel ? LIFT_SEL : i === hovered ? LIFT_HOV : i === botFlash ? 0.35 : 0;
       // border ribbon: owner colour, or the highlight for selection and legal moves
       if (i === S.sel) { t.rc.copy(GOLD); t.ro = 1; t.rp = 1; }
@@ -1595,7 +1595,7 @@ const V3 = (() => {
     for (const t of tiles) {
       t.topM.color.lerp(t.tc, 0.18);
       const g = t.glow, e = g ? g[0] : null, k = g ? g[1] * (g[2] ? pulse : 1) : 0;
-      t.topM.emissive.lerp(e ? _c.copy(e).multiplyScalar(k) : BLACK, 0.25); t.side.emissive.copy(t.topM.emissive).multiplyScalar(0.5);
+      t.topM.emissive.lerp(e ? _c.copy(e).multiplyScalar(k) : t.hc && st.film ? _c.copy(t.hc).multiplyScalar(st.film.glaze) : BLACK, 0.25); t.side.emissive.copy(t.topM.emissive).multiplyScalar(0.5);
       t.rbm.color.lerp(t.rc, 0.25); const ro = t.ro * (t.rp ? 0.65 + 0.35 * pulse : 1); t.rbm.opacity += (ro - t.rbm.opacity) * 0.25; t.rb.visible = t.rbm.opacity > 0.01;
       const dy = (t.lift || 0) - t.y;
       if (dy) { moving = true; t.y = Math.abs(dy) < 0.002 ? t.lift || 0 : t.y + dy * Math.min(1, dt * 12); }
@@ -1689,7 +1689,7 @@ const V3 = (() => {
   // tests step the clock by hand with this: one frame at a given time (ms), drawn or not
   st.step = (ms, noDraw) => { lastDraw = 0; dry = !!noDraw; try { frame(ms); } finally { dry = false; } };
   // the long Watch mode (js/watch-tv.js) films the board: it draws each frame itself and holds the camera. `film` is its
-  // camera: { eye(camera, target), wash, mini, tone, light }
+  // camera: { eye(camera, target), wash (how much of its owner's colour the land takes) and glaze (how brightly), mini, tone, light }
   st.film = null;
   st.shoot = (ms, noDraw) => { dry = !!noDraw; try { frame(ms); } finally { dry = false; } };
   // give back the graphics memory of every country but this one; anything used again is simply sent to the card again

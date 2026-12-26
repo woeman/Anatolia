@@ -33,6 +33,7 @@ const CFG = (() => {
   for (const k in CFG_DEFAULT) if (typeof c[k] === typeof CFG_DEFAULT[k]) o[k] = c[k];
   return o;
 })();
+if (WATCH_TV) CFG.sound = CFG.music = CFG.ambience = false; // silent from the first moment
 function cfgSave() { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) { } }
 const sysReduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 // `reduce` is read by the renderer and the UI; it follows the setting, or the system when set to "system"

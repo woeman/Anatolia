@@ -173,7 +173,7 @@ function hatchMap() {
   return h;
 }
 function paint() {
-  if (!S) return;
+  if (!S || (WATCH_TV && !V3.on)) return; // the long Watch mode only ever shows the 3D board
   if (V3.on) { try { return V3.sync(); } catch (e) { console.error(e); set3d(false); toast('The 3D board hit a problem, so the flat atlas is showing.'); } }
   const d = img.data, now = Date.now(), blink = reduce ? true : ((now / 380 | 0) % 2 === 0);
   const fl = flash && now < flash.until ? flash.t : -1;
