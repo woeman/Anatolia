@@ -345,7 +345,7 @@ const V3 = (() => {
       if (hoverRaf) return; hoverRaf = requestAnimationFrame(() => { hoverRaf = 0; const ev = lastMove, p = pick(ev); if (p !== hovered) { hovered = p; hoverP = p; sync(); } tipAt(p, ev); });
     });
     el.addEventListener('pointerleave', () => { hovered = -1; hoverP = -1; $('#tip').hidden = true; sync(); });
-    document.addEventListener('visibilitychange', () => renderer.setAnimationLoop(document.hidden || !st.on ? null : frame));
+    document.addEventListener('visibilitychange', () => renderer.setAnimationLoop(document.hidden || !st.on || st.film ? null : frame));
     applyQuality();
   }
   function setLens(on) { lensOn = on; renderer.toneMapping = on ? T.NoToneMapping : T.ACESFilmicToneMapping; if (lens && !on) lens.free(); if (bank) bank.visible = on; }
@@ -1528,7 +1528,7 @@ const V3 = (() => {
       let c;
       if (showKnow) c = C(KCOL[schBox(i)]).lerp(ONE, 0.18);
       else if (pol) c = v.o >= 0 ? C(S.f[v.o].col).multiplyScalar(0.38) : PARCH.clone().multiplyScalar(0.38);
-      else c = v.o >= 0 ? ONE.clone().lerp(C(S.f[v.o].col), 0.13) : ONE.clone().multiplyScalar(0.97);
+      else c = v.o >= 0 ? ONE.clone().lerp(C(S.f[v.o].col), st.film ? st.film.wash : 0.13) : ONE.clone().multiplyScalar(0.97);
       if (v.un > 0 && !showKnow) c.multiplyScalar(0.8);
       t.tc.copy(c);
       // political view: flat house colours with no painted ground, so ownership reads at a glance
@@ -1617,7 +1617,7 @@ const V3 = (() => {
     if (Q.smoke && !reduce && S && now - smokeT > 900) { smokeT = now; for (let i = 0; i < NP; i++) { const v = S.pv[i]; if (v.o >= 0 && (v.un > 0 || (isCap(i) && Math.random() < 0.35))) puff(i, v.un > 0 ? '#5d5750' : '#ddd6c8', 1); } }
     for (const sh of ships) { if (!reduce) sh.a += sh.w * dt; const x = sh.cx + Math.cos(sh.a) * sh.r, z = sh.cz + Math.sin(sh.a) * sh.r; sh.m.position.set(x, 0.06 + Math.sin(now / 700 + sh.cx) * 0.04, z); sh.m.rotation.y = -sh.a + (sh.w > 0 ? -Math.PI / 2 : Math.PI / 2); }
     if (focusAnim) { const a = Math.min(1, (now - focusAnim.t0) / focusAnim.dur), e = a * a * (3 - 2 * a); const t = controls.target; const nx = focusAnim.from[0] + (focusAnim.to[0] - focusAnim.from[0]) * e, nz = focusAnim.from[1] + (focusAnim.to[1] - focusAnim.from[1]) * e; camera.position.x += nx - t.x; camera.position.z += nz - t.z; t.x = nx; t.z = nz; if (a >= 1) focusAnim = null; }
-    controls.update();
+    if (st.film) st.film.eye(camera, controls.target); else controls.update();
     const pol = st.view === 'political' || showKnow, zf = zoomFactor();
     FX.tick(now, { view: { x: controls.target.x, z: controls.target.z, reach: camera.position.distanceTo(controls.target) * 0.42 }, calm: reduce, soft: pol });
     if (moving || flagDirty) layFlags();
@@ -1638,7 +1638,7 @@ const V3 = (() => {
   }
   function draw(pol, zf) {
     if (!lensOn) { camera.layers.enableAll(); renderer.render(scene, camera); return; }
-    lens.render(scene, camera, { focus: camera.position.distanceTo(controls.target), mini: pol ? 0 : sstep(1.5, 3.6, zf) * 0.85, exposure: EXPOSURE, flat: pol ? 1 : 0, radius: Math.max(0.7, ms * 0.42), samples: Q.msaa });
+    lens.render(scene, camera, { focus: camera.position.distanceTo(controls.target), mini: pol ? 0 : st.film ? st.film.mini : sstep(1.5, 3.6, zf) * 0.85, tone: st.film && st.film.tone, exposure: st.film ? EXPOSURE * st.film.light : EXPOSURE, flat: pol ? 1 : 0, radius: Math.max(0.7, ms * 0.42), samples: Q.msaa });
   }
   const _pv = new T.Vector3();
   // screen position of a territory's town, for labels (null when behind the camera or off screen)
@@ -1672,7 +1672,7 @@ const V3 = (() => {
     if (el) el.hidden = !st.on;
     cv.hidden = st.on;
     document.body.classList.toggle('three', st.on);
-    if (st.on) { if (S && (st.built !== MAPD.id || st.builtQ !== Q)) build(); resize(); renderer.setAnimationLoop(frame); sync(); }
+    if (st.on) { if (S && (st.built !== MAPD.id || st.builtQ !== Q)) build(); resize(); renderer.setAnimationLoop(st.film ? null : frame); sync(); }
     else if (renderer) renderer.setAnimationLoop(null);
   }
   function zoomBy(f) { const t = controls.target, off = camera.position.clone().sub(t); const d = Math.max(controls.minDistance, Math.min(controls.maxDistance, off.length() * f)); camera.position.copy(t).add(off.setLength(d)); controls.update(); }
@@ -1688,6 +1688,15 @@ const V3 = (() => {
   window.__pick = (x, y) => (st.on && el ? pick({ clientX: x, clientY: y }) : -2);
   // tests step the clock by hand with this: one frame at a given time (ms), drawn or not
   st.step = (ms, noDraw) => { lastDraw = 0; dry = !!noDraw; try { frame(ms); } finally { dry = false; } };
+  // the long Watch mode (js/watch-tv.js) films the board: it draws each frame itself and holds the camera. `film` is its
+  // camera: { eye(camera, target), wash, mini, tone, light }
+  st.film = null;
+  st.shoot = (ms, noDraw) => { dry = !!noDraw; try { frame(ms); } finally { dry = false; } };
+  // give back the graphics memory of every country but this one; anything used again is simply sent to the card again
+  st.tidy = id => {
+    if (MD) { for (const k in MD.pic) if (!k.startsWith(id + '-')) MD.pic[k].dispose(); for (const k in MD.geo) if (!k.startsWith(id + '-')) MD.geo[k].dispose(); }
+    for (const k in tex) if (/^(arms|seal|b\d)/.test(k) && !k.startsWith('arms' + id) && !k.startsWith('seal' + id)) tex[k].dispose();
+  };
   window.__v3 = () => ({ scene, tiles, info, ships: ships.length, buildMs: st.buildMs, calls: renderer && renderer.info.render.calls, tris: renderer && renderer.info.render.triangles, q: Q, renderer, camera, controls });
   st.retext = () => { for (const k of Object.keys(tex)) if (/^(tok|b|r)/.test(k)) { tex[k].dispose(); delete tex[k]; } for (const k of Object.keys(tokMat)) { tokMat[k][1].dispose(); delete tokMat[k]; } for (const t of tiles) t.key = ''; if (st.on) sync(); };
   st.setView = v => { st.view = v; if (st.on) sync(); };

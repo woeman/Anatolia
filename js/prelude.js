@@ -5,6 +5,14 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// ?watch=1 is the long Watch mode (js/watch-tv.js), a show that plays itself. While it runs the page keeps its storage in
+// memory, so nothing it does can reach your saved games or settings. (?watch=irq, one Easy game, is a different thing.)
+const WATCH_TV = /[?&]watch=1(&|$)/.test(location.search);
+if (WATCH_TV) try {
+  const m = new Map(), shadow = { getItem: k => m.has(String(k)) ? m.get(String(k)) : null, setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: k => { m.delete(String(k)); }, clear: () => m.clear(), key: i => [...m.keys()][i] ?? null, get length() { return m.size; } };
+  Object.defineProperty(window, 'localStorage', { configurable: true, get: () => shadow });
+} catch (e) { }
+
 // ---------- settings (stored separately from saves, so original saves still load) ----------
 const CFG_KEY = 'anatolia81.settings';  // the storage keys keep the old name so existing saves and settings still load
 const CFG_DEFAULT = {

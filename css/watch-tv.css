@@ -1,0 +1,43 @@
+/* The long Watch mode (js/watch-tv.js): the board alone, with one caption and the race along the top */
+#wtv { display: none }
+body.wtv > *:not(#mapwrap):not(#wtv) { display: none !important }
+body.wtv { background: #000; cursor: none }
+body.wtv #mapwrap { position: fixed; inset: 0; pointer-events: none }
+body.wtv #mapwrap .tip { display: none }
+body.wtv #wtv { display: block; position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; --v: min(1vw, 1.778vh); color: var(--parch) }
+#wtv > * { position: absolute }
+.wt-art, .wt-art > div, .wt-black, .wt-vig { inset: 0 }
+.wt-art > div { position: absolute; overflow: hidden; opacity: 0 }
+.wt-art img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform }
+.wt-art > div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .28), transparent 26%, transparent 52%, rgba(3, 10, 8, .72)) }
+.wt-black { background: #000; opacity: 1 }
+.wt-vig { background: linear-gradient(180deg, transparent 80%, rgba(3, 12, 9, .34)) }
+
+/* the caption: a house's arms and a few words, low on the left where the eye can find it and leave it */
+.wt-cap { left: calc(3.4 * var(--v) + env(safe-area-inset-left)); bottom: calc(3.2 * var(--v) + env(safe-area-inset-bottom)); max-width: 80vw; display: flex; align-items: center; gap: max(10px, .8 * var(--v)); opacity: 0;
+  font: 600 max(18px, 1.95 * var(--v))/1.2 var(--title); letter-spacing: .035em; text-shadow: 0 2px 3px rgba(0, 0, 0, .85), 0 0 18px rgba(0, 0, 0, .7), 0 0 42px rgba(0, 0, 0, .55) }
+.wt-arms .crest, .wt-arms svg { width: max(34px, 3.3 * var(--v)) !important; height: auto !important; display: block; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .7)) }
+
+/* chapter openings */
+.wt-open { left: calc(5 * var(--v) + env(safe-area-inset-left)); right: 5vw; bottom: calc(5.4 * var(--v) + env(safe-area-inset-bottom)); opacity: 0; text-shadow: 0 3px 5px rgba(0, 0, 0, .7), 0 0 50px rgba(0, 0, 0, .75) }
+.wt-open h1 { font-size: max(38px, 6.4 * var(--v)); letter-spacing: .06em; font-weight: 600; margin: 0 }
+.wt-open h2 { font-size: max(28px, 4.2 * var(--v)); letter-spacing: .05em; margin: 0 }
+.wt-open p { font: 500 max(16px, 1.7 * var(--v))/1.3 var(--title); letter-spacing: .1em; color: var(--gold2); margin: .3em 0 0 }
+.wt-house { display: flex; align-items: center; gap: calc(1.8 * var(--v)) }
+.wt-house > .crest { width: max(84px, 9.5 * var(--v)) !important; height: auto !important; flex: none; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .7)) }
+
+/* the race: arms and points, in order, over a hairline that fills as the rounds go by */
+.wt-race { left: 50%; top: calc(1.9 * var(--v) + env(safe-area-inset-top)); width: 0; height: max(36px, 3.4 * var(--v)); opacity: 0 }
+.wt-chip { --w: max(76px, 7.4 * var(--v)); position: absolute; left: calc(var(--w) / -2); top: 0; width: var(--w); height: 100%; display: flex; align-items: center; justify-content: center; gap: max(5px, .45 * var(--v)); transition: transform .9s cubic-bezier(.3, .1, .2, 1), opacity .8s; opacity: .84 }
+.wt-chip .crest { width: max(30px, 2.9 * var(--v)) !important; height: auto !important; flex: none; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .65)) }
+.wt-chip b { font: 700 max(16px, 1.6 * var(--v))/1 var(--title); text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 0, 0, .7); font-variant-numeric: tabular-nums; min-width: 1.4em }
+.wt-chip.first { opacity: 1 } .wt-chip.first b { color: #ffe6a0 } .wt-chip.out { opacity: .22 }
+.wt-chip::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: -1px; height: max(2px, .16 * var(--v)); border-radius: 2px; background: var(--c); opacity: .55 }
+.wt-chip.us::after { opacity: 1; height: max(3px, .26 * var(--v)); box-shadow: 0 0 .8vw var(--c) }
+.wt-time { position: absolute; left: calc(-14 * var(--v)); width: calc(28 * var(--v)); top: calc(100% + max(8px, .8 * var(--v))); height: 1px; background: rgba(245, 231, 200, .22) }
+.wt-time b { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, rgba(230, 201, 131, .3), var(--gold2)); transition: transform .8s linear }
+@media (max-aspect-ratio: 1/1) { #wtv { --v: 1.5vw !important } .wt-chip { --w: 15.5vw } .wt-time { left: -36vw; width: 72vw } }
+
+/* the board's own names, kept for the land a move is happening on and the capitals */
+body.wtv .labels .lb { box-shadow: 0 2px 10px rgba(0, 0, 0, .35) }
+body.wtv #crownLayer { display: block }

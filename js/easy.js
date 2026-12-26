@@ -235,7 +235,7 @@ const EASY = (() => {
   // a link straight into an easy game: ?easy=irq, or ?watch=irq (any map id; empty means the best first map)
   function boot() {
     const q = new URLSearchParams(location.search), w = q.has('watch'), m = q.get(w ? 'watch' : 'easy');
-    if (!w && !q.has('easy')) return;
+    if (WATCH_TV || (!w && !q.has('easy'))) return;
     const map = MAPS[m] ? m : FIRST_MAP;
     setTimeout(() => start(map, w), 300);
   }

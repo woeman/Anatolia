@@ -65,7 +65,7 @@ const LOOK3D = window.THREE && (() => {
     const mUp = mTent.clone(); mUp.blending = T.AdditiveBlending; mUp.transparent = true;
     // the final picture: shade, glow, miniature blur, a filmic curve and the grade
     const mOut = pass(`#include <packing>
-      uniform sampler2D tC, tDepth, tAO, tHalf, tSoft, tBloom; uniform float uNear, uFar, uFocus, uMini, uExp, uAO, uGlow, uFlat; uniform vec2 uRes; varying vec2 vUv;
+      uniform sampler2D tC, tDepth, tAO, tHalf, tSoft, tBloom; uniform float uNear, uFar, uFocus, uMini, uExp, uAO, uGlow, uFlat; uniform vec3 uTone; uniform vec2 uRes; varying vec2 vUv;
       vec3 fit(vec3 v){ return (v * (v + 0.0245786) - 0.000090537) / (v * (0.983729 * v + 0.4329510) + 0.238081); }
       vec3 aces(vec3 c){ const mat3 A = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777), B = mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602); return clamp(B * fit(A * (c / 0.6)), 0.0, 1.0); }
       void main(){
@@ -79,11 +79,12 @@ const LOOK3D = window.THREE && (() => {
         c = mix(vec3(l), c, mix(1.12, 1.0, uFlat));                                                  // richer colour
         c = mix(c, c * c * (3.0 - 2.0 * c), mix(0.24, 0.05, uFlat));                                 // a little more depth
         c = mix(c, c * mix(vec3(0.90, 0.98, 1.10), vec3(1.03, 1.00, 0.96), smoothstep(0.08, 0.72, l)), 1.0 - uFlat * 0.7); // cool shadows, warm light
+        c *= uTone;                                                                                  // the hour of the day (js/watch-tv.js)
         vec2 q = vUv - 0.5; c *= 1.0 - smoothstep(0.32, 0.95, length(q * vec2(1.0, 0.92)) * 1.22) * 0.40 * (1.0 - uFlat * 0.6);
         c = mix(pow(max(c, 0.0), vec3(0.41666)) * 1.055 - 0.055, c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308))));
         c += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
         gl_FragColor = vec4(c, 1.0); gl_FragDepthEXT = dz;
-      }`, { tC: t0(), tDepth: t0(), tAO: t0(), tHalf: t0(), tSoft: t0(), tBloom: t0(), uNear: { value: 1 }, uFar: { value: 3000 }, uFocus: { value: 100 }, uMini: { value: 0 }, uExp: { value: 1 }, uAO: { value: 1 }, uGlow: { value: 0.6 }, uFlat: { value: 0 }, uRes: v2() },
+      }`, { tC: t0(), tDepth: t0(), tAO: t0(), tHalf: t0(), tSoft: t0(), tBloom: t0(), uNear: { value: 1 }, uFar: { value: 3000 }, uFocus: { value: 100 }, uMini: { value: 0 }, uExp: { value: 1 }, uAO: { value: 1 }, uGlow: { value: 0.6 }, uFlat: { value: 0 }, uTone: { value: new T.Vector3(1, 1, 1) }, uRes: v2() },
       { depthTest: true, depthWrite: true, depthFunc: T.AlwaysDepth, extensions: { fragDepth: true } });
     const rt = (w, h, o) => new T.WebGLRenderTarget(Math.max(2, w | 0), Math.max(2, h | 0), o);
     function free() { for (const r of [main, ao1, ao2, half, soft, ...bl]) if (r) { if (r.depthTexture) r.depthTexture.dispose(); r.dispose(); } main = null; bl = []; }
@@ -111,7 +112,7 @@ const LOOK3D = window.THREE && (() => {
       if (o.mini > 0) { mTent.uniforms.tA.value = half.texture; mTent.uniforms.uPx.value.set(1.4 / soft.width, 1.4 / soft.height); mTent.uniforms.uK.value = 1; run(mTent, soft); }
       down(half, bl[0], 0.85); for (let k = 1; k < bl.length; k++) down(bl[k - 1], bl[k], 0);
       for (let k = bl.length - 1; k > 0; k--) { mUp.uniforms.tA.value = bl[k].texture; mUp.uniforms.uPx.value.set(1 / bl[k].width, 1 / bl[k].height); mUp.uniforms.uK.value = 0.7; run(mUp, bl[k - 1]); }
-      const u = mOut.uniforms; u.tC.value = main.texture; u.tAO.value = ao2.texture; u.tHalf.value = half.texture; u.tSoft.value = soft.texture; u.tBloom.value = bl[0].texture; u.uFocus.value = o.focus; u.uMini.value = o.mini; u.uExp.value = o.exposure; u.uFlat.value = o.flat; u.uRes.value.copy(_s);
+      const u = mOut.uniforms; u.tC.value = main.texture; u.tAO.value = ao2.texture; u.tHalf.value = half.texture; u.tSoft.value = soft.texture; u.tBloom.value = bl[0].texture; u.uFocus.value = o.focus; u.uMini.value = o.mini; u.uExp.value = o.exposure; u.uFlat.value = o.flat; if (o.tone) u.uTone.value.fromArray(o.tone); else u.uTone.value.set(1, 1, 1); u.uRes.value.copy(_s);
       run(mOut, null);
       // the counters, on top, at full sharpness, still hidden by whatever stands in front of them
       scene.background = null; camera.layers.set(1); renderer.render(scene, camera);

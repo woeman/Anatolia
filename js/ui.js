@@ -1230,8 +1230,8 @@ $('#setBtn').innerHTML = uic('gear', 20); $('#menuBtn').innerHTML = uic('menu', 
 
 // boot: a live board behind the title screen
 preview(); renderSetup();
-if (V3.ok) { let pref = null; try { pref = localStorage.getItem('anatolia81.view'); } catch (e) { } if (pref !== 'flat') set3d(true); }
-showTitle();
+if (V3.ok && !WATCH_TV) { let pref = null; try { pref = localStorage.getItem('anatolia81.view'); } catch (e) { } if (pref !== 'flat') set3d(true); }
+if (!WATCH_TV) showTitle();
 $('.dclose').innerHTML = uic('close', 18);
 // narrow screens show tables as cards: label each cell with its column (as the original did)
 new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } }).observe(document.body, { childList: true, subtree: true });
