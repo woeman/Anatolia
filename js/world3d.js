@@ -184,7 +184,8 @@ const V3 = (() => {
   // every number token and army shield is the same size on screen, whatever the province's size, and small enough
   // that a little province beside a big one (Yalova beside Bursa) stays visible
   const TOK_H = 0.022;
-  const sprite = (t, h, depth = true) => { const s = new T.Sprite(new T.SpriteMaterial({ map: t, sizeAttenuation: false, depthTest: depth, transparent: true })); const a = t.image.width / t.image.height; s.scale.set(h * a, h, 1); s.renderOrder = 5; s.layers.set(1); return s; };
+  // they keep that size as the camera pulls back while the land shrinks, so they are drawn over the board, never cut off by it
+  const sprite = (t, h) => { const s = new T.Sprite(new T.SpriteMaterial({ map: t, sizeAttenuation: false, depthTest: false, transparent: true })); const a = t.image.width / t.image.height; s.scale.set(h * a, h, 1); s.renderOrder = 5; s.layers.set(1); return s; };
 
   // ---------- a little geometry builder: merges many small parts into one mesh with vertex colours ----------
   const _m = new T.Matrix4(), _q = new T.Quaternion(), _s = new T.Vector3(), _p = new T.Vector3(), _e = new T.Euler(), _n3 = new T.Matrix3(), _v = new T.Vector3(), _c = new T.Color();
@@ -1555,7 +1556,7 @@ const V3 = (() => {
         const f = S.f[v.o], n = (isKey(i) ? 2 : 1) + (v.mk ? (f.treas === 'ricardo' ? 2 : 1) + (f.ch === 'locke' ? 1 : 0) + (hasT(v.o, 'rail') ? 1 : 0) : 0);
         ring(i, '#f2d27a', 1, 0.9);
         if (reduce) continue;
-        const s = sprite(resTex(P[i].res, n), 0.042, false); s.renderOrder = 10; s.position.set(info[i].ax, tiles[i].top + 1.6, info[i].ay); s.userData.t0 = performance.now() + Math.random() * 180; s.visible = false; root.add(s); fx.push({ s, kind: 'rise' });
+        const s = sprite(resTex(P[i].res, n), 0.042); s.renderOrder = 10; s.position.set(info[i].ax, tiles[i].top + 1.6, info[i].ay); s.userData.t0 = performance.now() + Math.random() * 180; s.visible = false; root.add(s); fx.push({ s, kind: 'rise' });
       }
     }
     applyViewFlags();
