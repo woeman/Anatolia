@@ -1,5 +1,11 @@
 # Changelog
 
+## Number tiles stay whole at every zoom (27 December 2026)
+
+### Fixed
+- On the 3D board, the army counts, dice numbers and capital arms were cut off by the ground and mountains as you zoomed out. They now sit on top of the board at every zoom.
+- `dist/Vassalia.html` has not been rebuilt, so the offline file still has the old behaviour.
+
 ## Your council explains itself, and has opinions (25 December 2026)
 
 ### Added
